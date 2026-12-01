@@ -1,0 +1,6 @@
+{
+  "name": "billcheck.pk",
+  "description": "Fast, accessible Pakistani utility and cellular bill checker and tracker inspired by Samsung One UI 9.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
