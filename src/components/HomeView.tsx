@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, ReactNode } from "react";
 import {
   BookmarkCheck,
   BellRing,
@@ -9,7 +9,7 @@ import {
   ArrowRight,
   Clock,
   AlertTriangle,
-  ChevronDown,
+  Search,
 } from "lucide-react";
 import {
   PROVIDERS,
@@ -44,6 +44,70 @@ const CATEGORY_PILLS: Array<{ id: ProviderCategory; label: string }> = [
   { id: "other", label: "Other Services" },
 ];
 
+// Checker copy follows the reference design's per-company spec:
+// the input label, the "(N digits)" suffix and the hint change with the
+// selected company (DISCOs: "Reference number (14 digits)", KE: "Account
+// number", gas: "Consumer number", PTCL: "Account / phone number").
+function lookupSpec(provider: ProviderInfo): {
+  label: string;
+  len: number;
+  hint: ReactNode;
+} {
+  const single =
+    provider.expectedDigits.length === 1 ? provider.expectedDigits[0] : 0;
+  if (provider.id === 'ke') {
+    return {
+      label: 'Account number',
+      len: single,
+      hint: (
+        <>
+          <b>{single}-digit Account No.</b> printed on your K-Electric bill.
+        </>
+      ),
+    };
+  }
+  if (provider.category === 'electricity') {
+    return {
+      label: 'Reference number',
+      len: single,
+      hint: (
+        <>
+          <b>{single} digits</b>, printed top-left on your bill — type without
+          spaces.
+        </>
+      ),
+    };
+  }
+  if (provider.category === 'gas') {
+    return {
+      label: 'Consumer number',
+      len: single,
+      hint: (
+        <>
+          <b>{single}-digit Consumer Number</b> printed on your gas bill.
+        </>
+      ),
+    };
+  }
+  if (provider.id === 'ptcl') {
+    return {
+      label: 'Account / phone number',
+      len: 0,
+      hint: (
+        <>
+          Your PTCL <b>phone number with area code</b> or account ID from your
+          bill.
+        </>
+      ),
+    };
+  }
+  return {
+    label: 'Consumer / account number',
+    len: 0,
+    hint: <>The consumer or account number printed on your bill.</>,
+  };
+}
+
 export function HomeView({
   selectedCategory,
   onSelectCategory,
@@ -64,6 +128,7 @@ export function HomeView({
   const [lookupError, setLookupError] = useState<string | null>(null);
   const lookupProvider =
     PROVIDERS.find((p) => p.id === lookupProviderId) || PROVIDERS[0];
+  const spec = lookupSpec(lookupProvider);
 
   const handleLookupSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -113,39 +178,40 @@ export function HomeView({
             </p>
           </div>
           <div>
-            <label
-              htmlFor="home-lookup-provider"
+            <span
+              id="home-company-tabs-label"
               className="block text-[13px] font-extrabold text-ink-2 mb-2 ml-0.5"
             >
               Company
-            </label>
-            <div className="relative">
-              <select
-                id="home-lookup-provider"
-                value={lookupProviderId}
-                onChange={(e) => {
-                  setLookupProviderId(e.target.value);
-                  setLookupError(null);
-                }}
-                className="w-full appearance-none min-h-[56px] px-[18px] pr-12 rounded-2xl bg-surface-2 border-2 border-transparent text-base font-semibold text-ink focus:outline-none focus:border-oneui focus:bg-surface cursor-pointer"
-                aria-label="Select company"
-              >
-                {(Object.keys(CATEGORY_LABELS) as ProviderCategory[]).map(
-                  (cat) => (
-                    <optgroup key={cat} label={CATEGORY_LABELS[cat]}>
-                      {PROVIDERS.filter((p) => p.category === cat).map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name} — {p.fullName}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ),
-                )}
-              </select>
-              <ChevronDown
-                className="w-5 h-5 text-ink-3 absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
+            </span>
+            <div
+              role="tablist"
+              aria-labelledby="home-company-tabs-label"
+              className="flex gap-2 overflow-x-auto py-1 px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {PROVIDERS.map((p) => {
+                const active = p.id === lookupProviderId;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setLookupProviderId(p.id);
+                      setLookupError(null);
+                    }}
+                    className={`flex-none inline-flex items-center gap-2 min-h-[44px] pl-2 pr-4 rounded-full border text-sm font-bold whitespace-nowrap transition-colors ${
+                      active
+                        ? "bg-oneui text-white border-oneui shadow-[0_10px_22px_-10px_var(--blue)]"
+                        : "bg-surface border-line text-ink shadow-oneui"
+                    }`}
+                  >
+                    <ProviderLogo provider={p} size={24} />
+                    {p.name}
+                  </button>
+                );
+              })}
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-2.5">
@@ -157,16 +223,16 @@ export function HomeView({
                 setLookupRef(e.target.value);
                 setLookupError(null);
               }}
-              placeholder={lookupProvider.sampleNumber}
-              aria-label={lookupProvider.idLabel}
+              placeholder={spec.label + (spec.len ? ` (${spec.len} digits)` : '')}
+              aria-label={spec.label}
               className="flex-1 min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border-2 border-transparent text-lg font-bold tracking-[0.14em] font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui focus:bg-surface"
             />
             <button
               type="submit"
               className="min-h-[56px] px-[26px] rounded-full bg-oneui hover:bg-oneui-dark text-white text-base font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-all active:scale-[0.97] whitespace-nowrap"
             >
-              <span>Check Bill</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Check bill</span>
+              <Search className="w-4 h-4" />
             </button>
           </div>
           {lookupError ? (
@@ -178,9 +244,7 @@ export function HomeView({
               <span>{lookupError}</span>
             </p>
           ) : (
-            <p className="text-[13px] font-semibold text-ink-3">
-              {lookupProvider.idHint}
-            </p>
+            <p className="text-[13px] font-semibold text-ink-3">{spec.hint}</p>
           )}
         </form>
 
