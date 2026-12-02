@@ -17,6 +17,7 @@ import {
   ProviderCategory,
   ProviderInfo,
   formatPKR,
+  buildLiveCheckUrl,
   validateReferenceNumber,
 } from "../utils/providers";
 import { TrackedBill } from "../utils/billStorage";
@@ -140,6 +141,14 @@ export function HomeView({
       return;
     }
     setLookupError(null);
+    // Land straight on the real bill, like billhelp.pk: open the official
+    // portal's bill page with this reference number (new tab). PITC blocks
+    // embedding and we have no server, so the official page is the only
+    // place the real bill can open — the in-app page keeps the demo preview.
+    const liveUrl = buildLiveCheckUrl(lookupProvider, validation.cleaned);
+    if (liveUrl) {
+      window.open(liveUrl, "_blank", "noopener");
+    }
     onOpenProvider(lookupProvider.id, validation.cleaned);
   };
 

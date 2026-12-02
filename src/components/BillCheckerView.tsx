@@ -4,7 +4,7 @@ import {
   CheckCircle2,
   Clock,
   AlertTriangle,
-  Printer,
+  Download,
   BookmarkPlus,
   BookmarkCheck,
   Copy,
@@ -129,6 +129,16 @@ export function BillCheckerView({
     setErrorMsg(null);
     const result = lookupDuplicateBill(selectedProvider, validation.cleaned);
     setActiveBill(result);
+    // Land straight on the real bill: open the official portal's bill page
+    // with this reference number (new tab). Same as the home search — the
+    // in-app page below keeps the clearly-labelled demo preview.
+    const liveUrl = buildLiveCheckUrl(
+      selectedProvider,
+      validation.cleaned,
+    );
+    if (liveUrl) {
+      window.open(liveUrl, "_blank", "noopener");
+    }
     onRecordRecentRef?.({
       providerId: selectedProvider.id,
       providerName: selectedProvider.name,
@@ -549,8 +559,8 @@ export function BillCheckerView({
                   onClick={() => window.print()}
                   className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Printer className="w-4 h-4" />
-                  <span>Print / Save PDF</span>
+                  <Download className="w-4 h-4" />
+                  <span>Download PDF</span>
                 </button>
 
                 <button
