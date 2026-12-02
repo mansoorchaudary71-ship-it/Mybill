@@ -15,6 +15,7 @@ import {
   RefreshCw,
   ShieldCheck,
   FileText,
+  Printer,
 } from "lucide-react";
 import {
   PROVIDERS,
@@ -24,7 +25,10 @@ import {
   formatPKR,
 } from "../utils/providers";
 import type { RealBill } from "../utils/parseBill";
-import { generateBillPdf } from "../utils/billPdf";
+import {
+  downloadOriginalBillPdf,
+  billPdfFileName,
+} from "../utils/billPdf";
 import {
   BILL_API_CONFIGURED,
   startBillLookup,
@@ -70,6 +74,9 @@ export function BillCheckerView({
   const [showFullBill, setShowFullBill] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
+  const [printing, setPrinting] = useState(false);
   // The captcha block is open from the moment the challenge arrives until
   // the bill loads (or the lookup resets) — and the single primary button
   // follows the same state: Check Bill starts the lookup, Show My Bill
@@ -255,7 +262,9 @@ export function BillCheckerView({
       setActiveBill(result.bill);
       setBillProvider(selectedProvider);
       setFullBillHtml(result.fullBillHtml || null);
-      setShowFullBill(false);
+      // The original bill shows directly below the summary — no extra tap.
+      setShowFullBill(true);
+      setPdfError(null);
       setStage("done");
     } catch (err) {
       const code = err instanceof Error ? err.message : "upstream";
@@ -336,22 +345,82 @@ export function BillCheckerView({
   };
 
   /**
-   * Download PDF: generate a real downloadable PDF from the parsed bill
-   * (jsPDF + autotable) and open it in a new tab, so the browser's native
-   * PDF viewer opens with its own download button. No print dialog, no
-   * window.print() — the file itself is the PDF.
+   * Make sure the original bill is mounted and laid out before printing
+   * or capturing it: expand the (collapsible) full-bill view if needed,
+   * then wait until the iframe document exists and has been measured.
+   * The iframe stays mounted while collapsed, so this is usually instant.
    */
-  const handleDownloadPdf = () => {
-    if (!activeBill || !billProvider) return;
-    const blob = generateBillPdf(activeBill, billProvider.fullName);
-    const url = URL.createObjectURL(blob);
-    const win = window.open(url, "_blank", "noopener");
-    if (!win) {
-      // Pop-up blocked: show the full bill in-site instead.
-      setShowFullBill(true);
+  const ensureFullBillVisible = async (): Promise<boolean> => {
+    if (!fullBillHtml) return false;
+    if (!showFullBill) setShowFullBill(true);
+    const deadline = Date.now() + 2500;
+    while (Date.now() < deadline) {
+      const iframe = fullBillRef.current;
+      if (iframe?.contentDocument?.body && iframe.contentWindow) {
+        measureFullBill();
+        await new Promise((r) => window.setTimeout(r, 150));
+        return true;
+      }
+      await new Promise((r) => window.setTimeout(r, 100));
     }
-    // Give the new tab time to load the blob, then release it.
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    return !!fullBillRef.current?.contentDocument?.body;
+  };
+
+  /**
+   * Print the ACTUAL original bill: the iframe's own document prints
+   * through the browser engine (correct A4 pagination, real styles), not
+   * the parent page. Needs sandbox="allow-modals" on the iframe, or the
+   * browser blocks the print dialog. Falls back to the parent print
+   * stylesheet (summary sheet only — the full-bill wrapper is hidden in
+   * parent print so a clipped iframe can never print) when the iframe
+   * window is unavailable.
+   */
+  const handlePrint = async () => {
+    if (!fullBillHtml || printing) return;
+    setPrinting(true);
+    try {
+      const ready = await ensureFullBillVisible();
+      const iframe = fullBillRef.current;
+      if (ready && iframe?.contentWindow) {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } else {
+        window.print();
+      }
+    } finally {
+      setPrinting(false);
+    }
+  };
+
+  /**
+   * Download PDF: capture the EXACT original bill displayed on screen
+   * (the iframe's rendered bill document) into a high-resolution A4 PDF
+   * and trigger a DIRECT download — no new tab, no rebuilt summary.
+   * On failure show an inline error and never fall back to a
+   * reconstruction; the Print button prints the same original bill.
+   */
+  const handleDownloadPdf = async () => {
+    if (!activeBill || !fullBillHtml || pdfBusy) return;
+    setPdfBusy(true);
+    setPdfError(null);
+    try {
+      const ready = await ensureFullBillVisible();
+      if (!ready || !fullBillRef.current) {
+        throw new Error("The original bill is not loaded yet.");
+      }
+      await downloadOriginalBillPdf(
+        fullBillRef.current,
+        activeBill.referenceDigits,
+      );
+    } catch (err) {
+      setPdfError(
+        err instanceof Error && err.message
+          ? `The PDF could not be created from the original bill (${err.message}). Please try the Print button instead — it prints the same original bill.`
+          : "The PDF could not be created from the original bill. Please try the Print button instead — it prints the same original bill.",
+      );
+    } finally {
+      setPdfBusy(false);
+    }
   };
 
   /**
@@ -387,6 +456,47 @@ export function BillCheckerView({
       // Measurement unavailable — keep the fallback rendering.
     }
   }, []);
+
+  // Track the bill's size CONTINUOUSLY instead of only at load + 500/1000ms:
+  // late PITC stylesheets, webfonts and images can change the bill's
+  // height after the first paint, and a fixed wrapper height with
+  // overflow-hidden would clip the bottom. The observer re-measures on
+  // every content change; the capture-phase load listener catches images
+  // (and stylesheets) landing late. Sizes of 0 are ignored by
+  // measureFullBill's guard, so a collapsed (display:none) bill is safe.
+  const fullBillObserverRef = useRef<ResizeObserver | null>(null);
+  const fullBillObservedRef = useRef(false);
+  const attachFullBillObservers = useCallback(() => {
+    const iframe = fullBillRef.current;
+    const doc = iframe?.contentDocument;
+    if (!doc?.documentElement || fullBillObservedRef.current) return;
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => measureFullBill());
+    observer.observe(doc.documentElement);
+    if (doc.body) observer.observe(doc.body);
+    doc.addEventListener("load", measureFullBill, true);
+    fullBillObserverRef.current = observer;
+    fullBillObservedRef.current = true;
+  }, [measureFullBill]);
+
+  const detachFullBillObservers = useCallback(() => {
+    fullBillObserverRef.current?.disconnect();
+    fullBillObserverRef.current = null;
+    const doc = fullBillRef.current?.contentDocument;
+    doc?.removeEventListener("load", measureFullBill, true);
+    fullBillObservedRef.current = false;
+  }, [measureFullBill]);
+
+  // (Re)attach the observers whenever the bill (re)appears — the iframe
+  // mounts with the bill, and un-hiding it after a collapse re-flows it.
+  useEffect(() => {
+    if (!fullBillHtml) {
+      detachFullBillObservers();
+      return;
+    }
+    attachFullBillObservers();
+    return () => detachFullBillObservers();
+  }, [fullBillHtml, showFullBill, attachFullBillObservers, detachFullBillObservers]);
 
   // Re-measure shortly after the full bill opens (late PITC stylesheets
   // can change its height) and when its content changes.
@@ -806,6 +916,22 @@ export function BillCheckerView({
                       </span>
                     </span>
                   )}
+                  {fullBillHtml && (
+                    <button
+                      type="button"
+                      onClick={handlePrint}
+                      disabled={printing}
+                      title="Print the full original bill"
+                      className="relative z-10 min-h-[44px] px-4 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors disabled:opacity-60 no-print"
+                    >
+                      {printing ? (
+                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <Printer className="w-4 h-4" aria-hidden="true" />
+                      )}
+                      <span>{printing ? "Preparing…" : "Print"}</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -967,10 +1093,16 @@ export function BillCheckerView({
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  disabled={pdfBusy}
+                  title={`Download the original bill as ${activeBill ? billPdfFileName(activeBill.referenceDigits) : "a PDF"}`}
+                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Download PDF</span>
+                  {pdfBusy ? (
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Download className="w-4 h-4" />
+                  )}
+                  <span>{pdfBusy ? "Preparing PDF…" : "Download PDF"}</span>
                 </button>
 
                 <button
@@ -992,15 +1124,31 @@ export function BillCheckerView({
                 </button>
               </div>
 
-              {showFullBill && fullBillHtml && (
-                <div className="pt-2 space-y-2">
+              {pdfError && (
+                <p
+                  role="alert"
+                  className="flex items-start gap-2 text-xs font-semibold text-oneui-red pt-3"
+                >
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-px" />
+                  <span>{pdfError}</span>
+                </p>
+              )}
+
+              {fullBillHtml && (
+                <div className={`pt-2 space-y-2 ${showFullBill ? "" : "hidden"}`}>
                   <p className="text-xs text-ink-3">
                     Full bill as issued on the official portal (scripts
                     disabled for safety).
                   </p>
+                  {/* No overflow-hidden here by design: the wrapper must
+                      never clip the bill. The iframe height tracks the
+                      bill's own size via ResizeObserver (see
+                      attachFullBillObservers); the 80vh height below is
+                      only the fallback while measurement has not run yet,
+                      and the iframe itself scrolls rather than clips. */}
                   <div
                     ref={fullBillWrapRef}
-                    className="rounded-2xl border border-line bg-white overflow-hidden"
+                    className="full-bill-wrap rounded-2xl border border-line bg-white"
                     style={{
                       height: fullBillSize
                         ? `${Math.ceil(fullBillSize.height * fullBillScale)}px`
@@ -1010,9 +1158,12 @@ export function BillCheckerView({
                     <iframe
                       ref={fullBillRef}
                       srcDoc={fullBillHtml}
-                      sandbox="allow-same-origin"
+                      sandbox="allow-same-origin allow-modals"
                       title={`Full ${billProvider.name} bill`}
-                      onLoad={measureFullBill}
+                      onLoad={() => {
+                        measureFullBill();
+                        attachFullBillObservers();
+                      }}
                       className="block border-0 bg-white"
                       style={{
                         width: fullBillSize ? `${fullBillSize.width}px` : "100%",

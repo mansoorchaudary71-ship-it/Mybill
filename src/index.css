@@ -244,4 +244,12 @@
     border: 1px solid #d1d5db !important;
     box-shadow: none !important;
   }
+  /* The full bill is an iframe: in a parent-window print it cannot
+     paginate, so it would print clipped to its box. Never print it from
+     the parent — the Print button prints the iframe's own document
+     (correct A4 pagination), and a parent Ctrl+P prints the summary
+     sheet only, complete, instead of a half bill. */
+  .full-bill-wrap {
+    display: none !important;
+  }
 }
