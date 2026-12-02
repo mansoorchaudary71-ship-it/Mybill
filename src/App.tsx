@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 import {
   Home,
   FileSearch,
@@ -6,39 +6,40 @@ import {
   BellRing,
   HelpCircle,
   SlidersHorizontal,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   INITIAL_TRACKED_BILLS,
   TrackedBill,
   toggleBillPaidStatus,
   upsertTrackedBill,
-} from './utils/billStorage';
-import { ProviderCategory } from './utils/providers';
-import { HomeView } from './components/HomeView';
-import { BillCheckerView } from './components/BillCheckerView';
-import { TrackedBillsView } from './components/TrackedBillsView';
-import { BillAlertsView } from './components/BillAlertsView';
-import { GuidesView } from './components/GuidesView';
+} from "./utils/billStorage";
+import { ProviderCategory } from "./utils/providers";
+import { HomeView } from "./components/HomeView";
+import { BillCheckerView } from "./components/BillCheckerView";
+import { TrackedBillsView } from "./components/TrackedBillsView";
+import { BillAlertsView } from "./components/BillAlertsView";
+import { GuidesView } from "./components/GuidesView";
 import {
   QuickSettingsPanel,
   AccessibilitySettings,
-} from './components/QuickSettingsPanel';
+} from "./components/QuickSettingsPanel";
 
-type ActiveTab = 'home' | 'check' | 'status' | 'alerts' | 'help';
+type ActiveTab = "home" | "check" | "status" | "alerts" | "help";
 
-const STORAGE_BILLS_KEY = 'billcheck_pk_tracked_bills_v1';
-const STORAGE_A11Y_KEY = 'billcheck_pk_a11y_v1';
+const STORAGE_BILLS_KEY = "billcheck_pk_tracked_bills_v1";
+const STORAGE_A11Y_KEY = "billcheck_pk_a11y_v1";
 
 const DEFAULT_A11Y: AccessibilitySettings = {
-  theme: 'light',
-  textScale: 'std',
+  theme: "light",
+  textScale: "std",
   highContrast: false,
   reduceMotion: false,
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
-  const [homeCategory, setHomeCategory] = useState<ProviderCategory>('electricity');
+  const [activeTab, setActiveTab] = useState<ActiveTab>("home");
+  const [homeCategory, setHomeCategory] =
+    useState<ProviderCategory>("electricity");
   const [quickPanelOpen, setQuickPanelOpen] = useState(false);
   const [prefillLookup, setPrefillLookup] = useState<{
     providerId: string;
@@ -68,10 +69,10 @@ export default function App() {
         return { ...DEFAULT_A11Y, ...JSON.parse(saved) };
       }
       if (
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
       ) {
-        return { ...DEFAULT_A11Y, theme: 'dark' };
+        return { ...DEFAULT_A11Y, theme: "dark" };
       }
     } catch {
       // Ignore storage error
@@ -95,15 +96,18 @@ export default function App() {
     }
 
     const root = document.documentElement;
-    root.classList.toggle('dark', a11y.theme === 'dark');
-    root.classList.toggle('text-scale-lg', a11y.textScale === 'lg');
-    root.classList.toggle('text-scale-xl', a11y.textScale === 'xl');
-    root.classList.toggle('high-contrast', a11y.highContrast);
-    root.classList.toggle('reduce-motion', a11y.reduceMotion);
+    root.classList.toggle("dark", a11y.theme === "dark");
+    root.classList.toggle("text-scale-lg", a11y.textScale === "lg");
+    root.classList.toggle("text-scale-xl", a11y.textScale === "xl");
+    root.classList.toggle("high-contrast", a11y.highContrast);
+    root.classList.toggle("reduce-motion", a11y.reduceMotion);
   }, [a11y]);
 
   const scrollTopSmooth = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: a11y.reduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({
+      top: 0,
+      behavior: a11y.reduceMotion ? "auto" : "smooth",
+    });
   }, [a11y.reduceMotion]);
 
   const handleSaveBill = useCallback((bill: TrackedBill) => {
@@ -121,19 +125,19 @@ export default function App() {
   const handleOpenProvider = useCallback(
     (providerId: string, referenceNumber?: string) => {
       setPrefillLookup({ providerId, referenceNumber });
-      setActiveTab('check');
+      setActiveTab("check");
       scrollTopSmooth();
     },
-    [scrollTopSmooth]
+    [scrollTopSmooth],
   );
 
   const handleNavigateHome = useCallback(
     (category?: ProviderCategory) => {
       if (category) setHomeCategory(category);
-      setActiveTab('home');
+      setActiveTab("home");
       scrollTopSmooth();
     },
-    [scrollTopSmooth]
+    [scrollTopSmooth],
   );
 
   const handleNavigateTab = useCallback(
@@ -141,23 +145,27 @@ export default function App() {
       setActiveTab(tab);
       scrollTopSmooth();
     },
-    [scrollTopSmooth]
+    [scrollTopSmooth],
   );
 
   const handleRecordRecentRef = useCallback(
-    (entry: { providerId: string; providerName: string; referenceNumber: string }) => {
+    (entry: {
+      providerId: string;
+      providerName: string;
+      referenceNumber: string;
+    }) => {
       setRecentRefs((prev) => {
         const filtered = prev.filter(
           (item) =>
             !(
               item.providerId === entry.providerId &&
               item.referenceNumber === entry.referenceNumber
-            )
+            ),
         );
         return [entry, ...filtered].slice(0, 6);
       });
     },
-    []
+    [],
   );
 
   const navItems: Array<{
@@ -166,37 +174,74 @@ export default function App() {
     mobileLabel: string;
     icon: typeof Home;
   }> = [
-    { id: 'home', label: 'Home', mobileLabel: 'Home', icon: Home },
-    { id: 'check', label: 'Check Bill', mobileLabel: 'Check', icon: FileSearch },
-    { id: 'status', label: 'Payment Status', mobileLabel: 'Status', icon: CheckCircle2 },
-    { id: 'alerts', label: 'Bill Alerts', mobileLabel: 'Alerts', icon: BellRing },
-    { id: 'help', label: 'Help Center', mobileLabel: 'Help', icon: HelpCircle },
+    { id: "home", label: "Home", mobileLabel: "Home", icon: Home },
+    {
+      id: "check",
+      label: "Check Bill",
+      mobileLabel: "Check",
+      icon: FileSearch,
+    },
+    {
+      id: "status",
+      label: "Payment Status",
+      mobileLabel: "Status",
+      icon: CheckCircle2,
+    },
+    {
+      id: "alerts",
+      label: "Bill Alerts",
+      mobileLabel: "Alerts",
+      icon: BellRing,
+    },
+    { id: "help", label: "Help Center", mobileLabel: "Help", icon: HelpCircle },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F7F9] text-[#111318] dark:bg-[#0B0D11] dark:text-[#F3F4F6] transition-colors">
+    <div className="min-h-screen flex flex-col bg-bg text-ink transition-colors">
       {/* Skip to Main Content Accessibility Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#0381FE] focus:text-white focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-oneui focus:text-white focus:font-semibold"
       >
         Skip to main content
       </a>
 
-      {/* Top Bar Contract: 3 Zones (Brand — 5 single-line nav links — 1 primary Display action) */}
-      <header className="sticky top-0 z-30 h-14 md:h-16 bg-white/95 dark:bg-[#17191E]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 no-print">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+      {/* One UI top bar: brand mark + live chip, nav links, Display action */}
+      <header className="no-print">
+        <div className="max-w-[1060px] mx-auto px-[18px] pt-4 pb-1 flex items-center justify-between gap-4">
+          {/* Brand: blue bolt mark + wordmark + tagline */}
           <button
             type="button"
-            onClick={() => handleNavigateTab('home')}
-            className="text-xl font-bold tracking-tight text-[#111318] dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0381FE] rounded-lg px-1"
+            onClick={() => handleNavigateTab("home")}
+            className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
+            aria-label="billcheck.pk — home"
           >
-            billcheck.pk
+            <span
+              aria-hidden="true"
+              className="w-10 h-10 rounded-[13px] bg-oneui grid place-items-center text-white shadow-[0_6px_16px_-6px_var(--blue)]"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M13 2 4.5 13.5H11L9.8 22 19 9.5h-6.5L13 2Z"
+                  fill="#fff"
+                />
+              </svg>
+            </span>
+            <span className="text-left leading-none">
+              <span className="block text-[19px] font-extrabold tracking-[-0.02em] text-ink">
+                billcheck.pk
+              </span>
+              <span className="block text-[11.5px] font-semibold text-ink-3 mt-0.5">
+                Pakistan&apos;s utility bill helper
+              </span>
+            </span>
           </button>
 
-          {/* Zone 2: 5 Single-line Navigation Links (Matching BillHelp.pk structure) */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
+          {/* Desktop nav links */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-6"
+          >
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -204,11 +249,11 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavigateTab(item.id)}
-                  aria-current={active ? 'page' : undefined}
+                  aria-current={active ? "page" : undefined}
                   className={`min-h-[40px] px-1 text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                     active
-                      ? 'border-[#0381FE] text-[#0381FE]'
-                      : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-[#111318] dark:hover:text-white'
+                      ? "border-oneui text-oneui"
+                      : "border-transparent text-ink-2 hover:text-ink"
                   }`}
                 >
                   {item.label}
@@ -217,13 +262,19 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: 1 Primary Action (One UI Display & Accessibility Quick Panel) */}
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="hidden md:inline-flex items-center gap-[7px] bg-surface border border-line rounded-full px-[14px] py-2 text-[12.5px] font-bold text-ink-2 shadow-oneui">
+              <span
+                className="live-dot w-2 h-2 rounded-full bg-oneui-green"
+                aria-hidden="true"
+              />
+              100% free · No sign-up
+            </span>
             <button
               type="button"
               onClick={() => setQuickPanelOpen(true)}
               aria-label="Open display and accessibility settings"
-              className="min-h-[40px] px-4 py-2 rounded-2xl bg-[#111318] dark:bg-[#0381FE] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+              className="min-h-[40px] px-4 py-2 rounded-full bg-oneui hover:bg-oneui-dark text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               <SlidersHorizontal className="w-4 h-4" />
               <span>Display</span>
@@ -235,9 +286,9 @@ export default function App() {
       {/* Main Content Area */}
       <main
         id="main-content"
-        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12"
+        className="flex-1 max-w-[1060px] w-full mx-auto px-[18px] py-6 sm:py-8 pb-28 md:pb-12"
       >
-        {activeTab === 'home' && (
+        {activeTab === "home" && (
           <HomeView
             selectedCategory={homeCategory}
             onSelectCategory={setHomeCategory}
@@ -248,151 +299,77 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'check' && (
+        {activeTab === "check" && (
           <BillCheckerView
             trackedBills={trackedBills}
             onSaveBill={handleSaveBill}
             prefillLookup={prefillLookup}
             onClearPrefill={() => setPrefillLookup(null)}
             onNavigateHome={handleNavigateHome}
-            onNavigateAlerts={() => handleNavigateTab('alerts')}
+            onNavigateAlerts={() => handleNavigateTab("alerts")}
             onRecordRecentRef={handleRecordRecentRef}
           />
         )}
 
-        {activeTab === 'status' && (
+        {activeTab === "status" && (
           <TrackedBillsView
             bills={trackedBills}
             onTogglePaid={handleTogglePaid}
             onDeleteBill={handleDeleteBill}
             onAddBill={handleSaveBill}
-            onOpenInChecker={(provId, refNo) => handleOpenProvider(provId, refNo)}
+            onOpenInChecker={(provId, refNo) =>
+              handleOpenProvider(provId, refNo)
+            }
           />
         )}
 
-        {activeTab === 'alerts' && <BillAlertsView />}
+        {activeTab === "alerts" && <BillAlertsView />}
 
-        {activeTab === 'help' && <GuidesView />}
+        {activeTab === "help" && <GuidesView />}
       </main>
 
-      {/* 4-Column BillHelp.pk Footer (Clean, Zero Ads) */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#17191E] pt-10 pb-24 md:pb-10 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="space-y-3">
-              <div className="text-lg font-bold tracking-tight text-[#111318] dark:text-white">
-                billcheck.pk
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Your free, independent helper portal for checking duplicate utility and cellular bills online across Pakistan.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-sm font-bold text-[#111318] dark:text-white">Bill Categories</div>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                <li>
-                  <button type="button" onClick={() => handleNavigateHome('electricity')} className="hover:text-[#0381FE]">
-                    Electricity Bills
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleNavigateHome('gas')} className="hover:text-[#0381FE]">
-                    Gas Bills
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleNavigateHome('water')} className="hover:text-[#0381FE]">
-                    Water &amp; WASA
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleNavigateHome('internet')} className="hover:text-[#0381FE]">
-                    Phone &amp; Internet
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleNavigateHome('cellular')} className="hover:text-[#0381FE]">
-                    Cellular Postpaid
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-sm font-bold text-[#111318] dark:text-white">Quick Links</div>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                <li>
-                  <button type="button" onClick={() => handleNavigateTab('check')} className="hover:text-[#0381FE]">
-                    Check Duplicate Bill
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleNavigateTab('status')} className="hover:text-[#0381FE]">
-                    Payment Status Tracker
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleNavigateTab('alerts')} className="hover:text-[#0381FE]">
-                    Bill Alerts &amp; Estimator
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleNavigateTab('help')} className="hover:text-[#0381FE]">
-                    Help Center &amp; FAQs
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-sm font-bold text-[#111318] dark:text-white">Popular Bills</div>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                <li>
-                  <button type="button" onClick={() => handleOpenProvider('iesco')} className="hover:text-[#0381FE]">
-                    IESCO Bill
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleOpenProvider('lesco')} className="hover:text-[#0381FE]">
-                    LESCO Bill
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleOpenProvider('mepco')} className="hover:text-[#0381FE]">
-                    MEPCO Bill
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleOpenProvider('ke')} className="hover:text-[#0381FE]">
-                    K-Electric Bill
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleOpenProvider('sngpl')} className="hover:text-[#0381FE]">
-                    SNGPL Gas Bill
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleOpenProvider('jazz')} className="hover:text-[#0381FE]">
-                    Jazz Postpaid Bill
-                  </button>
-                </li>
-              </ul>
-            </div>
+      {/* One UI footer: independence note, official links, copyright */}
+      <footer className="mt-11 pt-[26px] pb-28 md:pb-10 border-t border-line text-[13.5px] font-semibold text-ink-3 no-print">
+        <div className="max-w-[1060px] mx-auto px-[18px]">
+          <div className="bg-surface border border-line rounded-[20px] px-[18px] py-4 mb-4 text-ink-2 shadow-oneui">
+            <b className="text-ink">
+              billcheck.pk is an independent helper site.
+            </b>{" "}
+            It is not affiliated with, authorised or endorsed by any
+            electricity, gas, water, phone or cellular company, PITC, NEPRA or
+            any government body. All bills are issued by your utility company
+            and open on its official portal.
           </div>
-
-          <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span>&copy; 2026 billcheck.pk &ndash; All Rights Reserved.</span>
-            <span>Simplifying Utility &amp; Cellular Bill Services in Pakistan</span>
-          </div>
+          <p>
+            Official bill portal:{" "}
+            <a
+              href="https://bill.pitc.com.pk"
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-oneui"
+            >
+              bill.pitc.com.pk
+            </a>{" "}
+            · Electricity complaints:{" "}
+            <a href="tel:118" className="font-bold text-oneui">
+              118
+            </a>{" "}
+            · Gas complaints:{" "}
+            <a href="tel:1199" className="font-bold text-oneui">
+              1199
+            </a>
+          </p>
+          <p className="mt-2">
+            &copy; 2026 billcheck.pk — Made for everyone who has ever waited for
+            a paper bill that never came.
+          </p>
         </div>
       </footer>
 
-      {/* Mobile One UI Bottom Navigation Bar (Natural Thumb Reach Zone, 56+64 = 120px < 15% of 844px) */}
+      {/* One UI floating bottom dock (thumb reach zone) */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-white/95 dark:bg-[#17191E]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 items-center no-print"
+        className="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex gap-0.5 bg-surface border border-line rounded-full p-1.5 shadow-oneui-lg max-w-[calc(100vw-20px)] no-print"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -402,15 +379,13 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => handleNavigateTab(item.id)}
-              aria-current={active ? 'page' : undefined}
-              className={`h-full flex flex-col items-center justify-center gap-1 transition-colors ${
-                active ? 'text-[#0381FE]' : 'text-slate-600 dark:text-slate-400'
+              aria-current={active ? "page" : undefined}
+              className={`flex flex-col items-center justify-center gap-px min-h-[52px] px-[13px] rounded-full text-[10.5px] font-extrabold transition-colors ${
+                active ? "bg-oneui-soft text-oneui" : "text-ink-3"
               }`}
             >
-              <Icon className="w-5 h-5" />
-              <span className="text-[11px] font-semibold tracking-tight whitespace-nowrap">
-                {item.mobileLabel}
-              </span>
+              <Icon className="w-[21px] h-[21px]" />
+              <span className="whitespace-nowrap">{item.mobileLabel}</span>
             </button>
           );
         })}

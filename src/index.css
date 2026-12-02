@@ -1,12 +1,56 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * One UI design tokens — taken from the primary reference design
+ * (Samsung One UI bill checker). Light values in :root, dark values
+ * under .dark. Utilities below reference these vars, so dark mode
+ * follows automatically wherever a token is used.
+ */
 @layer base {
   :root {
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --oneui-accent: #0381FE;
-    --oneui-accent-hover: #0066CC;
+    --bg: #f3f4f7;
+    --surface: #ffffff;
+    --surface-2: #eceef2;
+    --surface-3: #e2e5ec;
+    --ink: #101216;
+    --ink-2: #4b4f57;
+    --ink-3: #8a8f98;
+    --line: rgba(16, 18, 22, 0.07);
+    --blue: #0373fc;
+    --blue-dark: #0057c8;
+    --blue-soft: #e6f1ff;
+    --green: #0aa84f;
+    --green-soft: #e4f7ec;
+    --amber: #f59e0b;
+    --amber-soft: #fdf0d9;
+    --red: #f04438;
+    --red-soft: #fdecea;
+    --violet: #7c5cff;
+    --teal: #00a8a8;
+    --pink: #e93d82;
+    --orange: #ff6b2c;
+    --shadow: 0 2px 10px rgba(16, 24, 40, 0.05), 0 12px 32px -12px rgba(16, 24, 40, 0.1);
+    --shadow-lg: 0 24px 48px -16px rgba(16, 24, 40, 0.22);
+  }
+
+  .dark {
+    --bg: #000000;
+    --surface: #17191c;
+    --surface-2: #222428;
+    --surface-3: #2c2f34;
+    --ink: #f5f6f8;
+    --ink-2: #b9bdc6;
+    --ink-3: #7d828c;
+    --line: rgba(255, 255, 255, 0.08);
+    --blue: #3b8bff;
+    --blue-dark: #6aa8ff;
+    --blue-soft: #12283f;
+    --green-soft: #0d2b1a;
+    --amber-soft: #33270c;
+    --red-soft: #3a1713;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
   }
 
   html {
@@ -32,16 +76,69 @@
   }
 
   html.high-contrast *:focus-visible {
-    outline: 3px solid #0381FE !important;
+    outline: 3px solid var(--blue) !important;
     outline-offset: 2px !important;
   }
 
   body {
     font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
+/* Token utilities: `inline` so the var() resolves at runtime and the
+ * .dark overrides above apply. Radii follow the reference:
+ * inputs 18px, cards 28px. */
+@theme inline {
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-oneui: var(--blue);
+  --color-oneui-dark: var(--blue-dark);
+  --color-oneui-soft: var(--blue-soft);
+  --color-oneui-green: var(--green);
+  --color-oneui-green-soft: var(--green-soft);
+  --color-oneui-amber: var(--amber);
+  --color-oneui-amber-soft: var(--amber-soft);
+  --color-oneui-red: var(--red);
+  --color-oneui-red-soft: var(--red-soft);
+  --color-oneui-violet: var(--violet);
+  --color-oneui-teal: var(--teal);
+  --color-oneui-pink: var(--pink);
+  --color-oneui-orange: var(--orange);
+  --shadow-oneui: var(--shadow);
+  --shadow-oneui-lg: var(--shadow-lg);
+  --radius-2xl: 18px;
+  --radius-3xl: 28px;
+}
+
+/* Numbers in Manrope with tabular figures (reference has no mono font). */
 .font-mono-tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -49,6 +146,41 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Urdu line under the hero, per the reference. */
+.urdu {
+  font-family: var(--font-urdu);
+  line-height: 2;
+}
+
+/* Checker card top accent bar: blue -> teal -> green, per the reference. */
+.checker-bar {
+  position: relative;
+  overflow: hidden;
+}
+.checker-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--blue), var(--teal), var(--green));
+}
+
+/* Live-chip pulsing dot, per the reference. */
+@keyframes oneui-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(10, 168, 79, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(10, 168, 79, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(10, 168, 79, 0);
+  }
+}
+.live-dot {
+  animation: oneui-pulse 2s infinite;
 }
 
 /* Clean print styles for duplicate bill sheet */

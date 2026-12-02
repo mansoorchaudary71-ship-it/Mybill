@@ -1,9 +1,5 @@
+import { useState, FormEvent } from "react";
 import {
-  Zap,
-  Flame,
-  Droplets,
-  Wifi,
-  Smartphone,
   BookmarkCheck,
   BellRing,
   CheckCircle2,
@@ -12,81 +8,40 @@ import {
   HelpCircle,
   ArrowRight,
   Clock,
-} from 'lucide-react';
+  AlertTriangle,
+  ChevronDown,
+} from "lucide-react";
 import {
   PROVIDERS,
   CATEGORY_LABELS,
   ProviderCategory,
   ProviderInfo,
   formatPKR,
-} from '../utils/providers';
-import { TrackedBill } from '../utils/billStorage';
-import { ProviderBadge } from './ProviderBadge';
+  validateReferenceNumber,
+} from "../utils/providers";
+import { TrackedBill } from "../utils/billStorage";
+import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 
 interface HomeViewProps {
   selectedCategory: ProviderCategory;
   onSelectCategory: (cat: ProviderCategory) => void;
   onOpenProvider: (providerId: string, referenceNumber?: string) => void;
-  onNavigateTab: (tab: 'home' | 'check' | 'status' | 'alerts' | 'help') => void;
+  onNavigateTab: (tab: "home" | "check" | "status" | "alerts" | "help") => void;
   trackedBills: TrackedBill[];
-  recentRefs: Array<{ providerId: string; providerName: string; referenceNumber: string }>;
+  recentRefs: Array<{
+    providerId: string;
+    providerName: string;
+    referenceNumber: string;
+  }>;
 }
 
-const CATEGORY_CARDS: Array<{
-  id: ProviderCategory;
-  label: string;
-  icon: typeof Zap;
-  iconBg: string;
-  activeBorder: string;
-}> = [
-  {
-    id: 'electricity',
-    label: 'Electricity',
-    icon: Zap,
-    iconBg: 'bg-rose-600 text-white',
-    activeBorder: 'border-rose-500 ring-2 ring-rose-500/20',
-  },
-  {
-    id: 'gas',
-    label: 'Gas',
-    icon: Flame,
-    iconBg: 'bg-sky-500 text-white',
-    activeBorder: 'border-sky-500 ring-2 ring-sky-500/20',
-  },
-  {
-    id: 'water',
-    label: 'Water',
-    icon: Droplets,
-    iconBg: 'bg-cyan-500 text-white',
-    activeBorder: 'border-cyan-500 ring-2 ring-cyan-500/20',
-  },
-  {
-    id: 'internet',
-    label: 'Phone & Internet',
-    icon: Wifi,
-    iconBg: 'bg-indigo-600 text-white',
-    activeBorder: 'border-indigo-500 ring-2 ring-indigo-500/20',
-  },
-  {
-    id: 'cellular',
-    label: 'Cellular',
-    icon: Smartphone,
-    iconBg: 'bg-emerald-600 text-white',
-    activeBorder: 'border-emerald-500 ring-2 ring-emerald-500/20',
-  },
-];
-
-const QUICK_LINKS: Array<{ providerId: string; label: string; category: ProviderCategory }> = [
-  { providerId: 'iesco', label: 'IESCO Bill', category: 'electricity' },
-  { providerId: 'lesco', label: 'LESCO Bill', category: 'electricity' },
-  { providerId: 'mepco', label: 'MEPCO Bill', category: 'electricity' },
-  { providerId: 'pesco', label: 'PESCO Bill', category: 'electricity' },
-  { providerId: 'fesco', label: 'FESCO Bill', category: 'electricity' },
-  { providerId: 'gepco', label: 'GEPCO Bill', category: 'electricity' },
-  { providerId: 'ssgc', label: 'SSGC Bill', category: 'gas' },
-  { providerId: 'sngpl', label: 'SNGPL Bill', category: 'gas' },
-  { providerId: 'ptcl', label: 'PTCL Bill', category: 'internet' },
-  { providerId: 'jazz', label: 'Jazz Bill', category: 'cellular' },
+const CATEGORY_PILLS: Array<{ id: ProviderCategory; label: string }> = [
+  { id: "electricity", label: "Electricity" },
+  { id: "gas", label: "Gas" },
+  { id: "water", label: "Water" },
+  { id: "internet", label: "Phone & Internet" },
+  { id: "cellular", label: "Cellular" },
+  { id: "other", label: "Other Services" },
 ];
 
 export function HomeView({
@@ -98,85 +53,170 @@ export function HomeView({
   recentRefs,
 }: HomeViewProps) {
   const categoryProviders: ProviderInfo[] = PROVIDERS.filter(
-    (p) => p.category === selectedCategory
+    (p) => p.category === selectedCategory,
   );
 
-  const activeCategoryMeta = CATEGORY_CARDS.find((c) => c.id === selectedCategory)!;
+  const providerById = (id: string) => PROVIDERS.find((p) => p.id === id);
+
+  // Home bill lookup: type a reference number, land on the company page with it.
+  const [lookupProviderId, setLookupProviderId] = useState<string>("iesco");
+  const [lookupRef, setLookupRef] = useState<string>("");
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const lookupProvider =
+    PROVIDERS.find((p) => p.id === lookupProviderId) || PROVIDERS[0];
+
+  const handleLookupSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const validation = validateReferenceNumber(lookupProvider, lookupRef);
+    if (!validation.valid) {
+      setLookupError(
+        validation.error || "Please check the reference number format.",
+      );
+      return;
+    }
+    setLookupError(null);
+    onOpenProvider(lookupProvider.id, validation.cleaned);
+  };
 
   return (
     <div className="space-y-10 sm:space-y-12">
-      {/* 1. Centered Hero & Quick Links Strip (BillHelp.pk Signature Architecture) */}
-      <section className="pt-2 sm:pt-4 text-center space-y-6">
-        <div className="max-w-3xl mx-auto space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#111318] dark:text-white text-balance">
-            Check Utility &amp; Cellular Bills Online
+      {/* 1. One UI hero — big title, checker first */}
+      <section className="pt-[22px] space-y-5">
+        <div className="space-y-2.5">
+          <h1 className="text-[clamp(30px,6vw,46px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-ink">
+            Check any bill.
+            <br />
+            <span className="text-oneui">One tap, no queue.</span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Check your duplicate electricity (WAPDA &amp; K-Electric), gas, water, broadband, and postpaid cellular bills across Pakistan in seconds. Select a category below or jump straight to your provider.
+          <p className="text-[16.5px] text-ink-2 max-w-[560px]">
+            Duplicate electricity, gas, water and internet bills for all 28
+            companies in Pakistan — plus a bill calculator, meter tracker and
+            payment checker. Free, no sign-up.
+          </p>
+          <p className="urdu text-[15px] text-ink-3" dir="rtl" lang="ur">
+            اپنا بجلی، گیس اور پانی کا بل گھر بیٹھے چیک کریں
           </p>
         </div>
 
-        {/* Quick Links Row */}
-        <div className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 space-y-3">
-          <div className="text-xs font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">
-            Quick Links
+        {/* Bill lookup — type a reference number, land on the company page with it */}
+        <form
+          onSubmit={handleLookupSubmit}
+          className="checker-bar bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4 text-left"
+        >
+          <div>
+            <h2 className="text-xl font-extrabold tracking-[-0.02em] text-ink">
+              Check your bill
+            </h2>
+            <p className="text-sm text-ink-2 mt-1">
+              Pick your company, type the reference number from an old bill, and
+              your latest duplicate bill opens from the official portal.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            {QUICK_LINKS.map((item) => (
-              <button
-                key={item.providerId}
-                type="button"
-                onClick={() => onOpenProvider(item.providerId)}
-                className="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#F6F7F9] dark:bg-[#0B0D11] border border-slate-200/80 dark:border-slate-800 hover:border-[#0381FE] text-xs font-semibold text-[#111318] dark:text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+          <div>
+            <label
+              htmlFor="home-lookup-provider"
+              className="block text-[13px] font-extrabold text-ink-2 mb-2 ml-0.5"
+            >
+              Company
+            </label>
+            <div className="relative">
+              <select
+                id="home-lookup-provider"
+                value={lookupProviderId}
+                onChange={(e) => {
+                  setLookupProviderId(e.target.value);
+                  setLookupError(null);
+                }}
+                className="w-full appearance-none min-h-[56px] px-[18px] pr-12 rounded-2xl bg-surface-2 border-2 border-transparent text-base font-semibold text-ink focus:outline-none focus:border-oneui focus:bg-surface cursor-pointer"
+                aria-label="Select company"
               >
-                {item.category === 'electricity' && (
-                  <Zap className="w-3.5 h-3.5 text-rose-500 shrink-0" aria-hidden="true" />
+                {(Object.keys(CATEGORY_LABELS) as ProviderCategory[]).map(
+                  (cat) => (
+                    <optgroup key={cat} label={CATEGORY_LABELS[cat]}>
+                      {PROVIDERS.filter((p) => p.category === cat).map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name} — {p.fullName}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ),
                 )}
-                {item.category === 'gas' && (
-                  <Flame className="w-3.5 h-3.5 text-sky-500 shrink-0" aria-hidden="true" />
-                )}
-                {item.category === 'internet' && (
-                  <Wifi className="w-3.5 h-3.5 text-indigo-500 shrink-0" aria-hidden="true" />
-                )}
-                {item.category === 'cellular' && (
-                  <Smartphone className="w-3.5 h-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
-                )}
-                <span>{item.label}</span>
-              </button>
-            ))}
+              </select>
+              <ChevronDown
+                className="w-5 h-5 text-ink-3 absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+            </div>
           </div>
-        </div>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              inputMode="text"
+              value={lookupRef}
+              onChange={(e) => {
+                setLookupRef(e.target.value);
+                setLookupError(null);
+              }}
+              placeholder={lookupProvider.sampleNumber}
+              aria-label={lookupProvider.idLabel}
+              className="flex-1 min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border-2 border-transparent text-lg font-bold tracking-[0.14em] font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui focus:bg-surface"
+            />
+            <button
+              type="submit"
+              className="min-h-[56px] px-[26px] rounded-full bg-oneui hover:bg-oneui-dark text-white text-base font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-all active:scale-[0.97] whitespace-nowrap"
+            >
+              <span>Check Bill</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+          {lookupError ? (
+            <p
+              role="alert"
+              className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-bold text-sm px-[15px] py-[11px] rounded-[14px]"
+            >
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>{lookupError}</span>
+            </p>
+          ) : (
+            <p className="text-[13px] font-semibold text-ink-3">
+              {lookupProvider.idHint}
+            </p>
+          )}
+        </form>
 
-        {/* 2. Five Iconic Colorful Category Selector Tiles */}
+        {/* 2. Category pills — One UI scrollable pill row with counts */}
         <div
           role="tablist"
           aria-label="Utility and cellular categories"
-          className="flex flex-wrap items-stretch justify-center gap-3 sm:gap-4"
+          className="flex gap-[9px] overflow-x-auto py-1 px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {CATEGORY_CARDS.map((card) => {
-            const Icon = card.icon;
-            const isActive = selectedCategory === card.id;
+          {CATEGORY_PILLS.map((pill) => {
+            const isActive = selectedCategory === pill.id;
+            const count = PROVIDERS.filter(
+              (p) => p.category === pill.id,
+            ).length;
             return (
               <button
-                key={card.id}
+                key={pill.id}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => onSelectCategory(card.id)}
-                className={`w-[calc(50%-6px)] sm:w-36 min-h-[120px] p-4 rounded-3xl bg-white dark:bg-[#17191E] border transition-all flex flex-col items-center justify-center gap-3 ${
+                onClick={() => onSelectCategory(pill.id)}
+                className={`flex-none inline-flex items-center gap-2 min-h-[44px] px-[18px] rounded-full border text-sm font-bold whitespace-nowrap transition-colors ${
                   isActive
-                    ? card.activeBorder
-                    : 'border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? "bg-ink text-bg border-ink"
+                    : "bg-surface border-line text-ink-2 shadow-oneui"
                 }`}
               >
+                {pill.label}
                 <span
-                  aria-hidden="true"
-                  className={`w-12 h-12 rounded-2xl inline-flex items-center justify-center shadow-xs ${card.iconBg}`}
+                  className={`text-xs rounded-full px-2 py-0.5 ${
+                    isActive
+                      ? "bg-[rgba(127,127,127,0.3)]"
+                      : "bg-surface-2 text-ink-3"
+                  }`}
                 >
-                  <Icon className="w-6 h-6" />
-                </span>
-                <span className="text-sm font-bold text-[#111318] dark:text-white leading-tight text-center">
-                  {card.label}
+                  {count}
                 </span>
               </button>
             );
@@ -184,68 +224,53 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 3. Selected Category Companies Grid (Replicating BillHelp.pk Company Tiles) */}
-      <section aria-label={`${activeCategoryMeta.label} companies`} className="space-y-5">
-        <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-3">
-          <div className="flex items-center gap-2.5">
-            <activeCategoryMeta.icon
-              className="w-5 h-5 text-[#0381FE]"
-              aria-hidden="true"
-            />
-            <h2 className="text-base sm:text-lg font-bold tracking-tight uppercase text-[#111318] dark:text-white">
-              {CATEGORY_LABELS[selectedCategory]} Companies
+      {/* 3. Selected category companies */}
+      <section aria-label={`${CATEGORY_LABELS[selectedCategory]} companies`}>
+        <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
+          <div>
+            <h2 className="text-[22px] font-extrabold tracking-[-0.02em] text-ink">
+              {CATEGORY_LABELS[selectedCategory]} companies
             </h2>
+            <p className="text-[13.5px] font-semibold text-ink-3 mt-0.5">
+              Tap a company to check its bill
+            </p>
           </div>
-          <span className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 tabular-nums">
-            {categoryProviders.length} available
+          <span className="text-[13px] font-bold text-ink-3 whitespace-nowrap">
+            {categoryProviders.length} companies
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(158px,1fr))] gap-3">
           {categoryProviders.map((provider) => (
-            <button
+            <CompanyIdentityCard
               key={provider.id}
-              type="button"
-              onClick={() => onOpenProvider(provider.id)}
-              className="group min-h-[136px] p-4 rounded-3xl bg-white dark:bg-[#17191E] border border-slate-200/90 dark:border-slate-800 hover:border-[#0381FE] dark:hover:border-[#0381FE] transition-colors flex flex-col items-center justify-center gap-3 text-center"
-            >
-              <ProviderBadge
-                providerId={provider.id}
-                name={provider.name}
-                category={provider.category}
-              />
-              <div className="space-y-0.5">
-                <div className="text-sm font-bold text-[#111318] dark:text-white group-hover:text-[#0381FE] transition-colors">
-                  {provider.name}
-                </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                  {provider.region.split(',')[0]}
-                </div>
-              </div>
-            </button>
+              provider={provider}
+              onOpen={onOpenProvider}
+            />
           ))}
         </div>
       </section>
 
-      {/* 4. Auto-Saved References & Quick Resume (BillHelp.pk Signature + Enhanced) */}
+      {/* 4. Auto-saved references */}
       {(recentRefs.length > 0 || trackedBills.length > 0) && (
         <section
           aria-label="Auto-saved bill references"
-          className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-4"
+          className="bg-surface rounded-3xl border border-line shadow-oneui p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-lg font-bold tracking-tight">
                 Auto-Saved References
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                One-tap duplicate bill check for your saved household and mobile accounts
+              <p className="text-xs sm:text-sm text-ink-2">
+                One-tap duplicate bill check for your saved household and mobile
+                accounts
               </p>
             </div>
             <button
               type="button"
-              onClick={() => onNavigateTab('status')}
-              className="min-h-[40px] px-4 rounded-2xl bg-[#0381FE]/10 text-[#0381FE] text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
+              onClick={() => onNavigateTab("status")}
+              className="min-h-[40px] px-4 rounded-full bg-oneui-soft text-oneui text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
             >
               <span>Manage All ({trackedBills.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -257,22 +282,34 @@ export function HomeView({
               <button
                 key={bill.id}
                 type="button"
-                onClick={() => onOpenProvider(bill.providerId, bill.referenceNumber)}
-                className="p-4 rounded-2xl bg-[#F6F7F9] dark:bg-[#0B0D11] border border-slate-200/80 dark:border-slate-800 hover:border-[#0381FE] text-left transition-colors space-y-2"
+                onClick={() =>
+                  onOpenProvider(bill.providerId, bill.referenceNumber)
+                }
+                className="p-4 rounded-2xl bg-surface-2 border border-line hover:border-oneui text-left transition-colors space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#0381FE]">
-                    {bill.providerName}
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    {providerById(bill.providerId) && (
+                      <ProviderLogo
+                        provider={providerById(bill.providerId)!}
+                        size={24}
+                      />
+                    )}
+                    <span className="text-xs font-bold text-oneui truncate">
+                      {bill.providerName}
+                    </span>
                   </span>
-                  <span className="text-xs font-mono-tabular font-bold text-[#111318] dark:text-white">
+                  <span className="text-xs font-mono-tabular font-bold text-ink shrink-0">
                     {formatPKR(bill.amount)}
                   </span>
                 </div>
-                <div className="text-sm font-bold truncate text-[#111318] dark:text-white">
+                <div className="text-sm font-bold truncate text-ink">
                   {bill.nickname}
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-mono-tabular truncate">{bill.referenceNumber}</span>
+                <div className="flex items-center justify-between text-xs text-ink-3">
+                  <span className="font-mono-tabular truncate">
+                    {bill.referenceNumber}
+                  </span>
                   <span className="inline-flex items-center gap-1 shrink-0 ml-2">
                     <Clock className="w-3 h-3" aria-hidden="true" />
                     <span>{bill.dueDate.slice(5)}</span>
@@ -284,126 +321,137 @@ export function HomeView({
         </section>
       )}
 
-      {/* 5. Why Choose billcheck.pk? 6-Card Grid (Matching BillHelp.pk) */}
+      {/* 5. Why choose billcheck.pk? */}
       <section aria-label="Platform features" className="space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0381FE]">
+        <div className="space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-oneui">
             Built for Speed &amp; Accessibility
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111318] dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-ink">
             Why Choose billcheck.pk?
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Everything you need to check, track, and manage utility and cellular bills in one clean, ad-free portal.
+          <p className="text-sm text-ink-2">
+            Everything you need to check, track, and manage utility and cellular
+            bills in one clean, ad-free portal.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 space-y-3">
-            <span className="w-10 h-10 rounded-2xl bg-[#0381FE]/12 text-[#0381FE] inline-flex items-center justify-center">
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
+            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-soft text-oneui inline-flex items-center justify-center">
               <BookmarkCheck className="w-5 h-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">Auto Saved References</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Never re-type 14-digit reference numbers or consumer IDs. Your checked accounts stay saved locally for single-tap lookup.
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Never re-type 14-digit reference numbers or consumer IDs. Your
+              checked accounts stay saved locally for single-tap lookup.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 space-y-3">
-            <span className="w-10 h-10 rounded-2xl bg-amber-500/12 text-amber-600 dark:text-amber-400 inline-flex items-center justify-center">
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
+            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-amber-soft text-oneui-amber inline-flex items-center justify-center">
               <BellRing className="w-5 h-5" aria-hidden="true" />
             </span>
-            <h3 className="text-base font-bold">Free Bill Alerts &amp; Reminders</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Set due-date reminders and view official SMS alert codes so you never pay a late payment surcharge.
+            <h3 className="text-base font-bold">
+              Free Bill Alerts &amp; Reminders
+            </h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Set due-date reminders and view official SMS alert codes so you
+              never pay a late payment surcharge.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 space-y-3">
-            <span className="w-10 h-10 rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 inline-flex items-center justify-center">
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
+            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-green-soft text-oneui-green inline-flex items-center justify-center">
               <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">Instant Payment Status</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              See immediately whether each household or cellular bill is paid, unpaid, or overdue along with total monthly dues.
+            <p className="text-sm text-ink-2 leading-relaxed">
+              See immediately whether each household or cellular bill is paid,
+              unpaid, or overdue along with total monthly dues.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 space-y-3">
-            <span className="w-10 h-10 rounded-2xl bg-sky-500/12 text-sky-600 dark:text-sky-400 inline-flex items-center justify-center">
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
+            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-soft text-oneui inline-flex items-center justify-center">
               <Headphones className="w-5 h-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">Support &amp; Helplines</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Access verified 118 / 1199 / 1218 complaint helplines, SMS codes, and official provider links in one place.
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Access verified 118 / 1199 / 1218 complaint helplines, SMS codes,
+              and official provider links in one place.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 space-y-3">
-            <span className="w-10 h-10 rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 inline-flex items-center justify-center">
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
+            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-violet/15 text-oneui-violet inline-flex items-center justify-center">
               <Calculator className="w-5 h-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">NEPRA Slab Estimator</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Calculate your estimated electricity bill across protected and unprotected slabs including FPA, FC surcharge, and GST.
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Calculate your estimated electricity bill across protected and
+              unprotected slabs including FPA, FC surcharge, and GST.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17191E] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 space-y-3">
-            <span className="w-10 h-10 rounded-2xl bg-rose-500/12 text-rose-600 dark:text-rose-400 inline-flex items-center justify-center">
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
+            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-pink/15 text-oneui-pink inline-flex items-center justify-center">
               <HelpCircle className="w-5 h-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">One UI Accessibility</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Designed for thumb reachability, dark mode readability, scalable text sizes, and high-contrast keyboard navigation.
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Designed for thumb reachability, dark mode readability, scalable
+              text sizes, and high-contrast keyboard navigation.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 6. Dual Action Spotlight Cards (Matching BillHelp.pk Blue + Green Dual CTAs) */}
+      {/* 6. Payment verification and helpline shortcuts */}
       <section
         aria-label="Payment verification and helpline shortcuts"
         className="grid grid-cols-1 md:grid-cols-2 gap-6"
       >
-        <div className="bg-white dark:bg-[#17191E] rounded-3xl border-2 border-[#0381FE]/40 p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
+        <div className="bg-surface rounded-3xl border-2 border-oneui/40 shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#0381FE]">
+            <div className="text-xs font-bold uppercase tracking-wider text-oneui">
               Payment Verification
             </div>
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-2xl font-extrabold tracking-[-0.02em]">
               Check Your Bill Payment Status
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Keep track of your utility and cellular payments and avoid late fees. Verify and mark bills paid in seconds.
+            <p className="text-sm text-ink-2">
+              Keep track of your utility and cellular payments and avoid late
+              fees. Verify and mark bills paid in seconds.
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onNavigateTab('status')}
-            className="w-full min-h-[48px] px-5 py-3 rounded-2xl bg-[#0381FE] hover:bg-[#0066CC] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            onClick={() => onNavigateTab("status")}
+            className="w-full min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-colors"
           >
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             <span>Check If Bill Paid or Not</span>
           </button>
         </div>
 
-        <div className="bg-white dark:bg-[#17191E] rounded-3xl border-2 border-emerald-500/40 p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
+        <div className="bg-surface rounded-3xl border-2 border-oneui-green/40 shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs font-bold uppercase tracking-wider text-oneui-green">
               Utility &amp; Cellular Help
             </div>
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-2xl font-extrabold tracking-[-0.02em]">
               Helplines &amp; Reference Guides
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Need help finding your 14-digit reference number, SMS alert code, or official complaint helpline?
+            <p className="text-sm text-ink-2">
+              Need help finding your 14-digit reference number, SMS alert code,
+              or official complaint helpline?
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onNavigateTab('help')}
-            className="w-full min-h-[48px] px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            onClick={() => onNavigateTab("help")}
+            className="w-full min-h-[56px] px-5 py-3 rounded-full bg-oneui-green hover:opacity-90 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Headphones className="w-4 h-4" aria-hidden="true" />
             <span>View Help Center &amp; Helplines</span>

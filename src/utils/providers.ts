@@ -1,4 +1,20 @@
-export type ProviderCategory = 'electricity' | 'gas' | 'water' | 'internet' | 'cellular';
+export type ProviderCategory = 'electricity' | 'gas' | 'water' | 'internet' | 'cellular' | 'other';
+
+/**
+ * Visual identity for a company. Data-driven: adding a company means adding
+ * one record here, never a code change in the components.
+ * Every company shows its logo centered on a brand-tinted background
+ * (landmark photos were removed Dec 2026 — logos only, no photos anywhere).
+ * scopeLabel is the short service-area caption shown under the company
+ * name and on the company-page hero (a city, a region, or 'Nationwide service').
+ * logoImage is optional: when missing, components render an initials
+ * monogram on the brand color instead.
+ */
+export interface ProviderIdentity {
+  logoImage?: string;
+  brandColor: string;
+  scopeLabel?: string;
+}
 
 export interface ProviderInfo {
   id: string;
@@ -14,6 +30,8 @@ export interface ProviderInfo {
   helpline: string;
   smsCode: string;
   officialUrl: string;
+  liveCheckUrl?: string;
+  identity?: ProviderIdentity;
 }
 
 export interface BillLineItem {
@@ -68,6 +86,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 051-9252933',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://iesco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/iescobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Islamabad',
+      logoImage: '/logos/iesco-logo.png',
+      brandColor: '#1D4ED8',
+    },
   },
   {
     id: 'lesco',
@@ -83,6 +107,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 042-99204811',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://lesco.gov.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/lescobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Lahore',
+      logoImage: '/logos/lesco-logo.png',
+      brandColor: '#0F766E',
+    },
   },
   {
     id: 'ke',
@@ -98,6 +128,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 021-99000',
     smsCode: 'REG <Account#> to 8119',
     officialUrl: 'https://ke.com.pk',
+    liveCheckUrl: 'https://ke.com.pk/customer-services/duplicate-bill/?ref={ref}',
+    identity: {
+      scopeLabel: 'Karachi',
+      logoImage: '/logos/ke-logo.webp',
+      brandColor: '#EA580C',
+    },
   },
   {
     id: 'mepco',
@@ -113,6 +149,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 061-9220313',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://mepco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/mepcobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Multan',
+      logoImage: '/logos/mepco-logo.webp',
+      brandColor: '#B91C1C',
+    },
   },
   {
     id: 'fesco',
@@ -128,6 +170,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 041-9220229',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://fesco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/fescobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Faisalabad',
+      logoImage: '/logos/fesco-logo.png',
+      brandColor: '#1E40AF',
+    },
   },
   {
     id: 'gepco',
@@ -143,6 +191,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 055-9200516',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://gepco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/gepcobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Gujranwala',
+      logoImage: '/logos/gepco-logo.png',
+      brandColor: '#15803D',
+    },
   },
   {
     id: 'pesco',
@@ -158,6 +212,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 091-9212010',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://pesco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/pescobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Peshawar',
+      logoImage: '/logos/pesco-logo.svg',
+      brandColor: '#0369A1',
+    },
   },
   {
     id: 'hesco',
@@ -173,6 +233,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 022-9260161',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://hesco.gov.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/hescobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Hyderabad',
+      logoImage: '/logos/hesco-logo.png',
+      brandColor: '#D97706',
+    },
   },
   {
     id: 'hazeco',
@@ -187,7 +253,13 @@ export const PROVIDERS: ProviderInfo[] = [
     sampleLabel: 'Supply Bazar Abbottabad (190 kWh)',
     helpline: '118 / 0992-9310124',
     smsCode: 'SMS Ref# to 8118',
-    officialUrl: 'https://hazeco.gov.pk',
+    officialUrl: 'https://hazeco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/hazecobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Abbottabad',
+      logoImage: '/logos/hazeco-logo.png',
+      brandColor: '#0D9488',
+    },
   },
   {
     id: 'sepco',
@@ -203,6 +275,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 071-9310801',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://sepco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/sepcobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Sukkur',
+      logoImage: '/logos/sepco-logo.webp',
+      brandColor: '#3730A3',
+    },
   },
   {
     id: 'ajk',
@@ -218,6 +296,10 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 05822-920214',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://ajked.gok.pk',
+    identity: {
+      scopeLabel: 'Muzaffarabad',
+      brandColor: '#0284C7',
+    },
   },
   {
     id: 'qesco',
@@ -233,6 +315,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 081-9202211',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://qesco.com.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/qescobill/general?refno={ref}',
+    identity: {
+      scopeLabel: 'Quetta',
+      logoImage: '/logos/qesco-logo.png',
+      brandColor: '#047857',
+    },
   },
   {
     id: 'tesco',
@@ -248,6 +336,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '118 / 091-9217065',
     smsCode: 'SMS Ref# to 8118',
     officialUrl: 'https://tesco.gov.pk',
+    liveCheckUrl: 'https://bill.pitc.com.pk/tescobill/general?refno={ref}',
+    identity: {
+      brandColor: '#0F766E',
+      scopeLabel: 'Multi-district service',
+    },
   },
 
   // Gas
@@ -265,6 +358,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '1199 / 042-99082000',
     smsCode: 'BILL <Consumer#> to 8558',
     officialUrl: 'https://sngpl.com.pk',
+    liveCheckUrl: 'https://www.sngpl.com.pk/login.jsp?mdids=85&consumer={ref}#frmDomesticConsumNo',
+    identity: {
+      logoImage: '/logos/sngpl-logo.png',
+      brandColor: '#2563EB',
+      scopeLabel: 'Multi-province service',
+    },
   },
   {
     id: 'ssgc',
@@ -280,6 +379,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '1199 / 021-99021000',
     smsCode: 'SSGC <Customer#> to 8558',
     officialUrl: 'https://ssgc.com.pk',
+    liveCheckUrl: 'https://viewbill.ssgc.com.pk/web/?ref={ref}',
+    identity: {
+      logoImage: '/logos/ssgc-logo.png',
+      brandColor: '#0284C7',
+      scopeLabel: 'Multi-province service',
+    },
   },
 
   // Water
@@ -297,6 +402,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '1334 / 042-99260321',
     smsCode: 'WASA <ID> to 8334',
     officialUrl: 'https://wasa.punjab.gov.pk',
+    liveCheckUrl: 'https://cms.wasalhr.pk/DuplicateBill/showBill?acctnum={ref}',
+    identity: {
+      scopeLabel: 'Lahore',
+      brandColor: '#0891B2',
+    },
   },
   {
     id: 'wasa-rwp',
@@ -312,6 +422,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '1334 / 051-5552100',
     smsCode: 'SMS ID to 8334',
     officialUrl: 'https://wasarwp.punjab.gov.pk',
+    liveCheckUrl: 'https://wasarwp.gop.pk/bill/{ref}',
+    identity: {
+      scopeLabel: 'Rawalpindi',
+      brandColor: '#0284C7',
+    },
   },
   {
     id: 'wasa-fsd',
@@ -327,6 +442,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '1334 / 041-9210044',
     smsCode: 'WASA <ID> to 8334',
     officialUrl: 'https://wasafaisalabad.gop.pk',
+    liveCheckUrl: 'https://billingdev.wasafaisalabad.gop.pk/BillView/{ref}',
+    identity: {
+      logoImage: '/logos/wasa-fsd-logo.webp',
+      brandColor: '#0D9488',
+      scopeLabel: 'Faisalabad',
+    },
   },
   {
     id: 'kwsb',
@@ -342,6 +463,12 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '1339 / 021-99245158',
     smsCode: 'KWSC <Consumer#> to 8339',
     officialUrl: 'https://kwsc.gos.pk',
+    liveCheckUrl: 'https://www.kwsc.gos.pk/bill/view?consumerId={ref}',
+    identity: {
+      scopeLabel: 'Karachi',
+      logoImage: '/logos/kwsb-logo.png',
+      brandColor: '#0369A1',
+    },
   },
 
   // Internet & Landline
@@ -359,6 +486,10 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '1218',
     smsCode: 'PTCL <Phone> to 1218',
     officialUrl: 'https://ptcl.com.pk',
+    identity: {
+      brandColor: '#16A34A',
+      scopeLabel: 'Nationwide service',
+    },
   },
   {
     id: 'nayatel',
@@ -374,6 +505,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '111-114-444',
     smsCode: 'NTL <ID> to 8444',
     officialUrl: 'https://nayatel.com',
+    identity: {
+      logoImage: '/logos/nayatel-logo.webp',
+      brandColor: '#4F46E5',
+      scopeLabel: 'Multi-city service',
+    },
   },
   {
     id: 'stormfiber',
@@ -389,6 +525,10 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '111-178-676',
     smsCode: 'SF <ID> to 8080',
     officialUrl: 'https://stormfiber.com',
+    identity: {
+      brandColor: '#7C3AED',
+      scopeLabel: 'Multi-city service',
+    },
   },
 
   // Cellular Providers
@@ -406,6 +546,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '111',
     smsCode: 'Dial *111# or *444#',
     officialUrl: 'https://jazz.com.pk',
+    identity: {
+      logoImage: '/logos/jazz-logo.svg',
+      brandColor: '#DC2626',
+      scopeLabel: 'Nationwide service',
+    },
   },
   {
     id: 'zong',
@@ -421,6 +566,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '310',
     smsCode: 'Dial *310# or *6464#',
     officialUrl: 'https://zong.com.pk',
+    identity: {
+      logoImage: '/logos/zong-logo.svg',
+      brandColor: '#16A34A',
+      scopeLabel: 'Nationwide service',
+    },
   },
   {
     id: 'telenor',
@@ -436,6 +586,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '345',
     smsCode: 'Dial *345#',
     officialUrl: 'https://telenor.com.pk',
+    identity: {
+      logoImage: '/logos/telenor-logo.svg',
+      brandColor: '#0284C7',
+      scopeLabel: 'Nationwide service',
+    },
   },
   {
     id: 'ufone',
@@ -451,6 +606,11 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '333',
     smsCode: 'Dial *336# or *706#',
     officialUrl: 'https://ufone.com',
+    identity: {
+      logoImage: '/logos/ufone-logo.png',
+      brandColor: '#EA580C',
+      scopeLabel: 'Nationwide service',
+    },
   },
   {
     id: 'scom',
@@ -466,6 +626,32 @@ export const PROVIDERS: ProviderInfo[] = [
     helpline: '111-726-726',
     smsCode: 'Dial *123#',
     officialUrl: 'https://sco.gov.pk',
+    identity: {
+      logoImage: '/logos/scom-logo.webp',
+      brandColor: '#0F766E',
+      scopeLabel: 'AJK & Gilgit-Baltistan',
+    },
+  },
+
+  // Other services (province-wide programmes)
+  {
+    id: 'suthra-punjab',
+    name: 'Suthra Punjab',
+    fullName: 'Suthra Punjab Sanitation Programme',
+    category: 'other',
+    region: 'Punjab Province (All 36 Districts)',
+    idLabel: '20-Digit PSID Number',
+    idHint: 'Enter the 20-digit PSID printed on your Suthra Punjab sanitation bill',
+    expectedDigits: [20],
+    sampleNumber: '12345678901234567890',
+    sampleLabel: 'Union Council Sanitation (6-Month Bill)',
+    helpline: '1139',
+    smsCode: 'Call 1139 (no SMS service)',
+    officialUrl: 'https://suthra.punjab.gov.pk',
+    identity: {
+      brandColor: '#15803D',
+      scopeLabel: 'Province-wide service',
+    },
   },
 ];
 
@@ -476,7 +662,37 @@ export const CATEGORY_LABELS: Record<ProviderCategory | 'all', string> = {
   water: 'Water',
   internet: 'Internet',
   cellular: 'Cellular',
+  other: 'Other Services',
 };
+
+/** Fallback identity for any provider without seeded identity data. */
+export function getProviderIdentity(provider: ProviderInfo): ProviderIdentity {
+  if (provider.identity) return provider.identity;
+  return {
+    brandColor: '#0373FC',
+    scopeLabel: 'Nationwide service',
+  };
+}
+
+/**
+ * Resolve a public/ asset path (e.g. '/logos/x.png') against the Vite
+ * base, so images load both from a domain root and from a subpath
+ * (e.g. GitHub Pages project URL /Mybill/). In dev and plain builds the
+ * base is '/', so the path is unchanged. Safe to import under Node (tests):
+ * import.meta.env is undefined there and the base falls back to '/'.
+ */
+export function assetUrl(path?: string): string | undefined {
+  if (!path) return undefined;
+  const base =
+    (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
+  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+}
+
+/** Two-letter monogram used when no logo image is available (e.g. "LE"). */
+export function providerInitials(provider: ProviderInfo): string {
+  const letters = provider.name.replace(/[^A-Za-z]/g, '');
+  return (letters.slice(0, 2) || '??').toUpperCase();
+}
 
 export function normalizeReferenceInput(raw: string): string {
   return raw.replace(/\D/g, '');
@@ -518,6 +734,22 @@ export function validateReferenceNumber(
   return { valid: true, cleaned };
 }
 
+/**
+ * Build the official-portal live-check URL for a provider + reference number.
+ * The URL templates were read from each company's own bill page (verified
+ * 2026-12-02); they point at the official portal (PITC / DISCO / utility),
+ * never at a third-party checker. Returns null when the provider has no
+ * direct live-check URL (AJK, PTCL, Nayatel, Suthra, StormFiber, cellular)
+ * or when the reference number is invalid. The portal itself still shows
+ * its own CAPTCHA — this only carries the reference number over.
+ */
+export function buildLiveCheckUrl(provider: ProviderInfo, rawInput: string): string | null {
+  if (!provider.liveCheckUrl) return null;
+  const { valid, cleaned } = validateReferenceNumber(provider, rawInput);
+  if (!valid) return null;
+  return provider.liveCheckUrl.replace('{ref}', encodeURIComponent(cleaned));
+}
+
 function hashSeed(input: string): number {
   let hash = 2166136261;
   for (let i = 0; i < input.length; i++) {
@@ -544,6 +776,7 @@ const SAMPLE_STREETS: Record<ProviderCategory, string[]> = {
   water: ['House 41, Johar Town G2', 'Block H, North Nazimabad', 'Street 3, Chaklala Scheme III'],
   internet: ['Suite 4, Blue Area Plaza', 'House 19, Sector G-11/3', 'Flat 302, Clifton Block 2'],
   cellular: ['Postpaid Registered Subscriber', 'Corporate & Personal Line', '4G Data & Voice Account'],
+  other: ['Union Council Service Area', 'Tehsil Sanitation Office', 'District Collection Point'],
 };
 
 const MONTHS_SHORT = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -644,6 +877,24 @@ export function lookupDuplicateBill(provider: ProviderInfo, rawInput: string): D
       { label: 'Withholding Income Tax (15%)', amount: advanceTax },
     ];
     baseTotal = lineItems.reduce((acc, item) => acc + item.amount, 0);
+  } else if (provider.category === 'other') {
+    // Suthra Punjab: six-month sanitation bill (fees Rs. 300–5,000/month by
+    // property size, billed twice a year; PSID-based).
+    unitsVal = 6;
+    unitsLabel = 'Billing Period';
+    unitsValueDisplay = '6 Months';
+    tariffOrPlan = 'Suthra Punjab Sanitation Service';
+
+    const sixMonthFee = 600 + (seed % 6) * 150;
+    const wasteCollection = 300 + (seed % 3) * 150;
+    const gst = Math.round((sixMonthFee + wasteCollection) * 0.16);
+
+    lineItems = [
+      { label: 'Six-Month Sanitation Service Fee', amount: sixMonthFee },
+      { label: 'Solid Waste Collection (6 Months)', amount: wasteCollection },
+      { label: 'GST (16%)', amount: gst },
+    ];
+    baseTotal = lineItems.reduce((acc, item) => acc + item.amount, 0);
   } else {
     unitsVal = 35 + (seed % 65);
     unitsLabel = 'Data + Voice Used';
@@ -699,7 +950,9 @@ export function lookupDuplicateBill(provider: ProviderInfo, rawInput: string): D
     meterOrNumber:
       provider.category === 'cellular'
         ? `${cleaned.slice(0, 4)}-${cleaned.slice(4)}`
-        : `MTR-${String(seed).slice(0, 6)}`,
+        : provider.category === 'other'
+          ? `PSID-${cleaned.slice(0, 6)}`
+          : `MTR-${String(seed).slice(0, 6)}`,
     payableWithinDueDate: baseTotal,
     lateSurcharge,
     payableAfterDueDate,

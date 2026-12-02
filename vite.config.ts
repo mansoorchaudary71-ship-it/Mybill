@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative asset paths so the built site works from any subpath
+    // (e.g. GitHub Pages project URL /Mybill/) as well as a domain root.
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

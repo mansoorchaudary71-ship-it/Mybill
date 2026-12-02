@@ -1,0 +1,164 @@
+import { useState } from "react";
+import {
+  ProviderInfo,
+  assetUrl,
+  getProviderIdentity,
+  providerInitials,
+} from "../utils/providers";
+
+/** Append a two-digit hex alpha to a 6-digit hex color (e.g. '#0373FC' + '14'). */
+function withAlpha(hex: string, alpha: string): string {
+  return hex.length === 7 ? `${hex}${alpha}` : hex;
+}
+
+interface ProviderLogoProps {
+  provider: ProviderInfo;
+  /** Diameter in px. */
+  size?: number;
+  /** Alt text when the logo is the main visual; empty (decorative) by default. */
+  alt?: string;
+  className?: string;
+}
+
+/**
+ * Round company logo. Falls back to a two-letter monogram on the brand
+ * color when no logo image is seeded or the image fails to load.
+ */
+export function ProviderLogo({
+  provider,
+  size = 40,
+  alt = "",
+  className = "",
+}: ProviderLogoProps) {
+  const identity = getProviderIdentity(provider);
+  const [failed, setFailed] = useState(false);
+  const showLogo = Boolean(identity.logoImage) && !failed;
+
+  if (showLogo) {
+    return (
+      <span
+        aria-hidden={alt === "" ? true : undefined}
+        style={{ width: size, height: size }}
+        className={`inline-flex shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-line ${className}`}
+      >
+        <img
+          src={assetUrl(identity.logoImage)}
+          alt={alt}
+          onError={() => setFailed(true)}
+          loading="lazy"
+          className="h-[72%] w-[72%] object-contain"
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        width: size,
+        height: size,
+        backgroundColor: identity.brandColor,
+      }}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full text-white font-bold shadow-sm ${className}`}
+    >
+      <span style={{ fontSize: Math.max(10, Math.round(size * 0.32)) }}>
+        {providerInitials(provider)}
+      </span>
+    </span>
+  );
+}
+
+interface CompanyIdentityCardProps {
+  provider: ProviderInfo;
+  onOpen: (providerId: string) => void;
+}
+
+/**
+ * Company card for the home category grid: logo centered on a
+ * brand-tinted background on top, name + service-area caption below.
+ * A missing logo falls back to the initials monogram.
+ */
+export function CompanyIdentityCard({
+  provider,
+  onOpen,
+}: CompanyIdentityCardProps) {
+  const identity = getProviderIdentity(provider);
+  const caption = identity.scopeLabel;
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(provider.id)}
+      className="group min-h-[180px] overflow-hidden rounded-[24px] bg-surface border border-line shadow-oneui hover:border-oneui hover:-translate-y-0.5 hover:shadow-oneui-lg transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+    >
+      <div
+        className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden"
+        style={{ backgroundColor: withAlpha(identity.brandColor, "14") }}
+      >
+        <ProviderLogo
+          provider={provider}
+          size={76}
+          alt={`${provider.name} logo`}
+        />
+      </div>
+      <div className="space-y-0.5 px-3 py-3">
+        <div className="text-sm font-bold text-ink group-hover:text-oneui transition-colors">
+          {provider.name}
+        </div>
+        {caption && (
+          <div className="text-[11px] text-ink-3 line-clamp-1">{caption}</div>
+        )}
+        <div className="text-[12.5px] font-extrabold text-oneui">
+          Check bill →
+        </div>
+      </div>
+    </button>
+  );
+}
+
+/**
+ * Company page hero: brand-tinted gradient banner with a large centered
+ * logo + H1. A missing logo falls back to the initials monogram.
+ */
+export function ProviderHeroBanner({ provider }: { provider: ProviderInfo }) {
+  const identity = getProviderIdentity(provider);
+
+  return (
+    <section
+      className="overflow-hidden rounded-3xl border border-line shadow-oneui no-print"
+      style={{
+        background: `linear-gradient(135deg, ${withAlpha(identity.brandColor, "1f")}, ${withAlpha(identity.brandColor, "08")})`,
+      }}
+    >
+      <div className="flex flex-col items-center gap-4 p-6 sm:p-8 text-center">
+        <ProviderLogo
+          provider={provider}
+          size={88}
+          alt={`${provider.name} logo`}
+        />
+        <div className="space-y-2">
+          {identity.scopeLabel && (
+            <span
+              className="inline-flex rounded-full px-3 py-1 text-xs font-semibold"
+              style={{
+                backgroundColor: withAlpha(identity.brandColor, "14"),
+                color: identity.brandColor,
+              }}
+            >
+              {identity.scopeLabel}
+            </span>
+          )}
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink">
+            {provider.name} Online Bill
+          </h1>
+          <p className="text-sm text-ink-2 max-w-2xl mx-auto">
+            Check your latest {provider.fullName} bill in seconds. Enter your{" "}
+            {provider.idLabel.toLowerCase()} below to view the amount due, due
+            date, and printable duplicate bill.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
