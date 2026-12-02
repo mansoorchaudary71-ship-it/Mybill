@@ -18,6 +18,7 @@ import { HomeView } from "./components/HomeView";
 import { BillCheckerView } from "./components/BillCheckerView";
 import { TrackedBillsView } from "./components/TrackedBillsView";
 import { GuidesView } from "./components/GuidesView";
+import { LogoLockup } from "./components/Logo";
 
 type ActiveTab = "home" | "check" | "status" | "help";
 
@@ -197,32 +198,18 @@ export default function App() {
       {/* Top bar: brand mark + live chip, nav links, theme toggle */}
       <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
         <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
-          {/* Brand: gradient bolt mark + wordmark + tagline */}
+          {/* Brand: MYBIILS Concept A lockup */}
           <button
             type="button"
             onClick={() => handleNavigateTab("home")}
             className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
-            aria-label="MyBill — home"
+            aria-label="MYBIILS — home"
           >
-            <span
-              aria-hidden="true"
-              className="w-10 h-10 rounded-[13px] bg-[linear-gradient(90deg,#7AC142,#00A99D,#0096D6)] grid place-items-center text-white"
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M13 2 4.5 13.5H11L9.8 22 19 9.5h-6.5L13 2Z"
-                  fill="#fff"
-                />
-              </svg>
-            </span>
-            <span className="text-left leading-none">
-              <span className="block text-[19px] font-extrabold tracking-[-0.02em] text-ink">
-                MyBill
-              </span>
-              <span className="block text-[11.5px] font-semibold text-ink-3 mt-0.5">
-                Pakistan&apos;s electricity bill helper
-              </span>
-            </span>
+            <LogoLockup
+              subtitle
+              subtitleClassName="hidden sm:block"
+              iconClassName="h-8 w-8 sm:h-10 sm:w-10"
+            />
           </button>
 
           {/* Desktop nav links */}
@@ -327,22 +314,7 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
             {/* Brand + short paragraph */}
             <div className="space-y-3">
-              <div className="flex items-center gap-[11px]">
-                <span
-                  aria-hidden="true"
-                  className="w-10 h-10 rounded-[13px] bg-[linear-gradient(90deg,#7AC142,#00A99D,#0096D6)] grid place-items-center text-white"
-                >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M13 2 4.5 13.5H11L9.8 22 19 9.5h-6.5L13 2Z"
-                      fill="#fff"
-                    />
-                  </svg>
-                </span>
-                <span className="text-[19px] font-extrabold tracking-[-0.02em] text-ink">
-                  MyBill
-                </span>
-              </div>
+              <LogoLockup subtitle iconClassName="h-10 w-10" />
               <p className="leading-relaxed">
                 Check duplicate electricity bills for
                 all 11 DISCOs in Pakistan. Free, no sign-up — your real
