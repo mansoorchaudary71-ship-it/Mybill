@@ -2,14 +2,73 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   INITIAL_TRACKED_BILLS,
+  TrackedBill,
   computeTrackedSummary,
   filterTrackedBills,
   toggleBillPaidStatus,
   upsertTrackedBill,
 } from './billStorage';
 
+// Test-only fixture: the tracker starts empty in the product, so tests use
+// their own local bills instead of seeded sample data.
+const FIXTURE_BILLS: TrackedBill[] = [
+  {
+    id: 'trk-iesco-home',
+    nickname: 'Home Electricity (F-10)',
+    providerId: 'iesco',
+    providerName: 'IESCO',
+    category: 'electricity',
+    referenceNumber: '04141112345678',
+    amount: 11420,
+    dueDate: '2026-12-18',
+    status: 'unpaid',
+    autoRemindDays: 3,
+  },
+  {
+    id: 'trk-sngpl-home',
+    nickname: 'Kitchen Gas (SNGPL)',
+    providerId: 'sngpl',
+    providerName: 'SNGPL',
+    category: 'gas',
+    referenceNumber: '41122334455',
+    amount: 3240,
+    dueDate: '2026-12-15',
+    status: 'unpaid',
+    autoRemindDays: 3,
+  },
+  {
+    id: 'trk-ptcl-fiber',
+    nickname: 'PTCL Flash Fiber 100M',
+    providerId: 'ptcl',
+    providerName: 'PTCL',
+    category: 'internet',
+    referenceNumber: '0512891234',
+    amount: 6420,
+    dueDate: '2026-12-10',
+    status: 'paid',
+    autoRemindDays: 2,
+  },
+  {
+    id: 'trk-jazz-postpaid',
+    nickname: 'Jazz Postpaid SIM',
+    providerId: 'jazz',
+    providerName: 'Jazz',
+    category: 'cellular',
+    referenceNumber: '03001234567',
+    amount: 2890,
+    dueDate: '2026-12-08',
+    status: 'overdue',
+    autoRemindDays: 5,
+  },
+];
+
+test('the tracker starts empty — no seeded sample bills', () => {
+  assert.deepEqual(INITIAL_TRACKED_BILLS, []);
+  assert.equal(computeTrackedSummary(INITIAL_TRACKED_BILLS).totalTracked, 0);
+});
+
 test('computeTrackedSummary totals unpaid, paid, and overdue counts accurately', () => {
-  const summary = computeTrackedSummary(INITIAL_TRACKED_BILLS);
+  const summary = computeTrackedSummary(FIXTURE_BILLS);
   assert.equal(summary.totalTracked, 4);
   assert.equal(summary.paidCount, 1);
   assert.equal(summary.unpaidCount, 3);
@@ -19,7 +78,7 @@ test('computeTrackedSummary totals unpaid, paid, and overdue counts accurately',
 });
 
 test('toggleBillPaidStatus flips unpaid/overdue to paid and updates summary', () => {
-  const updated = toggleBillPaidStatus(INITIAL_TRACKED_BILLS, 'trk-iesco-home');
+  const updated = toggleBillPaidStatus(FIXTURE_BILLS, 'trk-iesco-home');
   const summary = computeTrackedSummary(updated);
   assert.equal(summary.paidCount, 2);
   assert.equal(summary.unpaidCount, 2);
@@ -27,13 +86,13 @@ test('toggleBillPaidStatus flips unpaid/overdue to paid and updates summary', ()
 });
 
 test('filterTrackedBills filters by category, status, and search query', () => {
-  assert.equal(filterTrackedBills(INITIAL_TRACKED_BILLS, 'gas', 'all', '').length, 1);
-  assert.equal(filterTrackedBills(INITIAL_TRACKED_BILLS, 'all', 'overdue', '').length, 1);
-  assert.equal(filterTrackedBills(INITIAL_TRACKED_BILLS, 'all', 'all', 'Jazz').length, 1);
+  assert.equal(filterTrackedBills(FIXTURE_BILLS, 'gas', 'all', '').length, 1);
+  assert.equal(filterTrackedBills(FIXTURE_BILLS, 'all', 'overdue', '').length, 1);
+  assert.equal(filterTrackedBills(FIXTURE_BILLS, 'all', 'all', 'Jazz').length, 1);
 });
 
 test('upsertTrackedBill updates existing provider+ref or prepends new bill', () => {
-  const updated = upsertTrackedBill(INITIAL_TRACKED_BILLS, {
+  const updated = upsertTrackedBill(FIXTURE_BILLS, {
     id: 'new-id',
     nickname: 'Updated IESCO',
     providerId: 'iesco',
@@ -48,7 +107,7 @@ test('upsertTrackedBill updates existing provider+ref or prepends new bill', () 
   assert.equal(updated.length, 4);
   assert.equal(updated.find((b) => b.providerId === 'iesco')?.amount, 12000);
 
-  const inserted = upsertTrackedBill(INITIAL_TRACKED_BILLS, {
+  const inserted = upsertTrackedBill(FIXTURE_BILLS, {
     id: 'trk-lesco-1',
     nickname: 'Office LESCO',
     providerId: 'lesco',

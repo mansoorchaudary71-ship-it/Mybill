@@ -17,7 +17,6 @@ import {
   ProviderCategory,
   ProviderInfo,
   formatPKR,
-  buildLiveCheckUrl,
   validateReferenceNumber,
 } from "../utils/providers";
 import { TrackedBill } from "../utils/billStorage";
@@ -141,14 +140,9 @@ export function HomeView({
       return;
     }
     setLookupError(null);
-    // Land straight on the real bill, like billhelp.pk: open the official
-    // portal's bill page with this reference number (new tab). PITC blocks
-    // embedding and we have no server, so the official page is the only
-    // place the real bill can open — the in-app page keeps the demo preview.
-    const liveUrl = buildLiveCheckUrl(lookupProvider, validation.cleaned);
-    if (liveUrl) {
-      window.open(liveUrl, "_blank", "noopener");
-    }
+    // Land on the company page with the reference number; the checker there
+    // fetches the real bill in-site (the official portal's security code is
+    // typed once on our page). No other website opens.
     onOpenProvider(lookupProvider.id, validation.cleaned);
   };
 
@@ -182,8 +176,9 @@ export function HomeView({
               Check your bill
             </h2>
             <p className="text-sm text-ink-2 mt-1">
-              Pick your company, type the reference number from an old bill, and
-              your latest duplicate bill opens from the official portal.
+              Pick your company, type the reference number from an old bill,
+              and your real bill opens here — you type the official
+              portal&apos;s security code once.
             </p>
           </div>
           <div>

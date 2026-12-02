@@ -1,0 +1,15 @@
+name = "mybill-bill-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Free plan only: no KV, no Durable Objects, no paid bindings.
+# 100k requests/day on the free tier, no card on file. Over-limit requests
+# fail until the next UTC midnight reset — they are never billed.
+# Sessions live in an in-memory Map (10-minute TTL). That is per-isolate:
+# a /bill/check that lands on a different isolate than its /bill start will
+# see 'expired' and the visitor simply starts again. KV / Durable Objects
+# is the production follow-up if that ever becomes a real problem.
+
+[vars]
+# PITC is the only upstream this Worker ever talks to.
+PITC_ORIGIN = "https://bill.pitc.com.pk"

@@ -24,56 +24,14 @@ export interface TrackedSummary {
   paidCount: number;
 }
 
-export const INITIAL_TRACKED_BILLS: TrackedBill[] = [
-  {
-    id: 'trk-iesco-home',
-    nickname: 'Home Electricity (F-10)',
-    providerId: 'iesco',
-    providerName: 'IESCO',
-    category: 'electricity',
-    referenceNumber: '04141112345678',
-    amount: 11420,
-    dueDate: '2026-12-18',
-    status: 'unpaid',
-    autoRemindDays: 3,
-  },
-  {
-    id: 'trk-sngpl-home',
-    nickname: 'Kitchen Gas (SNGPL)',
-    providerId: 'sngpl',
-    providerName: 'SNGPL',
-    category: 'gas',
-    referenceNumber: '41122334455',
-    amount: 3240,
-    dueDate: '2026-12-15',
-    status: 'unpaid',
-    autoRemindDays: 3,
-  },
-  {
-    id: 'trk-ptcl-fiber',
-    nickname: 'PTCL Flash Fiber 100M',
-    providerId: 'ptcl',
-    providerName: 'PTCL',
-    category: 'internet',
-    referenceNumber: '0512891234',
-    amount: 6420,
-    dueDate: '2026-12-10',
-    status: 'paid',
-    autoRemindDays: 2,
-  },
-  {
-    id: 'trk-jazz-postpaid',
-    nickname: 'Jazz Postpaid SIM',
-    providerId: 'jazz',
-    providerName: 'Jazz',
-    category: 'cellular',
-    referenceNumber: '03001234567',
-    amount: 2890,
-    dueDate: '2026-12-08',
-    status: 'overdue',
-    autoRemindDays: 5,
-  },
-];
+/**
+ * No seeded bills: the tracker starts empty. Bills appear here only when
+ * the visitor saves a real bill from the checker or adds an account
+ * themselves (with the amount and due date from their own bill). Nothing
+ * here is a sample — a first-time visitor sees an empty tracker, not
+ * somebody else's numbers.
+ */
+export const INITIAL_TRACKED_BILLS: TrackedBill[] = [];
 
 export function computeTrackedSummary(bills: TrackedBill[]): TrackedSummary {
   return bills.reduce<TrackedSummary>(

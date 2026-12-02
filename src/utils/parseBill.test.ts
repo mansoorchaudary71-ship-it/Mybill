@@ -1,0 +1,115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { parsePitcBillHtml } from './parseBill';
+import { sanitizeBillHtml } from './sanitizeBillHtml';
+
+function fixture(relPath: string): string {
+  return readFileSync(fileURLToPath(new URL(relPath, import.meta.url)), 'utf-8');
+}
+
+// The fixture is a real PITC LESCO bill page with every personal value
+// redacted (dummy ref 01123456789011, "Test Consumer", changed amounts).
+const SAMPLE_BILL_HTML = fixture('./__fixtures__/pitc-bill-sample.html');
+
+test('parsePitcBillHtml parses a real PITC bill page into structured fields', () => {
+  const bill = parsePitcBillHtml(SAMPLE_BILL_HTML);
+  assert.ok(bill, 'expected a bill, got null');
+
+  assert.equal(bill.referenceNo, '01 12345 6789011');
+  assert.equal(bill.referenceDigits, '01123456789011');
+  assert.equal(bill.consumerId, '00000000');
+  assert.equal(bill.consumerName, 'Test Consumer S/O Test Father, Test Address, Test Town');
+  assert.equal(bill.address, bill.consumerName);
+  assert.equal(bill.feeder, '(000000) Test Road');
+  assert.equal(bill.subDivision, 'Test Town');
+  assert.equal(bill.category, 'Protected');
+  assert.equal(bill.tariffCategory, 'Domestic');
+  assert.equal(bill.sanLoad, '2');
+  assert.equal(bill.tariff, 'A-1A(01)');
+  assert.equal(bill.connectionDate, '01-Jan-25');
+
+  assert.equal(bill.meterNo, 'T-S 0000000');
+  assert.equal(bill.mf, '1');
+  assert.equal(bill.previousReading, 1410);
+  assert.equal(bill.presentReading, 1508);
+  assert.equal(bill.units, 98);
+
+  assert.equal(bill.billMonth, 'NOV 26');
+  assert.equal(bill.readingDate, '28 NOV 26');
+  assert.equal(bill.issueDate, '30 NOV 26');
+  assert.equal(bill.dueDate, '11 DEC 26');
+  assert.equal(bill.payableWithinDueDate, 3610);
+  assert.equal(bill.lpSurcharge, 87);
+  assert.equal(bill.payableAfterDueDate?.till14Ec, 3687);
+  assert.equal(bill.payableAfterDueDate?.after14Ec, 3763);
+
+  assert.equal(bill.charges.totalElectricityCharges, 4100);
+  assert.equal(bill.charges.subsidies, 1200);
+  assert.equal(bill.charges.netElectricityCharges, 2900);
+  assert.equal(bill.charges.taxes, 310);
+  assert.equal(bill.charges.currentBill, 3210);
+  assert.equal(bill.charges.arrears, 0);
+  assert.equal(bill.charges.totalFpa, 400);
+  assert.equal(bill.charges.grandTotal, 3610);
+
+  assert.equal(bill.history.length, 12);
+  assert.deepEqual(bill.history[0], {
+    month: 'NOV25',
+    status: 'EX',
+    units: 49,
+    bill: 610,
+    payment: 610,
+  });
+  assert.deepEqual(bill.history[11], {
+    month: 'OCT26',
+    status: '',
+    units: 89,
+    bill: 1888,
+    payment: 1888,
+  });
+
+  // The current bill month is not in the history table, so it is unpaid.
+  assert.equal(bill.status, 'unpaid');
+});
+
+test('parsePitcBillHtml returns null for the captcha form and for empty input', () => {
+  const captchaForm = `<!DOCTYPE html><html><head><title>LESCO Web Bill</title></head><body>
+    <form method="post" action="./lescobill" id="SubmitForm">
+      <input type="hidden" name="__VIEWSTATE" value="abc" />
+      <input name="searchTextBox" placeholder="Enter 14-digit valid reference no" />
+      <input name="captchaInput" placeholder="Enter CAPTCHA code" />
+      <input type="submit" name="btnSearch" value="Search" />
+    </form></body></html>`;
+  assert.equal(parsePitcBillHtml(captchaForm), null);
+  assert.equal(parsePitcBillHtml(''), null);
+  assert.equal(parsePitcBillHtml('<html><head><title>Nothing here</title></head></html>'), null);
+});
+
+test('sanitizeBillHtml strips scripts, noscript, the loader and handlers, keeps the bill', () => {
+  const dirty = `<html><head><title>LESCO ONLINE BILL</title>
+    <script src="/js/x.js"></script><script>alert(1)</script>
+    <noscript>JavaScript is required</noscript></head>
+    <body><div id="loader-container"><div class="bill-loader">Loading your bill</div></div>
+    <div class="bill" onclick="evil()" onmouseover='evil()'>Real bill content</div>
+    <a href="javascript:evil()">link</a></body></html>`;
+  const clean = sanitizeBillHtml(dirty);
+  assert.ok(!clean.includes('<script'), 'script tags must go');
+  assert.ok(!clean.includes('noscript'), 'noscript must go');
+  assert.ok(!clean.includes('loader-container'), 'loader must go');
+  assert.ok(!clean.includes('Loading your bill'), 'loader text must go');
+  assert.ok(!clean.includes('onclick'), 'event handlers must go');
+  assert.ok(!clean.includes('javascript:'), 'javascript: URLs must go');
+  assert.ok(clean.includes('Real bill content'), 'bill content must stay');
+  assert.ok(clean.includes('LESCO ONLINE BILL'), 'title must stay');
+
+  // The real fixture sanitises without losing the bill fields.
+  const cleanFixture = sanitizeBillHtml(SAMPLE_BILL_HTML);
+  assert.ok(!cleanFixture.includes('<script'), 'fixture: no scripts left');
+  assert.ok(!cleanFixture.includes('loader-container'), 'fixture: no loader left');
+  const reparsed = parsePitcBillHtml(cleanFixture);
+  assert.ok(reparsed, 'sanitised fixture must still parse');
+  assert.equal(reparsed.referenceDigits, '01123456789011');
+  assert.equal(reparsed.charges.grandTotal, 3610);
+});

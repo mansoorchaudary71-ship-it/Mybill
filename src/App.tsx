@@ -338,7 +338,7 @@ export default function App() {
             It is not affiliated with, authorised or endorsed by any
             electricity, gas, water, phone or cellular company, PITC, NEPRA or
             any government body. All bills are issued by your utility company
-            and open on its official portal.
+            and checked here from its official portal.
           </div>
           <p>
             Official bill portal:{" "}

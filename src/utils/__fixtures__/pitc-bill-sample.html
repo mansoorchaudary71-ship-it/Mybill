@@ -1,0 +1,577 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-16" />
+    <meta name="keywords" content="iescobill, mepcobill, pescobill, hescobill, sepcobill, qescobill, gepcobill, fescobill, tescobill" />
+    <meta name="description" content="Consumer electricity bills" />
+
+    <title>LESCO ONLINE BILL</title>
+
+    <noscript>
+        <h3>You must have JavaScript enabled in order to use this order form. Please enable JavaScript and then reload this page in order to continue. 
+        </h3>
+        <meta http-equiv="refresh" content="0;" url="/maintenance.aspx" />
+    </noscript>
+
+    <link href="/styles/bill-fonts/fonts.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
+    <link href="/styles/gbill-design.css?v=20260811e" rel="stylesheet" type="text/css" />
+    <link href="/styles/gbill-design-app.css?v=20260811e" rel="stylesheet" type="text/css" />
+    <link href="/styles/img-zoom/multizoom.css" rel="stylesheet" type="text/css" />
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+
+    
+    
+</head>
+<body class="gbn-print-root">
+    <span id="lblSnapError" style="color:Red;"></span>
+    <div id="loader-container">
+        <div class="bill-loader" role="status" aria-live="polite" aria-label="Loading bill">
+            <div class="bill-loader__icon" aria-hidden="true"></div>
+            <div class="bill-loader__title">Loading your bill</div>
+            <div id="loading-bar" class="bill-loader__bar">
+                <div id="progress"></div>
+            </div>
+            <div class="bill-loader__meta">
+                <div id="loading-text">Preparing document…</div>
+                <div id="loading-percent">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gbn-app-shell">
+        <div class="tabs noprint">
+            <div class="tabs__list">
+                <div class="tab active" onclick="showTab(0)">Bill</div>
+                <div class="tab" onclick="showTab(1)">Tax Certificate</div>
+                
+            </div>
+            
+            <div class="tabs__actions">
+                <button type="button" class="gbn-print-btn gbn-print-btn--icon" onclick="window.print()" aria-label="Print" title="Print">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 9V2h12v7"></path>
+                        <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
+                        <path d="M6 14h12v8H6z"></path>
+                    </svg>
+                </button>
+            </div>
+            
+        </div>
+
+        
+        <div class="tab-content active">
+
+        
+
+        <div class="bill-canvas-viewport canvas-viewport" id="viewport-1" data-bill-index="1">
+            <div class="a4-container maincontent" id="maincontent-1">
+
+                <header class="bill-header">
+                    <div class="header-left">
+                        <div class="header-brand-mark header-brand-mark--split">
+                            
+                            <span class="header-brand-text brand-green" style="font-family: 'Roboto', Arial, sans-serif; font-size: 37px; font-weight: 400; line-height: 0.9; letter-spacing: -1px;">LESC</span>
+                            <img class="header-brand-emblem" src="/images/companies/lesco/logo.png" alt="LESCO" width="34" height="34" style="width: 34px; height: 34px; max-width: 34px; max-height: 34px; object-fit: contain;" />
+                            
+                        </div>
+                        <div class="ellipsis-protect" style="font-size: 8px; font-weight: bold; margin-top: 2px;">LESCO GST NO: 0305271600291</div>
+                        <div class="ellipsis-protect" style="font-size: 8px; color: #475569; line-height: 1;"><a href="http://www.lesco.gov.pk" style="color: inherit; text-decoration: none;">www.lesco.gov.pk</a></div>
+                        <div class="text-danger ellipsis-protect" style="font-weight: 800; font-size: 9px; margin-top: 1px;">Say No To Corruption</div>
+                        
+                    </div>
+                    <div class="header-center">
+                        <h1 class="brand-green ellipsis-protect" style="font-size: 13px; font-weight: 800; letter-spacing: -0.3px; margin: 0;">LAHORE ELECTRIC SUPPLY COMPANY</h1>
+                        <h2 class="ellipsis-protect" style="font-size: 9px; font-weight: 700; color: #475569; margin: 0;">YOUR BETTER SERVICE – OUR PRIDE</h2>
+                        <h3 class="brand-blue ellipsis-protect" style="font-size: 11px; font-weight: 800; margin: 1px 0 0 0;">ELECTRICITY CONSUMER BILL</h3>
+                    </div>
+                    <div class="header-right">
+                        
+                    </div>
+                </header>
+
+                <main class="main-dashboard-grid">
+                    <section class="inner-stack">
+
+                        <div class="component-card consumer-detail-card--gbn">
+                            <div class="card-header">☰ CONSUMER DETAIL</div>
+                            <div class="grid-4col">
+                                <div class="grid-col-cell">
+                                    <div class="label-row"><span class="en-lbl">REFERENCE NO</span><span class="ur-lbl">حوالہ نمبر</span></div>
+                                    <div class="val-space val-space--ref-no">01 12345 6789011</div>
+                                    <div class="label-row"><span class="en-lbl">CONSUMER ID</span><span class="ur-lbl">کنزیومر نمبر</span></div>
+                                    <div class="val-space">00000000</div>
+                                    <div class="label-row">
+                                        <span class="en-lbl">NAME & ADDRESS</span>
+                                        <span class="ur-lbl">نام و پتہ</span>
+                                    </div>
+                                    <div class="val-space val-space--address">
+                                        <span>Test Consumer S/O Test Father, Test Address, Test Town</span>
+                                        
+                                    </div>
+                                </div>
+                                <div class="grid-col-cell border-divider-left">
+                                    <div class="label-row"><span class="en-lbl">TRANSFORMER</span><span class="ur-lbl">ٹرانسفارمر</span></div>
+                                    <div class="val-space"></div>
+                                    <div class="label-row"><span class="en-lbl">FEEDER</span><span class="ur-lbl">فیڈر</span></div>
+                                    <div class="val-space">(000000) Test Road</div>
+                                    <div class="label-row"><span class="en-lbl">SUB DIVISION</span><span class="ur-lbl">سب ڈویژن</span></div>
+                                    <div class="val-space">Test Town</div>
+                                </div>
+                                <div class="grid-col-cell border-divider-left">
+                                    <div class="label-row"><span class="en-lbl">CATEGORY</span><span class="ur-lbl">قسم</span></div>
+                                    <div class="val-space">Protected</div>
+                                    <div class="label-row"><span class="en-lbl">STATUS</span><span class="ur-lbl">حالت میٹر</span></div>
+                                    <div class="val-space"></div>
+                                    <div class="label-row"><span class="en-lbl">TARIFF CATEGORY</span><span class="ur-lbl">ٹیرف قسم</span></div>
+                                    <div class="val-space">Domestic</div>
+                                </div>
+                                <div class="grid-col-cell border-divider-left">
+                                    <div class="label-row"><span class="en-lbl">SAN LOAD</span><span class="ur-lbl">لوڈ</span></div>
+                                    <div class="val-space">2</div>
+                                    <div class="label-row"><span class="en-lbl"></span><span class="ur-lbl">ایم ڈی آئی</span></div>
+                                    <div class="val-space"></div>
+                                    <div class="label-row"><span class="en-lbl">TARIFF</span><span class="ur-lbl">ٹیرف</span></div>
+                                    <div class="val-space">A-1A(01)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="consumer-detail-extra">
+                                <div class="consumer-extra-grid">
+                                
+                                <div class="grid-col-cell">
+                                    <div class="consumer-extra-line">
+                                        <span class="en-lbl consumer-extra-tag">CONNECTION DATE</span>
+                                        <span class="consumer-extra-text">01-Jan-25</span>
+                                    </div>
+                                </div>
+                                
+                                
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="component-card meter-info-card--gbn">
+                            <div class="card-header">⏳ METER INFO</div>
+                            <div class="meter-info-grid">
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">METER NO</span><span class="ur-lbl">میٹر نمبر</span></div>
+                                    <div class="val-space">T-S  0000000<br><br><br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">MF</span><span class="ur-lbl">جزو ضرب</span></div>
+                                    <div class="val-space">1<br><br><br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">PREVIOUS READING</span><span class="ur-lbl">سابقہ ریڈنگ</span></div>
+                                    <div class="val-space">1410<br><br><br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">PRESENT READING</span><span class="ur-lbl">موجودہ ریڈنگ</span></div>
+                                    <div class="val-space">1508<br><br><br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">UNITS</span><span class="ur-lbl">یونٹ</span></div>
+                                    <div class="val-space">98<br><br><br></div>
+                                </div>
+                            </div>
+                            
+                            <table class="roshni-banner-table" cellspacing="0" cellpadding="0" role="presentation">
+                                
+                            </table>
+                        </div>
+
+                        <div class="component-card charges-breakdown-card">
+                            <div class="card-header">BILL CHARGES BREAKDOWN <span class="charges-breakdown-rs">(RS.)</span></div>
+                            <div class="charges-breakdown-grid">
+                                <div class="charges-breakdown-col charges-breakdown-col--left">
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Total Electricity Charges</span>
+                                            <span class="charges-bd-ur">کل چارجز</span>
+                                        </div>
+                                        <span class="charges-bd-val">4100</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Subsidies</span>
+                                            <span class="charges-bd-ur">رعایت</span>
+                                        </div>
+                                        <span class="charges-bd-val">1200</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Net Electricity Charges</span>
+                                            <span class="charges-bd-pct">83.85 %</span>
+                                            <span class="charges-bd-ur">نیٹ چارجز</span>
+                                        </div>
+                                        <span class="charges-bd-val">2900</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Taxes</span>
+                                            <span class="charges-bd-pct">16.15 %</span>
+                                            <span class="charges-bd-ur">کل ٹیکس</span>
+                                        </div>
+                                        <span class="charges-bd-val">310</span>
+                                    </div>
+                                    <div class="charges-bd-row charges-bd-row--current">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Current Bill</span>
+                                            <span class="charges-bd-ur">موجودہ بل</span>
+                                        </div>
+                                        <span class="charges-bd-val">3210</span>
+                                    </div>
+                                    
+                                </div>
+                                <div class="charges-breakdown-col charges-breakdown-col--right">
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Arrears</span>
+                                            <span class="charges-bd-ur">بقایاجات</span>
+                                        </div>
+                                        <span class="charges-bd-val">0</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Installment</span>
+                                            <span class="charges-bd-ur">قسط</span>
+                                        </div>
+                                        <span class="charges-bd-val">0</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Adjustments</span>
+                                            <span class="charges-bd-ur">ایڈجسٹمنٹ</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">0</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">W.E Credit</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">0</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Lock Open Credit</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">0</span>
+                                    </div>
+                                    <div class="charges-bd-row" >
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Total FPA</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">400</span>
+                                    </div>
+                                    
+                                    
+                                </div>
+                                <div class="charges-bd-row charges-bd-row--spacer" aria-hidden="true">
+                                    
+                                </div>
+                                <div class="charges-bd-row charges-bd-row--spacer charges-bd-row--spacer-alt" aria-hidden="true"></div>
+                                <div class="charges-bd-row charges-bd-row--grand">
+                                    <div class="charges-bd-label">
+                                        <span class="charges-bd-en">Grand Total</span>
+                                        <span class="charges-bd-ur">کل واجبات</span>
+                                    </div>
+                                    <span class="charges-bd-val">3610</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="ibn-bill-messages ibn-bill-messages--mdi">
+                            
+                            <div class="ibn-bill-messages__section ibn-bill-messages__section--primary">
+                                
+                                <div class="ibn-bill-messages__cell ibn-bill-messages__cell--fpa">
+                                    <div class="ibn-bill-messages__fpa-body" dir="rtl" lang="ur">آپکے اس بل میں ستمبر 26 کے صرف شدہ یونٹس<strong>0</strong> کے ایندھن کی قیمت<strong>(FPA)</strong> کے <strong>378</strong> روپے بھی شامل ہیں</div>
+                                    
+                                </div>
+                                
+                                <div class="ibn-bill-messages__subsidy-block">
+                                    <div class="ibn-bill-messages__subsidy-text">
+                                        آپ کے موجودہ بجلی کے بل <strong>4,100</strong> روپے میں حکومتِ پاکستان کی جانب سے
+                                        <strong>1,200</strong> روپے کی سبسڈی شامل ہے۔
+                                        
+                                        اس سبسڈی کی مجوزہ اہلیت کی تصدیق کے لیے QR کوڈ اسکین کریں اور رجسٹریشن کروائیں۔
+                                        بصورتِ دیگر آپ کی سبسڈی معطل ہو سکتی ہے۔
+                                        
+                                    </div>
+                                    <div class="ibn-bill-messages__subsidy-qr">
+                                        <textarea id="subsidy_qr_text_1" class="gbn-is-hidden" readonly>https://css.pitc.com.pk/check-eligibility?refno=01123456789011</textarea>
+                                        <button type="button" class="subsidy-qr-trigger" title="Tap to enlarge">
+                                            <span class="subsidy-qr-host" id="subsidy_qr_1"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            
+                        </div>
+                        
+
+                        <div class="component-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; background-color: #0c2356; color: #ffffff; padding: 4px 10px 3px;">
+                                <span style="font-weight: 800; font-size: 13px;">BILL HISTORY</span>
+                                <span style="font-size: 8px; text-align: right; line-height: 1.1;">LESCO<br />Consumer</span>
+                            </div>
+                            <div class="history-data-wrapper">
+                                <div class="history-block-grid">
+                                    <div class="history-header-row">
+                                        <div class="history-header-cell">MONTH</div><div class="history-header-cell">STATUS</div><div class="history-header-cell">UNITS</div><div class="history-header-cell">BILL (RS.)</div><div class="history-header-cell">PAYMENT (RS.)</div>
+                                    </div>
+                                    <div class="history-row"><div class="history-cell">NOV25</div><div class="history-cell"><span class="history-status-pill">EX</span></div><div class="history-cell">49</div><div class="history-cell">610</div><div class="history-cell">610</div></div>
+                                    <div class="history-row"><div class="history-cell">DEC25</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">60</div><div class="history-cell">784</div><div class="history-cell">784</div></div>
+                                    <div class="history-row"><div class="history-cell">JAN26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">60</div><div class="history-cell">784</div><div class="history-cell">784</div></div>
+                                    <div class="history-row"><div class="history-cell">FEB26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">71</div><div class="history-cell">1213</div><div class="history-cell">1213</div></div>
+                                    <div class="history-row"><div class="history-cell">MAR26</div><div class="history-cell"><span class="history-status-pill">EX</span></div><div class="history-cell">87</div><div class="history-cell">1735</div><div class="history-cell">1735</div></div>
+                                    <div class="history-row"><div class="history-cell">APR26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">19</div><div class="history-cell">818</div><div class="history-cell">876</div></div>
+                                </div>
+                                <div class="history-block-grid history-center-divider">
+                                    <div class="history-header-row">
+                                        <div class="history-header-cell">MONTH</div><div class="history-header-cell">STATUS</div><div class="history-header-cell">UNITS</div><div class="history-header-cell">BILL (RS.)</div><div class="history-header-cell">PAYMENT (RS.)</div>
+                                    </div>
+                                    <div class="history-row"><div class="history-cell">MAY26</div><div class="history-cell"><span class="history-status-pill">EX</span></div><div class="history-cell">134</div><div class="history-cell">2588</div><div class="history-cell">2588</div></div>
+                                    <div class="history-row"><div class="history-cell">JUN26</div><div class="history-cell"><span class="history-status-pill">EX</span></div><div class="history-cell">182</div><div class="history-cell">2966</div><div class="history-cell">2966</div></div>
+                                    <div class="history-row"><div class="history-cell">JUL26</div><div class="history-cell"><span class="history-status-pill">EX</span></div><div class="history-cell">143</div><div class="history-cell">2398</div><div class="history-cell">2398</div></div>
+                                    <div class="history-row"><div class="history-cell">AUG26</div><div class="history-cell"><span class="history-status-pill">EX</span></div><div class="history-cell">169</div><div class="history-cell">2862</div><div class="history-cell">2862</div></div>
+                                    <div class="history-row"><div class="history-cell">SEP26</div><div class="history-cell"><span class="history-status-pill">EX</span></div><div class="history-cell">136</div><div class="history-cell">2942</div><div class="history-cell">2942</div></div>
+                                    <div class="history-row"><div class="history-cell">OCT26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">89</div><div class="history-cell">1888</div><div class="history-cell">1888</div></div>
+                                </div>
+                            </div>
+                            <div class="history-footer-banner">
+                                <div class="history-footer-cell">
+                                    <div class="label-row"><span class="en-lbl">Deferred Amount</span><span class="ur-lbl">مؤخر شدہ رقم</span></div>
+                                    <div style="font-size: 8px; font-weight: 700; margin-left: 8px;"></div>
+                                </div>
+                                <div class="history-footer-cell" style="border-left: 1px solid #cbd5e1;">
+                                    <div class="label-row"><span class="en-lbl">Outstanding Install.</span><span class="ur-lbl">بقایا اقساط</span></div>
+                                    <div style="font-size: 8px; font-weight: 700; margin-left: 8px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <section class="inner-stack right-sidebar--gbn">
+                        <div class="right-panel-box">
+                            <div class="right-section-cell">
+                                <div class="right-panel-label-row">
+                                    <span class="right-panel-en">BILL MONTH</span>
+                                    <span class="ur-lbl">مہینہ بل</span>
+                                </div>
+                                <div class="right-main-val">NOV 26</div>
+                            </div>
+                            <div class="right-grid-2col">
+                                <div class="right-grid-cell">
+                                    <span class="right-panel-en right-panel-en--block">READING DATE</span>
+                                    <span class="ur-lbl right-panel-ur--block">تاریخ ریڈنگ</span>
+                                    <span class="right-panel-date-val">28 NOV 26</span>
+                                </div>
+                                <div class="right-grid-cell">
+                                    <span class="right-panel-en right-panel-en--block">ISSUE DATE</span>
+                                    <span class="ur-lbl right-panel-ur--block">تاریخ اجراء</span>
+                                    <span class="right-panel-date-val">30 NOV 26</span>
+                                </div>
+                            </div>
+                            <div class="right-section-cell right-section-cell--due">
+                                <div class="right-panel-label-row">
+                                    <span class="right-panel-en right-panel-en--due">&#9888; DUE DATE</span>
+                                    <span class="ur-lbl">مقررہ تاریخ</span>
+                                </div>
+                                <div class="right-main-val right-main-val--due">11 DEC 26</div>
+                            </div>
+                        </div>
+
+                        <div class="payable-card">
+                            
+                            <div class="payable-card-copy">
+                                <span class="payable-card-title">PAYABLE WITHIN</span>
+                                <span class="payable-card-title">DUE DATE</span>
+                                <span class="ur-lbl payable-card-urdu">مقررہ تاریخ تک واجب الادا</span>
+                            </div>
+                            <div class="payable-card-amount">
+                                3610
+                            </div>
+                            
+                        </div>
+
+                        <div class="lp-surcharge-card">
+                            <div class="lp-surcharge-grid">
+                                <div class="lp-surcharge-label-col">
+                                    <div class="lp-surcharge-label-block">
+                                        <span class="lp-surcharge-line">L.P</span>
+                                        <span class="lp-surcharge-line">SURCHARGE</span>
+                                        <span class="ur-lbl lp-surcharge-urdu">تاخیر ادائیگی سرچارج</span>
+                                    </div>
+                                    <div class="lp-surcharge-label-divider"></div>
+                                    <div class="lp-surcharge-label-block">
+                                        <span class="lp-surcharge-line">PAYABLE</span>
+                                        <span class="lp-surcharge-line">AFTER DUE</span>
+                                        <span class="lp-surcharge-line">DATE</span>
+                                        <span class="ur-lbl lp-surcharge-urdu">مقررہ تاریخ کے بعد واجب الادا</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lp-surcharge-data-col">
+                                    <div class="lp-surcharge-top-val">87</div>
+                                    <div class="lp-surcharge-bottom-block">
+                                        <div class="lp-surcharge-period">Till 14--EC</div>
+                                        <div class="lp-surcharge-bottom-val">3,687</div>
+                                    </div>
+                                </div>
+                                <div class="lp-surcharge-data-col">
+                                    <div class="lp-surcharge-top-val">153</div>
+                                    <div class="lp-surcharge-bottom-block">
+                                        <div class="lp-surcharge-period">After 14--EC</div>
+                                        <div class="lp-surcharge-bottom-val">3,763</div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                        
+                        <div class="component-card meter-snaps-card">
+                            <div class="meter-snaps-grid meter-snaps-grid--loading"
+                                 data-meter-snaps
+                                 data-ref-no="01123456789011"
+                                 data-bill-month="01-Nov-26"
+                                 data-company-code="11"
+                                 data-circle="11400"
+                                 data-division="11460"
+                                 data-batch="15"
+                                 data-bill-ym="202611"
+                                 data-meter-count="1"
+                                 data-ami-msg=""
+                                 data-snaps-base="http://snaps.pitc.com.pk/"></div>
+                            <div class="meter-snaps-error" hidden></div>
+                        </div>
+                        
+
+                    </section>
+                </main>
+
+                <footer class="perforated-slip">
+                    <div class="slip-branding-grid">
+                        <div style="position: relative; min-height: 105px;">
+                            <img class="disco-logo-slip" src="/images/companies/lesco/logo.png" alt="" width="56" height="56" style="position: absolute; top: 0; left: 0;" />
+                            <div class="bank-stamp-container">
+                                <div class="bank-stamp-circle">BANK STAMP</div>
+                            </div>
+                        </div>
+                        <div class="slip-title-area">
+                            <h4 class="brand-green">LAHORE ELECTRIC SUPPLY COMPANY</h4>
+                            <h4 class="brand-green">ELECTRICITY CONSUMER BILL</h4>
+                            <div class="slip-subtitle">YOUR BETTER SERVICE - OUR PRIDE</div>
+                            
+                            <div class="slip-urdu-line">وزیر اعظم انرجی ایفیشینٹ فین ریپلیسمنٹ پروگرام کا آغاز</div>
+                            <div class="slip-url"><a href="https://efan.gov.pk/" target="_blank" rel="noopener noreferrer">https://efan.gov.pk/</a></div>
+                            
+                        </div>
+                        <div>
+                            <div class="barcode-placeholder" aria-label="Payment barcode">
+                                
+                                <svg id="normal_bill_barcode"></svg>
+                                
+                            </div>
+                            
+                            <div class="barcode-caption">NOV 26 - 00000000 - 01123456789011R - 000003610 - 11 DEC 26 - 000003687 - 14 DEC 26 - 6</div>
+                            
+                            
+                            <div class="slip-id-box">
+                                <div class="slip-id-row">
+                                    <div class="id-label"><span>CONSUMER ID</span><span class="ur-lbl">کنزیومر نمبر</span></div>
+                                    <div class="slip-id-value">00000000</div>
+                                </div>
+                                <div class="slip-id-row">
+                                    <div class="id-label"><span>REFERENCE NO</span><span class="ur-lbl">حوالہ نمبر</span></div>
+                                    <div class="slip-id-value"> 01 12345 6789011 </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="slip-matrix-grid">
+                        <div class="slip-matrix-cell">BILL MONTH <span class="ur-lbl">مہینہ بل</span></div>
+                        <div class="slip-matrix-cell">DUE DATE <span class="ur-lbl">مقررہ تاریخ</span></div>
+                        <div class="slip-matrix-cell slip-payable-within-title">PAYABLE WITHIN DUE DATE <span class="ur-lbl">مقررہ تاریخ تک واجب الادا</span></div>
+                        <div class="slip-matrix-value slip-main-amount">
+                            3610
+                        </div>
+                        <div class="slip-matrix-value">NOV 26</div>
+                        <div class="slip-matrix-value">11 DEC 26</div>
+                        <div class="slip-matrix-cell slip-payable-after-title">PAYABLE AFTER DUE DATE <span class="ur-lbl">مقررہ تاریخ کے بعد واجب الادا</span></div>
+                        
+                        <div class="slip-matrix-value slip-late-box">Till 14--EC<br />3687</div>
+                        <div class="slip-matrix-value slip-late-box">After 14--EC<br />3763</div>
+                        
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+
+        
+    </div>
+    
+    <div class="tab-content">
+
+        
+        <div class="tax-cert-empty" role="status">
+            <div class="tax-cert-empty__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 3.5h7.2L19.5 9v11.5H7V3.5Z" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M14.2 3.5V9H19.5" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M9.5 13h7M9.5 16.2h5" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h2 class="tax-cert-empty__title">Tax Certificate Not Found!</h2>
+            <p class="tax-cert-empty__text">Tax Certificate is available only for those consumers from whom Income Tax has been deducted in electricity bills</p>
+        </div>
+        
+
+    </div>
+
+    
+    
+
+    </div>
+
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+    
+
+    
+
+</body>
+</html>

@@ -14,7 +14,6 @@ import {
   CATEGORY_LABELS,
   ProviderCategory,
   validateReferenceNumber,
-  lookupDuplicateBill,
   formatPKR,
 } from "../utils/providers";
 import {
@@ -56,10 +55,13 @@ export function TrackedBillsView({
   const [searchQuery, setSearchQuery] = useState("");
   const [showAddForm, setShowAddForm] = useState(false);
 
-  // Add Bill form state
+  // Add Bill form state (amount + due date come from the visitor's own
+  // bill — the tracker never invents them).
   const [nickname, setNickname] = useState("");
   const [providerId, setProviderId] = useState("lesco");
   const [referenceNumber, setReferenceNumber] = useState("");
+  const [amountInput, setAmountInput] = useState("");
+  const [dueDateInput, setDueDateInput] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
 
   const summary = useMemo(() => computeTrackedSummary(bills), [bills]);
@@ -91,7 +93,16 @@ export function TrackedBillsView({
       return;
     }
 
-    const preview = lookupDuplicateBill(selectedProvider, validation.cleaned);
+    const amount = Number(amountInput.replace(/,/g, ""));
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setFormError("Please enter the bill amount in rupees from your bill.");
+      return;
+    }
+    if (!dueDateInput) {
+      setFormError("Please enter the due date printed on your bill.");
+      return;
+    }
+
     onAddBill({
       id: `trk-${selectedProvider.id}-${validation.cleaned}-${Date.now()}`,
       nickname: trimmedName,
@@ -99,14 +110,16 @@ export function TrackedBillsView({
       providerName: selectedProvider.name,
       category: selectedProvider.category,
       referenceNumber: validation.cleaned,
-      amount: preview.payableWithinDueDate,
-      dueDate: preview.dueDate,
-      status: preview.status,
+      amount: Math.round(amount),
+      dueDate: dueDateInput,
+      status: "unpaid",
       autoRemindDays: 3,
     });
 
     setNickname("");
     setReferenceNumber("");
+    setAmountInput("");
+    setDueDateInput("");
     setFormError(null);
     setShowAddForm(false);
   };
@@ -195,17 +208,6 @@ export function TrackedBillsView({
             <h2 className="text-lg font-bold tracking-tight">
               Add Utility or Cellular Account
             </h2>
-            <button
-              type="button"
-              onClick={() => {
-                setNickname(`${selectedProvider.name} Account`);
-                setReferenceNumber(selectedProvider.sampleNumber);
-                setFormError(null);
-              }}
-              className="min-h-[40px] px-3 rounded-full text-xs font-semibold text-oneui bg-oneui-soft hover:bg-oneui-soft transition-colors whitespace-nowrap"
-            >
-              Fill Sample
-            </button>
           </div>
 
           <form
@@ -270,8 +272,52 @@ export function TrackedBillsView({
                   setReferenceNumber(e.target.value);
                   if (formError) setFormError(null);
                 }}
-                placeholder={selectedProvider.sampleNumber}
+                placeholder={
+                  selectedProvider.expectedDigits.length === 1
+                    ? `${selectedProvider.expectedDigits[0]} digits`
+                    : "Your consumer / account number"
+                }
                 className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="add-bill-amount"
+                className="block text-sm font-semibold"
+              >
+                Amount (Rs)
+              </label>
+              <input
+                id="add-bill-amount"
+                type="text"
+                inputMode="numeric"
+                value={amountInput}
+                onChange={(e) => {
+                  setAmountInput(e.target.value);
+                  if (formError) setFormError(null);
+                }}
+                placeholder="From your latest bill"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="add-bill-due-date"
+                className="block text-sm font-semibold"
+              >
+                Due Date
+              </label>
+              <input
+                id="add-bill-due-date"
+                type="date"
+                value={dueDateInput}
+                onChange={(e) => {
+                  setDueDateInput(e.target.value);
+                  if (formError) setFormError(null);
+                }}
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm focus:outline-none focus:border-oneui focus:bg-surface"
               />
             </div>
 
