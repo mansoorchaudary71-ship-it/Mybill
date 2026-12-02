@@ -1,7 +1,6 @@
 import { useState, useEffect, FormEvent, ReactNode } from "react";
 import {
   BookmarkCheck,
-  BellRing,
   CheckCircle2,
   Headphones,
   Calculator,
@@ -34,7 +33,7 @@ interface HomeViewProps {
   selectedCategory: ProviderCategory;
   onSelectCategory: (cat: ProviderCategory) => void;
   onOpenProvider: (providerId: string, referenceNumber?: string) => void;
-  onNavigateTab: (tab: "home" | "check" | "status" | "alerts" | "help") => void;
+  onNavigateTab: (tab: "home" | "check" | "status" | "help") => void;
   trackedBills: TrackedBill[];
   recentRefs: Array<{
     providerId: string;
@@ -689,19 +688,6 @@ export function HomeView({
           </div>
 
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[52px] h-[52px] rounded-full bg-oneui-sky-soft text-oneui-sky inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
-              <BellRing className="w-6 h-6" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-bold">
-              Free Bill Alerts &amp; Reminders
-            </h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              Set due-date reminders and view official SMS alert codes so you
-              never pay a late payment surcharge.
-            </p>
-          </div>
-
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
             <span className="w-[52px] h-[52px] rounded-full bg-oneui-teal-soft text-oneui-teal inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
               <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             </span>
@@ -771,10 +757,6 @@ export function HomeView({
             {
               title: "Up-to-date bill estimators",
               text: "Rates reviewed whenever tariffs change.",
-            },
-            {
-              title: "Free bill alerts",
-              text: "Due-date reminders so a deadline never sneaks up.",
             },
           ].map((item) => (
             <div
@@ -1017,9 +999,9 @@ export function HomeView({
           </div>
           <p className="text-xs text-ink-3 mt-6">
             <strong>Estimate only; actual bill may differ.</strong> The
-            forecast assumes a 30-day billing cycle and uses the same slab
-            estimator as the Bill Alerts page — fuel-price adjustments,
-            quarterly revisions and arrears on a real bill are not included.
+            forecast assumes a 30-day billing cycle and uses the standard
+            slab estimator — fuel-price adjustments, quarterly revisions and
+            arrears on a real bill are not included.
           </p>
         </div>
       </section>
@@ -1179,10 +1161,10 @@ export function HomeView({
             </p>
           </div>
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
-            <h3 className="text-base font-bold">Saved bills &amp; alerts</h3>
+            <h3 className="text-base font-bold">Saved bills</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
-              Save your numbers once, get a reminder before each due date, and
-              let the due date come to you — not the other way round.
+              Save your numbers once and track each bill&apos;s due date and
+              payment status in one place.
             </p>
           </div>
         </div>

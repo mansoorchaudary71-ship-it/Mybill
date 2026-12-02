@@ -42,7 +42,6 @@ interface BillCheckerViewProps {
   prefillLookup?: { providerId: string; referenceNumber?: string } | null;
   onClearPrefill?: () => void;
   onNavigateHome: (category?: ProviderCategory) => void;
-  onNavigateAlerts: () => void;
   onRecordRecentRef?: (entry: {
     providerId: string;
     providerName: string;
@@ -58,7 +57,6 @@ export function BillCheckerView({
   prefillLookup,
   onClearPrefill,
   onNavigateHome,
-  onNavigateAlerts,
   onRecordRecentRef,
 }: BillCheckerViewProps) {
   const [selectedProviderId, setSelectedProviderId] = useState<string>("iesco");
@@ -950,24 +948,6 @@ export function BillCheckerView({
             </div>
           </section>
 
-          {/* Quick Jump to Alerts & Slab Calculator */}
-          <section className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <h2 className="text-base font-bold">
-              Estimate Units &amp; Set Alerts
-            </h2>
-            <p className="text-xs sm:text-sm text-ink-2">
-              Want to calculate next month&apos;s NEPRA tariff slabs or schedule
-              a due-date alert?
-            </p>
-            <button
-              type="button"
-              onClick={onNavigateAlerts}
-              className="w-full min-h-[44px] px-4 rounded-full bg-surface-2 hover:border-oneui border border-line text-sm font-semibold text-oneui inline-flex items-center justify-center gap-2 transition-colors"
-            >
-              <span>Open Alerts &amp; Estimator</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </section>
         </aside>
       </div>
     </div>

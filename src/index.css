@@ -84,28 +84,6 @@
     scroll-behavior: smooth;
   }
 
-  html.text-scale-lg {
-    font-size: 18px;
-  }
-
-  html.text-scale-xl {
-    font-size: 20px;
-  }
-
-  html.reduce-motion *,
-  html.reduce-motion *::before,
-  html.reduce-motion *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  html.high-contrast *:focus-visible {
-    outline: 3px solid var(--blue) !important;
-    outline-offset: 2px !important;
-  }
-
   body {
     font-family: var(--font-sans);
     background: var(--bg);

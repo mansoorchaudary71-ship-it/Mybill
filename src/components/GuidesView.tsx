@@ -29,7 +29,7 @@ export const FAQS = [
   },
   {
     q: "How do I get free SMS alerts before my due date?",
-    a: "Use the Bill Alerts tab to schedule due-date reminders locally, or text your Reference Number to 8118 (WAPDA DISCOs), 8119 (K-Electric), or 8558 (SNGPL / SSGC).",
+    a: "Text your Reference Number to 8118 (WAPDA DISCOs), 8119 (K-Electric), or 8558 (SNGPL / SSGC) to get free SMS alerts before your due date.",
   },
 ];
 

@@ -178,7 +178,7 @@ export function TrackedBillsView({
         </div>
 
         <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
-          <div className="text-xs font-medium text-ink-2">Overdue Alerts</div>
+          <div className="text-xs font-medium text-ink-2">Overdue Bills</div>
           <div className="text-2xl font-bold font-mono-tabular text-oneui-red">
             {summary.overdueCount}
           </div>

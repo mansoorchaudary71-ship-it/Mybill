@@ -3,9 +3,9 @@ import {
   Home,
   FileSearch,
   CheckCircle2,
-  BellRing,
   HelpCircle,
-  SlidersHorizontal,
+  Sun,
+  Moon,
 } from "lucide-react";
 import {
   INITIAL_TRACKED_BILLS,
@@ -17,24 +17,16 @@ import { ProviderCategory } from "./utils/providers";
 import { HomeView } from "./components/HomeView";
 import { BillCheckerView } from "./components/BillCheckerView";
 import { TrackedBillsView } from "./components/TrackedBillsView";
-import { BillAlertsView } from "./components/BillAlertsView";
 import { GuidesView } from "./components/GuidesView";
-import {
-  QuickSettingsPanel,
-  AccessibilitySettings,
-} from "./components/QuickSettingsPanel";
 
-type ActiveTab = "home" | "check" | "status" | "alerts" | "help";
+type ActiveTab = "home" | "check" | "status" | "help";
 
 const STORAGE_BILLS_KEY = "billcheck_pk_tracked_bills_v1";
-const STORAGE_A11Y_KEY = "billcheck_pk_a11y_v1";
+// Same storage key as the old display settings, so a visitor who already
+// picked dark or light keeps that choice.
+const STORAGE_THEME_KEY = "billcheck_pk_a11y_v1";
 
-const DEFAULT_A11Y: AccessibilitySettings = {
-  theme: "light",
-  textScale: "std",
-  highContrast: false,
-  reduceMotion: false,
-};
+type ThemeMode = "light" | "dark";
 
 const POPULAR_BILLS: Array<{ id: string; label: string }> = [
   { id: "lesco", label: "LESCO Bill" },
@@ -48,7 +40,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("home");
   const [homeCategory, setHomeCategory] =
     useState<ProviderCategory>("electricity");
-  const [quickPanelOpen, setQuickPanelOpen] = useState(false);
   const [prefillLookup, setPrefillLookup] = useState<{
     providerId: string;
     referenceNumber?: string;
@@ -70,22 +61,25 @@ export default function App() {
     return INITIAL_TRACKED_BILLS;
   });
 
-  const [a11y, setA11y] = useState<AccessibilitySettings>(() => {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_A11Y_KEY);
+      const saved = localStorage.getItem(STORAGE_THEME_KEY);
       if (saved) {
-        return { ...DEFAULT_A11Y, ...JSON.parse(saved) };
+        const parsed = JSON.parse(saved);
+        if (parsed?.theme === "dark" || parsed?.theme === "light") {
+          return parsed.theme as ThemeMode;
+        }
       }
       if (
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-color-scheme: dark)").matches
       ) {
-        return { ...DEFAULT_A11Y, theme: "dark" };
+        return "dark";
       }
     } catch {
       // Ignore storage error
     }
-    return DEFAULT_A11Y;
+    return "light";
   });
 
   useEffect(() => {
@@ -98,25 +92,16 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_A11Y_KEY, JSON.stringify(a11y));
+      localStorage.setItem(STORAGE_THEME_KEY, JSON.stringify({ theme }));
     } catch {
       // Ignore storage quota errors
     }
-
-    const root = document.documentElement;
-    root.classList.toggle("dark", a11y.theme === "dark");
-    root.classList.toggle("text-scale-lg", a11y.textScale === "lg");
-    root.classList.toggle("text-scale-xl", a11y.textScale === "xl");
-    root.classList.toggle("high-contrast", a11y.highContrast);
-    root.classList.toggle("reduce-motion", a11y.reduceMotion);
-  }, [a11y]);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   const scrollTopSmooth = useCallback(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: a11y.reduceMotion ? "auto" : "smooth",
-    });
-  }, [a11y.reduceMotion]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const handleSaveBill = useCallback((bill: TrackedBill) => {
     setTrackedBills((prev) => upsertTrackedBill(prev, bill));
@@ -195,12 +180,6 @@ export default function App() {
       mobileLabel: "Status",
       icon: CheckCircle2,
     },
-    {
-      id: "alerts",
-      label: "Bill Alerts",
-      mobileLabel: "Alerts",
-      icon: BellRing,
-    },
     { id: "help", label: "Help Center", mobileLabel: "Help", icon: HelpCircle },
   ];
 
@@ -214,7 +193,7 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* Top bar: brand mark + live chip, nav links, Display action */}
+      {/* Top bar: brand mark + live chip, nav links, theme toggle */}
       <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
         <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
           {/* Brand: gradient bolt mark + wordmark + tagline */}
@@ -271,21 +250,22 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden md:inline-flex items-center gap-[7px] bg-surface border border-line rounded-full px-[14px] py-2 text-[12.5px] font-bold text-ink-2 shadow-oneui">
-              <span
-                className="live-dot w-2 h-2 rounded-full bg-oneui-green"
-                aria-hidden="true"
-              />
-              100% free · No sign-up
-            </span>
             <button
               type="button"
-              onClick={() => setQuickPanelOpen(true)}
-              aria-label="Open display and accessibility settings"
-              className="min-h-[40px] px-4 py-2 rounded-full bg-oneui hover:bg-oneui-dark text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={
+                theme === "dark"
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+              }
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+              className="min-h-[40px] min-w-[40px] px-2.5 py-2 rounded-full bg-surface border border-line text-ink-2 hover:text-ink hover:border-surface-3 inline-flex items-center justify-center transition-colors shrink-0"
             >
-              <SlidersHorizontal className="w-4 h-4" />
-              <span>Display</span>
+              {theme === "dark" ? (
+                <Sun className="w-5 h-5" />
+              ) : (
+                <Moon className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
@@ -314,7 +294,6 @@ export default function App() {
             prefillLookup={prefillLookup}
             onClearPrefill={() => setPrefillLookup(null)}
             onNavigateHome={handleNavigateHome}
-            onNavigateAlerts={() => handleNavigateTab("alerts")}
             onRecordRecentRef={handleRecordRecentRef}
           />
         )}
@@ -330,8 +309,6 @@ export default function App() {
             }
           />
         )}
-
-        {activeTab === "alerts" && <BillAlertsView />}
 
         {activeTab === "help" && <GuidesView />}
       </main>
@@ -473,14 +450,6 @@ export default function App() {
           );
         })}
       </nav>
-
-      {/* Display & Accessibility Quick Panel */}
-      <QuickSettingsPanel
-        isOpen={quickPanelOpen}
-        onClose={() => setQuickPanelOpen(false)}
-        settings={a11y}
-        onUpdate={setA11y}
-      />
     </div>
   );
 }
