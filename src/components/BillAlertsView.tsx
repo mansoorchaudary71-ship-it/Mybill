@@ -150,7 +150,7 @@ export function BillAlertsView() {
                 id="alert-provider"
                 value={alertProviderId}
                 onChange={(e) => setAlertProviderId(e.target.value)}
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm focus:outline-none focus:border-oneui"
               >
                 {PROVIDERS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -174,7 +174,7 @@ export function BillAlertsView() {
                 value={alertRef}
                 onChange={(e) => setAlertRef(e.target.value)}
                 placeholder="e.g. 12112145678901"
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-sm focus:outline-none focus:border-oneui"
               />
             </div>
 
@@ -192,7 +192,7 @@ export function BillAlertsView() {
                   onChange={(e) =>
                     setAlertChannel(e.target.value as "SMS" | "Email")
                   }
-                  className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm"
+                  className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm"
                 >
                   <option value="SMS">SMS Alert</option>
                   <option value="Email">Email Digest</option>
@@ -209,7 +209,7 @@ export function BillAlertsView() {
                   id="alert-days"
                   value={alertDays}
                   onChange={(e) => setAlertDays(Number(e.target.value))}
-                  className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm"
+                  className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm"
                 >
                   <option value={2}>2 Days Before</option>
                   <option value={3}>3 Days Before</option>
@@ -227,7 +227,7 @@ export function BillAlertsView() {
 
             <button
               type="submit"
-              className="w-full min-h-[56px] px-5 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-semibold shadow-[0_10px_22px_-10px_var(--blue)] transition-colors"
+              className="w-full min-h-[56px] px-5 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-semibold transition-colors"
             >
               Enable Bill Reminder
             </button>
@@ -334,7 +334,7 @@ export function BillAlertsView() {
                 onChange={(e) =>
                   setUnits(Math.max(0, Number(e.target.value) || 0))
                 }
-                className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-xl font-bold focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-xl font-bold focus:outline-none focus:border-oneui"
               />
 
               <label htmlFor="calc-units-slider" className="sr-only">
@@ -438,7 +438,7 @@ export function BillAlertsView() {
                 onChange={(e) =>
                   setFpaRatePerUnit(Math.max(0, Number(e.target.value) || 0))
                 }
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui"
               />
             </div>
           </div>

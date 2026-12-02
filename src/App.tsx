@@ -36,6 +36,14 @@ const DEFAULT_A11Y: AccessibilitySettings = {
   reduceMotion: false,
 };
 
+const POPULAR_BILLS: Array<{ id: string; label: string }> = [
+  { id: "lesco", label: "LESCO Bill" },
+  { id: "iesco", label: "IESCO Bill" },
+  { id: "mepco", label: "MEPCO Bill" },
+  { id: "sngpl", label: "SNGPL Bill" },
+  { id: "ke", label: "K-Electric Bill" },
+];
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("home");
   const [homeCategory, setHomeCategory] =
@@ -206,19 +214,19 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* One UI top bar: brand mark + live chip, nav links, Display action */}
-      <header className="no-print">
-        <div className="max-w-[1060px] mx-auto px-[18px] pt-4 pb-1 flex items-center justify-between gap-4">
-          {/* Brand: blue bolt mark + wordmark + tagline */}
+      {/* Top bar: brand mark + live chip, nav links, Display action */}
+      <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
+        <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
+          {/* Brand: gradient bolt mark + wordmark + tagline */}
           <button
             type="button"
             onClick={() => handleNavigateTab("home")}
             className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
-            aria-label="billcheck.pk — home"
+            aria-label="MyBill — home"
           >
             <span
               aria-hidden="true"
-              className="w-10 h-10 rounded-[13px] bg-oneui grid place-items-center text-white shadow-[0_6px_16px_-6px_var(--blue)]"
+              className="w-10 h-10 rounded-[13px] bg-[linear-gradient(90deg,#7AC142,#00A99D,#0096D6)] grid place-items-center text-white"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path
@@ -229,7 +237,7 @@ export default function App() {
             </span>
             <span className="text-left leading-none">
               <span className="block text-[19px] font-extrabold tracking-[-0.02em] text-ink">
-                billcheck.pk
+                MyBill
               </span>
               <span className="block text-[11.5px] font-semibold text-ink-3 mt-0.5">
                 Pakistan&apos;s utility bill helper
@@ -240,7 +248,7 @@ export default function App() {
           {/* Desktop nav links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6"
+            className="hidden md:flex items-center gap-1"
           >
             {navItems.map((item) => {
               const active = activeTab === item.id;
@@ -250,10 +258,10 @@ export default function App() {
                   type="button"
                   onClick={() => handleNavigateTab(item.id)}
                   aria-current={active ? "page" : undefined}
-                  className={`min-h-[40px] px-1 text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors ${
+                  className={`min-h-[40px] px-3.5 py-2 rounded-full text-[17px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? "border-oneui text-oneui"
-                      : "border-transparent text-ink-2 hover:text-ink"
+                      ? "bg-oneui-soft text-oneui font-semibold"
+                      : "text-ink-2 hover:bg-surface hover:text-ink"
                   }`}
                 >
                   {item.label}
@@ -328,48 +336,123 @@ export default function App() {
         {activeTab === "help" && <GuidesView />}
       </main>
 
-      {/* One UI footer: independence note, official links, copyright */}
-      <footer className="mt-11 pt-[26px] pb-28 md:pb-10 border-t border-line text-[13.5px] font-semibold text-ink-3 no-print">
+      {/* Footer: independence note, 3 columns, copyright */}
+      <footer className="mt-16 pt-10 pb-28 md:pb-10 border-t border-line text-sm text-ink-2 no-print bg-white dark:bg-surface">
         <div className="max-w-[1060px] mx-auto px-[18px]">
-          <div className="bg-surface border border-line rounded-[20px] px-[18px] py-4 mb-4 text-ink-2 shadow-oneui">
+          <div className="bg-surface border border-line rounded-[20px] px-[18px] py-4 mb-10">
             <b className="text-ink">
-              billcheck.pk is an independent helper site.
+              MyBill is an independent helper site.
             </b>{" "}
             It is not affiliated with, authorised or endorsed by any
             electricity, gas, water, phone or cellular company, PITC, NEPRA or
             any government body. All bills are issued by your utility company
             and checked here from its official portal.
           </div>
-          <p>
-            Official bill portal:{" "}
-            <a
-              href="https://bill.pitc.com.pk"
-              target="_blank"
-              rel="noreferrer"
-              className="font-bold text-oneui"
-            >
-              bill.pitc.com.pk
-            </a>{" "}
-            · Electricity complaints:{" "}
-            <a href="tel:118" className="font-bold text-oneui">
-              118
-            </a>{" "}
-            · Gas complaints:{" "}
-            <a href="tel:1199" className="font-bold text-oneui">
-              1199
-            </a>
-          </p>
-          <p className="mt-2">
-            &copy; 2026 billcheck.pk — Made for everyone who has ever waited for
-            a paper bill that never came.
-          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
+            {/* Brand + short paragraph */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-[11px]">
+                <span
+                  aria-hidden="true"
+                  className="w-10 h-10 rounded-[13px] bg-[linear-gradient(90deg,#7AC142,#00A99D,#0096D6)] grid place-items-center text-white"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M13 2 4.5 13.5H11L9.8 22 19 9.5h-6.5L13 2Z"
+                      fill="#fff"
+                    />
+                  </svg>
+                </span>
+                <span className="text-[19px] font-extrabold tracking-[-0.02em] text-ink">
+                  MyBill
+                </span>
+              </div>
+              <p className="leading-relaxed">
+                Check duplicate electricity, gas, water and internet bills for
+                all 28 companies in Pakistan. Free, no sign-up — your real
+                bill, from the official portal, right here.
+              </p>
+            </div>
+
+            {/* Contact + quick links */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-bold text-ink">
+                Contact &amp; Links
+              </h3>
+              <p>
+                Official bill portal:{" "}
+                <a
+                  href="https://bill.pitc.com.pk"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-bold text-oneui"
+                >
+                  bill.pitc.com.pk
+                </a>
+              </p>
+              <p>
+                Electricity complaints:{" "}
+                <a href="tel:118" className="font-bold text-oneui">
+                  118
+                </a>{" "}
+                · Gas complaints:{" "}
+                <a href="tel:1199" className="font-bold text-oneui">
+                  1199
+                </a>
+              </p>
+              <nav
+                aria-label="Footer navigation"
+                className="flex flex-col items-start gap-1.5 pt-1"
+              >
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavigateTab(item.id)}
+                    className="font-semibold text-ink-2 hover:text-oneui transition-colors"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {/* Popular bills */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-bold text-ink">Popular Bills</h3>
+              <div className="flex flex-wrap gap-2">
+                {POPULAR_BILLS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleOpenProvider(item.id)}
+                    className="min-h-[40px] px-4 rounded-full bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-5 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-ink-3">
+            <p>
+              &copy; 2026 MyBill — Made for everyone who has ever waited for
+              a paper bill that never came.
+            </p>
+            <p>
+              Independent helper — not affiliated with any utility company or
+              government body.
+            </p>
+          </div>
         </div>
       </footer>
 
-      {/* One UI floating bottom dock (thumb reach zone) */}
+      {/* Floating bottom dock (thumb reach zone) */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex gap-0.5 bg-surface border border-line rounded-full p-1.5 shadow-oneui-lg max-w-[calc(100vw-20px)] no-print"
+        className="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex gap-0.5 bg-white dark:bg-surface border border-line rounded-full p-1.5 shadow-oneui-lg max-w-[calc(100vw-20px)] no-print"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -391,7 +474,7 @@ export default function App() {
         })}
       </nav>
 
-      {/* One UI Display & Accessibility Quick Panel */}
+      {/* Display & Accessibility Quick Panel */}
       <QuickSettingsPanel
         isOpen={quickPanelOpen}
         onClose={() => setQuickPanelOpen(false)}

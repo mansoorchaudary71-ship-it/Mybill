@@ -139,7 +139,7 @@ export function TrackedBillsView({
         <button
           type="button"
           onClick={() => setShowAddForm((prev) => !prev)}
-          className="min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-colors whitespace-nowrap shrink-0"
+          className="min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
         >
           {showAddForm ? (
             <X className="w-4 h-4" />
@@ -228,7 +228,7 @@ export function TrackedBillsView({
                 value={nickname}
                 onChange={(e) => setNickname(e.target.value)}
                 placeholder="e.g. Parents House LESCO"
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm focus:outline-none focus:border-oneui"
               />
             </div>
 
@@ -246,7 +246,7 @@ export function TrackedBillsView({
                   setProviderId(e.target.value);
                   setFormError(null);
                 }}
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm focus:outline-none focus:border-oneui"
               >
                 {PROVIDERS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -277,7 +277,7 @@ export function TrackedBillsView({
                     ? `${selectedProvider.expectedDigits[0]} digits`
                     : "Your consumer / account number"
                 }
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-sm focus:outline-none focus:border-oneui"
               />
             </div>
 
@@ -298,7 +298,7 @@ export function TrackedBillsView({
                   if (formError) setFormError(null);
                 }}
                 placeholder="From your latest bill"
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-sm focus:outline-none focus:border-oneui"
               />
             </div>
 
@@ -317,7 +317,7 @@ export function TrackedBillsView({
                   setDueDateInput(e.target.value);
                   if (formError) setFormError(null);
                 }}
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm focus:outline-none focus:border-oneui"
               />
             </div>
 
@@ -357,7 +357,7 @@ export function TrackedBillsView({
           <div
             role="tablist"
             aria-label="Filter bills by payment status"
-            className="flex items-center gap-1.5 p-1 rounded-full bg-surface-2 overflow-x-auto"
+            className="flex items-center gap-1.5 p-1 rounded-full bg-surface-2 border border-line overflow-x-auto"
           >
             {STATUS_TABS.map((tab) => {
               const active = statusFilter === tab.id;
@@ -395,7 +395,7 @@ export function TrackedBillsView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search label or ref..."
-                className="w-full sm:w-56 min-h-[52px] pl-10 pr-4 rounded-full bg-surface-2 border-2 border-transparent text-sm shadow-oneui focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full sm:w-56 min-h-[52px] pl-10 pr-4 rounded-full bg-surface-2 border border-line text-sm shadow-oneui focus:outline-none focus:border-oneui"
               />
             </div>
 
@@ -409,7 +409,7 @@ export function TrackedBillsView({
                 onChange={(e) =>
                   setCategoryFilter(e.target.value as ProviderCategory | "all")
                 }
-                className="w-full sm:w-auto min-h-[44px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent text-sm font-medium focus:outline-none focus:border-oneui focus:bg-surface"
+                className="w-full sm:w-auto min-h-[44px] px-4 rounded-2xl bg-surface-2 border border-line text-sm font-medium focus:outline-none focus:border-oneui"
               >
                 <option value="all">All Categories</option>
                 <option value="electricity">Electricity</option>

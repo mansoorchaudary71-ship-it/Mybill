@@ -13,15 +13,15 @@ const CATEGORY_STYLES: Record<ProviderCategory, { bg: string; text: string }> =
       text: "text-oneui-amber",
     },
     gas: {
-      bg: "bg-oneui-orange/15",
+      bg: "bg-oneui-orange-soft",
       text: "text-oneui-orange",
     },
     water: {
-      bg: "bg-oneui-soft",
-      text: "text-oneui",
+      bg: "bg-oneui-sky-soft",
+      text: "text-oneui-sky",
     },
     internet: {
-      bg: "bg-oneui-violet/15",
+      bg: "bg-oneui-violet-soft",
       text: "text-oneui-violet",
     },
     cellular: {
@@ -29,8 +29,8 @@ const CATEGORY_STYLES: Record<ProviderCategory, { bg: string; text: string }> =
       text: "text-oneui-green",
     },
     other: {
-      bg: "bg-oneui-green-soft",
-      text: "text-oneui-green",
+      bg: "bg-oneui-teal-soft",
+      text: "text-oneui-teal",
     },
   };
 

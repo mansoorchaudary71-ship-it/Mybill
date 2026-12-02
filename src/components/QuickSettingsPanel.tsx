@@ -44,10 +44,10 @@ export function QuickSettingsPanel({
       onClick={onClose}
     >
       <div
-        className="w-full md:w-[400px] bg-surface text-ink rounded-t-3xl md:rounded-3xl border border-line shadow-oneui-lg p-6 space-y-6"
+        className="w-full md:w-[400px] bg-white dark:bg-surface text-ink rounded-t-3xl md:rounded-3xl border border-line shadow-oneui-lg p-6 space-y-6"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Mobile One UI Sheet Handle */}
+        {/* Mobile sheet handle */}
         <div className="w-10 h-1.5 bg-surface-3 rounded-full mx-auto md:hidden" />
 
         <div className="flex items-center justify-between gap-4">
@@ -59,7 +59,7 @@ export function QuickSettingsPanel({
               Display &amp; Accessibility
             </h2>
             <p className="text-sm text-ink-2">
-              One UI reading and contrast preferences
+              Display and reading preferences
             </p>
           </div>
           <button

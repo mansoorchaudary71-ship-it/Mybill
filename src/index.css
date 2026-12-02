@@ -2,36 +2,51 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * One UI design tokens — taken from the primary reference design
- * (Samsung One UI bill checker). Light values in :root, dark values
- * under .dark. Utilities below reference these vars, so dark mode
- * follows automatically wherever a token is used.
+ * ePay-inspired design tokens for MyBill.
+ * Light values in :root, dark values under .dark. Utilities below
+ * reference these vars, so dark mode follows automatically wherever a
+ * token is used.
+ *
+ * Page background is WHITE; cards use the pale lavender-grey surface
+ * and inner fields/inputs are white with a light-grey border. The
+ * primary accent is ePay green (#2FB457); the signature gradient runs
+ * green -> teal -> blue and is used for primary CTA buttons.
  */
 @layer base {
   :root {
-    --bg: #f3f4f7;
-    --surface: #ffffff;
-    --surface-2: #eceef2;
-    --surface-3: #e2e5ec;
-    --ink: #101216;
-    --ink-2: #4b4f57;
-    --ink-3: #8a8f98;
-    --line: rgba(16, 18, 22, 0.07);
-    --blue: #0373fc;
-    --blue-dark: #0057c8;
-    --blue-soft: #e6f1ff;
-    --green: #0aa84f;
-    --green-soft: #e4f7ec;
+    --bg: #ffffff;
+    --surface: #f5f5fa;
+    --surface-2: #ffffff;
+    --surface-3: #ececf3;
+    --ink: #0f2040;
+    --ink-2: #4a4a4a;
+    --ink-3: #6b7280;
+    --line: rgba(15, 32, 64, 0.09);
+    --green: #2fb457;
+    --green-dark: #259a45;
+    --green-soft: #e7f6ec;
+    --blue: #2fb457;
+    --blue-dark: #259a45;
+    --blue-soft: #e7f6ec;
+    --sky: #2196f3;
+    --sky-soft: #e3f2fd;
+    --teal: #00a99d;
+    --teal-soft: #dff5f2;
+    --navy: #1b2a6b;
+    --navy-soft: #e8ebf5;
     --amber: #f59e0b;
     --amber-soft: #fdf0d9;
+    --orange: #f26522;
+    --orange-soft: #fdeee6;
     --red: #f04438;
     --red-soft: #fdecea;
-    --violet: #7c5cff;
-    --teal: #00a8a8;
+    --violet: #7b61ff;
+    --violet-soft: #efebff;
     --pink: #e93d82;
-    --orange: #ff6b2c;
-    --shadow: 0 2px 10px rgba(16, 24, 40, 0.05), 0 12px 32px -12px rgba(16, 24, 40, 0.1);
-    --shadow-lg: 0 24px 48px -16px rgba(16, 24, 40, 0.22);
+    --pink-soft: #fdebf2;
+    --gradient: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
+    --shadow: 0 1px 3px rgba(15, 32, 64, 0.05);
+    --shadow-lg: 0 16px 40px -16px rgba(15, 32, 64, 0.16);
   }
 
   .dark {
@@ -43,14 +58,25 @@
     --ink-2: #b9bdc6;
     --ink-3: #7d828c;
     --line: rgba(255, 255, 255, 0.08);
-    --blue: #3b8bff;
-    --blue-dark: #6aa8ff;
-    --blue-soft: #12283f;
+    --green: #31b151;
+    --green-dark: #2aa248;
     --green-soft: #0d2b1a;
+    --blue: #31b151;
+    --blue-dark: #2aa248;
+    --blue-soft: #0d2b1a;
+    --sky: #4dabf5;
+    --sky-soft: #12283f;
+    --teal: #00a99d;
+    --teal-soft: #0d2b28;
+    --navy: #8ea2e8;
+    --navy-soft: #1a2138;
     --amber-soft: #33270c;
+    --orange-soft: #3a1f12;
     --red-soft: #3a1713;
-    --shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+    --violet-soft: #221a3d;
+    --pink-soft: #3a1526;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
   }
 
   html {
@@ -105,11 +131,11 @@
 }
 
 /* Token utilities: `inline` so the var() resolves at runtime and the
- * .dark overrides above apply. Radii follow the reference:
- * inputs 18px, cards 28px. */
+ * .dark overrides above apply. Radii follow the ePay look:
+ * inputs 12px, cards 24px, buttons fully rounded. */
 @theme inline {
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -129,16 +155,24 @@
   --color-oneui-red: var(--red);
   --color-oneui-red-soft: var(--red-soft);
   --color-oneui-violet: var(--violet);
+  --color-oneui-violet-soft: var(--violet-soft);
   --color-oneui-teal: var(--teal);
+  --color-oneui-teal-soft: var(--teal-soft);
   --color-oneui-pink: var(--pink);
+  --color-oneui-pink-soft: var(--pink-soft);
   --color-oneui-orange: var(--orange);
+  --color-oneui-orange-soft: var(--orange-soft);
+  --color-oneui-sky: var(--sky);
+  --color-oneui-sky-soft: var(--sky-soft);
+  --color-oneui-navy: var(--navy);
+  --color-oneui-navy-soft: var(--navy-soft);
   --shadow-oneui: var(--shadow);
   --shadow-oneui-lg: var(--shadow-lg);
-  --radius-2xl: 18px;
-  --radius-3xl: 28px;
+  --radius-2xl: 12px;
+  --radius-3xl: 24px;
 }
 
-/* Numbers in Manrope with tabular figures (reference has no mono font). */
+/* Numbers in Poppins with tabular figures. */
 .font-mono-tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -148,13 +182,30 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Urdu line under the hero, per the reference. */
+/* Urdu line under the hero. */
 .urdu {
   font-family: var(--font-urdu);
   line-height: 2;
 }
 
-/* Checker card top accent bar: blue -> teal -> green, per the reference. */
+/* Signature ePay gradient, used for primary CTA buttons. */
+.btn-gradient {
+  background-image: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
+  color: #fff;
+}
+.btn-gradient:hover {
+  filter: brightness(1.06);
+}
+
+/* Gradient text accent (used sparingly, e.g. hero slide words). */
+.text-gradient {
+  background-image: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Checker card top accent bar: green -> teal -> blue. */
 .checker-bar {
   position: relative;
   overflow: hidden;
@@ -164,23 +215,28 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
-  background: linear-gradient(90deg, var(--blue), var(--teal), var(--green));
+  background: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
 }
 
-/* Live-chip pulsing dot, per the reference. */
+/* Live-chip pulsing dot. */
 @keyframes oneui-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(10, 168, 79, 0.45);
+    box-shadow: 0 0 0 0 rgba(47, 180, 87, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(10, 168, 79, 0);
+    box-shadow: 0 0 0 7px rgba(47, 180, 87, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(10, 168, 79, 0);
+    box-shadow: 0 0 0 0 rgba(47, 180, 87, 0);
   }
 }
 .live-dot {
   animation: oneui-pulse 2s infinite;
+}
+
+/* Hero carousel slides crossfade. */
+.hero-slide {
+  transition: opacity 0.6s ease;
 }
 
 /* Clean print styles for duplicate bill sheet */

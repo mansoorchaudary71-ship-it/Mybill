@@ -459,7 +459,7 @@ export function BillCheckerView({
                   aria-describedby="reference-hint reference-error"
                   aria-invalid={Boolean(errorMsg)}
                   placeholder={inputPlaceholder}
-                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-base font-medium text-ink focus:outline-none focus:border-oneui focus:bg-surface"
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-medium text-ink focus:outline-none focus:border-oneui"
                 />
                 <p id="reference-hint" className="text-xs text-ink-2">
                   {selectedProvider.idHint}
@@ -480,7 +480,7 @@ export function BillCheckerView({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="flex-1 min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-colors whitespace-nowrap"
+                  className="flex-1 min-h-[56px] px-5 py-3 rounded-full btn-gradient disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <span>{busy ? "Connecting…" : "Check Bill"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -555,13 +555,13 @@ export function BillCheckerView({
                       if (errorMsg) setErrorMsg(null);
                     }}
                     placeholder="6 characters"
-                    className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border-2 border-transparent font-mono-tabular text-base font-bold tracking-[0.3em] text-ink focus:outline-none focus:border-oneui focus:bg-surface"
+                    className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-bold tracking-[0.3em] text-ink focus:outline-none focus:border-oneui"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full min-h-[52px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-colors"
+                  className="w-full min-h-[52px] px-5 py-3 rounded-full btn-gradient disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <span>{busy ? "Loading your bill…" : "Show My Bill"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -594,7 +594,7 @@ export function BillCheckerView({
                   href={liveCheckUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="min-h-[50px] px-5 py-2 rounded-full bg-oneui text-white hover:bg-oneui-dark text-sm font-semibold inline-flex items-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-colors whitespace-nowrap"
+                  className="min-h-[50px] px-5 py-2 rounded-full bg-oneui text-white hover:bg-oneui-dark text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Check Live Bill on Official Portal</span>
@@ -767,7 +767,7 @@ export function BillCheckerView({
                           <div className="w-full flex-1 flex items-end">
                             <div
                               style={{ height: `${heightPct}%` }}
-                              className="w-full rounded-t-xl bg-oneui-soft0 dark:bg-oneui transition-all"
+                              className="w-full rounded-t-xl bg-oneui transition-all"
                               title={`${point.month}: ${formatPKR(point.bill)}`}
                             />
                           </div>
@@ -790,7 +790,7 @@ export function BillCheckerView({
                   <button
                     type="button"
                     onClick={() => setShowFullBill((v) => !v)}
-                    className="min-h-[50px] px-5 py-2 rounded-full bg-oneui text-white hover:bg-oneui-dark text-sm font-semibold inline-flex items-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-colors whitespace-nowrap shrink-0"
+                    className="min-h-[50px] px-5 py-2 rounded-full bg-oneui text-white hover:bg-oneui-dark text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                   >
                     <FileText className="w-4 h-4" />
                     <span>{showFullBill ? "Hide Full Bill" : "View Full Bill"}</span>
@@ -802,7 +802,7 @@ export function BillCheckerView({
                     href={liveCheckUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                    className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>Check Live Bill on Official Portal</span>
@@ -834,7 +834,7 @@ export function BillCheckerView({
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download PDF</span>
@@ -843,7 +843,7 @@ export function BillCheckerView({
                 <button
                   type="button"
                   onClick={handleCopyRef}
-                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   {copiedRef ? (
                     <>

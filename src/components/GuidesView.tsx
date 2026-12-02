@@ -5,7 +5,7 @@ import {
   Copy,
   Check,
   FileText,
-  ChevronDown,
+  Plus,
 } from "lucide-react";
 import {
   PROVIDERS,
@@ -14,7 +14,7 @@ import {
 } from "../utils/providers";
 import { CategoryIcon } from "./CategoryIcon";
 
-const FAQS = [
+export const FAQS = [
   {
     q: "How do I find my 14-digit WAPDA / DISCO reference number?",
     a: "Look at the top-left summary box on any previous IESCO, LESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO, or TESCO bill. Enter all 14 digits without spaces or the trailing R/U letter.",
@@ -24,7 +24,7 @@ const FAQS = [
     a: "Open the Payment Status tab from the navigation bar to view all saved household and cellular accounts, check due dates, and mark bills as Paid or Unpaid with automatic local saving.",
   },
   {
-    q: "Are duplicate bills printed from billcheck.pk accepted at banks and JazzCash/Easypaisa?",
+    q: "Are duplicate bills printed from MyBill accepted at banks and JazzCash/Easypaisa?",
     a: "Yes. Every duplicate bill sheet displays your Reference Number, Consumer ID, Payable Within Due Date, and After Due Date totals, and can be printed or saved as a PDF via the Print / Save PDF button.",
   },
   {
@@ -175,12 +175,16 @@ export function GuidesView() {
                   className="w-full min-h-[48px] flex items-center justify-between gap-4 text-left py-2 font-semibold text-sm sm:text-base text-ink"
                 >
                   <span>{item.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-ink-3 transition-transform ${
-                      expanded ? "rotate-180 text-oneui" : ""
-                    }`}
+                  <span
                     aria-hidden="true"
-                  />
+                    className="w-8 h-8 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
+                  >
+                    <Plus
+                      className={`w-4 h-4 transition-transform ${
+                        expanded ? "rotate-45" : ""
+                      }`}
+                    />
+                  </span>
                 </button>
                 {expanded && (
                   <p className="pb-3 text-sm text-ink-2 leading-relaxed">

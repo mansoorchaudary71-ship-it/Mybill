@@ -1,4 +1,4 @@
-import { useState, FormEvent, ReactNode } from "react";
+import { useState, useEffect, FormEvent, ReactNode } from "react";
 import {
   BookmarkCheck,
   BellRing,
@@ -10,6 +10,12 @@ import {
   Clock,
   AlertTriangle,
   Search,
+  Plus,
+  Sun,
+  Moon,
+  Gauge,
+  FileText,
+  PhoneCall,
 } from "lucide-react";
 import {
   PROVIDERS,
@@ -19,8 +25,10 @@ import {
   formatPKR,
   validateReferenceNumber,
 } from "../utils/providers";
+import { calculateElectricityEstimate } from "../utils/calculator";
 import { TrackedBill } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
+import { FAQS } from "./GuidesView";
 
 interface HomeViewProps {
   selectedCategory: ProviderCategory;
@@ -43,6 +51,56 @@ const CATEGORY_PILLS: Array<{ id: ProviderCategory; label: string }> = [
   { id: "cellular", label: "Cellular" },
   { id: "other", label: "Other Services" },
 ];
+
+/** Hero carousel slides: gradient backgrounds + MyBill's own copy. */
+const HERO_SLIDES: Array<{
+  title: string;
+  accent: string;
+  text: string;
+  gradient: string;
+}> = [
+  {
+    title: "Check any bill.",
+    accent: "One tap, no queue.",
+    text: "Duplicate electricity, gas, water and internet bills for all 28 companies in Pakistan — free, no sign-up.",
+    gradient: "linear-gradient(90deg,#7AC142,#00A99D,#0096D6)",
+  },
+  {
+    title: "28 companies.",
+    accent: "One place.",
+    text: "IESCO, LESCO, MEPCO, SNGPL, K-Electric and more — every bill behind one familiar screen.",
+    gradient: "linear-gradient(90deg,#00A99D,#0096D6,#1B2A6B)",
+  },
+  {
+    title: "Your real bill.",
+    accent: "Right here, free.",
+    text: "Amount, due date and payment status from the official portal — plus a printable duplicate copy.",
+    gradient: "linear-gradient(90deg,#2FB457,#7AC142,#00A99D)",
+  },
+];
+
+/** Centred section heading: small green eyebrow, H2 with a green accent word, short intro. */
+function SectionHead({
+  eyebrow,
+  title,
+  intro,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  intro?: string;
+}) {
+  return (
+    <div className="space-y-3 text-center max-w-2xl mx-auto">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">
+        {eyebrow}
+      </p>
+      <h2 className="text-2xl sm:text-[32px] leading-tight font-bold tracking-[-0.02em] text-ink">
+        {title}
+      </h2>
+      {intro && <p className="text-[15px] text-ink-2 leading-relaxed">{intro}</p>}
+    </div>
+  );
+}
 
 // Checker copy follows the reference design's per-company spec:
 // the input label, the "(N digits)" suffix and the hint change with the
@@ -108,6 +166,19 @@ function lookupSpec(provider: ProviderInfo): {
   };
 }
 
+const TRACKER_STORAGE_KEY = "mybill_meter_tracker_v1";
+
+interface TrackerResult {
+  used: number;
+  dailyAvg: number;
+  forecastUnits: number;
+  estimatedBill: number;
+  protectedPace: boolean;
+  overTarget: boolean;
+  dailyBudget: number | null;
+  remainingDays: number;
+}
+
 export function HomeView({
   selectedCategory,
   onSelectCategory,
@@ -146,27 +217,230 @@ export function HomeView({
     onOpenProvider(lookupProvider.id, validation.cleaned);
   };
 
-  return (
-    <div className="space-y-10 sm:space-y-12">
-      {/* 1. One UI hero — big title, checker first */}
-      <section className="pt-[22px] space-y-5">
-        <div className="space-y-2.5">
-          <h1 className="text-[clamp(30px,6vw,46px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-ink">
-            Check any bill.
-            <br />
-            <span className="text-oneui">One tap, no queue.</span>
-          </h1>
-          <p className="text-[16.5px] text-ink-2 max-w-[560px]">
-            Duplicate electricity, gas, water and internet bills for all 28
-            companies in Pakistan — plus a bill calculator, meter tracker and
-            payment checker. Free, no sign-up.
-          </p>
-          <p className="urdu text-[15px] text-ink-3" dir="rtl" lang="ur">
-            اپنا بجلی، گیس اور پانی کا بل گھر بیٹھے چیک کریں
-          </p>
-        </div>
+  // Hero carousel: auto-rotates every 5.5 s (paused for reduced motion).
+  const [heroIndex, setHeroIndex] = useState(0);
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(
+      () => setHeroIndex((i) => (i + 1) % HERO_SLIDES.length),
+      5500,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
 
-        {/* Bill lookup — type a reference number, land on the company page with it */}
+  // Home FAQ accordion (content shared with the Help Center).
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  // Meter Reading Tracker: readings stay in this browser only.
+  const [startReading, setStartReading] = useState<string>(() => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(TRACKER_STORAGE_KEY) || "null",
+      );
+      return saved?.startReading ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const [todayReading, setTodayReading] = useState<string>(() => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(TRACKER_STORAGE_KEY) || "null",
+      );
+      return saved?.todayReading ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const [daysElapsed, setDaysElapsed] = useState<string>(() => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(TRACKER_STORAGE_KEY) || "null",
+      );
+      return saved?.daysElapsed ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const [targetUnits, setTargetUnits] = useState<number>(300);
+  const [trackerError, setTrackerError] = useState<string | null>(null);
+  const [trackerResult, setTrackerResult] = useState<TrackerResult | null>(
+    null,
+  );
+
+  const handleTrackerSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const start = Number(startReading);
+    const today = Number(todayReading);
+    const days = Number(daysElapsed);
+    if (!Number.isFinite(start) || !Number.isFinite(today) || start < 0 || today < 0) {
+      setTrackerError("Please enter both meter readings.");
+      setTrackerResult(null);
+      return;
+    }
+    if (today <= start) {
+      setTrackerError("Today's reading must be higher than the start reading.");
+      setTrackerResult(null);
+      return;
+    }
+    if (!Number.isFinite(days) || days < 1 || days > 31) {
+      setTrackerError("Please enter the days since the start reading (1–31).");
+      setTrackerResult(null);
+      return;
+    }
+    const used = today - start;
+    const dailyAvg = used / days;
+    const remainingDays = Math.max(0, 30 - days);
+    const forecastUnits = dailyAvg * 30;
+    const protectedPace = forecastUnits <= 200;
+    const estimate = calculateElectricityEstimate({
+      units: Math.round(forecastUnits),
+      isProtected: protectedPace,
+      isThreePhase: false,
+      fpaRatePerUnit: 2.15,
+    });
+    const overTarget = forecastUnits > targetUnits;
+    const dailyBudget = overTarget
+      ? Math.max(0, (targetUnits - used) / Math.max(1, remainingDays))
+      : null;
+    setTrackerError(null);
+    setTrackerResult({
+      used,
+      dailyAvg,
+      forecastUnits,
+      estimatedBill: estimate.totalEstimatedBill,
+      protectedPace,
+      overTarget,
+      dailyBudget,
+      remainingDays,
+    });
+    try {
+      localStorage.setItem(
+        TRACKER_STORAGE_KEY,
+        JSON.stringify({ startReading, todayReading, daysElapsed }),
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleTrackerReset = () => {
+    setStartReading("");
+    setTodayReading("");
+    setDaysElapsed("");
+    setTrackerError(null);
+    setTrackerResult(null);
+    try {
+      localStorage.removeItem(TRACKER_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  // Peak hours: live Pakistan time (Asia/Karachi), checked every 30 s.
+  const [pkNow, setPkNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setPkNow(new Date()), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const pkParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Karachi",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: false,
+    month: "numeric",
+  }).formatToParts(pkNow);
+  const pkHour = Number(pkParts.find((p) => p.type === "hour")?.value ?? 0);
+  const pkMonth = Number(pkParts.find((p) => p.type === "month")?.value ?? 1);
+  const isSummer = pkMonth >= 4 && pkMonth <= 10;
+  const peakStart = isSummer ? 19 : 17;
+  const peakEnd = isSummer ? 23 : 21;
+  const inPeak = pkHour >= peakStart && pkHour < peakEnd;
+  const pkClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Karachi",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(pkNow);
+
+  return (
+    <div className="space-y-20 sm:space-y-24">
+      {/* Hero + Urdu line + checker stay grouped together */}
+      <div className="space-y-5">
+      {/* 1. Hero carousel — full-bleed gradient slides, dots, no arrows */}
+      <section
+        aria-roledescription="carousel"
+        aria-label="MyBill highlights"
+        className="mx-[-18px] rounded-none sm:rounded-[24px] overflow-hidden"
+      >
+        <div className="relative min-h-[340px] sm:min-h-[380px]">
+          {HERO_SLIDES.map((slide, i) => {
+            const active = i === heroIndex;
+            return (
+              <div
+                key={slide.title}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${HERO_SLIDES.length}`}
+                aria-hidden={!active}
+                style={{ background: slide.gradient }}
+                className={`hero-slide absolute inset-0 flex flex-col items-center justify-center text-center px-6 py-14 ${
+                  active ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+              >
+                <h1
+                  className={`text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white ${
+                    i === 0 ? "" : "sr-only"
+                  }`}
+                >
+                  {slide.title}
+                  <br />
+                  {slide.accent}
+                </h1>
+                {i !== 0 && (
+                  <p
+                    aria-hidden="true"
+                    className="text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white"
+                  >
+                    {slide.title}
+                    <br />
+                    {slide.accent}
+                  </p>
+                )}
+                <p className="text-white/90 text-base sm:text-lg max-w-[560px] mt-4 leading-relaxed">
+                  {slide.text}
+                </p>
+              </div>
+            );
+          })}
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+            {HERO_SLIDES.map((slide, i) => (
+              <button
+                key={slide.title}
+                type="button"
+                onClick={() => setHeroIndex(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === heroIndex}
+                className={`h-2.5 rounded-full transition-all ${
+                  i === heroIndex ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <p className="urdu text-[15px] text-ink-3 text-center" dir="rtl" lang="ur">
+        اپنا بجلی، گیس اور پانی کا بل گھر بیٹھے چیک کریں
+      </p>
+
+      {/* 2. Bill lookup — type a reference number, land on the company page with it */}
+      <section>
         <form
           onSubmit={handleLookupSubmit}
           className="checker-bar bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4 text-left"
@@ -207,8 +481,8 @@ export function HomeView({
                     }}
                     className={`flex-none inline-flex items-center gap-2 min-h-[44px] pl-2 pr-4 rounded-full border text-sm font-bold whitespace-nowrap transition-colors ${
                       active
-                        ? "bg-oneui text-white border-oneui shadow-[0_10px_22px_-10px_var(--blue)]"
-                        : "bg-surface border-line text-ink shadow-oneui"
+                        ? "bg-oneui text-white border-oneui"
+                        : "bg-surface-2 border-line text-ink shadow-oneui"
                     }`}
                   >
                     <ProviderLogo provider={p} size={24} />
@@ -229,11 +503,11 @@ export function HomeView({
               }}
               placeholder={spec.label + (spec.len ? ` (${spec.len} digits)` : '')}
               aria-label={spec.label}
-              className="flex-1 min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border-2 border-transparent text-lg font-bold tracking-[0.14em] font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui focus:bg-surface"
+              className="flex-1 min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border border-line text-lg font-bold tracking-[0.14em] font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
             />
             <button
               type="submit"
-              className="min-h-[56px] px-[26px] rounded-full bg-oneui hover:bg-oneui-dark text-white text-base font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-all active:scale-[0.97] whitespace-nowrap"
+              className="btn-gradient min-h-[56px] px-[26px] rounded-full text-base font-extrabold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97] whitespace-nowrap"
             >
               <span>Check bill</span>
               <Search className="w-4 h-4" />
@@ -252,11 +526,11 @@ export function HomeView({
           )}
         </form>
 
-        {/* 2. Category pills — One UI scrollable pill row with counts */}
+        {/* Category pills */}
         <div
           role="tablist"
           aria-label="Utility and cellular categories"
-          className="flex gap-[9px] overflow-x-auto py-1 px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-[9px] overflow-x-auto py-1 px-0.5 mt-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {CATEGORY_PILLS.map((pill) => {
             const isActive = selectedCategory === pill.id;
@@ -272,16 +546,16 @@ export function HomeView({
                 onClick={() => onSelectCategory(pill.id)}
                 className={`flex-none inline-flex items-center gap-2 min-h-[44px] px-[18px] rounded-full border text-sm font-bold whitespace-nowrap transition-colors ${
                   isActive
-                    ? "bg-ink text-bg border-ink"
-                    : "bg-surface border-line text-ink-2 shadow-oneui"
+                    ? "bg-oneui text-white border-oneui"
+                    : "bg-surface-2 border-line text-ink-2"
                 }`}
               >
                 {pill.label}
                 <span
                   className={`text-xs rounded-full px-2 py-0.5 ${
                     isActive
-                      ? "bg-[rgba(127,127,127,0.3)]"
-                      : "bg-surface-2 text-ink-3"
+                      ? "bg-white/25 text-white"
+                      : "bg-surface text-ink-3"
                   }`}
                 >
                   {count}
@@ -291,6 +565,7 @@ export function HomeView({
           })}
         </div>
       </section>
+      </div>
 
       {/* 3. Selected category companies */}
       <section aria-label={`${CATEGORY_LABELS[selectedCategory]} companies`}>
@@ -389,25 +664,22 @@ export function HomeView({
         </section>
       )}
 
-      {/* 5. Why choose billcheck.pk? */}
-      <section aria-label="Platform features" className="space-y-6">
-        <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-oneui">
-            Built for Speed &amp; Accessibility
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-ink">
-            Why Choose billcheck.pk?
-          </h2>
-          <p className="text-sm text-ink-2">
-            Everything you need to check, track, and manage utility and cellular
-            bills in one clean, ad-free portal.
-          </p>
-        </div>
+      {/* 5. Why choose MyBill? */}
+      <section aria-label="Platform features" className="space-y-8">
+        <SectionHead
+          eyebrow="Built for Speed & Accessibility"
+          title={
+            <>
+              Why choose <span className="text-oneui">MyBill</span>?
+            </>
+          }
+          intro="Everything you need to check, track, and manage utility and cellular bills in one clean, free portal."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-soft text-oneui inline-flex items-center justify-center">
-              <BookmarkCheck className="w-5 h-5" aria-hidden="true" />
+            <span className="w-[52px] h-[52px] rounded-full bg-oneui-orange-soft text-oneui-orange inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
+              <BookmarkCheck className="w-6 h-6" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">Auto Saved References</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
@@ -417,8 +689,8 @@ export function HomeView({
           </div>
 
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-amber-soft text-oneui-amber inline-flex items-center justify-center">
-              <BellRing className="w-5 h-5" aria-hidden="true" />
+            <span className="w-[52px] h-[52px] rounded-full bg-oneui-sky-soft text-oneui-sky inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
+              <BellRing className="w-6 h-6" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">
               Free Bill Alerts &amp; Reminders
@@ -430,8 +702,8 @@ export function HomeView({
           </div>
 
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-green-soft text-oneui-green inline-flex items-center justify-center">
-              <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+            <span className="w-[52px] h-[52px] rounded-full bg-oneui-teal-soft text-oneui-teal inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
+              <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">Instant Payment Status</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
@@ -441,8 +713,8 @@ export function HomeView({
           </div>
 
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-soft text-oneui inline-flex items-center justify-center">
-              <Headphones className="w-5 h-5" aria-hidden="true" />
+            <span className="w-[52px] h-[52px] rounded-full bg-oneui-navy-soft text-oneui-navy inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
+              <Headphones className="w-6 h-6" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">Support &amp; Helplines</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
@@ -452,8 +724,8 @@ export function HomeView({
           </div>
 
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-violet/15 text-oneui-violet inline-flex items-center justify-center">
-              <Calculator className="w-5 h-5" aria-hidden="true" />
+            <span className="w-[52px] h-[52px] rounded-full bg-oneui-violet-soft text-oneui-violet inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
+              <Calculator className="w-6 h-6" aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold">NEPRA Slab Estimator</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
@@ -463,10 +735,10 @@ export function HomeView({
           </div>
 
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[38px] h-[38px] rounded-[12px] bg-oneui-pink/15 text-oneui-pink inline-flex items-center justify-center">
-              <HelpCircle className="w-5 h-5" aria-hidden="true" />
+            <span className="w-[52px] h-[52px] rounded-full bg-oneui-pink-soft text-oneui-pink inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
+              <HelpCircle className="w-6 h-6" aria-hidden="true" />
             </span>
-            <h3 className="text-base font-bold">One UI Accessibility</h3>
+            <h3 className="text-base font-bold">Easy for Everyone</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
               Designed for thumb reachability, dark mode readability, scalable
               text sizes, and high-contrast keyboard navigation.
@@ -475,12 +747,490 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 6. Payment verification and helpline shortcuts */}
+      {/* 6. Trust — a small tool with a simple promise */}
+      <section aria-label="Our promise" className="space-y-8">
+        <SectionHead
+          eyebrow="Welcome"
+          title={
+            <>
+              A small tool with a <span className="text-oneui">simple promise</span>
+            </>
+          }
+          intro="We started MyBill because checking a bill in Pakistan meant a slow company website, a forgotten reference number, or a queue at the bank. Here the whole job takes under a minute: find your company, enter one number, and get a clear answer — what you owe, when it is due, and whether your last payment arrived. That is all we do, and we try to do it properly."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {[
+            {
+              title: "Save reference numbers",
+              text: "Kept on your device, ready in one tap.",
+            },
+            {
+              title: "Bill payment checker",
+              text: "Paid or still due? Verify it in seconds.",
+            },
+            {
+              title: "Up-to-date bill estimators",
+              text: "Rates reviewed whenever tariffs change.",
+            },
+            {
+              title: "Free bill alerts",
+              text: "Due-date reminders so a deadline never sneaks up.",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="flex items-start gap-3 bg-surface rounded-3xl border border-line shadow-oneui p-5"
+            >
+              <span
+                aria-hidden="true"
+                className="w-9 h-9 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
+              >
+                <CheckCircle2 className="w-5 h-5" />
+              </span>
+              <div>
+                <div className="text-[15px] font-bold text-ink">
+                  {item.title}
+                </div>
+                <div className="text-sm text-ink-2">{item.text}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. Meter Reading Tracker & Bill Predictor */}
+      <section aria-label="Meter reading tracker" className="space-y-8">
+        <SectionHead
+          eyebrow="Smart Tool"
+          title={
+            <>
+              Meter Reading Tracker &amp; <span className="text-oneui">Bill Predictor</span>
+            </>
+          }
+          intro="Read your meter today and know where the month is heading: your pace so far, the units you are on track to finish with, and roughly what the bill will say — while there is still time to change it."
+        />
+        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <form onSubmit={handleTrackerSubmit} noValidate className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="tracker-start-reading"
+                  className="block text-sm font-semibold"
+                >
+                  Start reading{" "}
+                  <span className="font-medium text-ink-3">
+                    (from your last bill)
+                  </span>
+                </label>
+                <input
+                  id="tracker-start-reading"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  value={startReading}
+                  onChange={(e) => setStartReading(e.target.value)}
+                  placeholder="e.g. 18420"
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-semibold focus:outline-none focus:border-oneui"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="tracker-today-reading"
+                  className="block text-sm font-semibold"
+                >
+                  Today&apos;s meter reading
+                </label>
+                <input
+                  id="tracker-today-reading"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  value={todayReading}
+                  onChange={(e) => setTodayReading(e.target.value)}
+                  placeholder="e.g. 18605"
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-semibold focus:outline-none focus:border-oneui"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="tracker-days"
+                  className="block text-sm font-semibold"
+                >
+                  Days since the start reading
+                </label>
+                <input
+                  id="tracker-days"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={31}
+                  value={daysElapsed}
+                  onChange={(e) => setDaysElapsed(e.target.value)}
+                  placeholder="e.g. 18"
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-semibold focus:outline-none focus:border-oneui"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="tracker-target"
+                  className="block text-sm font-semibold"
+                >
+                  Stay-under target (units)
+                </label>
+                <select
+                  id="tracker-target"
+                  value={targetUnits}
+                  onChange={(e) => setTargetUnits(Number(e.target.value))}
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line text-sm font-semibold focus:outline-none focus:border-oneui"
+                >
+                  <option value={200}>200 units — protected limit</option>
+                  <option value={300}>300 units</option>
+                  <option value={400}>400 units</option>
+                  <option value={500}>500 units</option>
+                </select>
+                <p className="text-xs text-ink-3">
+                  We warn you the moment your pace points past this line, and
+                  tell you the daily budget that keeps you under it.
+                </p>
+              </div>
+              {trackerError && (
+                <p
+                  role="alert"
+                  className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-bold text-sm px-[15px] py-[11px] rounded-[14px]"
+                >
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>{trackerError}</span>
+                </p>
+              )}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  className="btn-gradient min-h-[52px] px-6 rounded-full text-sm font-bold inline-flex items-center gap-2"
+                >
+                  <Gauge className="w-4 h-4" aria-hidden="true" />
+                  <span>Forecast my bill</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleTrackerReset}
+                  className="min-h-[52px] px-5 rounded-full bg-surface-2 border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
+                >
+                  Reset
+                </button>
+              </div>
+              <p className="text-xs text-ink-3">
+                Your readings are stored only in this browser, so the forecast
+                is ready when you come back. Reset clears them.
+              </p>
+            </form>
+
+            <div aria-live="polite" className="bg-surface-2 rounded-2xl border border-line p-6 space-y-4">
+              {!trackerResult ? (
+                <>
+                  <div className="text-base font-bold text-ink">
+                    Your forecast will appear here
+                  </div>
+                  <p className="text-sm text-ink-2 leading-relaxed">
+                    Enter the two readings and the days between them. You will
+                    get units used so far, your daily average, a month-end
+                    forecast, an estimated bill, and your protected /
+                    unprotected standing.
+                  </p>
+                  <p className="text-xs text-ink-3">
+                    Tip: your start reading is printed on last month&apos;s
+                    bill as the current reading — or just read the meter on the
+                    day the new bill arrives.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="text-base font-bold text-ink">
+                    Your month-end forecast
+                  </div>
+                  <dl className="divide-y divide-line text-sm">
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-ink-2">Units used so far</dt>
+                      <dd className="font-mono-tabular font-bold text-ink">
+                        {trackerResult.used} units
+                      </dd>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-ink-2">Daily average</dt>
+                      <dd className="font-mono-tabular font-bold text-ink">
+                        {trackerResult.dailyAvg.toFixed(1)} units / day
+                      </dd>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-ink-2">Month-end forecast</dt>
+                      <dd className="font-mono-tabular font-bold text-ink">
+                        {Math.round(trackerResult.forecastUnits)} units
+                      </dd>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-ink-2">Estimated bill</dt>
+                      <dd className="font-mono-tabular font-bold text-oneui text-base">
+                        about {formatPKR(trackerResult.estimatedBill)}
+                      </dd>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-ink-2">Standing</dt>
+                      <dd
+                        className={`font-bold ${
+                          trackerResult.protectedPace
+                            ? "text-oneui-green"
+                            : "text-oneui-amber"
+                        }`}
+                      >
+                        {trackerResult.protectedPace
+                          ? "Protected pace (≤ 200 units)"
+                          : "Unprotected pace (> 200 units)"}
+                      </dd>
+                    </div>
+                  </dl>
+                  {trackerResult.overTarget && trackerResult.dailyBudget !== null && (
+                    <p
+                      role="alert"
+                      className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber font-semibold text-sm px-4 py-3 rounded-2xl"
+                    >
+                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        Your pace points past your {targetUnits}-unit target.
+                        Keep usage under{" "}
+                        {trackerResult.dailyBudget.toFixed(1)} units a day for
+                        the remaining {trackerResult.remainingDays} days to stay
+                        under it.
+                      </span>
+                    </p>
+                  )}
+                  {!trackerResult.overTarget && (
+                    <p className="flex items-start gap-2 bg-oneui-green-soft text-oneui-green font-semibold text-sm px-4 py-3 rounded-2xl">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        Your pace stays under your {targetUnits}-unit target.
+                        Keep it up and the month ends where you planned.
+                      </span>
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+          <p className="text-xs text-ink-3 mt-6">
+            <strong>Estimate only; actual bill may differ.</strong> The
+            forecast assumes a 30-day billing cycle and uses the same slab
+            estimator as the Bill Alerts page — fuel-price adjustments,
+            quarterly revisions and arrears on a real bill are not included.
+          </p>
+        </div>
+      </section>
+
+      {/* 8. Peak hours */}
+      <section aria-label="Electricity peak hours" className="space-y-8">
+        <SectionHead
+          eyebrow="Daily Info"
+          title={
+            <>
+              Electricity Peak Hours <span className="text-oneui">Schedule</span>
+            </>
+          }
+          intro="On time-of-use meters, units consumed during peak hours are billed at a higher rate. This block checks the clock for you — Pakistan time, updated live."
+        />
+        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8 space-y-6">
+          <div
+            role="status"
+            className="flex items-center gap-3 bg-surface-2 rounded-2xl border border-line px-4 py-3"
+          >
+            <span
+              aria-hidden="true"
+              className={`w-3 h-3 rounded-full shrink-0 ${
+                inPeak ? "bg-oneui-red live-dot" : "bg-oneui-green"
+              }`}
+            />
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-ink">
+                {inPeak
+                  ? "Peak hours are on right now — electricity costs more per unit."
+                  : "Off-peak right now — the cheaper window is open."}
+              </div>
+              <div className="text-xs text-ink-3">
+                {isSummer ? "Summer schedule" : "Winter schedule"} · Pakistan
+                time (Asia/Karachi).
+              </div>
+            </div>
+            <span className="text-xs font-mono-tabular font-semibold text-ink-3 ml-auto shrink-0">
+              {pkClock} PKT
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="bg-surface-2 rounded-2xl border border-line p-5 space-y-2">
+              <div className="flex items-center gap-3 flex-wrap">
+                <span className="w-11 h-11 rounded-[12px] bg-oneui-amber-soft text-oneui-amber inline-flex items-center justify-center">
+                  <Sun className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="text-base font-bold text-ink">Summer</span>
+                {isSummer && (
+                  <span className="ml-auto text-xs font-bold text-oneui bg-oneui-soft rounded-full px-3 py-1">
+                    Current season
+                  </span>
+                )}
+              </div>
+              <div className="text-xl font-bold font-mono-tabular text-ink">
+                7:00 PM – 11:00 PM
+              </div>
+              <p className="text-xs text-ink-3">April – October</p>
+              <p className="text-sm text-ink-2">
+                Long, hot evenings: fans and air conditioners push demand up
+                after sunset, so the expensive window runs later.
+              </p>
+            </div>
+            <div className="bg-surface-2 rounded-2xl border border-line p-5 space-y-2">
+              <div className="flex items-center gap-3 flex-wrap">
+                <span className="w-11 h-11 rounded-[12px] bg-oneui-sky-soft text-oneui-sky inline-flex items-center justify-center">
+                  <Moon className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="text-base font-bold text-ink">Winter</span>
+                {!isSummer && (
+                  <span className="ml-auto text-xs font-bold text-oneui bg-oneui-soft rounded-full px-3 py-1">
+                    Current season
+                  </span>
+                )}
+              </div>
+              <div className="text-xl font-bold font-mono-tabular text-ink">
+                5:00 PM – 9:00 PM
+              </div>
+              <p className="text-xs text-ink-3">November – March</p>
+              <p className="text-sm text-ink-2">
+                Shorter days move the rush earlier: lights, heaters and geysers
+                all switch on as people reach home.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-base font-bold text-ink mb-3">
+              Ways to pay less during peak hours
+            </h3>
+            <ul className="space-y-3 text-sm text-ink-2">
+              <li className="flex gap-3">
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <span>
+                  <strong className="text-ink">Shift the heavy loads.</strong>{" "}
+                  Run the washing machine, iron, water motor and dishwasher
+                  outside the peak window — the same work costs less a few hours
+                  later.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <span>
+                  <strong className="text-ink">Choose inverter appliances.</strong>{" "}
+                  Inverter ACs, fridges and fans sip power instead of gulping
+                  it, which matters most when every unit is priced at the peak
+                  rate.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <span>
+                  <strong className="text-ink">Pre-cool before peak.</strong>{" "}
+                  Run the AC a little cooler in the late afternoon, then raise
+                  the thermostat during peak — the room holds its cool while the
+                  meter slows down.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <span>
+                  <strong className="text-ink">Mind the silent draws.</strong>{" "}
+                  Geysers, old freezers and rooms lit for nobody add up fastest
+                  at peak prices; a quick walk-through at 7 PM pays for itself.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Why us + how to use */}
+      <section aria-label="Why MyBill and how to use it" className="space-y-8">
+        <SectionHead
+          eyebrow="Why Us"
+          title={
+            <>
+              Built around <span className="text-oneui">one monthly chore</span>
+            </>
+          }
+        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
+            <h3 className="text-base font-bold">All bills in one place</h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Electricity, gas, water, phone and internet — 28 companies behind
+              one familiar screen, instead of five different websites with five
+              different moods.
+            </p>
+          </div>
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
+            <h3 className="text-base font-bold">100% free</h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              No charges, no premium tier, no account wall. Checking what you
+              owe should never cost anything itself.
+            </p>
+          </div>
+          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
+            <h3 className="text-base font-bold">Saved bills &amp; alerts</h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Save your numbers once, get a reminder before each due date, and
+              let the due date come to you — not the other way round.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="text-xl font-bold text-ink text-center pt-2">
+          How to use <span className="text-oneui">MyBill</span>
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              n: 1,
+              title: "Select your company",
+              text: "Pick your provider from the category tabs above — electricity, gas, water, phone & internet, or other services.",
+            },
+            {
+              n: 2,
+              title: "Enter your reference number",
+              text: "Type the reference or consumer number printed on your last paper bill. Each company card shows the format it expects.",
+            },
+            {
+              n: 3,
+              title: "See your bill",
+              text: "Amount, due date and payment status appear at once — with a printable duplicate copy and the option to save the number for next month.",
+            },
+          ].map((step) => (
+            <div
+              key={step.n}
+              className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3"
+            >
+              <span
+                aria-hidden="true"
+                className="w-11 h-11 rounded-full bg-oneui text-white text-lg font-extrabold inline-flex items-center justify-center"
+              >
+                {step.n}
+              </span>
+              <h3 className="text-base font-bold">{step.title}</h3>
+              <p className="text-sm text-ink-2 leading-relaxed">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 10. Payment verification and helpline shortcuts */}
       <section
         aria-label="Payment verification and helpline shortcuts"
         className="grid grid-cols-1 md:grid-cols-2 gap-6"
       >
-        <div className="bg-surface rounded-3xl border-2 border-oneui/40 shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
+        <div className="bg-oneui-green-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-oneui">
               Payment Verification
@@ -496,16 +1246,16 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onNavigateTab("status")}
-            className="w-full min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-[0_10px_22px_-10px_var(--blue)] transition-colors"
+            className="btn-gradient w-full min-h-[56px] px-5 py-3 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             <span>Check If Bill Paid or Not</span>
           </button>
         </div>
 
-        <div className="bg-surface rounded-3xl border-2 border-oneui-green/40 shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
+        <div className="bg-oneui-teal-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-oneui-green">
+            <div className="text-xs font-bold uppercase tracking-wider text-oneui-teal">
               Utility &amp; Cellular Help
             </div>
             <h2 className="text-2xl font-extrabold tracking-[-0.02em]">
@@ -519,11 +1269,114 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onNavigateTab("help")}
-            className="w-full min-h-[56px] px-5 py-3 rounded-full bg-oneui-green hover:opacity-90 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Headphones className="w-4 h-4" aria-hidden="true" />
             <span>View Help Center &amp; Helplines</span>
           </button>
+        </div>
+      </section>
+
+      {/* 11. Home FAQ */}
+      <section aria-label="Frequently asked questions" className="space-y-8">
+        <SectionHead
+          eyebrow="Questions"
+          title={
+            <>
+              Frequently asked <span className="text-oneui">questions</span>
+            </>
+          }
+        />
+        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
+          <div className="divide-y divide-line">
+            {FAQS.map((item, idx) => {
+              const expanded = openFaq === idx;
+              return (
+                <div key={item.q} className="py-2">
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    onClick={() => setOpenFaq(expanded ? null : idx)}
+                    className="w-full min-h-[48px] flex items-center justify-between gap-4 text-left py-2 font-semibold text-sm sm:text-base text-ink"
+                  >
+                    <span>{item.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className="w-8 h-8 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
+                    >
+                      <Plus
+                        className={`w-4 h-4 transition-transform ${
+                          expanded ? "rotate-45" : ""
+                        }`}
+                      />
+                    </span>
+                  </button>
+                  {expanded && (
+                    <p className="pb-3 pr-12 text-sm text-ink-2 leading-relaxed">
+                      {item.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Guides teaser */}
+      <section aria-label="Guides" className="space-y-8">
+        <SectionHead
+          eyebrow="From the Help Center"
+          title={
+            <>
+              Guides worth <span className="text-oneui">your units</span>
+            </>
+          }
+          intro="Plain-language help on reading bills, finding reference numbers and dealing with the companies."
+        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              icon: FileText,
+              iconBg: "bg-oneui-amber-soft",
+              iconText: "text-oneui-amber",
+              title: "Where to find your reference number",
+              text: "The 14-digit number on your DISCO bill, the consumer ID on gas bills, and where each one sits on the paper bill.",
+            },
+            {
+              icon: PhoneCall,
+              iconBg: "bg-oneui-sky-soft",
+              iconText: "text-oneui-sky",
+              title: "Official helplines & SMS codes",
+              text: "118 for electricity, 1199 for gas, and the SMS codes for every company — with one-tap copy.",
+            },
+            {
+              icon: HelpCircle,
+              iconBg: "bg-oneui-teal-soft",
+              iconText: "text-oneui-teal",
+              title: "Frequently asked questions",
+              text: "How to check a bill, verify a payment, and what to do when a bill still shows unpaid.",
+            },
+          ].map((card) => (
+            <button
+              key={card.title}
+              type="button"
+              onClick={() => onNavigateTab("help")}
+              className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3 text-left hover:border-oneui transition-colors"
+            >
+              <span
+                className={`w-[52px] h-[52px] rounded-full ${card.iconBg} ${card.iconText} inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2`}
+              >
+                <card.icon className="w-6 h-6" aria-hidden="true" />
+              </span>
+              <h3 className="text-base font-bold">{card.title}</h3>
+              <p className="text-sm text-ink-2 leading-relaxed">{card.text}</p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-oneui">
+                <span>Open Help Center</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
         </div>
       </section>
     </div>

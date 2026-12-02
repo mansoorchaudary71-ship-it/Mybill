@@ -90,7 +90,7 @@ export function CompanyIdentityCard({
     <button
       type="button"
       onClick={() => onOpen(provider.id)}
-      className="group min-h-[180px] overflow-hidden rounded-[24px] bg-surface border border-line shadow-oneui hover:border-oneui hover:-translate-y-0.5 hover:shadow-oneui-lg transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="group min-h-[180px] overflow-hidden rounded-[24px] bg-surface border border-line shadow-oneui hover:border-oneui transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
       <div
         className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden"
