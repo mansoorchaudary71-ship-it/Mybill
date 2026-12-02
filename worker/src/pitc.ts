@@ -108,20 +108,55 @@ export function mergeCookies(existing: string, extra: string): string {
 const BROWSER_UA =
   'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Fetch with a per-attempt timeout and bounded retries. PITC flaps — the
+ * portal goes quiet for minutes at a time, and a single slow or dropped
+ * request is not a failure. Retries run only while `deadlineMs` (the
+ * wall-clock budget for the whole lookup) allows, so the visitor gets a
+ * clean error instead of a ~20 s hang. A retryable failure is a thrown
+ * fetch or a 502/503/504 from PITC; any other non-OK status is returned
+ * as-is so the caller can fail fast on it.
+ */
+async function fetchUpstream(
+  url: string,
+  init: RequestInit,
+  attempts: number,
+  timeoutMs: number,
+  deadlineMs: number,
+): Promise<Response | null> {
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const remaining = deadlineMs - Date.now();
+    if (remaining <= 500) return null;
+    try {
+      const res = await fetch(url, {
+        ...init,
+        signal: AbortSignal.timeout(Math.min(timeoutMs, remaining)),
+      });
+      if (res.ok || ![502, 503, 504].includes(res.status)) return res;
+    } catch {
+      // Timed out or the connection failed — retry while the budget lasts.
+    }
+    if (attempt < attempts) await sleep(1000);
+  }
+  return null;
+}
+
 /** GET the PITC form page for a DISCO; returns its HTML + session cookies. */
 export async function fetchPitcForm(
   origin: string,
   pitcId: string,
+  deadlineMs: number,
 ): Promise<{ html: string; cookies: string } | null> {
-  let res: Response;
-  try {
-    res = await fetch(`${origin}/${pitcId}`, {
-      headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html' },
-    });
-  } catch {
-    return null;
-  }
-  if (!res.ok) return null;
+  const res = await fetchUpstream(
+    `${origin}/${pitcId}`,
+    { headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html' } },
+    2,
+    8000,
+    deadlineMs,
+  );
+  if (!res || !res.ok) return null;
   return { html: await res.text(), cookies: collectCookies(res.headers) };
 }
 
@@ -131,30 +166,30 @@ export async function fetchPitcCaptcha(
   pitcId: string,
   captchaToken: string,
   cookies: string,
+  deadlineMs: number,
 ): Promise<ArrayBuffer | null> {
-  let res: Response;
-  try {
-    res = await fetch(
-      `${origin}/CaptchaImageHandler.ashx?t=${encodeURIComponent(captchaToken)}`,
-      {
-        headers: {
-          'User-Agent': BROWSER_UA,
-          Accept: 'image/*',
-          Cookie: cookies,
-          Referer: `${origin}/${pitcId}`,
-        },
+  const res = await fetchUpstream(
+    `${origin}/CaptchaImageHandler.ashx?t=${encodeURIComponent(captchaToken)}`,
+    {
+      headers: {
+        'User-Agent': BROWSER_UA,
+        Accept: 'image/*',
+        Cookie: cookies,
+        Referer: `${origin}/${pitcId}`,
       },
-    );
-  } catch {
-    return null;
-  }
-  if (!res.ok) return null;
+    },
+    2,
+    8000,
+    deadlineMs,
+  );
+  if (!res || !res.ok) return null;
   return res.arrayBuffer();
 }
 
 /**
  * POST ref + captcha to PITC. Returns the final bill-page HTML on success,
- * or null when PITC could not be reached at all.
+ * or null when PITC could not be reached at all. The POST is a lookup, so
+ * retrying the same form submission is safe.
  */
 export async function postPitcBill(
   origin: string,
@@ -163,6 +198,7 @@ export async function postPitcBill(
   ref: string,
   captcha: string,
   cookies: string,
+  deadlineMs: number,
 ): Promise<{ html: string; finalUrl: string } | null> {
   const body = new URLSearchParams({
     __VIEWSTATE: form.viewState,
@@ -174,9 +210,9 @@ export async function postPitcBill(
     captchaInput: captcha,
     btnSearch: 'Search',
   });
-  let res: Response;
-  try {
-    res = await fetch(`${origin}/${pitcId}`, {
+  const res = await fetchUpstream(
+    `${origin}/${pitcId}`,
+    {
       method: 'POST',
       headers: {
         'User-Agent': BROWSER_UA,
@@ -186,10 +222,12 @@ export async function postPitcBill(
         Referer: `${origin}/${pitcId}`,
       },
       body: body.toString(),
-    });
-  } catch {
-    return null;
-  }
+    },
+    2,
+    10000,
+    deadlineMs,
+  );
+  if (!res) return null;
   return { html: await res.text(), finalUrl: res.url };
 }
 

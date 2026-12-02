@@ -297,6 +297,39 @@ export function BillCheckerView({
     }
   };
 
+  /**
+   * Download PDF: open the ORIGINAL official bill — not our summary — in
+   * a new tab and print it, so the browser's "Save as PDF" gives the real
+   * bill exactly as the portal issued it. The sanitised bill carries a
+   * <base> back to the official portal, so its stylesheets load.
+   */
+  const handleDownloadPdf = () => {
+    if (!fullBillHtml) return;
+    const win = window.open("", "_blank", "noopener");
+    if (!win) {
+      // Pop-up blocked: show the full bill in-site instead.
+      setShowFullBill(true);
+      return;
+    }
+    win.document.write(fullBillHtml);
+    win.document.close();
+    win.focus();
+    let printed = false;
+    const printOnce = () => {
+      if (printed || win.closed) return;
+      printed = true;
+      try {
+        win.print();
+      } catch {
+        // Printing needs the browser menu instead — the bill is already open.
+      }
+    };
+    // Print once the bill (and its stylesheets) have loaded; fall back to
+    // a short delay so the dialog still appears if load already fired.
+    win.addEventListener("load", printOnce);
+    window.setTimeout(printOnce, 1500);
+  };
+
   const recentHistory = useMemo(
     () => (activeBill ? activeBill.history.slice(-6) : []),
     [activeBill],
@@ -800,7 +833,7 @@ export function BillCheckerView({
 
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={handleDownloadPdf}
                   className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   <Download className="w-4 h-4" />

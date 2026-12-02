@@ -16,7 +16,11 @@
  *
  * The page's own `<link>` stylesheets and `<style>` blocks are kept — the
  * bill layout depends on PITC's `gbill-design.css`. They are style-only and
- * load from the official portal the bill already came from.
+ * load from the official portal the bill already came from. A
+ * `<base href="https://bill.pitc.com.pk/">` is added first in `<head>` so
+ * the page's relative URLs (stylesheets, images, links) resolve to the
+ * official portal instead of our site — without it the bill renders
+ * unstyled in the iframe and in the print window.
  *
  * Pure string code — no DOM — so it runs in the Worker and in node:test.
  */
@@ -85,6 +89,18 @@ export function sanitizeBillHtml(html: string): string {
   out = out.replace(/\s+on[a-z]+\s*=\s*[^\s>]+/gi, '');
   out = out.replace(/(href|src)\s*=\s*"javascript:[^"]*"/gi, '$1="#"');
   out = out.replace(/(href|src)\s*=\s*'javascript:[^']*'/gi, "$1='#'");
+
+  // PITC's stylesheets, images and links are relative ("/styles/...").
+  // In the sandboxed iframe — and in the print window — the document base
+  // would otherwise be our site, so nothing loads and the bill renders
+  // unstyled. Point relative URLs back at the official portal the bill
+  // came from. <base> must come first in <head>, before any relative URL.
+  if (!/<base\b/i.test(out)) {
+    out = out.replace(
+      /<head(\s[^>]*)?>/i,
+      (match) => `${match}<base href="https://bill.pitc.com.pk/">`,
+    );
+  }
 
   return out;
 }

@@ -10,8 +10,8 @@ back to PITC — nothing else.
 
 | Endpoint | Request | Response |
 |---|---|---|
-| `POST /bill` | `{ company, ref }` (company = `iesco`, `lesco`, … — the 11 PITC DISCOs; ref = 14 digits) | `{ ok: true, sessionId, captchaImage }` — `captchaImage` is a base64 PNG data URL of PITC's own captcha. Errors: `invalid_company`, `invalid_ref`, `upstream`. |
-| `POST /bill/check` | `{ sessionId, captcha }` (6 characters the visitor read from the image) | `{ ok: true, bill, fullBillHtml }` — `bill` is the parsed bill (see `src/utils/parseBill.ts`), `fullBillHtml` is PITC's bill page, sanitised. Errors: `captcha` (wrong code — start again), `invalid_ref`, `expired` (session older than 10 min or spent), `upstream`. |
+| `POST /bill` | `{ company, ref }` (company = `iesco`, `lesco`, … — the 11 PITC DISCOs; ref = 14 digits) | `{ ok: true, sessionId, captchaImage }` — `captchaImage` is a base64 PNG data URL of PITC's own captcha. Errors: `invalid_company`, `invalid_ref`, `upstream_form` (portal unreachable), `upstream_parse` (portal answered but its form was unusable), `upstream_captcha` (captcha image failed). |
+| `POST /bill/check` | `{ sessionId, captcha }` (6 characters the visitor read from the image) | `{ ok: true, bill, fullBillHtml }` — `bill` is the parsed bill (see `src/utils/parseBill.ts`), `fullBillHtml` is PITC's bill page, sanitised (with a `<base>` back to the official portal so its stylesheets load). Errors: `captcha` (wrong code — start again), `invalid_ref`, `expired` (session older than 10 min or spent), `upstream_post` (bill POST unreachable), `upstream_parse` (portal answered with an unusable page). |
 | `GET /health` | — | `{ ok: true, service: "mybill-bill-api" }` |
 
 ## What it never does
@@ -66,9 +66,17 @@ curl https://mybill-bill-api.<your-subdomain>.workers.dev/health
   form). KE, SNGPL, SSGC and the WASA companies keep the official-portal
   link in the site; their own forms differ and need a separate probe each.
 - **PITC can change its form.** If PITC renames its fields or its captcha
-  handler, `/bill` starts returning `upstream` and the site shows "the
-  official portal did not respond". The fix is to re-read the form page
-  and update `worker/src/pitc.ts` (`parsePitcForm`).
+  handler, `/bill` starts returning `upstream_parse` and the site shows
+  "the official portal did not respond". The fix is to re-read the form
+  page and update `worker/src/pitc.ts` (`parsePitcForm`).
+- **PITC flaps.** The portal goes quiet for minutes at a time (verified
+  2026-12-02: unreachable from two separate networks while `/health`
+  stayed fine). Every PITC fetch retries briefly inside one wall-clock
+  budget per lookup (`fetchUpstream` in `worker/src/pitc.ts`: form/captcha
+  2 attempts at 8 s, POST 2 attempts at 10 s, `/bill` budget 18 s,
+  `/bill/check` budget 22 s) and reports the failing stage
+  (`upstream_form`, `upstream_captcha`, `upstream_post`,
+  `upstream_parse`). No retry can fetch a bill while PITC itself is down.
 
 ## Local check (no deploy needed)
 

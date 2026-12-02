@@ -103,11 +103,19 @@ test('sanitizeBillHtml strips scripts, noscript, the loader and handlers, keeps 
   assert.ok(!clean.includes('javascript:'), 'javascript: URLs must go');
   assert.ok(clean.includes('Real bill content'), 'bill content must stay');
   assert.ok(clean.includes('LESCO ONLINE BILL'), 'title must stay');
+  assert.ok(
+    clean.includes('<base href="https://bill.pitc.com.pk/">'),
+    'base must point relative URLs at the official portal',
+  );
 
   // The real fixture sanitises without losing the bill fields.
   const cleanFixture = sanitizeBillHtml(SAMPLE_BILL_HTML);
   assert.ok(!cleanFixture.includes('<script'), 'fixture: no scripts left');
   assert.ok(!cleanFixture.includes('loader-container'), 'fixture: no loader left');
+  assert.ok(
+    cleanFixture.includes('<base href="https://bill.pitc.com.pk/">'),
+    'fixture: base must be present so its stylesheets load',
+  );
   const reparsed = parsePitcBillHtml(cleanFixture);
   assert.ok(reparsed, 'sanitised fixture must still parse');
   assert.equal(reparsed.referenceDigits, '01123456789011');

@@ -23,6 +23,10 @@ export type BillApiError =
   | 'captcha'
   | 'expired'
   | 'upstream'
+  | 'upstream_form'
+  | 'upstream_captcha'
+  | 'upstream_post'
+  | 'upstream_parse'
   | 'network';
 
 export interface BillStartResult {
@@ -104,6 +108,10 @@ export function billApiErrorMessage(code: string): string {
     case 'network':
       return 'Could not reach the bill service. Please check your connection and try again.';
     case 'upstream':
+    case 'upstream_form':
+    case 'upstream_captcha':
+    case 'upstream_post':
+    case 'upstream_parse':
     default:
       return 'The official portal did not respond. Please try again in a little while.';
   }

@@ -10,6 +10,18 @@
  *   POST /bill/check  { sessionId, captcha } -> { ok, bill, fullBillHtml }
  *   GET  /health      -> { ok: true }
  *
+ * Upstream failures are reported by stage so a flap can be told apart from
+ * a dead portal: `upstream_form` (PITC form page unreachable),
+ * `upstream_parse` (PITC answered but its page was unusable),
+ * `upstream_captcha` (captcha image fetch failed), `upstream_post`
+ * (bill POST unreachable). The site shows the same plain message for all
+ * of them; the code is for diagnosis.
+ *
+ * PITC flaps — it goes quiet for minutes at a time — so every PITC fetch
+ * retries briefly inside one wall-clock budget per lookup (see pitc.ts)
+ * instead of hanging ~20 s on a single dead request. No retry can fetch a
+ * bill while PITC itself is down; then the visitor gets the honest
+ * "official portal did not respond" error and tries again later.
  * The CAPTCHA is never solved or bypassed: the Worker only proxies PITC's
  * own captcha image to the visitor, who reads the 6 characters and types
  * them in. The captcha still stands — it is just presented on our site.
@@ -91,13 +103,26 @@ async function handleBillStart(request: Request, env: Env): Promise<Response> {
   }
 
   const origin = env.PITC_ORIGIN ?? 'https://bill.pitc.com.pk';
-  const formPage = await fetchPitcForm(origin, pitcId);
-  if (!formPage) return json({ ok: false, error: 'upstream' }, 502);
+  // One wall-clock budget for the whole start: form + captcha, retries
+  // included. PITC flaps, so a single slow request is retried — but the
+  // visitor must get a clean error, not a ~20 s hang.
+  const deadlineMs = Date.now() + 18000;
+  const formPage = await fetchPitcForm(origin, pitcId, deadlineMs);
+  if (!formPage) {
+    console.error('[bill] upstream_form: could not fetch PITC form page');
+    return json({ ok: false, error: 'upstream_form' }, 502);
+  }
   const form = parsePitcForm(formPage.html);
-  if (!form) return json({ ok: false, error: 'upstream' }, 502);
+  if (!form) {
+    console.error('[bill] upstream_parse: PITC form page had no tokens');
+    return json({ ok: false, error: 'upstream_parse' }, 502);
+  }
 
-  const image = await fetchPitcCaptcha(origin, pitcId, form.captchaToken, formPage.cookies);
-  if (!image) return json({ ok: false, error: 'upstream' }, 502);
+  const image = await fetchPitcCaptcha(origin, pitcId, form.captchaToken, formPage.cookies, deadlineMs);
+  if (!image) {
+    console.error('[bill] upstream_captcha: could not fetch PITC captcha image');
+    return json({ ok: false, error: 'upstream_captcha' }, 502);
+  }
 
   const now = Date.now();
   pruneSessions(now);
@@ -141,6 +166,7 @@ async function handleBillCheck(request: Request, env: Env): Promise<Response> {
   sessions.delete(sessionId);
 
   const origin = env.PITC_ORIGIN ?? 'https://bill.pitc.com.pk';
+  const deadlineMs = Date.now() + 22000;
   const result = await postPitcBill(
     origin,
     session.pitcId,
@@ -148,18 +174,22 @@ async function handleBillCheck(request: Request, env: Env): Promise<Response> {
     session.ref,
     captchaClean,
     session.cookies,
+    deadlineMs,
   );
-  if (!result) return json({ ok: false, error: 'upstream' }, 502);
+  if (!result) {
+    console.error('[bill/check] upstream_post: could not POST to PITC');
+    return json({ ok: false, error: 'upstream_post' }, 502);
+  }
 
   // PITC may set fresh cookies on the POST response; they are not needed
   // after this one-shot check.
   const kind = classifyPitcResult(result.html, result.finalUrl);
   if (kind === 'captcha') return json({ ok: false, error: 'captcha' }, 200);
   if (kind === 'invalid_ref') return json({ ok: false, error: 'invalid_ref' }, 200);
-  if (kind !== 'bill') return json({ ok: false, error: 'upstream' }, 502);
+  if (kind !== 'bill') return json({ ok: false, error: 'upstream_parse' }, 502);
 
   const bill = parsePitcBillHtml(result.html);
-  if (!bill) return json({ ok: false, error: 'upstream' }, 502);
+  if (!bill) return json({ ok: false, error: 'upstream_parse' }, 502);
   return json({ ok: true, bill, fullBillHtml: sanitizeBillHtml(result.html) });
 }
 
