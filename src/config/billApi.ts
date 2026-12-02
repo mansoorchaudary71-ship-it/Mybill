@@ -12,7 +12,7 @@
  */
 import type { RealBill } from '../utils/parseBill';
 
-export const WORKER_URL = '';
+export const WORKER_URL = 'https://mybill-bill-api.mybill-pk.workers.dev';
 
 export const BILL_API_CONFIGURED = WORKER_URL.length > 0;
 
