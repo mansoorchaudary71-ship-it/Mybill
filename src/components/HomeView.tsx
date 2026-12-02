@@ -369,76 +369,9 @@ export function HomeView({
 
   return (
     <div className="space-y-20 sm:space-y-24">
-      {/* Hero + Urdu line + checker stay grouped together */}
+      {/* Checker first — visible on open like the official portal — then hero + Urdu line */}
       <div className="space-y-5">
-      {/* 1. Hero carousel — full-bleed gradient slides, dots, no arrows */}
-      <section
-        aria-roledescription="carousel"
-        aria-label="MyBill highlights"
-        className="mx-[-18px] rounded-none sm:rounded-[24px] overflow-hidden"
-      >
-        <div className="relative min-h-[340px] sm:min-h-[380px]">
-          {HERO_SLIDES.map((slide, i) => {
-            const active = i === heroIndex;
-            return (
-              <div
-                key={slide.title}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${i + 1} of ${HERO_SLIDES.length}`}
-                aria-hidden={!active}
-                style={{ background: slide.gradient }}
-                className={`hero-slide absolute inset-0 flex flex-col items-center justify-center text-center px-6 py-14 ${
-                  active ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
-              >
-                <h1
-                  className={`text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white ${
-                    i === 0 ? "" : "sr-only"
-                  }`}
-                >
-                  {slide.title}
-                  <br />
-                  {slide.accent}
-                </h1>
-                {i !== 0 && (
-                  <p
-                    aria-hidden="true"
-                    className="text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white"
-                  >
-                    {slide.title}
-                    <br />
-                    {slide.accent}
-                  </p>
-                )}
-                <p className="text-white/90 text-base sm:text-lg max-w-[560px] mt-4 leading-relaxed">
-                  {slide.text}
-                </p>
-              </div>
-            );
-          })}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
-            {HERO_SLIDES.map((slide, i) => (
-              <button
-                key={slide.title}
-                type="button"
-                onClick={() => setHeroIndex(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === heroIndex}
-                className={`h-2.5 rounded-full transition-all ${
-                  i === heroIndex ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <p className="urdu text-[15px] text-ink-3 text-center" dir="rtl" lang="ur">
-        اپنا بجلی، گیس اور پانی کا بل گھر بیٹھے چیک کریں
-      </p>
-
-      {/* 2. Bill lookup — type a reference number, land on the company page with it */}
+      {/* 1. Bill lookup — type a reference number, land on the company page with it */}
       <section>
         <form
           onSubmit={handleLookupSubmit}
@@ -564,6 +497,73 @@ export function HomeView({
           })}
         </div>
       </section>
+
+      {/* 2. Hero carousel — full-bleed gradient slides, dots, no arrows */}
+      <section
+        aria-roledescription="carousel"
+        aria-label="MyBill highlights"
+        className="mx-[-18px] rounded-none sm:rounded-[24px] overflow-hidden"
+      >
+        <div className="relative min-h-[340px] sm:min-h-[380px]">
+          {HERO_SLIDES.map((slide, i) => {
+            const active = i === heroIndex;
+            return (
+              <div
+                key={slide.title}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${HERO_SLIDES.length}`}
+                aria-hidden={!active}
+                style={{ background: slide.gradient }}
+                className={`hero-slide absolute inset-0 flex flex-col items-center justify-center text-center px-6 py-14 ${
+                  active ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+              >
+                <h1
+                  className={`text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white ${
+                    i === 0 ? "" : "sr-only"
+                  }`}
+                >
+                  {slide.title}
+                  <br />
+                  {slide.accent}
+                </h1>
+                {i !== 0 && (
+                  <p
+                    aria-hidden="true"
+                    className="text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white"
+                  >
+                    {slide.title}
+                    <br />
+                    {slide.accent}
+                  </p>
+                )}
+                <p className="text-white/90 text-base sm:text-lg max-w-[560px] mt-4 leading-relaxed">
+                  {slide.text}
+                </p>
+              </div>
+            );
+          })}
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+            {HERO_SLIDES.map((slide, i) => (
+              <button
+                key={slide.title}
+                type="button"
+                onClick={() => setHeroIndex(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === heroIndex}
+                className={`h-2.5 rounded-full transition-all ${
+                  i === heroIndex ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <p className="urdu text-[15px] text-ink-3 text-center" dir="rtl" lang="ur">
+        اپنا بجلی، گیس اور پانی کا بل گھر بیٹھے چیک کریں
+      </p>
       </div>
 
       {/* 3. Selected category companies */}
