@@ -52,22 +52,6 @@ interface BillCheckerViewProps {
 
 type LookupStage = "idle" | "captcha" | "checking" | "done";
 
-/** Labels for the parsed PITC charges, in bill order. */
-const CHARGE_ROWS: Array<{ label: string; key: keyof RealBill["charges"] }> = [
-  { label: "Total Electricity Charges", key: "totalElectricityCharges" },
-  { label: "Subsidies", key: "subsidies" },
-  { label: "Net Electricity Charges", key: "netElectricityCharges" },
-  { label: "Taxes", key: "taxes" },
-  { label: "Current Bill", key: "currentBill" },
-  { label: "Arrears", key: "arrears" },
-  { label: "Installment", key: "installment" },
-  { label: "Adjustments", key: "adjustments" },
-  { label: "W.E Credit", key: "weCredit" },
-  { label: "Lock Open Credit", key: "lockOpenCredit" },
-  { label: "Total FPA", key: "totalFpa" },
-  { label: "Grand Total", key: "grandTotal" },
-];
-
 export function BillCheckerView({
   trackedBills,
   onSaveBill,
@@ -325,6 +309,32 @@ export function BillCheckerView({
   const afterDueTotal =
     activeBill?.payableAfterDueDate?.after14Ec ??
     activeBill?.payableAfterDueDate?.till14Ec;
+
+  /** Bill details as a professional key-value table (label | value). */
+  const detailRows: Array<{ label: string; value: string; mono?: boolean }> = [
+    { label: "Reference No", value: activeBill?.referenceNo ?? "—", mono: true },
+    { label: "Consumer ID", value: activeBill?.consumerId ?? "—", mono: true },
+    { label: "Meter No", value: activeBill?.meterNo ?? "—", mono: true },
+    {
+      label: "Tariff",
+      value:
+        [activeBill?.tariff, activeBill?.tariffCategory]
+          .filter(Boolean)
+          .join(" · ") || "—",
+    },
+    ...(activeBill?.feeder
+      ? [{ label: "Feeder", value: activeBill.feeder }]
+      : []),
+    ...(activeBill?.subDivision
+      ? [{ label: "Sub Division", value: activeBill.subDivision }]
+      : []),
+    ...(activeBill?.readingDate
+      ? [{ label: "Reading Date", value: activeBill.readingDate }]
+      : []),
+    ...(activeBill?.issueDate
+      ? [{ label: "Issue Date", value: activeBill.issueDate }]
+      : []),
+  ];
 
   return (
     <div className="space-y-8">
@@ -650,142 +660,96 @@ export function BillCheckerView({
                 </div>
               </div>
 
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm pb-6 border-b border-line">
-                <div>
-                  <dt className="text-xs text-ink-3">Reference No</dt>
-                  <dd className="font-mono-tabular font-semibold mt-0.5 break-all">
-                    {activeBill.referenceNo}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-ink-3">Consumer ID</dt>
-                  <dd className="font-mono-tabular font-semibold mt-0.5">
-                    {activeBill.consumerId}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-ink-3">Meter No</dt>
-                  <dd className="font-mono-tabular font-semibold mt-0.5">
-                    {activeBill.meterNo ?? "—"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-ink-3">Tariff</dt>
-                  <dd className="font-semibold mt-0.5">
-                    {activeBill.tariff ?? "—"}
-                    {activeBill.tariffCategory
-                      ? ` · ${activeBill.tariffCategory}`
-                      : ""}
-                  </dd>
-                </div>
-                {activeBill.feeder && (
-                  <div>
-                    <dt className="text-xs text-ink-3">Feeder</dt>
-                    <dd className="font-semibold mt-0.5">{activeBill.feeder}</dd>
-                  </div>
-                )}
-                {activeBill.subDivision && (
-                  <div>
-                    <dt className="text-xs text-ink-3">Sub Division</dt>
-                    <dd className="font-semibold mt-0.5">
-                      {activeBill.subDivision}
-                    </dd>
-                  </div>
-                )}
-                {activeBill.readingDate && (
-                  <div>
-                    <dt className="text-xs text-ink-3">Reading Date</dt>
-                    <dd className="font-semibold mt-0.5">
-                      {activeBill.readingDate}
-                    </dd>
-                  </div>
-                )}
-                {activeBill.issueDate && (
-                  <div>
-                    <dt className="text-xs text-ink-3">Issue Date</dt>
-                    <dd className="font-semibold mt-0.5">
-                      {activeBill.issueDate}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-3">
-                  <h3 className="text-sm font-bold tracking-tight">
-                    Itemized Breakdown
-                  </h3>
-                  <ul className="divide-y divide-line">
-                    {CHARGE_ROWS.filter(
-                      (row) => activeBill.charges[row.key] !== undefined,
-                    ).map((row) => (
-                      <li
-                        key={row.label}
-                        className="py-2.5 flex items-center justify-between gap-4 text-sm"
-                      >
-                        <span className="text-ink-2">{row.label}</span>
-                        <span className="font-mono-tabular font-semibold text-ink shrink-0">
-                          {formatPKR(activeBill.charges[row.key]!)}
-                        </span>
-                      </li>
-                    ))}
-                    {activeBill.payableWithinDueDate !== undefined && (
-                      <li className="pt-3 flex items-center justify-between gap-4 text-sm font-bold">
-                        <span>Total Within Due Date</span>
-                        <span className="font-mono-tabular text-oneui">
-                          {formatPKR(activeBill.payableWithinDueDate)}
-                        </span>
-                      </li>
-                    )}
-                  </ul>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold tracking-tight">
-                      6-Month History
-                    </h3>
-                    <span className="text-xs text-ink-3">PKR / Month</span>
-                  </div>
-                  {recentHistory.length > 0 ? (
-                    <div
-                      className="h-44 flex items-end gap-2.5 pt-4"
-                      role="img"
-                      aria-label="6-month billing history bar chart"
-                    >
-                      {recentHistory.map((point) => {
-                        const heightPct = Math.max(
-                          18,
-                          Math.round((point.bill / maxHistoryAmount) * 100),
-                        );
-                        return (
-                          <div
-                            key={point.month}
-                            className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"
+              <div className="space-y-3 pb-6 border-b border-line">
+                <h3 className="text-sm font-bold tracking-tight">
+                  Bill Details
+                </h3>
+                <div className="overflow-hidden rounded-2xl border border-line">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="bg-surface-2 text-left">
+                        <th
+                          scope="col"
+                          className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-3"
+                        >
+                          Detail
+                        </th>
+                        <th
+                          scope="col"
+                          className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-3 text-right"
+                        >
+                          Value
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {detailRows.map((row, i) => (
+                        <tr
+                          key={row.label}
+                          className={i % 2 === 1 ? "bg-surface-2" : "bg-surface"}
+                        >
+                          <td className="px-4 py-2.5 text-ink-2">
+                            {row.label}
+                          </td>
+                          <td
+                            className={`px-4 py-2.5 text-right font-semibold text-ink break-all ${
+                              row.mono ? "font-mono-tabular" : ""
+                            }`}
                           >
-                            <span className="text-[11px] font-mono-tabular text-ink-2">
-                              {Math.round(point.bill / 1000)}k
-                            </span>
-                            <div className="w-full flex-1 flex items-end">
-                              <div
-                                style={{ height: `${heightPct}%` }}
-                                className="w-full rounded-t-xl bg-oneui-soft0 dark:bg-oneui transition-all"
-                                title={`${point.month}: ${formatPKR(point.bill)}`}
-                              />
-                            </div>
-                            <span className="text-xs font-medium text-ink-2">
-                              {point.month}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-ink-2">
-                      No billing history on the official bill.
-                    </p>
-                  )}
+                            {row.value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-bold tracking-tight">
+                    6-Month History
+                  </h3>
+                  <span className="text-xs text-ink-3">PKR / Month</span>
+                </div>
+                {recentHistory.length > 0 ? (
+                  <div
+                    className="h-44 flex items-end gap-2.5 pt-4"
+                    role="img"
+                    aria-label="6-month billing history bar chart"
+                  >
+                    {recentHistory.map((point) => {
+                      const heightPct = Math.max(
+                        18,
+                        Math.round((point.bill / maxHistoryAmount) * 100),
+                      );
+                      return (
+                        <div
+                          key={point.month}
+                          className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"
+                        >
+                          <span className="text-[11px] font-mono-tabular text-ink-2">
+                            {Math.round(point.bill / 1000)}k
+                          </span>
+                          <div className="w-full flex-1 flex items-end">
+                            <div
+                              style={{ height: `${heightPct}%` }}
+                              className="w-full rounded-t-xl bg-oneui-soft0 dark:bg-oneui transition-all"
+                              title={`${point.month}: ${formatPKR(point.bill)}`}
+                            />
+                          </div>
+                          <span className="text-xs font-medium text-ink-2">
+                            {point.month}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-sm text-ink-2">
+                    No billing history on the official bill.
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-line no-print">
