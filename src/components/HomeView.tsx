@@ -1,15 +1,12 @@
 import { useState, useEffect, FormEvent, ReactNode } from "react";
 import {
-  BookmarkCheck,
   CheckCircle2,
   Headphones,
-  Calculator,
-  HelpCircle,
   ArrowRight,
   Clock,
   AlertTriangle,
   Search,
-  Plus,
+  ChevronDown,
   Sun,
   Moon,
   Gauge,
@@ -199,6 +196,17 @@ const GUIDES: Array<{ q: string; body: ReactNode }> = [
   },
 ];
 
+/** Merged FAQ + guides list for the single FAQs section: the 4 FAQs first (in
+ * their existing order), then the 5 guides (in their existing order). FAQ
+ * answers stay verbatim; guide bodies are unchanged. */
+const FAQ_ITEMS: Array<{ q: string; body: ReactNode }> = [
+  ...FAQS.map((item) => ({
+    q: item.q,
+    body: <p>{item.a}</p>,
+  })),
+  ...GUIDES,
+];
+
 /** Centred section heading: small green eyebrow, H2 with a green accent word, short intro. */
 function SectionHead({
   eyebrow,
@@ -323,8 +331,7 @@ export function HomeView({
   }, []);
 
   // Home FAQ accordion (content shared with the Help Center).
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [openGuide, setOpenGuide] = useState<number | null>(0);
+  const [openItem, setOpenItem] = useState<number | null>(0);
 
   // Meter Reading Tracker: readings stay in this browser only.
   const [startReading, setStartReading] = useState<string>(() => {
@@ -716,124 +723,7 @@ export function HomeView({
         </section>
       )}
 
-      {/* 5. Why choose MyBill? */}
-      <section aria-label="Platform features" className="space-y-8">
-        <SectionHead
-          eyebrow="Built for Speed & Accessibility"
-          title={
-            <>
-              Why choose <span className="text-oneui">MyBill</span>?
-            </>
-          }
-          intro="Everything you need to check, track, and manage electricity bills in one clean, free portal."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[52px] h-[52px] rounded-full bg-oneui-orange-soft text-oneui-orange inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
-              <BookmarkCheck className="w-6 h-6" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-bold">Auto Saved References</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              Never re-type 14-digit reference numbers or consumer IDs. Your
-              checked accounts stay saved locally for single-tap lookup.
-            </p>
-          </div>
-
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[52px] h-[52px] rounded-full bg-oneui-teal-soft text-oneui-teal inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
-              <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-bold">Instant Payment Status</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              See immediately whether each electricity bill is paid,
-              unpaid, or overdue along with total monthly dues.
-            </p>
-          </div>
-
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[52px] h-[52px] rounded-full bg-oneui-navy-soft text-oneui-navy inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
-              <Headphones className="w-6 h-6" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-bold">Support &amp; Helplines</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              Access the verified 118 complaint helpline, SMS codes,
-              and official provider links in one place.
-            </p>
-          </div>
-
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[52px] h-[52px] rounded-full bg-oneui-violet-soft text-oneui-violet inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
-              <Calculator className="w-6 h-6" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-bold">NEPRA Slab Estimator</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              Calculate your estimated electricity bill across protected and
-              unprotected slabs including FPA, FC surcharge, and GST.
-            </p>
-          </div>
-
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3">
-            <span className="w-[52px] h-[52px] rounded-full bg-oneui-pink-soft text-oneui-pink inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2">
-              <HelpCircle className="w-6 h-6" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-bold">Easy for Everyone</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              Designed for thumb reachability, dark mode readability, scalable
-              text sizes, and high-contrast keyboard navigation.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Trust — a small tool with a simple promise */}
-      <section aria-label="Our promise" className="space-y-8">
-        <SectionHead
-          eyebrow="Welcome"
-          title={
-            <>
-              A small tool with a <span className="text-oneui">simple promise</span>
-            </>
-          }
-          intro="We started MyBill because checking a bill in Pakistan meant a slow company website, a forgotten reference number, or a queue at the bank. Here the whole job takes under a minute: find your company, enter one number, and get a clear answer — what you owe, when it is due, and whether your last payment arrived. That is all we do, and we try to do it properly."
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            {
-              title: "Save reference numbers",
-              text: "Kept on your device, ready in one tap.",
-            },
-            {
-              title: "Bill payment checker",
-              text: "Paid or still due? Verify it in seconds.",
-            },
-            {
-              title: "Up-to-date bill estimators",
-              text: "Rates reviewed whenever tariffs change.",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="flex items-start gap-3 bg-surface rounded-3xl border border-line shadow-oneui p-5"
-            >
-              <span
-                aria-hidden="true"
-                className="w-9 h-9 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
-              >
-                <CheckCircle2 className="w-5 h-5" />
-              </span>
-              <div>
-                <div className="text-[15px] font-bold text-ink">
-                  {item.title}
-                </div>
-                <div className="text-sm text-ink-2">{item.text}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 7. Meter Reading Tracker & Bill Predictor */}
+      {/* 5. Meter Reading Tracker & Bill Predictor */}
       <section aria-label="Meter reading tracker" className="space-y-8">
         <SectionHead
           eyebrow="Smart Tool"
@@ -1059,7 +949,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 8. Peak hours */}
+      {/* 6. Peak hours */}
       <section aria-label="Electricity peak hours" className="space-y-8">
         <SectionHead
           eyebrow="Daily Info"
@@ -1187,79 +1077,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 9. Why us + how to use */}
-      <section aria-label="Why MyBill and how to use it" className="space-y-8">
-        <SectionHead
-          eyebrow="Why Us"
-          title={
-            <>
-              Built around <span className="text-oneui">one monthly chore</span>
-            </>
-          }
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
-            <h3 className="text-base font-bold">All bills in one place</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              All 11 DISCOs behind one familiar screen, instead of a
-              different website for every company.
-            </p>
-          </div>
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
-            <h3 className="text-base font-bold">100% free</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              No charges, no premium tier, no account wall. Checking what you
-              owe should never cost anything itself.
-            </p>
-          </div>
-          <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
-            <h3 className="text-base font-bold">Saved bills</h3>
-            <p className="text-sm text-ink-2 leading-relaxed">
-              Save your numbers once and track each bill&apos;s due date and
-              payment status in one place.
-            </p>
-          </div>
-        </div>
-
-        <h3 className="text-xl font-bold text-ink text-center pt-2">
-          How to use <span className="text-oneui">MyBill</span>
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            {
-              n: 1,
-              title: "Select your company",
-              text: "Pick your electricity company from the list above.",
-            },
-            {
-              n: 2,
-              title: "Enter your reference number",
-              text: "Type the 14-digit reference number printed on your last paper bill.",
-            },
-            {
-              n: 3,
-              title: "See your bill",
-              text: "Amount, due date and payment status appear at once — with a downloadable PDF copy and the option to save the number for next month.",
-            },
-          ].map((step) => (
-            <div
-              key={step.n}
-              className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3"
-            >
-              <span
-                aria-hidden="true"
-                className="w-11 h-11 rounded-full bg-oneui text-white text-lg font-extrabold inline-flex items-center justify-center"
-              >
-                {step.n}
-              </span>
-              <h3 className="text-base font-bold">{step.title}</h3>
-              <p className="text-sm text-ink-2 leading-relaxed">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 10. Payment verification and helpline shortcuts */}
+      {/* 7. Payment verification and helpline shortcuts */}
       <section
         aria-label="Payment verification and helpline shortcuts"
         className="grid grid-cols-1 md:grid-cols-2 gap-6"
@@ -1311,96 +1129,53 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 11. Home FAQ */}
-      <section aria-label="Frequently asked questions" className="space-y-8">
-        <SectionHead
-          eyebrow="Questions"
-          title={
-            <>
-              Frequently asked <span className="text-oneui">questions</span>
-            </>
-          }
-        />
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
-          <div className="divide-y divide-line">
-            {FAQS.map((item, idx) => {
-              const expanded = openFaq === idx;
-              return (
-                <div key={item.q} className="py-2">
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() => setOpenFaq(expanded ? null : idx)}
-                    className="w-full min-h-[48px] flex items-center justify-between gap-4 text-left py-2 font-semibold text-sm sm:text-base text-ink"
-                  >
-                    <span>{item.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className="w-8 h-8 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
-                    >
-                      <Plus
-                        className={`w-4 h-4 transition-transform ${
-                          expanded ? "rotate-45" : ""
-                        }`}
-                      />
-                    </span>
-                  </button>
-                  {expanded && (
-                    <p className="pb-3 pr-12 text-sm text-ink-2 leading-relaxed">
-                      {item.a}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+      {/* 8. FAQs — questions + bill guides & tips (merged, old One UI design) */}
+      <section aria-label="Frequently asked questions" className="space-y-6">
+        <div className="mx-1 space-y-1">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">
+            Questions
+          </p>
+          <h2 className="text-[22px] leading-tight font-extrabold tracking-[-0.02em] text-ink">
+            Frequently asked questions
+          </h2>
+          <p className="text-[13.5px] font-semibold text-ink-3">
+            Understand your bill, lower your bill.
+          </p>
         </div>
-      </section>
-
-      {/* 12. Latest Bill Guides & Tips — full guides restored */}
-      <section aria-label="Latest bill guides and tips" className="space-y-8">
-        <SectionHead
-          eyebrow="Bill Guides & Tips"
-          title={
-            <>
-              Latest Bill Guides &amp; <span className="text-oneui">Tips</span>
-            </>
-          }
-          intro="Understand your bill, lower your bill."
-        />
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
-          <div className="divide-y divide-line">
-            {GUIDES.map((guide, idx) => {
-              const expanded = openGuide === idx;
-              return (
-                <div key={guide.q} className="py-2">
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() => setOpenGuide(expanded ? null : idx)}
-                    className="w-full min-h-[48px] flex items-center justify-between gap-4 text-left py-2 font-semibold text-sm sm:text-base text-ink"
+        <div className="space-y-2.5">
+          {FAQ_ITEMS.map((item, idx) => {
+            const expanded = openItem === idx;
+            return (
+              <div
+                key={item.q}
+                className="bg-surface rounded-[22px] border border-line shadow-oneui overflow-hidden"
+              >
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onClick={() => setOpenItem(expanded ? null : idx)}
+                  className="w-full min-h-[56px] flex items-center justify-between gap-3 text-left px-5 py-[18px] font-extrabold text-[15.5px] text-ink"
+                >
+                  <span>{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    className="w-[30px] h-[30px] shrink-0 rounded-full bg-surface-2 grid place-items-center"
                   >
-                    <span>{guide.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className="w-8 h-8 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
-                    >
-                      <Plus
-                        className={`w-4 h-4 transition-transform ${
-                          expanded ? "rotate-45" : ""
-                        }`}
-                      />
-                    </span>
-                  </button>
-                  {expanded && (
-                    <div className="pb-3 pr-12 text-sm text-ink-2 leading-relaxed space-y-2">
-                      {guide.body}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                    <ChevronDown
+                      className={`w-4 h-4 text-ink-3 transition-transform ${
+                        expanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  </span>
+                </button>
+                {expanded && (
+                  <div className="px-5 pb-5 text-[14.5px] text-ink-2 leading-relaxed space-y-2.5">
+                    {item.body}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
