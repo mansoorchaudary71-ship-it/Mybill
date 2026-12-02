@@ -524,7 +524,7 @@ export function HomeView({
                 setLookupRef(e.target.value);
                 setLookupError(null);
               }}
-              placeholder={spec.label + (spec.len ? ` (${spec.len} digits)` : '')}
+              placeholder={spec.label}
               aria-label={spec.label}
               className="flex-1 min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border border-line text-lg font-semibold font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
             />
