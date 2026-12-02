@@ -13,8 +13,6 @@ import {
   Sun,
   Moon,
   Gauge,
-  FileText,
-  PhoneCall,
 } from "lucide-react";
 import {
   PROVIDERS,
@@ -75,6 +73,142 @@ const HERO_SLIDES: Array<{
     accent: "Right here, free.",
     text: "Amount, due date and payment status from the official portal — plus a printable duplicate copy.",
     gradient: "linear-gradient(90deg,#2FB457,#7AC142,#00A99D)",
+  },
+];
+
+/** Full bill guides, restored from the original One UI design:
+ * plain-language help on reading bills, understanding slabs and
+ * paying less next month. */
+const GUIDES: Array<{ q: string; body: ReactNode }> = [
+  {
+    q: "Where is my reference number?",
+    body: (
+      <>
+        <p>
+          On every electricity bill, the <b>Reference No.</b> is printed in a
+          box near the top-left, usually 14 digits (for example{" "}
+          <span className="font-mono-tabular">24 15123 456789 U</span> — type
+          it as digits only, without spaces).
+        </p>
+        <p>
+          <b>Lost all your bills?</b> Check a past JazzCash / Easypaisa /
+          bank payment receipt — the reference number is on it. Or visit your
+          local subdivision office with your CNIC and address, or call 118
+          and search by the mobile number or CNIC linked to the connection.
+        </p>
+        <p>
+          K-Electric uses an 11-digit <b>Account Number</b> instead, and gas
+          bills use an 11-digit <b>Consumer Number</b>.
+        </p>
+      </>
+    ),
+  },
+  {
+    q: "How to read your electricity bill",
+    body: (
+      <ul className="list-disc pl-5 space-y-1.5">
+        <li>
+          <b>Units consumed</b> — current meter reading minus the previous
+          reading.
+        </li>
+        <li>
+          <b>Cost of electricity</b> — your units charged at the slab rates
+          for your category.
+        </li>
+        <li>
+          <b>FPA (Fuel Price Adjustment)</b> — a monthly per-unit charge or
+          credit based on fuel costs. It is the main reason two months with
+          the same units cost differently.
+        </li>
+        <li>
+          <b>GST, electricity duty, TV fee</b> — government charges added on
+          top: 18% GST, 1.5% duty and Rs 35 TV licence fee.
+        </li>
+        <li>
+          <b>Amount within / after due date</b> — paying late adds a 10%
+          surcharge. The two amounts are printed side by side.
+        </li>
+        <li>
+          <b>Arrears</b> — anything unpaid from previous months, carried into
+          this bill.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    q: "Protected vs unprotected — the 200-unit rule",
+    body: (
+      <>
+        <p>
+          If your home used <b>200 units or less in each of the last 6
+          months</b>, you are a <b>protected</b> consumer and pay much lower
+          rates: Rs 10.54/unit for the first 100 units and Rs 13.01/unit up
+          to 200 (NEPRA tariff, February 2026).
+        </p>
+        <p>
+          Cross 200 units even once and you become <b>unprotected</b> for the
+          next 6 months — and unprotected bills charge <i>every</i> unit at
+          the higher slab rate your total falls into. That is why a 201-unit
+          bill can cost nearly double a 199-unit bill. Use the meter tracker
+          above to stay on the right side of the line.
+        </p>
+      </>
+    ),
+  },
+  {
+    q: "7 ways to lower next month's bill",
+    body: (
+      <ul className="list-disc pl-5 space-y-1.5">
+        <li>
+          Set the AC to 26–27°C — each degree lower adds roughly 4–6% to its
+          consumption.
+        </li>
+        <li>
+          Shift ironing, washing and water pumping outside peak hours.
+        </li>
+        <li>
+          Replace remaining old bulbs with LEDs and use fans with the AC to
+          feel cooler at a higher setting.
+        </li>
+        <li>
+          Check for a faulty meter or a neighbour&apos;s illegal connection if
+          your units jump suddenly — complain on 118.
+        </li>
+        <li>
+          Defrost the fridge and clean AC filters monthly; dirty filters make
+          compressors run longer.
+        </li>
+        <li>
+          Track your meter weekly with the tracker above — most savings come
+          from catching one bad week.
+        </li>
+        <li>
+          Stay under 200 units if you are close: protected status is worth
+          thousands of rupees a month.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    q: "Bill too high or reading wrong? What to do",
+    body: (
+      <>
+        <p>
+          First, photograph your meter and compare the reading with the bill
+          — a wrong reading is the most common cause. Then register a
+          complaint: call <b>118</b> or SMS <b>8118</b> and save the
+          complaint number. Billing complaints are normally resolved within
+          about 3 days; if yours is not, escalate through the PITC online
+          complaint system (CCMS) and then to NEPRA with your complaint
+          number.
+        </p>
+        <p>
+          Never pay anyone personally by Easypaisa or JazzCash for a bill
+          correction, meter or connection — that is always a scam. Official
+          payments only go through banks, apps and counters.
+        </p>
+      </>
+    ),
   },
 ];
 
@@ -234,6 +368,7 @@ export function HomeView({
 
   // Home FAQ accordion (content shared with the Help Center).
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openGuide, setOpenGuide] = useState<number | null>(0);
 
   // Meter Reading Tracker: readings stay in this browser only.
   const [startReading, setStartReading] = useState<string>(() => {
@@ -1305,60 +1440,50 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 12. Guides teaser */}
-      <section aria-label="Guides" className="space-y-8">
+      {/* 12. Latest Bill Guides & Tips — full guides restored */}
+      <section aria-label="Latest bill guides and tips" className="space-y-8">
         <SectionHead
-          eyebrow="From the Help Center"
+          eyebrow="Bill Guides & Tips"
           title={
             <>
-              Guides worth <span className="text-oneui">your units</span>
+              Latest Bill Guides &amp; <span className="text-oneui">Tips</span>
             </>
           }
-          intro="Plain-language help on reading bills, finding reference numbers and dealing with the companies."
+          intro="Understand your bill, lower your bill."
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            {
-              icon: FileText,
-              iconBg: "bg-oneui-amber-soft",
-              iconText: "text-oneui-amber",
-              title: "Where to find your reference number",
-              text: "The 14-digit number on your DISCO bill, the consumer ID on gas bills, and where each one sits on the paper bill.",
-            },
-            {
-              icon: PhoneCall,
-              iconBg: "bg-oneui-sky-soft",
-              iconText: "text-oneui-sky",
-              title: "Official helplines & SMS codes",
-              text: "118 for electricity, 1199 for gas, and the SMS codes for every company — with one-tap copy.",
-            },
-            {
-              icon: HelpCircle,
-              iconBg: "bg-oneui-teal-soft",
-              iconText: "text-oneui-teal",
-              title: "Frequently asked questions",
-              text: "How to check a bill, verify a payment, and what to do when a bill still shows unpaid.",
-            },
-          ].map((card) => (
-            <button
-              key={card.title}
-              type="button"
-              onClick={() => onNavigateTab("help")}
-              className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3 text-left hover:border-oneui transition-colors"
-            >
-              <span
-                className={`w-[52px] h-[52px] rounded-full ${card.iconBg} ${card.iconText} inline-flex items-center justify-center ring-4 ring-white dark:ring-surface-2`}
-              >
-                <card.icon className="w-6 h-6" aria-hidden="true" />
-              </span>
-              <h3 className="text-base font-bold">{card.title}</h3>
-              <p className="text-sm text-ink-2 leading-relaxed">{card.text}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-oneui">
-                <span>Open Help Center</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </span>
-            </button>
-          ))}
+        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
+          <div className="divide-y divide-line">
+            {GUIDES.map((guide, idx) => {
+              const expanded = openGuide === idx;
+              return (
+                <div key={guide.q} className="py-2">
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    onClick={() => setOpenGuide(expanded ? null : idx)}
+                    className="w-full min-h-[48px] flex items-center justify-between gap-4 text-left py-2 font-semibold text-sm sm:text-base text-ink"
+                  >
+                    <span>{guide.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className="w-8 h-8 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
+                    >
+                      <Plus
+                        className={`w-4 h-4 transition-transform ${
+                          expanded ? "rotate-45" : ""
+                        }`}
+                      />
+                    </span>
+                  </button>
+                  {expanded && (
+                    <div className="pb-3 pr-12 text-sm text-ink-2 leading-relaxed space-y-2">
+                      {guide.body}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
