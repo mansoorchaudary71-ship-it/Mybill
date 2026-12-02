@@ -7,6 +7,10 @@
  * reference these vars, so dark mode follows automatically wherever a
  * token is used.
  *
+ * Typography: Inter for UI, JetBrains Mono for reference numbers,
+ * amounts and data tables, Noto Nastaliq Urdu (Jameel Noori Nastaleeq
+ * fallback) for Urdu.
+ *
  * Page background is WHITE; cards use the pale lavender-grey surface
  * and inner fields/inputs are white with a light-grey border. The
  * primary accent is ePay green (#2FB457); the signature gradient runs
@@ -18,10 +22,10 @@
     --surface: #f5f5fa;
     --surface-2: #ffffff;
     --surface-3: #ececf3;
-    --ink: #0f2040;
-    --ink-2: #4a4a4a;
-    --ink-3: #6b7280;
-    --line: rgba(15, 32, 64, 0.09);
+    --ink: #0f172a;
+    --ink-2: #64748b;
+    --ink-3: #94a3b8;
+    --line: rgba(15, 23, 42, 0.09);
     --green: #2fb457;
     --green-dark: #259a45;
     --green-soft: #e7f6ec;
@@ -45,8 +49,8 @@
     --pink: #e93d82;
     --pink-soft: #fdebf2;
     --gradient: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
-    --shadow: 0 1px 3px rgba(15, 32, 64, 0.05);
-    --shadow-lg: 0 16px 40px -16px rgba(15, 32, 64, 0.16);
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 16px 40px -16px rgba(15, 23, 42, 0.16);
   }
 
   .dark {
@@ -82,12 +86,16 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     font-family: var(--font-sans);
     background: var(--bg);
     color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -112,9 +120,9 @@
  * .dark overrides above apply. Radii follow the ePay look:
  * inputs 12px, cards 24px, buttons fully rounded. */
 @theme inline {
-  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-urdu: 'Noto Nastaliq Urdu', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -150,20 +158,23 @@
   --radius-3xl: 24px;
 }
 
-/* Numbers in Poppins with tabular figures. */
+/* Reference numbers, amounts and data in JetBrains Mono with tabular
+ * figures and 0.04em tracking, so 0/O and 1/I never get confused. */
 .font-mono-tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Urdu line under the hero. */
+/* Urdu line under the hero. Nastaliq needs a tall line box or the
+ * ligatures clip vertically. */
 .urdu {
   font-family: var(--font-urdu);
-  line-height: 2;
+  line-height: 2.1;
 }
 
 /* Signature ePay gradient, used for primary CTA buttons. */

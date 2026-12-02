@@ -457,7 +457,7 @@ export function BillCheckerView({
                   aria-describedby="reference-hint reference-error"
                   aria-invalid={Boolean(errorMsg)}
                   placeholder={inputPlaceholder}
-                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-medium text-ink focus:outline-none focus:border-oneui"
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-lg font-semibold text-ink focus:outline-none focus:border-oneui"
                 />
                 <p id="reference-hint" className="text-xs text-ink-2">
                   {selectedProvider.idHint}
@@ -553,7 +553,7 @@ export function BillCheckerView({
                       if (errorMsg) setErrorMsg(null);
                     }}
                     placeholder="6 characters"
-                    className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-bold tracking-[0.3em] text-ink focus:outline-none focus:border-oneui"
+                    className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-bold text-ink focus:outline-none focus:border-oneui"
                   />
                 </div>
                 <button
@@ -644,7 +644,7 @@ export function BillCheckerView({
                   <div className="text-xs font-medium text-ink-2">
                     Payable Within Due Date
                   </div>
-                  <div className="text-3xl font-bold tracking-tight font-mono-tabular text-ink mt-1">
+                  <div className="text-3xl font-bold font-mono-tabular text-ink mt-1">
                     {activeBill.payableWithinDueDate !== undefined
                       ? formatPKR(activeBill.payableWithinDueDate)
                       : "—"}

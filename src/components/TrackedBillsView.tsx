@@ -277,7 +277,7 @@ export function TrackedBillsView({
                     ? `${selectedProvider.expectedDigits[0]} digits`
                     : "Your consumer / account number"
                 }
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-sm focus:outline-none focus:border-oneui"
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-lg font-medium focus:outline-none focus:border-oneui"
               />
             </div>
 
