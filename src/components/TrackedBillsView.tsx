@@ -11,8 +11,6 @@ import {
 } from "lucide-react";
 import {
   PROVIDERS,
-  CATEGORY_LABELS,
-  ProviderCategory,
   validateReferenceNumber,
   formatPKR,
 } from "../utils/providers";
@@ -49,9 +47,6 @@ export function TrackedBillsView({
   const [statusFilter, setStatusFilter] = useState<TrackedBillStatus | "all">(
     "all",
   );
-  const [categoryFilter, setCategoryFilter] = useState<
-    ProviderCategory | "all"
-  >("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -66,8 +61,13 @@ export function TrackedBillsView({
 
   const summary = useMemo(() => computeTrackedSummary(bills), [bills]);
   const filteredBills = useMemo(
-    () => filterTrackedBills(bills, categoryFilter, statusFilter, searchQuery),
-    [bills, categoryFilter, statusFilter, searchQuery],
+    () =>
+      filterTrackedBills(bills, "all", statusFilter, searchQuery).filter(
+        // Saved bills from before the site became electricity-only may
+        // name a company that no longer exists — never render those.
+        (bill) => PROVIDERS.some((p) => p.id === bill.providerId),
+      ),
+    [bills, statusFilter, searchQuery],
   );
 
   const selectedProvider = useMemo(
@@ -130,7 +130,7 @@ export function TrackedBillsView({
       <section className="pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
           <p className="text-sm font-medium text-ink-2">
-            Household &amp; Cellular Tracker · Saved Locally on Device
+            Electricity Bill Tracker · Saved Locally on Device
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">
             My Tracked Bills
@@ -193,7 +193,7 @@ export function TrackedBillsView({
             {summary.totalTracked}
           </div>
           <div className="text-xs text-ink-2 font-medium">
-            Utility &amp; cellular lines
+            Electricity accounts
           </div>
         </div>
       </section>
@@ -206,7 +206,7 @@ export function TrackedBillsView({
         >
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-lg font-bold tracking-tight">
-              Add Utility or Cellular Account
+              Add Electricity Account
             </h2>
           </div>
 
@@ -250,7 +250,7 @@ export function TrackedBillsView({
               >
                 {PROVIDERS.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.name} — {CATEGORY_LABELS[p.category]}
+                    {p.name}
                   </option>
                 ))}
               </select>
@@ -398,28 +398,6 @@ export function TrackedBillsView({
                 className="w-full sm:w-56 min-h-[52px] pl-10 pr-4 rounded-full bg-surface-2 border border-line text-sm shadow-oneui focus:outline-none focus:border-oneui"
               />
             </div>
-
-            <div>
-              <label htmlFor="tracked-category-select" className="sr-only">
-                Filter by category
-              </label>
-              <select
-                id="tracked-category-select"
-                value={categoryFilter}
-                onChange={(e) =>
-                  setCategoryFilter(e.target.value as ProviderCategory | "all")
-                }
-                className="w-full sm:w-auto min-h-[44px] px-4 rounded-2xl bg-surface-2 border border-line text-sm font-medium focus:outline-none focus:border-oneui"
-              >
-                <option value="all">All Categories</option>
-                <option value="electricity">Electricity</option>
-                <option value="gas">Gas</option>
-                <option value="water">Water</option>
-                <option value="internet">Internet</option>
-                <option value="cellular">Cellular</option>
-                <option value="other">Other Services</option>
-              </select>
-            </div>
           </div>
         </div>
 
@@ -430,14 +408,13 @@ export function TrackedBillsView({
               No tracked bills match your filter
             </p>
             <p className="text-sm text-ink-3">
-              Clear your search filter or add a new utility or cellular account
+              Clear your search filter or add a new electricity account
               to track monthly due dates.
             </p>
             <button
               type="button"
               onClick={() => {
                 setStatusFilter("all");
-                setCategoryFilter("all");
                 setSearchQuery("");
               }}
               className="min-h-[44px] px-5 rounded-full bg-surface-2 text-sm font-semibold text-oneui"

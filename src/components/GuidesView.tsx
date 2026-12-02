@@ -7,11 +7,7 @@ import {
   FileText,
   Plus,
 } from "lucide-react";
-import {
-  PROVIDERS,
-  CATEGORY_LABELS,
-  ProviderCategory,
-} from "../utils/providers";
+import { PROVIDERS } from "../utils/providers";
 import { CategoryIcon } from "./CategoryIcon";
 
 export const FAQS = [
@@ -21,27 +17,24 @@ export const FAQS = [
   },
   {
     q: "How can I verify whether my bill has been paid or not?",
-    a: "Open the Payment Status tab from the navigation bar to view all saved household and cellular accounts, check due dates, and mark bills as Paid or Unpaid with automatic local saving.",
+    a: "Open the Payment Status tab from the navigation bar to view all saved electricity accounts, check due dates, and mark bills as Paid or Unpaid with automatic local saving.",
   },
   {
     q: "Are duplicate bills printed from MyBill accepted at banks and JazzCash/Easypaisa?",
-    a: "Yes. Every duplicate bill sheet displays your Reference Number, Consumer ID, Payable Within Due Date, and After Due Date totals, and can be printed or saved as a PDF via the Print / Save PDF button.",
+    a: "Yes. Every duplicate bill sheet displays your Reference Number, Consumer ID, Payable Within Due Date, and After Due Date totals, and can be downloaded as a PDF via the Download PDF button.",
   },
   {
     q: "How do I get free SMS alerts before my due date?",
-    a: "Text your Reference Number to 8118 (WAPDA DISCOs), 8119 (K-Electric), or 8558 (SNGPL / SSGC) to get free SMS alerts before your due date.",
+    a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
   },
 ];
 
 export function GuidesView() {
-  const [filterCat, setFilterCat] = useState<ProviderCategory | "all">("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const visibleProviders =
-    filterCat === "all"
-      ? PROVIDERS
-      : PROVIDERS.filter((p) => p.category === filterCat);
+  // Every company on the site is an electricity DISCO — no filter needed.
+  const visibleProviders = PROVIDERS;
 
   const handleCopy = async (id: string, text: string) => {
     try {
@@ -60,7 +53,7 @@ export function GuidesView() {
           Help Center · Reference Locator · Official Helplines &amp; FAQs
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">
-          Utility &amp; Cellular Help Center
+          Electricity Help Center
         </h1>
       </section>
 
@@ -82,24 +75,8 @@ export function GuidesView() {
               <strong className="text-ink">WAPDA / DISCO Electricity:</strong>{" "}
               Look at the top-left header box labeled <em>Reference No</em>.
               Enter all 14 digits without spaces or the trailing
-              &ldquo;R/U&rdquo; letter.
-            </li>
-            <li>
-              <strong className="text-ink">K-Electric:</strong> Use the 13-digit{" "}
-              <em>Account Number</em> or 11-digit <em>Consumer Number</em>{" "}
-              printed under your billing address.
-            </li>
-            <li>
-              <strong className="text-ink">SNGPL &amp; SSGC Gas:</strong> Use
-              the 11-digit (SNGPL) or 10-digit (SSGC){" "}
-              <em>Consumer / Customer ID</em> in the top-right summary box.
-            </li>
-            <li>
-              <strong className="text-ink">
-                PTCL, Nayatel &amp; Cellular:
-              </strong>{" "}
-              Enter your 10-digit Account ID, Customer ID, or 11-digit{" "}
-              <code>03XX</code> postpaid mobile number.
+              &ldquo;R/U&rdquo; letter. Every DISCO on this site uses the same
+              14-digit reference number.
             </li>
           </ul>
         </div>
@@ -115,7 +92,7 @@ export function GuidesView() {
                   UTILITY BILL HEADER
                 </div>
                 <div className="text-sm font-bold">
-                  IESCO / LESCO / MEPCO / KE
+                  IESCO / LESCO / MEPCO
                 </div>
               </div>
               <div className="text-right">
@@ -126,21 +103,13 @@ export function GuidesView() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <div className="p-3 rounded-xl border-2 border-oneui bg-oneui-soft">
                 <div className="text-[11px] font-bold text-oneui">
                   1. REFERENCE NO (14 DIGITS)
                 </div>
                 <div className="text-sm font-mono-tabular font-bold mt-1">
                   04 14111 2345678
-                </div>
-              </div>
-              <div className="p-3 rounded-xl border border-line">
-                <div className="text-[11px] font-semibold text-ink-3">
-                  2. CONSUMER / GAS ID
-                </div>
-                <div className="text-sm font-mono-tabular font-semibold mt-1">
-                  41122334455
                 </div>
               </div>
             </div>
@@ -199,37 +168,9 @@ export function GuidesView() {
 
       {/* Official Helplines & SMS Codes Directory */}
       <section className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h2 className="text-xl font-bold tracking-tight">
-            Official Helplines &amp; SMS Codes
-          </h2>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                "all",
-                "electricity",
-                "gas",
-                "water",
-                "internet",
-                "cellular",
-                "other",
-              ] as const
-            ).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setFilterCat(cat)}
-                className={`min-h-[40px] px-3.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  filterCat === cat
-                    ? "bg-oneui text-white"
-                    : "bg-surface-2 text-ink-2"
-                }`}
-              >
-                {CATEGORY_LABELS[cat]}
-              </button>
-            ))}
-          </div>
-        </div>
+        <h2 className="text-xl font-bold tracking-tight">
+          Official Helplines &amp; SMS Codes
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {visibleProviders.map((provider) => (

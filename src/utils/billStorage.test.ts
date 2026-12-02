@@ -10,7 +10,8 @@ import {
 } from './billStorage';
 
 // Test-only fixture: the tracker starts empty in the product, so tests use
-// their own local bills instead of seeded sample data.
+// their own local bills instead of seeded sample data. All fixtures are
+// electricity DISCOs — the site is electricity-only.
 const FIXTURE_BILLS: TrackedBill[] = [
   {
     id: 'trk-iesco-home',
@@ -25,36 +26,36 @@ const FIXTURE_BILLS: TrackedBill[] = [
     autoRemindDays: 3,
   },
   {
-    id: 'trk-sngpl-home',
-    nickname: 'Kitchen Gas (SNGPL)',
-    providerId: 'sngpl',
-    providerName: 'SNGPL',
-    category: 'gas',
-    referenceNumber: '41122334455',
+    id: 'trk-lesco-office',
+    nickname: 'Office LESCO',
+    providerId: 'lesco',
+    providerName: 'LESCO',
+    category: 'electricity',
+    referenceNumber: '12112145678901',
     amount: 3240,
     dueDate: '2026-12-15',
     status: 'unpaid',
     autoRemindDays: 3,
   },
   {
-    id: 'trk-ptcl-fiber',
-    nickname: 'PTCL Flash Fiber 100M',
-    providerId: 'ptcl',
-    providerName: 'PTCL',
-    category: 'internet',
-    referenceNumber: '0512891234',
+    id: 'trk-fesco-shop',
+    nickname: 'Shop FESCO',
+    providerId: 'fesco',
+    providerName: 'FESCO',
+    category: 'electricity',
+    referenceNumber: '13113123456789',
     amount: 6420,
     dueDate: '2026-12-10',
     status: 'paid',
     autoRemindDays: 2,
   },
   {
-    id: 'trk-jazz-postpaid',
-    nickname: 'Jazz Postpaid SIM',
-    providerId: 'jazz',
-    providerName: 'Jazz',
-    category: 'cellular',
-    referenceNumber: '03001234567',
+    id: 'trk-mepco-flat',
+    nickname: 'Flat MEPCO',
+    providerId: 'mepco',
+    providerName: 'MEPCO',
+    category: 'electricity',
+    referenceNumber: '14114123456789',
     amount: 2890,
     dueDate: '2026-12-08',
     status: 'overdue',
@@ -86,9 +87,9 @@ test('toggleBillPaidStatus flips unpaid/overdue to paid and updates summary', ()
 });
 
 test('filterTrackedBills filters by category, status, and search query', () => {
-  assert.equal(filterTrackedBills(FIXTURE_BILLS, 'gas', 'all', '').length, 1);
+  assert.equal(filterTrackedBills(FIXTURE_BILLS, 'electricity', 'all', '').length, 4);
   assert.equal(filterTrackedBills(FIXTURE_BILLS, 'all', 'overdue', '').length, 1);
-  assert.equal(filterTrackedBills(FIXTURE_BILLS, 'all', 'all', 'Jazz').length, 1);
+  assert.equal(filterTrackedBills(FIXTURE_BILLS, 'all', 'all', 'Office').length, 1);
 });
 
 test('upsertTrackedBill updates existing provider+ref or prepends new bill', () => {
@@ -113,7 +114,7 @@ test('upsertTrackedBill updates existing provider+ref or prepends new bill', () 
     providerId: 'lesco',
     providerName: 'LESCO',
     category: 'electricity',
-    referenceNumber: '12112145678901',
+    referenceNumber: '24124123456789',
     amount: 18500,
     dueDate: '2026-12-22',
     status: 'unpaid',

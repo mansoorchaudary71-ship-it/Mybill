@@ -1,12 +1,10 @@
-import { useState, useMemo, useEffect, FormEvent } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback, FormEvent } from "react";
 import {
   ArrowRight,
   CheckCircle2,
   Clock,
   AlertTriangle,
   Download,
-  BookmarkPlus,
-  BookmarkCheck,
   Copy,
   Check,
   RotateCcw,
@@ -19,14 +17,12 @@ import {
 import {
   PROVIDERS,
   CATEGORY_LABELS,
-  ProviderCategory,
   ProviderInfo,
-  buildLiveCheckUrl,
   validateReferenceNumber,
-  isPitcDisco,
   formatPKR,
 } from "../utils/providers";
 import type { RealBill } from "../utils/parseBill";
+import { generateBillPdf } from "../utils/billPdf";
 import {
   BILL_API_CONFIGURED,
   startBillLookup,
@@ -38,10 +34,9 @@ import { ProviderHeroBanner, ProviderLogo } from "./ProviderIdentity";
 
 interface BillCheckerViewProps {
   trackedBills: TrackedBill[];
-  onSaveBill: (bill: TrackedBill) => void;
   prefillLookup?: { providerId: string; referenceNumber?: string } | null;
   onClearPrefill?: () => void;
-  onNavigateHome: (category?: ProviderCategory) => void;
+  onNavigateHome: () => void;
   onRecordRecentRef?: (entry: {
     providerId: string;
     providerName: string;
@@ -53,7 +48,6 @@ type LookupStage = "idle" | "captcha" | "checking" | "done";
 
 export function BillCheckerView({
   trackedBills,
-  onSaveBill,
   prefillLookup,
   onClearPrefill,
   onNavigateHome,
@@ -70,9 +64,18 @@ export function BillCheckerView({
   const [billProvider, setBillProvider] = useState<ProviderInfo | null>(null);
   const [fullBillHtml, setFullBillHtml] = useState<string | null>(null);
   const [showFullBill, setShowFullBill] = useState(false);
-  const [portalOnlyRef, setPortalOnlyRef] = useState<string | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Full-bill iframe auto-size: the iframe's own content size, measured
+  // after load (see measureFullBill). Null = measurement failed, keep the
+  // 80vh fallback.
+  const fullBillRef = useRef<HTMLIFrameElement | null>(null);
+  const fullBillWrapRef = useRef<HTMLDivElement | null>(null);
+  const [fullBillSize, setFullBillSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const [fullBillWrapWidth, setFullBillWrapWidth] = useState(0);
 
   const selectedProvider: ProviderInfo = useMemo(
     () => PROVIDERS.find((p) => p.id === selectedProviderId) || PROVIDERS[0],
@@ -108,17 +111,12 @@ export function BillCheckerView({
     setBillProvider(null);
     setFullBillHtml(null);
     setShowFullBill(false);
-    setPortalOnlyRef(null);
+    setFullBillSize(null);
     setBusy(false);
   };
 
   /** Start a real-bill lookup for a PITC DISCO (captcha step). */
   const startLookup = async (provider: ProviderInfo, cleanedRef: string) => {
-    if (!isPitcDisco(provider)) {
-      // No in-site check for this company: show its official-portal link.
-      setPortalOnlyRef(cleanedRef);
-      return;
-    }
     if (!BILL_API_CONFIGURED) {
       setErrorMsg(billApiErrorMessage("not_configured"));
       return;
@@ -194,7 +192,7 @@ export function BillCheckerView({
     setBillProvider(null);
     setFullBillHtml(null);
     setShowFullBill(false);
-    setPortalOnlyRef(null);
+    setFullBillSize(null);
     onRecordRecentRef?.({
       providerId: selectedProvider.id,
       providerName: selectedProvider.name,
@@ -246,44 +244,6 @@ export function BillCheckerView({
     setErrorMsg(null);
   };
 
-  const isAlreadyTracked = useMemo(() => {
-    if (!activeBill || !billProvider) return false;
-    return trackedBills.some(
-      (b) =>
-        b.providerId === billProvider.id &&
-        b.referenceNumber === activeBill.referenceDigits,
-    );
-  }, [activeBill, billProvider, trackedBills]);
-
-  // Direct live check on the official portal for the bill currently shown.
-  const liveCheckUrl = useMemo(
-    () =>
-      activeBill && billProvider
-        ? buildLiveCheckUrl(billProvider, activeBill.referenceDigits)
-        : portalOnlyRef
-          ? buildLiveCheckUrl(selectedProvider, portalOnlyRef)
-          : null,
-    [selectedProvider, activeBill, billProvider, portalOnlyRef],
-  );
-
-  const handleSaveToTracker = () => {
-    if (!activeBill || !billProvider) return;
-    const amount =
-      activeBill.payableWithinDueDate ?? activeBill.charges.grandTotal ?? 0;
-    onSaveBill({
-      id: `trk-${billProvider.id}-${activeBill.referenceDigits}`,
-      nickname: `${billProvider.name} (${activeBill.consumerName.split(" ")[0]})`,
-      providerId: billProvider.id,
-      providerName: billProvider.name,
-      category: billProvider.category,
-      referenceNumber: activeBill.referenceDigits,
-      amount,
-      dueDate: activeBill.dueDate ?? "",
-      status: activeBill.status,
-      autoRemindDays: 3,
-    });
-  };
-
   const handleCopyRef = async () => {
     if (!activeBill) return;
     try {
@@ -296,37 +256,87 @@ export function BillCheckerView({
   };
 
   /**
-   * Download PDF: open the ORIGINAL official bill — not our summary — in
-   * a new tab and print it, so the browser's "Save as PDF" gives the real
-   * bill exactly as the portal issued it. The sanitised bill carries a
-   * <base> back to the official portal, so its stylesheets load.
+   * Download PDF: generate a real downloadable PDF from the parsed bill
+   * (jsPDF + autotable) and open it in a new tab, so the browser's native
+   * PDF viewer opens with its own download button. No print dialog, no
+   * window.print() — the file itself is the PDF.
    */
   const handleDownloadPdf = () => {
-    if (!fullBillHtml) return;
-    const win = window.open("", "_blank", "noopener");
+    if (!activeBill || !billProvider) return;
+    const blob = generateBillPdf(activeBill, billProvider.fullName);
+    const url = URL.createObjectURL(blob);
+    const win = window.open(url, "_blank", "noopener");
     if (!win) {
       // Pop-up blocked: show the full bill in-site instead.
       setShowFullBill(true);
-      return;
     }
-    win.document.write(fullBillHtml);
-    win.document.close();
-    win.focus();
-    let printed = false;
-    const printOnce = () => {
-      if (printed || win.closed) return;
-      printed = true;
-      try {
-        win.print();
-      } catch {
-        // Printing needs the browser menu instead — the bill is already open.
+    // Give the new tab time to load the blob, then release it.
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+
+  /**
+   * Full-bill iframe auto-size: read the bill document's own size and
+   * scale it to fit the container, so the WHOLE bill shows — no fixed
+   * 80vh window, no cut-off side on a phone. Needs
+   * sandbox="allow-same-origin" (scripts stay blocked). Any failure
+   * (not ready, cross-origin) leaves fullBillSize null and the render
+   * falls back to the 80vh iframe.
+   */
+  const measureFullBill = useCallback(() => {
+    const iframe = fullBillRef.current;
+    if (!iframe) return;
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.body) return;
+      const contentWidth = Math.max(
+        doc.documentElement.scrollWidth,
+        doc.body.scrollWidth,
+      );
+      const contentHeight = Math.max(
+        doc.documentElement.scrollHeight,
+        doc.body.scrollHeight,
+      );
+      if (contentWidth > 0 && contentHeight > 0) {
+        setFullBillSize((prev) =>
+          prev && prev.width === contentWidth && prev.height === contentHeight
+            ? prev
+            : { width: contentWidth, height: contentHeight },
+        );
+      }
+    } catch {
+      // Measurement unavailable — keep the fallback rendering.
+    }
+  }, []);
+
+  // Re-measure shortly after the full bill opens (late PITC stylesheets
+  // can change its height) and when its content changes.
+  useEffect(() => {
+    if (!showFullBill) return;
+    const t1 = window.setTimeout(measureFullBill, 500);
+    const t2 = window.setTimeout(measureFullBill, 1000);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [showFullBill, fullBillHtml, measureFullBill]);
+
+  // Track the wrapper width so the scale follows the viewport.
+  useEffect(() => {
+    if (!showFullBill) return;
+    const measureWrap = () => {
+      if (fullBillWrapRef.current) {
+        setFullBillWrapWidth(fullBillWrapRef.current.offsetWidth);
       }
     };
-    // Print once the bill (and its stylesheets) have loaded; fall back to
-    // a short delay so the dialog still appears if load already fired.
-    win.addEventListener("load", printOnce);
-    window.setTimeout(printOnce, 1500);
-  };
+    measureWrap();
+    window.addEventListener("resize", measureWrap);
+    return () => window.removeEventListener("resize", measureWrap);
+  }, [showFullBill]);
+
+  const fullBillScale =
+    fullBillSize && fullBillWrapWidth > 0
+      ? Math.min(1, fullBillWrapWidth / fullBillSize.width)
+      : 1;
 
   const recentHistory = useMemo(
     () => (activeBill ? activeBill.history.slice(-6) : []),
@@ -341,31 +351,87 @@ export function BillCheckerView({
     activeBill?.payableAfterDueDate?.after14Ec ??
     activeBill?.payableAfterDueDate?.till14Ec;
 
-  /** Bill details as a professional key-value table (label | value). */
-  const detailRows: Array<{ label: string; value: string; mono?: boolean }> = [
-    { label: "Reference No", value: activeBill?.referenceNo ?? "—", mono: true },
-    { label: "Consumer ID", value: activeBill?.consumerId ?? "—", mono: true },
-    { label: "Meter No", value: activeBill?.meterNo ?? "—", mono: true },
+  /**
+   * Bill details as a document-style sheet: grouped rows under small-caps
+   * section labels (Consumer / Billing / Meter), values right-aligned,
+   * mono for numbers and dates. Same fields as before — nothing invented,
+   * missing fields are skipped. PITC prints name & address as one
+   * combined string, so it is shown once, in the sheet header.
+   */
+  const detailTariff = [activeBill?.tariff, activeBill?.tariffCategory]
+    .filter(Boolean)
+    .join(" · ");
+  const detailGroups: Array<{
+    label: string;
+    rows: Array<{ label: string; value: string; mono?: boolean }>;
+  }> = [
     {
-      label: "Tariff",
-      value:
-        [activeBill?.tariff, activeBill?.tariffCategory]
-          .filter(Boolean)
-          .join(" · ") || "—",
+      label: "Consumer",
+      rows: [
+        { label: "Reference No", value: activeBill?.referenceNo ?? "—", mono: true },
+        { label: "Consumer ID", value: activeBill?.consumerId ?? "—", mono: true },
+        ...(activeBill?.meterNo
+          ? [{ label: "Meter No", value: activeBill.meterNo, mono: true }]
+          : []),
+        ...(detailTariff ? [{ label: "Tariff", value: detailTariff }] : []),
+        ...(activeBill?.feeder
+          ? [{ label: "Feeder", value: activeBill.feeder }]
+          : []),
+        ...(activeBill?.subDivision
+          ? [{ label: "Sub Division", value: activeBill.subDivision }]
+          : []),
+      ],
     },
-    ...(activeBill?.feeder
-      ? [{ label: "Feeder", value: activeBill.feeder }]
-      : []),
-    ...(activeBill?.subDivision
-      ? [{ label: "Sub Division", value: activeBill.subDivision }]
-      : []),
-    ...(activeBill?.readingDate
-      ? [{ label: "Reading Date", value: activeBill.readingDate }]
-      : []),
-    ...(activeBill?.issueDate
-      ? [{ label: "Issue Date", value: activeBill.issueDate }]
-      : []),
-  ];
+    {
+      label: "Billing",
+      rows: [
+        ...(activeBill?.billMonth
+          ? [{ label: "Bill Month", value: activeBill.billMonth, mono: true }]
+          : []),
+        ...(activeBill?.readingDate
+          ? [{ label: "Reading Date", value: activeBill.readingDate, mono: true }]
+          : []),
+        ...(activeBill?.issueDate
+          ? [{ label: "Issue Date", value: activeBill.issueDate, mono: true }]
+          : []),
+        ...(activeBill?.dueDate
+          ? [{ label: "Due Date", value: activeBill.dueDate, mono: true }]
+          : []),
+      ],
+    },
+    {
+      label: "Meter",
+      rows: [
+        ...(activeBill?.previousReading !== undefined
+          ? [
+              {
+                label: "Previous Reading",
+                value: String(activeBill.previousReading),
+                mono: true,
+              },
+            ]
+          : []),
+        ...(activeBill?.presentReading !== undefined
+          ? [
+              {
+                label: "Present Reading",
+                value: String(activeBill.presentReading),
+                mono: true,
+              },
+            ]
+          : []),
+        ...(activeBill?.units !== undefined
+          ? [
+              {
+                label: "Units",
+                value: `${activeBill.units} units`,
+                mono: true,
+              },
+            ]
+          : []),
+      ],
+    },
+  ].filter((g) => g.rows.length > 0);
 
   return (
     <div className="space-y-8">
@@ -384,7 +450,7 @@ export function BillCheckerView({
         <ChevronRight className="w-3.5 h-3.5 text-ink-3" aria-hidden="true" />
         <button
           type="button"
-          onClick={() => onNavigateHome(selectedProvider.category)}
+          onClick={() => onNavigateHome()}
           className="hover:text-oneui font-medium transition-colors"
         >
           {CATEGORY_LABELS[selectedProvider.category]}
@@ -498,16 +564,14 @@ export function BillCheckerView({
               </div>
             </form>
 
-            {isPitcDisco(selectedProvider) && (
-              <p className="flex items-start gap-2 text-xs text-ink-2 leading-relaxed">
-                <ShieldCheck className="w-4 h-4 shrink-0 text-oneui-green mt-px" aria-hidden="true" />
-                <span>
-                  Your real bill opens here — no other website opens. The
-                  official portal asks for a 6-character security code; you
-                  type it once below and your bill appears.
-                </span>
-              </p>
-            )}
+            <p className="flex items-start gap-2 text-xs text-ink-2 leading-relaxed">
+              <ShieldCheck className="w-4 h-4 shrink-0 text-oneui-green mt-px" aria-hidden="true" />
+              <span>
+                Your real bill opens here — no other website opens. The
+                official portal asks for a 6-character security code; you
+                type it once below and your bill appears.
+              </span>
+            </p>
           </section>
 
           {/* Security-code step: PITC's own captcha, shown in-site */}
@@ -568,39 +632,6 @@ export function BillCheckerView({
             </section>
           )}
 
-          {/* No in-site check for this company: official-portal link only */}
-          {portalOnlyRef && !activeBill && (
-            <section
-              aria-label="Official portal check"
-              className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3 no-print"
-            >
-              <div className="flex items-start gap-2.5">
-                <Info className="w-5 h-5 shrink-0 text-oneui mt-0.5" aria-hidden="true" />
-                <div className="space-y-1">
-                  <h2 className="text-base font-bold tracking-tight">
-                    {selectedProvider.name} bills open on the official portal
-                  </h2>
-                  <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
-                    In-site bill check works for the 11 PITC electricity
-                    companies. For {selectedProvider.name}, your bill opens on
-                    its own official portal with this reference number.
-                  </p>
-                </div>
-              </div>
-              {liveCheckUrl && (
-                <a
-                  href={liveCheckUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="min-h-[50px] px-5 py-2 rounded-full bg-oneui text-white hover:bg-oneui-dark text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>Check Live Bill on Official Portal</span>
-                </a>
-              )}
-            </section>
-          )}
-
           {/* Real Bill Result Sheet */}
           {activeBill && billProvider && (
             <section
@@ -610,14 +641,16 @@ export function BillCheckerView({
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-line">
                 <div className="space-y-1">
-                  <div className="text-xs font-medium text-ink-2">
-                    {billProvider.fullName}
+                  <div className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">
+                    Duplicate Bill
                     {activeBill.billMonth ? ` · ${activeBill.billMonth}` : ""}
                   </div>
                   <h2 className="text-2xl font-bold tracking-tight text-ink">
                     {activeBill.consumerName}
                   </h2>
-                  <p className="text-sm text-ink-2">{activeBill.address}</p>
+                  <div className="text-xs font-medium text-ink-2">
+                    {billProvider.fullName}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -691,49 +724,48 @@ export function BillCheckerView({
                 </div>
               </div>
 
-              <div className="space-y-3 pb-6 border-b border-line">
+              <div className="space-y-5 pb-6 border-b border-line">
                 <h3 className="text-sm font-bold tracking-tight">
                   Bill Details
                 </h3>
-                <div className="overflow-hidden rounded-2xl border border-line">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="bg-surface-2 text-left">
-                        <th
-                          scope="col"
-                          className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-3"
-                        >
-                          Detail
-                        </th>
-                        <th
-                          scope="col"
-                          className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-3 text-right"
-                        >
-                          Value
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-line">
-                      {detailRows.map((row, i) => (
-                        <tr
+                {detailGroups.map((group) => (
+                  <div key={group.label} className="space-y-1">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-oneui">
+                      {group.label}
+                    </div>
+                    <dl className="divide-y divide-line rounded-2xl border border-line overflow-hidden">
+                      {group.rows.map((row) => (
+                        <div
                           key={row.label}
-                          className={i % 2 === 1 ? "bg-surface-2" : "bg-surface"}
+                          className="flex items-baseline justify-between gap-4 px-4 py-2.5 bg-surface"
                         >
-                          <td className="px-4 py-2.5 text-ink-2">
+                          <dt className="text-sm text-ink-2 shrink-0">
                             {row.label}
-                          </td>
-                          <td
-                            className={`px-4 py-2.5 text-right font-semibold text-ink break-all ${
+                          </dt>
+                          <dd
+                            className={`text-sm text-right font-semibold text-ink break-all ${
                               row.mono ? "font-mono-tabular" : ""
                             }`}
                           >
                             {row.value}
-                          </td>
-                        </tr>
+                          </dd>
+                        </div>
                       ))}
-                    </tbody>
-                  </table>
-                </div>
+                    </dl>
+                  </div>
+                ))}
+                {/* Payable total band — the amount due, at a glance. */}
+                {activeBill.payableWithinDueDate !== undefined && (
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl bg-oneui-green-soft px-4 py-3.5">
+                    <span className="text-sm font-bold text-ink">
+                      Total payable
+                      {activeBill.dueDate ? ` · by ${activeBill.dueDate}` : ""}
+                    </span>
+                    <span className="text-xl font-bold font-mono-tabular text-oneui-green">
+                      {formatPKR(activeBill.payableWithinDueDate)}
+                    </span>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-3">
@@ -795,40 +827,6 @@ export function BillCheckerView({
                   </button>
                 )}
 
-                {liveCheckUrl && (
-                  <a
-                    href={liveCheckUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    <span>Check Live Bill on Official Portal</span>
-                  </a>
-                )}
-
-                <button
-                  type="button"
-                  onClick={handleSaveToTracker}
-                  className={`min-h-[50px] px-5 py-2 rounded-full text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
-                    isAlreadyTracked
-                      ? "bg-oneui-green-soft text-oneui-green"
-                      : "bg-oneui text-white hover:bg-oneui-dark"
-                  }`}
-                >
-                  {isAlreadyTracked ? (
-                    <>
-                      <BookmarkCheck className="w-4 h-4" />
-                      <span>Saved in Payment Tracker</span>
-                    </>
-                  ) : (
-                    <>
-                      <BookmarkPlus className="w-4 h-4" />
-                      <span>Save to Payment Tracker</span>
-                    </>
-                  )}
-                </button>
-
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
@@ -863,12 +861,30 @@ export function BillCheckerView({
                     Full bill as issued on the official portal (scripts
                     disabled for safety).
                   </p>
-                  <iframe
-                    srcDoc={fullBillHtml}
-                    sandbox=""
-                    title={`Full ${billProvider.name} bill`}
-                    className="w-full h-[80vh] rounded-2xl border border-line bg-white"
-                  />
+                  <div
+                    ref={fullBillWrapRef}
+                    className="rounded-2xl border border-line bg-white overflow-hidden"
+                    style={{
+                      height: fullBillSize
+                        ? `${Math.ceil(fullBillSize.height * fullBillScale)}px`
+                        : "80vh",
+                    }}
+                  >
+                    <iframe
+                      ref={fullBillRef}
+                      srcDoc={fullBillHtml}
+                      sandbox="allow-same-origin"
+                      title={`Full ${billProvider.name} bill`}
+                      onLoad={measureFullBill}
+                      className="block border-0 bg-white"
+                      style={{
+                        width: fullBillSize ? `${fullBillSize.width}px` : "100%",
+                        height: fullBillSize ? `${fullBillSize.height}px` : "80vh",
+                        transform: `scale(${fullBillScale})`,
+                        transformOrigin: "top left",
+                      }}
+                    />
+                  </div>
                 </div>
               )}
             </section>

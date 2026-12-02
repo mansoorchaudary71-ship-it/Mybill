@@ -13,7 +13,7 @@ import {
   toggleBillPaidStatus,
   upsertTrackedBill,
 } from "./utils/billStorage";
-import { ProviderCategory } from "./utils/providers";
+import { PROVIDERS } from "./utils/providers";
 import { HomeView } from "./components/HomeView";
 import { BillCheckerView } from "./components/BillCheckerView";
 import { TrackedBillsView } from "./components/TrackedBillsView";
@@ -32,14 +32,12 @@ const POPULAR_BILLS: Array<{ id: string; label: string }> = [
   { id: "lesco", label: "LESCO Bill" },
   { id: "iesco", label: "IESCO Bill" },
   { id: "mepco", label: "MEPCO Bill" },
-  { id: "sngpl", label: "SNGPL Bill" },
-  { id: "ke", label: "K-Electric Bill" },
+  { id: "fesco", label: "FESCO Bill" },
+  { id: "gepco", label: "GEPCO Bill" },
 ];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("home");
-  const [homeCategory, setHomeCategory] =
-    useState<ProviderCategory>("electricity");
   const [prefillLookup, setPrefillLookup] = useState<{
     providerId: string;
     referenceNumber?: string;
@@ -53,7 +51,14 @@ export default function App() {
       const saved = localStorage.getItem(STORAGE_BILLS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          // Saved bills from before the site became electricity-only may
+          // name a company that no longer exists — drop those rows so no
+          // view ever renders a dead provider.
+          return parsed.filter((bill: TrackedBill) =>
+            PROVIDERS.some((p) => p.id === bill.providerId),
+          );
+        }
       }
     } catch {
       // Fallback to initial seed bills
@@ -124,14 +129,10 @@ export default function App() {
     [scrollTopSmooth],
   );
 
-  const handleNavigateHome = useCallback(
-    (category?: ProviderCategory) => {
-      if (category) setHomeCategory(category);
-      setActiveTab("home");
-      scrollTopSmooth();
-    },
-    [scrollTopSmooth],
-  );
+  const handleNavigateHome = useCallback(() => {
+    setActiveTab("home");
+    scrollTopSmooth();
+  }, [scrollTopSmooth]);
 
   const handleNavigateTab = useCallback(
     (tab: ActiveTab) => {
@@ -219,7 +220,7 @@ export default function App() {
                 MyBill
               </span>
               <span className="block text-[11.5px] font-semibold text-ink-3 mt-0.5">
-                Pakistan&apos;s utility bill helper
+                Pakistan&apos;s electricity bill helper
               </span>
             </span>
           </button>
@@ -278,8 +279,6 @@ export default function App() {
       >
         {activeTab === "home" && (
           <HomeView
-            selectedCategory={homeCategory}
-            onSelectCategory={setHomeCategory}
             onOpenProvider={handleOpenProvider}
             onNavigateTab={handleNavigateTab}
             trackedBills={trackedBills}
@@ -290,7 +289,6 @@ export default function App() {
         {activeTab === "check" && (
           <BillCheckerView
             trackedBills={trackedBills}
-            onSaveBill={handleSaveBill}
             prefillLookup={prefillLookup}
             onClearPrefill={() => setPrefillLookup(null)}
             onNavigateHome={handleNavigateHome}
@@ -321,8 +319,8 @@ export default function App() {
               MyBill is an independent helper site.
             </b>{" "}
             It is not affiliated with, authorised or endorsed by any
-            electricity, gas, water, phone or cellular company, PITC, NEPRA or
-            any government body. All bills are issued by your utility company
+            electricity company, PITC, NEPRA or
+            any government body. All bills are issued by your electricity company
             and checked here from its official portal.
           </div>
 
@@ -346,8 +344,8 @@ export default function App() {
                 </span>
               </div>
               <p className="leading-relaxed">
-                Check duplicate electricity, gas, water and internet bills for
-                all 28 companies in Pakistan. Free, no sign-up — your real
+                Check duplicate electricity bills for
+                all 11 DISCOs in Pakistan. Free, no sign-up — your real
                 bill, from the official portal, right here.
               </p>
             </div>
@@ -372,10 +370,6 @@ export default function App() {
                 Electricity complaints:{" "}
                 <a href="tel:118" className="font-bold text-oneui">
                   118
-                </a>{" "}
-                · Gas complaints:{" "}
-                <a href="tel:1199" className="font-bold text-oneui">
-                  1199
                 </a>
               </p>
               <nav
@@ -419,7 +413,7 @@ export default function App() {
               a paper bill that never came.
             </p>
             <p>
-              Independent helper — not affiliated with any utility company or
+              Independent helper — not affiliated with any electricity company or
               government body.
             </p>
           </div>

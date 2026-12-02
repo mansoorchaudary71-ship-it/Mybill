@@ -16,8 +16,6 @@ import {
 } from "lucide-react";
 import {
   PROVIDERS,
-  CATEGORY_LABELS,
-  ProviderCategory,
   ProviderInfo,
   formatPKR,
   validateReferenceNumber,
@@ -28,8 +26,6 @@ import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { FAQS } from "./GuidesView";
 
 interface HomeViewProps {
-  selectedCategory: ProviderCategory;
-  onSelectCategory: (cat: ProviderCategory) => void;
   onOpenProvider: (providerId: string, referenceNumber?: string) => void;
   onNavigateTab: (tab: "home" | "check" | "status" | "help") => void;
   trackedBills: TrackedBill[];
@@ -39,15 +35,6 @@ interface HomeViewProps {
     referenceNumber: string;
   }>;
 }
-
-const CATEGORY_PILLS: Array<{ id: ProviderCategory; label: string }> = [
-  { id: "electricity", label: "Electricity" },
-  { id: "gas", label: "Gas" },
-  { id: "water", label: "Water" },
-  { id: "internet", label: "Phone & Internet" },
-  { id: "cellular", label: "Cellular" },
-  { id: "other", label: "Other Services" },
-];
 
 /** Hero carousel slides: gradient backgrounds + MyBill's own copy. */
 const HERO_SLIDES: Array<{
@@ -59,13 +46,13 @@ const HERO_SLIDES: Array<{
   {
     title: "Check any bill.",
     accent: "One tap, no queue.",
-    text: "Duplicate electricity, gas, water and internet bills for all 28 companies in Pakistan — free, no sign-up.",
+    text: "Duplicate electricity bills for all 11 DISCOs in Pakistan — free, no sign-up.",
     gradient: "linear-gradient(90deg,#7AC142,#00A99D,#0096D6)",
   },
   {
-    title: "28 companies.",
+    title: "11 DISCOs.",
     accent: "One place.",
-    text: "IESCO, LESCO, MEPCO, SNGPL, K-Electric and more — every bill behind one familiar screen.",
+    text: "IESCO, LESCO, MEPCO, FESCO, GEPCO and more — every bill behind one familiar screen.",
     gradient: "linear-gradient(90deg,#00A99D,#0096D6,#1B2A6B)",
   },
   {
@@ -97,8 +84,8 @@ const GUIDES: Array<{ q: string; body: ReactNode }> = [
           and search by the mobile number or CNIC linked to the connection.
         </p>
         <p>
-          K-Electric uses an 11-digit <b>Account Number</b> instead, and gas
-          bills use an 11-digit <b>Consumer Number</b>.
+          Every DISCO bill uses the same 14-digit reference number — there
+          are no other formats on this site.
         </p>
       </>
     ),
@@ -235,10 +222,10 @@ function SectionHead({
   );
 }
 
-// Checker copy follows the reference design's per-company spec:
-// the input label, the "(N digits)" suffix and the hint change with the
-// selected company (DISCOs: "Reference number (14 digits)", KE: "Account
-// number", gas: "Consumer number", PTCL: "Account / phone number").
+// Checker copy follows the reference design's per-company spec: the input
+// label, the "(N digits)" suffix and the hint change with the selected
+// company. Every company on the site is a DISCO with a 14-digit
+// reference number, so the spec is the same for all of them.
 function lookupSpec(provider: ProviderInfo): {
   label: string;
   len: number;
@@ -246,17 +233,6 @@ function lookupSpec(provider: ProviderInfo): {
 } {
   const single =
     provider.expectedDigits.length === 1 ? provider.expectedDigits[0] : 0;
-  if (provider.id === 'ke') {
-    return {
-      label: 'Account number',
-      len: single,
-      hint: (
-        <>
-          <b>{single}-digit Account No.</b> printed on your K-Electric bill.
-        </>
-      ),
-    };
-  }
   if (provider.category === 'electricity') {
     return {
       label: 'Reference number',
@@ -265,29 +241,6 @@ function lookupSpec(provider: ProviderInfo): {
         <>
           <b>{single} digits</b>, printed top-left on your bill — type without
           spaces.
-        </>
-      ),
-    };
-  }
-  if (provider.category === 'gas') {
-    return {
-      label: 'Consumer number',
-      len: single,
-      hint: (
-        <>
-          <b>{single}-digit Consumer Number</b> printed on your gas bill.
-        </>
-      ),
-    };
-  }
-  if (provider.id === 'ptcl') {
-    return {
-      label: 'Account / phone number',
-      len: 0,
-      hint: (
-        <>
-          Your PTCL <b>phone number with area code</b> or account ID from your
-          bill.
         </>
       ),
     };
@@ -313,18 +266,21 @@ interface TrackerResult {
 }
 
 export function HomeView({
-  selectedCategory,
-  onSelectCategory,
   onOpenProvider,
   onNavigateTab,
   trackedBills,
   recentRefs,
 }: HomeViewProps) {
-  const categoryProviders: ProviderInfo[] = PROVIDERS.filter(
-    (p) => p.category === selectedCategory,
-  );
+  // Every company on the site is an electricity DISCO.
+  const categoryProviders: ProviderInfo[] = PROVIDERS;
 
   const providerById = (id: string) => PROVIDERS.find((p) => p.id === id);
+
+  // Saved bills from before the site became electricity-only may name a
+  // company that no longer exists — never render those cards.
+  const visibleTrackedBills = trackedBills.filter((b) =>
+    providerById(b.providerId),
+  );
 
   // Home bill lookup: type a reference number, land on the company page with it.
   const [lookupProviderId, setLookupProviderId] = useState<string>("iesco");
@@ -593,44 +549,6 @@ export function HomeView({
           )}
         </form>
 
-        {/* Category pills */}
-        <div
-          role="tablist"
-          aria-label="Utility and cellular categories"
-          className="flex gap-[9px] overflow-x-auto py-1 px-0.5 mt-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {CATEGORY_PILLS.map((pill) => {
-            const isActive = selectedCategory === pill.id;
-            const count = PROVIDERS.filter(
-              (p) => p.category === pill.id,
-            ).length;
-            return (
-              <button
-                key={pill.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onSelectCategory(pill.id)}
-                className={`flex-none inline-flex items-center gap-2 min-h-[44px] px-[18px] rounded-full border text-sm font-bold whitespace-nowrap transition-colors ${
-                  isActive
-                    ? "bg-oneui text-white border-oneui"
-                    : "bg-surface-2 border-line text-ink-2"
-                }`}
-              >
-                {pill.label}
-                <span
-                  className={`text-xs rounded-full px-2 py-0.5 ${
-                    isActive
-                      ? "bg-white/25 text-white"
-                      : "bg-surface text-ink-3"
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </section>
 
       {/* 2. Hero carousel — full-bleed gradient slides, dots, no arrows */}
@@ -697,16 +615,16 @@ export function HomeView({
       </section>
 
       <p className="urdu text-[15px] text-ink-3 text-center" dir="rtl" lang="ur">
-        اپنا بجلی، گیس اور پانی کا بل گھر بیٹھے چیک کریں
+        اپنا بجلی کا بل گھر بیٹھے چیک کریں
       </p>
       </div>
 
-      {/* 3. Selected category companies */}
-      <section aria-label={`${CATEGORY_LABELS[selectedCategory]} companies`}>
+      {/* 3. Electricity companies */}
+      <section aria-label="Electricity companies">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
             <h2 className="text-[22px] font-extrabold tracking-[-0.02em] text-ink">
-              {CATEGORY_LABELS[selectedCategory]} companies
+              Electricity companies
             </h2>
             <p className="text-[13.5px] font-semibold text-ink-3 mt-0.5">
               Tap a company to check its bill
@@ -729,7 +647,7 @@ export function HomeView({
       </section>
 
       {/* 4. Auto-saved references */}
-      {(recentRefs.length > 0 || trackedBills.length > 0) && (
+      {(recentRefs.length > 0 || visibleTrackedBills.length > 0) && (
         <section
           aria-label="Auto-saved bill references"
           className="bg-surface rounded-3xl border border-line shadow-oneui p-5 sm:p-6 space-y-4"
@@ -740,7 +658,7 @@ export function HomeView({
                 Auto-Saved References
               </h2>
               <p className="text-xs sm:text-sm text-ink-2">
-                One-tap duplicate bill check for your saved household and mobile
+                One-tap duplicate bill check for your saved electricity
                 accounts
               </p>
             </div>
@@ -749,13 +667,13 @@ export function HomeView({
               onClick={() => onNavigateTab("status")}
               className="min-h-[40px] px-4 rounded-full bg-oneui-soft text-oneui text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
             >
-              <span>Manage All ({trackedBills.length})</span>
+              <span>Manage All ({visibleTrackedBills.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {trackedBills.slice(0, 4).map((bill) => (
+            {visibleTrackedBills.slice(0, 4).map((bill) => (
               <button
                 key={bill.id}
                 type="button"
@@ -807,7 +725,7 @@ export function HomeView({
               Why choose <span className="text-oneui">MyBill</span>?
             </>
           }
-          intro="Everything you need to check, track, and manage utility and cellular bills in one clean, free portal."
+          intro="Everything you need to check, track, and manage electricity bills in one clean, free portal."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -828,7 +746,7 @@ export function HomeView({
             </span>
             <h3 className="text-base font-bold">Instant Payment Status</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
-              See immediately whether each household or cellular bill is paid,
+              See immediately whether each electricity bill is paid,
               unpaid, or overdue along with total monthly dues.
             </p>
           </div>
@@ -839,7 +757,7 @@ export function HomeView({
             </span>
             <h3 className="text-base font-bold">Support &amp; Helplines</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
-              Access verified 118 / 1199 / 1218 complaint helplines, SMS codes,
+              Access the verified 118 complaint helpline, SMS codes,
               and official provider links in one place.
             </p>
           </div>
@@ -1283,9 +1201,8 @@ export function HomeView({
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
             <h3 className="text-base font-bold">All bills in one place</h3>
             <p className="text-sm text-ink-2 leading-relaxed">
-              Electricity, gas, water, phone and internet — 28 companies behind
-              one familiar screen, instead of five different websites with five
-              different moods.
+              All 11 DISCOs behind one familiar screen, instead of a
+              different website for every company.
             </p>
           </div>
           <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2">
@@ -1312,17 +1229,17 @@ export function HomeView({
             {
               n: 1,
               title: "Select your company",
-              text: "Pick your provider from the category tabs above — electricity, gas, water, phone & internet, or other services.",
+              text: "Pick your electricity company from the list above.",
             },
             {
               n: 2,
               title: "Enter your reference number",
-              text: "Type the reference or consumer number printed on your last paper bill. Each company card shows the format it expects.",
+              text: "Type the 14-digit reference number printed on your last paper bill.",
             },
             {
               n: 3,
               title: "See your bill",
-              text: "Amount, due date and payment status appear at once — with a printable duplicate copy and the option to save the number for next month.",
+              text: "Amount, due date and payment status appear at once — with a downloadable PDF copy and the option to save the number for next month.",
             },
           ].map((step) => (
             <div
@@ -1356,7 +1273,7 @@ export function HomeView({
               Check Your Bill Payment Status
             </h2>
             <p className="text-sm text-ink-2">
-              Keep track of your utility and cellular payments and avoid late
+              Keep track of your electricity bill payments and avoid late
               fees. Verify and mark bills paid in seconds.
             </p>
           </div>
@@ -1373,7 +1290,7 @@ export function HomeView({
         <div className="bg-oneui-teal-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-oneui-teal">
-              Utility &amp; Cellular Help
+              Electricity Help
             </div>
             <h2 className="text-2xl font-extrabold tracking-[-0.02em]">
               Helplines &amp; Reference Guides
