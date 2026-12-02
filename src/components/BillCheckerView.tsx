@@ -11,6 +11,8 @@ import {
   ExternalLink,
   ChevronRight,
   Info,
+  Loader2,
+  RefreshCw,
   ShieldCheck,
   FileText,
 } from "lucide-react";
@@ -60,12 +62,28 @@ export function BillCheckerView({
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [captchaImage, setCaptchaImage] = useState<string | null>(null);
   const [captchaInput, setCaptchaInput] = useState("");
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captchaInputRef = useRef<HTMLInputElement | null>(null);
   const [activeBill, setActiveBill] = useState<RealBill | null>(null);
   const [billProvider, setBillProvider] = useState<ProviderInfo | null>(null);
   const [fullBillHtml, setFullBillHtml] = useState<string | null>(null);
   const [showFullBill, setShowFullBill] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
   const [busy, setBusy] = useState(false);
+  // The captcha block is open from the moment the challenge arrives until
+  // the bill loads (or the lookup resets) — and the single primary button
+  // follows the same state: Check Bill starts the lookup, Show My Bill
+  // (verified emerald #10B981) submits the captcha.
+  const showCaptcha = stage === "captcha" || stage === "checking";
+  const primaryLabel = busy
+    ? stage === "checking"
+      ? "Loading your bill…"
+      : stage === "captcha"
+        ? "Loading new code…"
+        : "Connecting…"
+    : showCaptcha
+      ? "Show My Bill"
+      : "Check Bill";
   // Full-bill iframe auto-size: the iframe's own content size, measured
   // after load (see measureFullBill). Null = measurement failed, keep the
   // 80vh fallback.
@@ -107,6 +125,7 @@ export function BillCheckerView({
     setSessionId(null);
     setCaptchaImage(null);
     setCaptchaInput("");
+    setCaptchaError(null);
     setActiveBill(null);
     setBillProvider(null);
     setFullBillHtml(null);
@@ -115,11 +134,18 @@ export function BillCheckerView({
     setBusy(false);
   };
 
-  /** Start a real-bill lookup for a PITC DISCO (captcha step). */
-  const startLookup = async (provider: ProviderInfo, cleanedRef: string) => {
+  /**
+   * Start a real-bill lookup for a PITC DISCO (captcha step). Returns
+   * true when a fresh challenge arrived, false when the portal could
+   * not be reached (the caller then decides what stays on screen).
+   */
+  const startLookup = async (
+    provider: ProviderInfo,
+    cleanedRef: string,
+  ): Promise<boolean> => {
     if (!BILL_API_CONFIGURED) {
       setErrorMsg(billApiErrorMessage("not_configured"));
-      return;
+      return false;
     }
     setBusy(true);
     setErrorMsg(null);
@@ -129,10 +155,12 @@ export function BillCheckerView({
       setCaptchaImage(started.captchaImage);
       setCaptchaInput("");
       setStage("captcha");
+      return true;
     } catch (err) {
       setErrorMsg(
         billApiErrorMessage(err instanceof Error ? err.message : "upstream"),
       );
+      return false;
     } finally {
       setBusy(false);
     }
@@ -168,6 +196,17 @@ export function BillCheckerView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefillLookup, onClearPrefill, onRecordRecentRef]);
 
+  // Auto-focus the captcha input the moment the block opens, so the
+  // visitor can type the code immediately. A short delay lets the
+  // expand transition finish first.
+  useEffect(() => {
+    if (!showCaptcha) return;
+    const t = window.setTimeout(() => {
+      captchaInputRef.current?.focus();
+    }, 300);
+    return () => window.clearTimeout(t);
+  }, [showCaptcha]);
+
   const handleSelectProvider = (provider: ProviderInfo) => {
     resetLookup();
     setSelectedProviderId(provider.id);
@@ -175,8 +214,7 @@ export function BillCheckerView({
     setErrorMsg(null);
   };
 
-  const handleCheckSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const handleCheckSubmit = () => {
     const validation = validateReferenceNumber(
       selectedProvider,
       referenceInput,
@@ -188,6 +226,7 @@ export function BillCheckerView({
       return;
     }
     setErrorMsg(null);
+    setCaptchaError(null);
     setActiveBill(null);
     setBillProvider(null);
     setFullBillHtml(null);
@@ -201,16 +240,15 @@ export function BillCheckerView({
     void startLookup(selectedProvider, validation.cleaned);
   };
 
-  const handleCaptchaSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleCaptchaSubmit = async () => {
     if (!sessionId) return;
     const code = captchaInput.trim().toUpperCase();
     if (!/^[A-Z0-9]{6}$/.test(code)) {
-      setErrorMsg("Please type the 6 characters shown in the security code image.");
+      setCaptchaError("Please type the 6 characters shown in the security code image.");
       return;
     }
     setBusy(true);
-    setErrorMsg(null);
+    setCaptchaError(null);
     setStage("checking");
     try {
       const result = await checkBillCaptcha(sessionId, code);
@@ -221,20 +259,62 @@ export function BillCheckerView({
       setStage("done");
     } catch (err) {
       const code = err instanceof Error ? err.message : "upstream";
-      setErrorMsg(billApiErrorMessage(code));
       if (code === "captcha") {
-        // Wrong code: the session is spent — load a fresh captcha image.
-        setStage("idle");
+        // Wrong code: the session is spent, but the block stays open and
+        // the button stays "Show My Bill" — show the inline error and
+        // load a fresh challenge. The stale image is cleared so the
+        // visitor never types the old code; a loading box holds its place
+        // until the new one arrives.
+        setStage("captcha");
+        setCaptchaError(billApiErrorMessage("captcha"));
+        setCaptchaInput("");
         setSessionId(null);
         setCaptchaImage(null);
-        void startLookup(selectedProvider, referenceInput.replace(/\D/g, ""));
+        const refreshed = await startLookup(
+          selectedProvider,
+          referenceInput.replace(/\D/g, ""),
+        );
+        if (!refreshed) {
+          // The fresh challenge never arrived: drop the stale error and
+          // collapse the block — the portal error under the reference
+          // field explains it, and Check Bill starts over.
+          setCaptchaError(null);
+          setStage("idle");
+          setSessionId(null);
+          setCaptchaImage(null);
+        }
       } else {
+        setErrorMsg(billApiErrorMessage(code));
         setStage("idle");
         setSessionId(null);
         setCaptchaImage(null);
+        setCaptchaError(null);
       }
     } finally {
       setBusy(false);
+    }
+  };
+
+  /** Load a fresh captcha image for the current reference number. */
+  const handleRefreshCaptcha = () => {
+    const validation = validateReferenceNumber(
+      selectedProvider,
+      referenceInput,
+    );
+    if (!validation.valid) return;
+    setCaptchaInput("");
+    setCaptchaError(null);
+    void startLookup(selectedProvider, validation.cleaned);
+  };
+
+  /** One form, one button: Check Bill starts the lookup, Show My Bill
+   * submits the captcha. The stage decides which request runs. */
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (stage === "captcha" || stage === "checking") {
+      void handleCaptchaSubmit();
+    } else {
+      handleCheckSubmit();
     }
   };
 
@@ -503,7 +583,7 @@ export function BillCheckerView({
               </div>
             )}
 
-            <form onSubmit={handleCheckSubmit} noValidate className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate>
               <div className="space-y-2">
                 <label
                   htmlFor="reference-number-input"
@@ -519,6 +599,17 @@ export function BillCheckerView({
                   onChange={(e) => {
                     setReferenceInput(e.target.value);
                     if (errorMsg) setErrorMsg(null);
+                    // Editing the reference after the captcha appeared
+                    // invalidates the Worker's captcha session (it is tied
+                    // to the submitted ref): drop back to Step 1 so the
+                    // next Check Bill starts a fresh session.
+                    if (stage === "captcha") {
+                      setStage("idle");
+                      setSessionId(null);
+                      setCaptchaImage(null);
+                      setCaptchaInput("");
+                      setCaptchaError(null);
+                    }
                   }}
                   aria-describedby="reference-hint reference-error"
                   aria-invalid={Boolean(errorMsg)}
@@ -540,14 +631,117 @@ export function BillCheckerView({
                 )}
               </div>
 
-              <div className="flex items-center gap-3">
+              {/* Captcha block: expands directly above the primary button
+                  once Check Bill returns a challenge, and collapses (no
+                  layout jump) when the lookup resets. The grid-rows
+                  transition animates the height; inert keeps the hidden
+                  input out of the tab order. */}
+              <div
+                role="group"
+                aria-label="Official portal security code"
+                inert={!showCaptcha}
+                className={`grid transition-all duration-300 ease-out ${
+                  showCaptcha
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="space-y-4 pt-4">
+                    <div className="space-y-1">
+                      <h2 className="text-base font-bold tracking-tight">
+                        Security code from the official portal
+                      </h2>
+                      <p className="text-xs sm:text-sm text-ink-2">
+                        {selectedProvider.name}&apos;s portal shows this code to stop
+                        automated lookups. Read the 6 characters and type them in —
+                        your bill loads right after.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      {captchaImage ? (
+                        <img
+                          src={captchaImage}
+                          alt="Security code image from the official electricity portal"
+                          className="h-[60px] w-[200px] rounded-xl border border-line bg-white"
+                        />
+                      ) : (
+                        <div
+                          className="h-[60px] w-[200px] rounded-xl border border-line bg-surface-2 grid place-items-center"
+                          aria-hidden="true"
+                        >
+                          <span className="text-xs font-semibold text-ink-3">
+                            Loading fresh code…
+                          </span>
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleRefreshCaptcha}
+                        disabled={busy}
+                        className="min-h-[44px] px-3 rounded-xl bg-surface-2 border border-line hover:border-oneui text-xs font-semibold text-ink-2 inline-flex items-center gap-1.5 disabled:opacity-60 transition-colors"
+                      >
+                        <RefreshCw className="w-4 h-4" aria-hidden="true" />
+                        <span>New code</span>
+                      </button>
+                    </div>
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="captcha-input"
+                        className="block text-sm font-semibold text-ink-2"
+                      >
+                        Type the 6 characters
+                      </label>
+                      <input
+                        ref={captchaInputRef}
+                        id="captcha-input"
+                        type="text"
+                        inputMode="text"
+                        autoComplete="off"
+                        autoCapitalize="characters"
+                        spellCheck={false}
+                        maxLength={6}
+                        value={captchaInput}
+                        onChange={(e) => {
+                          setCaptchaInput(e.target.value.toUpperCase());
+                          if (captchaError) setCaptchaError(null);
+                        }}
+                        placeholder="6 characters"
+                        className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-bold text-ink focus:outline-none focus:border-oneui"
+                      />
+                      {captchaError && (
+                        <p
+                          role="alert"
+                          className="flex items-center gap-2 text-xs font-semibold text-oneui-red pt-1"
+                        >
+                          <AlertTriangle className="w-4 h-4 shrink-0" />
+                          <span>{captchaError}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 pt-4">
                 <button
                   type="submit"
                   disabled={busy}
-                  className="flex-1 min-h-[56px] px-5 py-3 rounded-full btn-gradient disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  className={`flex-1 min-h-[56px] px-5 py-3 rounded-full disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                    showCaptcha
+                      ? "bg-[#10B981] hover:bg-[#0B9E77]"
+                      : "btn-gradient"
+                  }`}
                 >
-                  <span>{busy ? "Connecting…" : "Check Bill"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  {busy && stage === "checking" ? (
+                    <Loader2
+                      className="w-4 h-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <ArrowRight className="w-4 h-4" />
+                  )}
+                  <span>{primaryLabel}</span>
                 </button>
                 <button
                   type="button"
@@ -568,69 +762,12 @@ export function BillCheckerView({
               <ShieldCheck className="w-4 h-4 shrink-0 text-oneui-green mt-px" aria-hidden="true" />
               <span>
                 Your real bill opens here — no other website opens. The
-                official portal asks for a 6-character security code; you
-                type it once below and your bill appears.
+                official portal asks for a 6-character security code; after
+                you press Check Bill it appears above the button — type it
+                in and your bill loads.
               </span>
             </p>
           </section>
-
-          {/* Security-code step: PITC's own captcha, shown in-site */}
-          {(stage === "captcha" || stage === "checking") && captchaImage && (
-            <section
-              aria-label="Official portal security code"
-              className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4 no-print"
-            >
-              <div className="space-y-1">
-                <h2 className="text-base font-bold tracking-tight">
-                  Security code from the official portal
-                </h2>
-                <p className="text-xs sm:text-sm text-ink-2">
-                  {selectedProvider.name}&apos;s portal shows this code to stop
-                  automated lookups. Read the 6 characters and type them in —
-                  your bill loads right after.
-                </p>
-              </div>
-              <form onSubmit={handleCaptchaSubmit} noValidate className="space-y-4">
-                <img
-                  src={captchaImage}
-                  alt="Security code image from the official electricity portal"
-                  className="h-[60px] w-[200px] rounded-xl border border-line bg-white"
-                />
-                <div className="space-y-2">
-                  <label
-                    htmlFor="captcha-input"
-                    className="block text-sm font-semibold text-ink-2"
-                  >
-                    Type the 6 characters
-                  </label>
-                  <input
-                    id="captcha-input"
-                    type="text"
-                    inputMode="text"
-                    autoComplete="off"
-                    autoCapitalize="characters"
-                    spellCheck={false}
-                    maxLength={6}
-                    value={captchaInput}
-                    onChange={(e) => {
-                      setCaptchaInput(e.target.value.toUpperCase());
-                      if (errorMsg) setErrorMsg(null);
-                    }}
-                    placeholder="6 characters"
-                    className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-bold text-ink focus:outline-none focus:border-oneui"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="w-full min-h-[52px] px-5 py-3 rounded-full btn-gradient disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
-                >
-                  <span>{busy ? "Loading your bill…" : "Show My Bill"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            </section>
-          )}
 
           {/* Real Bill Result Sheet */}
           {activeBill && billProvider && (
