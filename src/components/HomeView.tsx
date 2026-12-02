@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent, ReactNode } from "react";
+import { useState, useEffect, useMemo, FormEvent, ReactNode } from "react";
 import {
   CheckCircle2,
   Headphones,
@@ -17,7 +17,13 @@ import {
   formatPKR,
   validateReferenceNumber,
 } from "../utils/providers";
-import { calculateElectricityEstimate } from "../utils/calculator";
+import {
+  calculateElectricityEstimate,
+  CURRENT_FPA_RATE,
+  CURRENT_QTA_RATE,
+  TARIFF_SOURCE,
+  ConsumerType,
+} from "../utils/calculator";
 import { TrackedBill } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { FAQS } from "./GuidesView";
@@ -105,8 +111,9 @@ const GUIDES: Array<{ q: string; body: ReactNode }> = [
           the same units cost differently.
         </li>
         <li>
-          <b>GST, electricity duty, TV fee</b> — government charges added on
-          top: 18% GST, 1.5% duty and Rs 35 TV licence fee.
+          <b>GST and other government charges</b> — 18% GST on the energy,
+          fixed, adjustment and surcharge lines. The Rs 35 TV fee and the
+          electricity duty were removed from most Punjab bills in July 2025.
         </li>
         <li>
           <b>Amount within / after due date</b> — paying late adds a 10%
@@ -117,6 +124,35 @@ const GUIDES: Array<{ q: string; body: ReactNode }> = [
           this bill.
         </li>
       </ul>
+    ),
+  },
+  {
+    q: "What are FCA, QTA and FPA on my bill?",
+    body: (
+      <>
+        <p>
+          <b>FPA / FCA (Fuel Price Adjustment)</b> — the difference between
+          the fuel cost assumed in the tariff and the actual fuel cost in an
+          earlier month. November 2026 bills carry Rs 2.3673 per unit for
+          September 2026 consumption (NEPRA notification, 6 November 2026).
+          It changes every month and is worked out on an earlier
+          month&apos;s units, so two months with the same units can cost
+          differently. Lifeline homes do not pay it.
+        </p>
+        <p>
+          <b>QTA (Quarterly Tariff Adjustment)</b> — NEPRA revises the
+          tariff every quarter for capacity payments and other fixed costs.
+          September–November 2026 bills carry Rs 0.5194 per unit. It is the
+          same for every DISCO.
+        </p>
+        <p>
+          <b>FC surcharge</b> — the debt servicing surcharge that pays off
+          power-sector loans: Rs 3.23 per unit for unprotected homes, Rs 0.43
+          for protected homes. On top of all of these comes 18% GST, and
+          income tax of 7.5% only when the bill reaches Rs 25,000 and the
+          consumer is not a filer.
+        </p>
+      </>
     ),
   },
   {
@@ -197,7 +233,7 @@ const GUIDES: Array<{ q: string; body: ReactNode }> = [
 ];
 
 /** Merged FAQ + guides list for the single FAQs section: the 4 FAQs first (in
- * their existing order), then the 5 guides (in their existing order). FAQ
+ * their existing order), then the 6 guides (in their existing order). FAQ
  * answers stay verbatim; guide bodies are unchanged. */
 const FAQ_ITEMS: Array<{ q: string; body: ReactNode }> = [
   ...FAQS.map((item) => ({
@@ -271,6 +307,12 @@ interface TrackerResult {
   overTarget: boolean;
   dailyBudget: number | null;
   remainingDays: number;
+  /** What the same month costs as a protected home at exactly 200 units —
+   * the cheap side of the cliff. Null when the forecast stays protected. */
+  cliffProtected200: number | null;
+  /** Day of the 30-day cycle (1–30) when cumulative use crosses 200 units
+   * at the current pace. Null when the pace never crosses it. */
+  crossDay: number | null;
 }
 
 export function HomeView({
@@ -397,14 +439,35 @@ export function HomeView({
     const protectedPace = forecastUnits <= 200;
     const estimate = calculateElectricityEstimate({
       units: Math.round(forecastUnits),
-      isProtected: protectedPace,
-      isThreePhase: false,
-      fpaRatePerUnit: 2.15,
+      consumerType: protectedPace ? "protected" : "unprotected",
+      sanctionedLoadKw: 1,
+      fpaRatePerUnit: CURRENT_FPA_RATE,
+      qtaRatePerUnit: CURRENT_QTA_RATE,
+      electricityDutyRate: 0,
+      isFiler: false,
     });
     const overTarget = forecastUnits > targetUnits;
     const dailyBudget = overTarget
       ? Math.max(0, (targetUnits - used) / Math.max(1, remainingDays))
       : null;
+    // The 200-unit cliff, priced: a protected home at exactly 200 units
+    // versus this forecast (unprotected once past 200). And the day of the
+    // 30-day cycle when cumulative use crosses 200 at the current pace.
+    const cliffProtected200 = !protectedPace
+      ? calculateElectricityEstimate({
+          units: 200,
+          consumerType: "protected",
+          sanctionedLoadKw: 1,
+          fpaRatePerUnit: CURRENT_FPA_RATE,
+          qtaRatePerUnit: CURRENT_QTA_RATE,
+          electricityDutyRate: 0,
+          isFiler: false,
+        }).totalEstimatedBill
+      : null;
+    const crossDay =
+      !protectedPace && used < 200 && dailyAvg > 0
+        ? Math.min(30, days + Math.ceil((200 - used) / dailyAvg))
+        : null;
     setTrackerError(null);
     setTrackerResult({
       used,
@@ -415,6 +478,8 @@ export function HomeView({
       overTarget,
       dailyBudget,
       remainingDays,
+      cliffProtected200,
+      crossDay,
     });
     try {
       localStorage.setItem(
@@ -437,6 +502,39 @@ export function HomeView({
     } catch {
       // Ignore storage errors
     }
+  };
+
+  // Bill & Slab Estimator: live estimate from units + consumer type. The
+  // adjustment defaults are the November 2026 figures; the visitor can
+  // overwrite them from their own bill.
+  const [estUnits, setEstUnits] = useState("300");
+  const [estType, setEstType] = useState<ConsumerType>("unprotected");
+  const [estLoad, setEstLoad] = useState("1");
+  const [estFpa, setEstFpa] = useState(String(CURRENT_FPA_RATE));
+  const [estQta, setEstQta] = useState(String(CURRENT_QTA_RATE));
+  const [estDutyPct, setEstDutyPct] = useState("0");
+  const [estFiler, setEstFiler] = useState(false);
+  const estimate = useMemo(
+    () =>
+      calculateElectricityEstimate({
+        units: Number(estUnits) || 0,
+        consumerType: estType,
+        sanctionedLoadKw: Math.max(0, Number(estLoad) || 0),
+        fpaRatePerUnit: Math.max(0, Number(estFpa) || 0),
+        qtaRatePerUnit: Math.max(0, Number(estQta) || 0),
+        electricityDutyRate: Math.max(0, Number(estDutyPct) || 0) / 100,
+        isFiler: estFiler,
+      }),
+    [estUnits, estType, estLoad, estFpa, estQta, estDutyPct, estFiler],
+  );
+  const handleEstimatorReset = () => {
+    setEstUnits("300");
+    setEstType("unprotected");
+    setEstLoad("1");
+    setEstFpa(String(CURRENT_FPA_RATE));
+    setEstQta(String(CURRENT_QTA_RATE));
+    setEstDutyPct("0");
+    setEstFiler(false);
   };
 
   // Peak hours: live Pakistan time (Asia/Karachi), checked every 30 s.
@@ -936,20 +1034,341 @@ export function HomeView({
                       </span>
                     </p>
                   )}
+                  {trackerResult.cliffProtected200 !== null && (
+                    <p
+                      role="alert"
+                      className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber font-semibold text-sm px-4 py-3 rounded-2xl"
+                    >
+                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        The 200-unit cliff: as a protected home, 200 units
+                        costs about{" "}
+                        {formatPKR(trackerResult.cliffProtected200)}. At your
+                        forecast of {Math.round(trackerResult.forecastUnits)}{" "}
+                        units you lose protected status and the same month
+                        costs about{" "}
+                        {formatPKR(trackerResult.estimatedBill)} — every unit
+                        is re-priced at the unprotected slab.
+                        {trackerResult.crossDay !== null &&
+                          ` At this pace you will cross 200 units around day ${trackerResult.crossDay} of the billing cycle.`}
+                      </span>
+                    </p>
+                  )}
                 </>
               )}
             </div>
           </div>
           <p className="text-xs text-ink-3 mt-6">
             <strong>Estimate only; actual bill may differ.</strong> The
-            forecast assumes a 30-day billing cycle and uses the standard
-            slab estimator — fuel-price adjustments, quarterly revisions and
-            arrears on a real bill are not included.
+            forecast assumes a 30-day billing cycle and uses {TARIFF_SOURCE}{" "}
+            with the November 2026 fuel adjustment (Rs 2.3673/unit) and the
+            September–November 2026 quarterly adjustment (Rs 0.5194/unit).
+            Arrears on a real bill are not included.
           </p>
         </div>
       </section>
 
-      {/* 6. Peak hours */}
+      {/* 6. Bill & Slab Estimator */}
+      <section aria-label="Electricity bill and slab estimator" className="space-y-8">
+        <SectionHead
+          eyebrow="Estimate"
+          title={
+            <>
+              Electricity Bill &amp; <span className="text-oneui">Slab Estimator</span>
+            </>
+          }
+          intro="Type your units and see what the month should cost — energy, fixed charge, adjustments and taxes, line by line, on the current NEPRA tariff. The total updates as you type."
+        />
+        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="estimator-units"
+                  className="block text-sm font-semibold"
+                >
+                  Units consumed (kWh)
+                </label>
+                <input
+                  id="estimator-units"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={5000}
+                  value={estUnits}
+                  onChange={(e) => setEstUnits(e.target.value)}
+                  placeholder="e.g. 300"
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-semibold focus:outline-none focus:border-oneui"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="block text-sm font-semibold" id="estimator-type-label">
+                  Consumer type
+                </span>
+                <div
+                  role="group"
+                  aria-labelledby="estimator-type-label"
+                  className="flex flex-wrap gap-2"
+                >
+                  {(
+                    [
+                      { id: "lifeline", label: "Lifeline (≤ 100)" },
+                      { id: "protected", label: "Protected (≤ 200)" },
+                      { id: "unprotected", label: "Unprotected" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={estType === opt.id}
+                      onClick={() => setEstType(opt.id)}
+                      className={`min-h-[44px] px-4 rounded-full text-xs font-semibold transition-colors ${
+                        estType === opt.id
+                          ? "bg-oneui text-white"
+                          : "bg-surface-2 border border-line text-ink-2 hover:text-ink"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-xs text-ink-3">
+                  {estType === "lifeline" &&
+                    "Lifeline: 100 units or less, month after month. No fixed charge, no GST, no fuel or quarterly adjustment. Minimum bill Rs 75."}
+                  {estType === "protected" &&
+                    "Protected: 200 units or less in each of the last 6 months. Above 200 units in a month, that month is billed as unprotected."}
+                  {estType === "unprotected" &&
+                    "Unprotected: every unit is charged at the rate of the slab the month's total reaches — crossing a slab line re-prices all units."}
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="estimator-load"
+                  className="block text-sm font-semibold"
+                >
+                  Sanctioned load (kW){" "}
+                  <span className="font-medium text-ink-3">
+                    (printed on your bill)
+                  </span>
+                </label>
+                <input
+                  id="estimator-load"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  max={10}
+                  step={0.5}
+                  value={estLoad}
+                  onChange={(e) => setEstLoad(e.target.value)}
+                  placeholder="e.g. 1"
+                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-semibold focus:outline-none focus:border-oneui"
+                />
+                {Number(estLoad) >= 5 && (
+                  <p className="text-xs font-semibold text-oneui-amber">
+                    5 kW or more is billed on time-of-use rates — this
+                    estimate does not fit those connections.
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-3 rounded-2xl border border-line bg-surface-2 p-4">
+                <div className="text-sm font-bold text-ink">Adjustments</div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="estimator-fpa"
+                      className="block text-xs font-semibold"
+                    >
+                      FPA (Rs/unit)
+                    </label>
+                    <input
+                      id="estimator-fpa"
+                      type="number"
+                      inputMode="decimal"
+                      min={0}
+                      step={0.0001}
+                      value={estFpa}
+                      onChange={(e) => setEstFpa(e.target.value)}
+                      className="w-full min-h-[48px] px-3 rounded-xl bg-surface border border-line font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="estimator-qta"
+                      className="block text-xs font-semibold"
+                    >
+                      QTA (Rs/unit)
+                    </label>
+                    <input
+                      id="estimator-qta"
+                      type="number"
+                      inputMode="decimal"
+                      min={0}
+                      step={0.0001}
+                      value={estQta}
+                      onChange={(e) => setEstQta(e.target.value)}
+                      className="w-full min-h-[48px] px-3 rounded-xl bg-surface border border-line font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="estimator-duty"
+                      className="block text-xs font-semibold"
+                    >
+                      Duty (%)
+                    </label>
+                    <input
+                      id="estimator-duty"
+                      type="number"
+                      inputMode="decimal"
+                      min={0}
+                      max={10}
+                      step={0.1}
+                      value={estDutyPct}
+                      onChange={(e) => setEstDutyPct(e.target.value)}
+                      className="w-full min-h-[48px] px-3 rounded-xl bg-surface border border-line font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui"
+                    />
+                  </div>
+                </div>
+                <label className="flex items-start gap-2 text-xs text-ink-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={estFiler}
+                    onChange={(e) => setEstFiler(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 accent-[#2FB457]"
+                  />
+                  <span>
+                    I am on the FBR Active Taxpayers List (filer) — no 7.5%
+                    income tax above Rs 25,000.
+                  </span>
+                </label>
+                <p className="text-xs text-ink-3">
+                  FPA and QTA are pre-filled with the November 2026 figures
+                  (Rs 2.3673 and Rs 0.5194 per unit). Duty defaults to 0% — it
+                  was removed from most Punjab bills in July 2025; add 1.5%
+                  only if your bill still shows a duty line.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleEstimatorReset}
+                className="min-h-[48px] px-5 rounded-full bg-surface-2 border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
+              >
+                Reset to November 2026 defaults
+              </button>
+            </div>
+
+            <div
+              aria-live="polite"
+              className="bg-surface-2 rounded-2xl border border-line p-6 space-y-4"
+            >
+              <div>
+                <div className="text-base font-bold text-ink">
+                  Your estimated bill
+                </div>
+                <div className="text-xs text-ink-3 mt-0.5">
+                  {estimate.slabLabel}
+                </div>
+              </div>
+              <div className="text-3xl font-bold font-mono-tabular text-oneui">
+                {formatPKR(estimate.totalEstimatedBill)}
+              </div>
+              <div className="text-sm text-ink-2">
+                About{" "}
+                <span className="font-mono-tabular font-bold text-ink">
+                  Rs {estimate.effectiveRatePerUnit}
+                </span>{" "}
+                per unit
+              </div>
+              <dl className="divide-y divide-line text-sm">
+                <div className="py-2.5 flex items-center justify-between gap-4">
+                  <dt className="text-ink-2">Energy cost</dt>
+                  <dd className="font-mono-tabular font-bold text-ink">
+                    {formatPKR(estimate.energyCost)}
+                  </dd>
+                </div>
+                <div className="py-2.5 flex items-center justify-between gap-4">
+                  <dt className="text-ink-2">Fixed charge</dt>
+                  <dd className="font-mono-tabular font-bold text-ink">
+                    {estimate.fixedCharges > 0
+                      ? formatPKR(estimate.fixedCharges)
+                      : "Rs 0 — no fixed charge"}
+                  </dd>
+                </div>
+                {estimate.fpaAmount > 0 && (
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-ink-2">Fuel adjustment (FPA)</dt>
+                    <dd className="font-mono-tabular font-bold text-ink">
+                      {formatPKR(estimate.fpaAmount)}
+                    </dd>
+                  </div>
+                )}
+                {estimate.qtaAmount > 0 && (
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-ink-2">Quarterly adjustment (QTA)</dt>
+                    <dd className="font-mono-tabular font-bold text-ink">
+                      {formatPKR(estimate.qtaAmount)}
+                    </dd>
+                  </div>
+                )}
+                {estimate.fcSurcharge > 0 && (
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-ink-2">FC surcharge</dt>
+                    <dd className="font-mono-tabular font-bold text-ink">
+                      {formatPKR(estimate.fcSurcharge)}
+                    </dd>
+                  </div>
+                )}
+                {estimate.electricityDuty > 0 && (
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-ink-2">Electricity duty</dt>
+                    <dd className="font-mono-tabular font-bold text-ink">
+                      {formatPKR(estimate.electricityDuty)}
+                    </dd>
+                  </div>
+                )}
+                {estimate.gstAmount > 0 && (
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-ink-2">GST (18%)</dt>
+                    <dd className="font-mono-tabular font-bold text-ink">
+                      {formatPKR(estimate.gstAmount)}
+                    </dd>
+                  </div>
+                )}
+                {estimate.incomeTax > 0 && (
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-ink-2">Income tax (7.5%, non-filer)</dt>
+                    <dd className="font-mono-tabular font-bold text-ink">
+                      {formatPKR(estimate.incomeTax)}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              {estimate.minimumChargeApplied && (
+                <p className="text-xs font-semibold text-ink-2">
+                  Lifeline minimum bill of Rs 75 applies.
+                </p>
+              )}
+              <p className="text-xs text-ink-3">
+                {TARIFF_SOURCE}. Lifeline homes pay no GST, fuel or quarterly
+                adjustment. Arrears, late surcharge and instalments are not
+                included.
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-ink-3 mt-6">
+            <strong>Estimate only; your official bill is the amount to
+            pay.</strong> The fuel and quarterly adjustments change every
+            month or quarter — if your bill shows different figures, type
+            them in above.
+          </p>
+        </div>
+      </section>
+
+      {/* 7. Peak hours */}
       <section aria-label="Electricity peak hours" className="space-y-8">
         <SectionHead
           eyebrow="Daily Info"
@@ -1077,7 +1496,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 7. Payment verification and helpline shortcuts */}
+      {/* 8. Payment verification and helpline shortcuts */}
       <section
         aria-label="Payment verification and helpline shortcuts"
         className="grid grid-cols-1 md:grid-cols-2 gap-6"
@@ -1129,7 +1548,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 8. FAQs — questions + bill guides & tips (merged, old One UI design) */}
+      {/* 9. FAQs — questions + bill guides & tips (merged, old One UI design) */}
       <section aria-label="Frequently asked questions" className="space-y-6">
         <div className="mx-1 space-y-1">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">

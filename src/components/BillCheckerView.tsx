@@ -36,6 +36,7 @@ import {
   billApiErrorMessage,
 } from "../config/billApi";
 import { TrackedBill } from "../utils/billStorage";
+import { daysUntilDue, dueDateLabel } from "../utils/dueDate";
 import { ProviderHeroBanner, ProviderLogo } from "./ProviderIdentity";
 
 interface BillCheckerViewProps {
@@ -623,6 +624,11 @@ export function BillCheckerView({
     },
   ].filter((g) => g.rows.length > 0);
 
+  // Days left until the due date ("11 DEC 26" from the bill, parsed as a
+  // calendar date). Null when the bill carries no due date.
+  const dueDays = daysUntilDue(activeBill?.dueDate);
+  const dueLabel = dueDateLabel(activeBill?.dueDate);
+
   return (
     <div className="space-y-8">
       {/* Breadcrumb bar */}
@@ -913,6 +919,7 @@ export function BillCheckerView({
                       <span>
                         Unpaid
                         {activeBill.dueDate ? ` · Due ${activeBill.dueDate}` : ""}
+                        {dueLabel ? ` · ${dueLabel}` : ""}
                       </span>
                     </span>
                   )}
@@ -946,8 +953,17 @@ export function BillCheckerView({
                       : "—"}
                   </div>
                   {activeBill.dueDate && (
-                    <div className="text-xs font-semibold text-oneui-red mt-1">
+                    <div
+                      className={`text-xs font-semibold mt-1 ${
+                        dueDays !== null && dueDays < 0
+                          ? "text-oneui-red"
+                          : dueDays !== null && dueDays <= 3
+                            ? "text-oneui-amber"
+                            : "text-oneui-green"
+                      }`}
+                    >
                       Due {activeBill.dueDate}
+                      {dueLabel ? ` · ${dueLabel}` : ""}
                     </div>
                   )}
                 </div>

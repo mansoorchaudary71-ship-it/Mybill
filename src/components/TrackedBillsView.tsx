@@ -20,6 +20,7 @@ import {
   computeTrackedSummary,
   filterTrackedBills,
 } from "../utils/billStorage";
+import { daysUntilDue, dueDateLabel } from "../utils/dueDate";
 import { CategoryIcon } from "./CategoryIcon";
 
 interface TrackedBillsViewProps {
@@ -424,7 +425,10 @@ export function TrackedBillsView({
           </div>
         ) : (
           <ul className="divide-y divide-line" data-testid="tracked-bills-list">
-            {filteredBills.map((bill) => (
+            {filteredBills.map((bill) => {
+              const dueDays = daysUntilDue(bill.dueDate);
+              const dueLabel = dueDateLabel(bill.dueDate);
+              return (
               <li
                 key={bill.id}
                 className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
@@ -445,7 +449,18 @@ export function TrackedBillsView({
                         {bill.referenceNumber}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>Due {bill.dueDate}</span>
+                      <span
+                        className={
+                          dueDays !== null && dueDays < 0
+                            ? "font-semibold text-oneui-red"
+                            : dueDays !== null && dueDays <= 3
+                              ? "font-semibold text-oneui-amber"
+                              : undefined
+                        }
+                      >
+                        Due {bill.dueDate}
+                        {dueLabel ? ` · ${dueLabel}` : ""}
+                      </span>
                       <span aria-hidden="true">·</span>
                       {bill.status === "paid" && (
                         <span className="inline-flex items-center gap-1 font-semibold text-oneui-green">
@@ -513,7 +528,8 @@ export function TrackedBillsView({
                   </button>
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ul>
         )}
       </section>
