@@ -25,6 +25,30 @@
  * Pure string code — no DOM — so it runs in the Worker and in node:test.
  */
 
+/** Marker id of the injected override stylesheet (also makes injection idempotent). */
+export const EMBED_FIX_STYLE_ID = 'mybill-embed-fixes';
+
+/**
+ * Screen-only overrides for the embedded bill. Selectors come from the
+ * real PITC bill markup (see src/utils/__fixtures__/pitc-bill-sample.html):
+ * `.gbn-app-shell > .tab-content > .bill-canvas-viewport > .a4-container`.
+ */
+export const EMBED_FIX_CSS = `@media screen{
+html,body{height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;background:#fff!important}
+[id^="loader"],.tabs,.noprint{display:none!important}
+.tab-content:not(.active){display:none!important}
+.gbn-app-shell,.tab-content,.bill-canvas-viewport,.canvas-viewport,.a4-container,.maincontent{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;aspect-ratio:auto!important;transform:none!important;zoom:1!important}
+.bill-canvas-viewport,.canvas-viewport{position:static!important;padding:0!important}
+}`;
+
+function injectEmbedFixes(html: string): string {
+  if (html.includes(`id="${EMBED_FIX_STYLE_ID}"`)) return html;
+  const tag = `<style id="${EMBED_FIX_STYLE_ID}">${EMBED_FIX_CSS}</style>`;
+  if (/<\/head\s*>/i.test(html)) return html.replace(/<\/head\s*>/i, `${tag}</head>`);
+  if (/<body\b/i.test(html)) return html.replace(/<body\b/i, `${tag}<body`);
+  return tag + html;
+}
+
 /** Remove one element (balanced open/close tags) starting at `start`. */
 function removeBalancedElement(html: string, start: number): string {
   const openEnd = html.indexOf('>', start);
@@ -102,5 +126,5 @@ export function sanitizeBillHtml(html: string): string {
     );
   }
 
-  return out;
+  return injectEmbedFixes(out);
 }

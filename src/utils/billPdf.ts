@@ -41,6 +41,8 @@
  * `warmPdfLibs()` starts that load early (e.g. on hover/focus of the
  * Download PDF button) so it is warm by click time.
  */
+import { findBillRoot, measureBillDocument, waitForBillAssets } from './billLayout';
+
 type PdfLibs = {
   jsPDF: typeof import('jspdf').jsPDF;
   html2canvas: typeof import('html2canvas').default;
@@ -102,17 +104,16 @@ export async function downloadOriginalBillPdf(
   if (!doc || !body) {
     throw new BillPdfNotReadyError();
   }
-  const contentWidth = Math.max(
-    doc.documentElement.scrollWidth,
-    body.scrollWidth,
-  );
-  const contentHeight = Math.max(
-    doc.documentElement.scrollHeight,
-    body.scrollHeight,
-  );
-  if (contentWidth <= 0 || contentHeight <= 0) {
+  // Fonts/images must be in, or the capture would paint fallback fonts and
+  // blank logos.
+  await waitForBillAssets(doc);
+  const root = findBillRoot(doc);
+  const size = measureBillDocument(doc);
+  if (!root || !size) {
     throw new BillPdfNotReadyError('The original bill has no readable size yet.');
   }
+  const contentWidth = size.width;
+  const contentHeight = size.height;
 
   // Load the PDF libs only now that the bill is known ready — a caller
   // with no bill (e.g. the null-iframe test) never pays for them.
@@ -129,13 +130,20 @@ export async function downloadOriginalBillPdf(
   );
 
   // Render the bill in its OWN document (stylesheets intact) — never
-  // clone it into the parent page.
-  const canvas = await html2canvas(body, {
+  // clone it into the parent page. Capture the bill element at its full measured
+  // size (not <body>, which used to include the tab bar and any clipped or
+  // empty area) so the PDF holds exactly the whole bill.
+  const canvas = await html2canvas(root, {
     scale,
     useCORS: true,
     logging: false,
     backgroundColor: '#ffffff',
+    width: contentWidth,
+    height: contentHeight,
     windowWidth: contentWidth,
+    windowHeight: contentHeight,
+    scrollX: 0,
+    scrollY: 0,
   });
   if (canvas.width <= 0 || canvas.height <= 0) {
     throw new BillPdfNotReadyError('The original bill could not be rendered.');
@@ -146,31 +154,50 @@ export async function downloadOriginalBillPdf(
     title: `MYBIILS duplicate bill ${referenceDigits.replace(/\D/g, '')}`,
   });
 
-  // Slice the tall canvas into A4 pages (each slice is one JPEG).
-  const sliceHeight = Math.floor(canvas.width * A4_RATIO);
-  const pageCount = Math.max(1, Math.ceil(canvas.height / sliceHeight));
-  const slice = document.createElement('canvas');
-  slice.width = canvas.width;
-  slice.height = sliceHeight;
-  const ctx = slice.getContext('2d');
-  if (!ctx) {
-    throw new BillPdfNotReadyError('The original bill could not be rendered.');
-  }
-  for (let page = 0; page < pageCount; page += 1) {
-    if (page > 0) pdf.addPage('a4');
-    const sy = page * sliceHeight;
-    const sh = Math.min(sliceHeight, canvas.height - sy);
-    slice.height = sh;
-    ctx.clearRect(0, 0, slice.width, sh);
-    ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+  const ratio = canvas.height / canvas.width;
+  if (ratio <= A4_RATIO * 1.08) {
+    // The bill is one A4 sheet (the normal case): fit the WHOLE bill on a
+    // single page — never cut a row in half across two pages.
+    const fit = Math.min(
+      A4_WIDTH_PT / canvas.width,
+      A4_HEIGHT_PT / canvas.height,
+    );
     pdf.addImage(
-      slice.toDataURL('image/jpeg', 0.92),
+      canvas.toDataURL('image/jpeg', 0.92),
       'JPEG',
       0,
       0,
-      A4_WIDTH_PT,
-      (sh / canvas.width) * A4_WIDTH_PT,
+      canvas.width * fit,
+      canvas.height * fit,
     );
+  } else {
+    // Unusually tall bill: slice into A4 pages.
+    const sliceHeight = Math.floor(canvas.width * A4_RATIO);
+    const pageCount = Math.max(1, Math.ceil(canvas.height / sliceHeight));
+    const slice = document.createElement('canvas');
+    slice.width = canvas.width;
+    slice.height = sliceHeight;
+    const ctx = slice.getContext('2d');
+    if (!ctx) {
+      throw new BillPdfNotReadyError('The original bill could not be rendered.');
+    }
+    for (let page = 0; page < pageCount; page += 1) {
+      if (page > 0) pdf.addPage('a4');
+      const sy = page * sliceHeight;
+      const sh = Math.min(sliceHeight, canvas.height - sy);
+      slice.height = sh;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, slice.width, sh);
+      ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+      pdf.addImage(
+        slice.toDataURL('image/jpeg', 0.92),
+        'JPEG',
+        0,
+        0,
+        A4_WIDTH_PT,
+        (sh / canvas.width) * A4_WIDTH_PT,
+      );
+    }
   }
 
   await pdf.save(billPdfFileName(referenceDigits));

@@ -121,3 +121,19 @@ test('sanitizeBillHtml strips scripts, noscript, the loader and handlers, keeps 
   assert.equal(reparsed.referenceDigits, '01123456789011');
   assert.equal(reparsed.charges.grandTotal, 3610);
 });
+
+test('sanitizeBillHtml appends the embed-fix stylesheet last in <head>, once', async () => {
+  const { sanitizeBillHtml, EMBED_FIX_STYLE_ID } = await import('./sanitizeBillHtml');
+  const { readFileSync } = await import('node:fs');
+  const raw = readFileSync(new URL('./__fixtures__/pitc-bill-sample.html', import.meta.url), 'utf8');
+  const out = sanitizeBillHtml(raw);
+  const once = sanitizeBillHtml(out);
+  assert.equal(out.split(`id="${EMBED_FIX_STYLE_ID}"`).length - 1, 1);
+  assert.equal(once, out, 'sanitising twice must not duplicate the style');
+  // It must come after PITC's own stylesheet links so it wins the cascade.
+  assert.ok(out.indexOf(EMBED_FIX_STYLE_ID) > out.lastIndexOf('rel="stylesheet"'));
+  assert.ok(out.indexOf(EMBED_FIX_STYLE_ID) < out.indexOf('</head>'));
+  // Unlocks the clipping A4 box and hides the dead tab UI.
+  assert.match(out, /\.a4-container[^}]*overflow:visible!important/);
+  assert.match(out, /\.tabs[^}]*display:none!important/);
+});

@@ -30,6 +30,7 @@ import {
   billPdfFileName,
   warmPdfLibs,
 } from "../utils/billPdf";
+import { measureBillDocument, waitForBillAssets } from "../utils/billLayout";
 import {
   BILL_API_CONFIGURED,
   warmChallenge,
@@ -411,6 +412,8 @@ export function BillCheckerView({
     while (Date.now() < deadline) {
       const iframe = fullBillRef.current;
       if (iframe?.contentDocument?.body && iframe.contentWindow) {
+        // Fonts/images must be in before we measure, print or capture.
+        await waitForBillAssets(iframe.contentDocument);
         measureFullBill();
         await new Promise((r) => window.setTimeout(r, 150));
         return true;
@@ -491,19 +494,15 @@ export function BillCheckerView({
     try {
       const doc = iframe.contentDocument;
       if (!doc || !doc.body) return;
-      const contentWidth = Math.max(
-        doc.documentElement.scrollWidth,
-        doc.body.scrollWidth,
-      );
-      const contentHeight = Math.max(
-        doc.documentElement.scrollHeight,
-        doc.body.scrollHeight,
-      );
-      if (contentWidth > 0 && contentHeight > 0) {
+      // Measure the bill ELEMENT, not documentElement.scrollHeight: that is
+      // max(content, iframe height) and can never shrink once the iframe
+      // was sized too tall (the old "blank gap under the bill" bug).
+      const size = measureBillDocument(doc);
+      if (size) {
         setFullBillSize((prev) =>
-          prev && prev.width === contentWidth && prev.height === contentHeight
+          prev && prev.width === size.width && prev.height === size.height
             ? prev
-            : { width: contentWidth, height: contentHeight },
+            : size,
         );
       }
     } catch {
@@ -1251,6 +1250,11 @@ export function BillCheckerView({
                       onLoad={() => {
                         measureFullBill();
                         attachFullBillObservers();
+                        // Re-measure once PITC's fonts/images have landed.
+                        const loadedDoc = fullBillRef.current?.contentDocument;
+                        if (loadedDoc) {
+                          void waitForBillAssets(loadedDoc).then(measureFullBill);
+                        }
                       }}
                       className="block border-0 bg-white"
                       style={{
