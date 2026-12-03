@@ -143,7 +143,7 @@ export function NetMeteringTool() {
               <div
                 role="group"
                 aria-labelledby="net-mode-label"
-                className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
+                className="inline-flex flex-wrap gap-1 rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
               >
                 {(
                   [
@@ -156,7 +156,7 @@ export function NetMeteringTool() {
                     type="button"
                     aria-pressed={mode === opt.id}
                     onClick={() => setMode(opt.id)}
-                    className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
+                    className={`h-9 px-3.5 rounded-lg text-xs font-medium transition-colors ${
                       mode === opt.id
                         ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
                         : "text-ink-2 hover:text-ink"
@@ -219,7 +219,7 @@ export function NetMeteringTool() {
               <div
                 role="group"
                 aria-labelledby="net-type-label"
-                className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
+                className="inline-flex flex-wrap gap-1 rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
               >
                 {(
                   [
@@ -232,7 +232,7 @@ export function NetMeteringTool() {
                     type="button"
                     aria-pressed={consumerType === opt.id}
                     onClick={() => setConsumerType(opt.id)}
-                    className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
+                    className={`h-9 px-3.5 rounded-lg text-xs font-medium transition-colors ${
                       consumerType === opt.id
                         ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
                         : "text-ink-2 hover:text-ink"

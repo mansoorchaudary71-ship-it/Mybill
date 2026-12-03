@@ -35,7 +35,7 @@ export function NotFoundPage() {
             <a
               key={p.id}
               href={toHref(`/${p.id}-bill/`)}
-              className="min-h-[36px] inline-flex items-center px-3.5 rounded-full bg-surface border border-line text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+              className="min-h-[36px] inline-flex items-center px-3.5 rounded-lg bg-surface border border-line text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
             >
               {p.name} Bill
             </a>

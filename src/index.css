@@ -23,8 +23,8 @@
     --surface-2: #ffffff;
     --surface-3: #ececf3;
     --ink: #0f172a;
-    --ink-2: #64748b;
-    --ink-3: #94a3b8;
+    --ink-2: #334155;
+    --ink-3: #374151;
     --line: rgba(15, 23, 42, 0.09);
     --green: #2fb457;
     --green-dark: #259a45;
@@ -60,7 +60,7 @@
     --surface-3: #2c2f34;
     --ink: #f5f6f8;
     --ink-2: #b9bdc6;
-    --ink-3: #7d828c;
+    --ink-3: #a8adb6;
     --line: rgba(255, 255, 255, 0.08);
     --green: #31b151;
     --green-dark: #2aa248;
@@ -118,7 +118,7 @@
 
 /* Token utilities: `inline` so the var() resolves at runtime and the
  * .dark overrides above apply. Radii follow the ePay look:
- * inputs 12px, cards 24px, buttons fully rounded. */
+ * inputs 12px, cards 12px, buttons fully rounded. */
 @theme inline {
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -155,7 +155,7 @@
   --shadow-oneui: var(--shadow);
   --shadow-oneui-lg: var(--shadow-lg);
   --radius-2xl: 12px;
-  --radius-3xl: 24px;
+  --radius-3xl: 12px;
 }
 
 /* Reference numbers, amounts and data in JetBrains Mono with tabular

@@ -280,7 +280,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                     type="button"
                     onClick={() => handleNavigateTab(item.id)}
                     aria-current={active ? "page" : undefined}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                       active
                         ? "bg-oneui-soft text-oneui font-medium"
                         : "text-ink-2 hover:bg-surface hover:text-ink"
@@ -374,7 +374,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         {/* Footer: independence note, 3 columns, copyright */}
         <footer className="mt-16 py-10 border-t border-line text-sm text-ink-2 no-print bg-white dark:bg-surface">
           <div className="max-w-[1060px] mx-auto px-[18px]">
-            <div className="bg-surface border border-line rounded-[20px] px-[18px] py-4 mb-10">
+            <div className="bg-surface border border-line rounded-[14px] px-[18px] py-4 mb-10">
               <b className="text-ink">
                 MyBill is an independent helper site.
               </b>{" "}
@@ -462,7 +462,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                       key={item.id}
                       type="button"
                       onClick={() => handleOpenProvider(item.id)}
-                      className="min-h-[36px] px-3.5 rounded-full bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+                      className="min-h-[36px] px-3.5 rounded-lg bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
                     >
                       {item.label}
                     </button>

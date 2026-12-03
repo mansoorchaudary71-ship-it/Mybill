@@ -321,7 +321,7 @@ export function PaymentStatusTool() {
                   <div
                     role="group"
                     aria-labelledby="status-paid-label"
-                    className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
+                    className="inline-flex flex-wrap gap-1 rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
                   >
                     {(
                       [
@@ -334,7 +334,7 @@ export function PaymentStatusTool() {
                         type="button"
                         aria-pressed={isPaid === opt.id}
                         onClick={() => togglePaid(opt.id)}
-                        className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
+                        className={`h-9 px-3.5 rounded-lg text-xs font-medium transition-colors ${
                           isPaid === opt.id
                             ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
                             : "text-ink-2 hover:text-ink"
@@ -373,7 +373,7 @@ export function PaymentStatusTool() {
             <a
               key={p.id}
               href={toHref(`/${p.id}-bill/`)}
-              className="min-h-[36px] inline-flex items-center px-3.5 rounded-full border border-line bg-surface text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+              className="min-h-[36px] inline-flex items-center px-3.5 rounded-lg border border-line bg-surface text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
             >
               {p.name} Bill
             </a>

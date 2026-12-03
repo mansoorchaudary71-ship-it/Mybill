@@ -767,7 +767,7 @@ export function HomeView({
             <div
               role="tablist"
               aria-labelledby="home-company-tabs-label"
-              className="flex gap-1 overflow-x-auto rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {PROVIDERS.map((p) => {
                 const active = p.id === lookupProviderId;
@@ -781,7 +781,7 @@ export function HomeView({
                       setLookupProviderId(p.id);
                       setLookupError(null);
                     }}
-                    className={`disco-card flex-none inline-flex items-center gap-2 h-9 pl-2 pr-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
+                    className={`disco-card flex-none inline-flex items-center gap-2 h-9 pl-2 pr-3.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
                       active
                         ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
                         : "text-ink-2 hover:text-ink"
@@ -848,7 +848,7 @@ export function HomeView({
           boxShadow:
             "inset 0 0 0 1px rgba(255,255,255,0.25), 0 12px 28px -8px rgba(14,165,233,0.28)",
         }}
-        className="relative mx-auto w-[calc(100%-32px)] sm:w-full sm:max-w-[720px] rounded-[18px] sm:rounded-[20px] overflow-hidden"
+        className="relative mx-auto w-[calc(100%-32px)] sm:w-full sm:max-w-[720px] rounded-[14px] overflow-hidden"
       >
         {/* Faint geometric sheen: a soft ring peeking in from the top-right. */}
         <div
@@ -1070,7 +1070,7 @@ export function HomeView({
                   <a
                     key={link.href}
                     href={toHref(link.href)}
-                    className="min-h-[36px] inline-flex items-center px-3.5 rounded-full border border-line bg-surface text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+                    className="min-h-[36px] inline-flex items-center px-3.5 rounded-lg border border-line bg-surface text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
                   >
                     {link.label}
                   </a>
@@ -1439,7 +1439,7 @@ export function HomeView({
                 <div
                   role="group"
                   aria-labelledby="estimator-type-label"
-                  className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
+                  className="inline-flex flex-wrap gap-1 rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
                 >
                   {(
                     [
@@ -1453,7 +1453,7 @@ export function HomeView({
                       type="button"
                       aria-pressed={estType === opt.id}
                       onClick={() => setEstType(opt.id)}
-                      className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
+                      className={`h-9 px-3.5 rounded-lg text-xs font-medium transition-colors ${
                         estType === opt.id
                           ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
                           : "text-ink-2 hover:text-ink"
@@ -1926,7 +1926,7 @@ export function HomeView({
         <div className="text-center">
           <a
             href={toHref("/guides/")}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-full border border-line bg-surface text-sm font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-lg border border-line bg-surface text-sm font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
           >
             Browse all bill guides
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

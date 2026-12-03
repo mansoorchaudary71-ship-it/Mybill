@@ -358,7 +358,7 @@ export function TrackedBillsView({
           <div
             role="tablist"
             aria-label="Filter bills by payment status"
-            className="flex items-center gap-1.5 p-1 rounded-full bg-surface-2 border border-line overflow-x-auto"
+            className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-2 border border-line overflow-x-auto"
           >
             {STATUS_TABS.map((tab) => {
               const active = statusFilter === tab.id;
@@ -369,7 +369,7 @@ export function TrackedBillsView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setStatusFilter(tab.id)}
-                  className={`min-h-[36px] px-3.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[36px] px-3.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-surface text-oneui shadow-oneui"
                       : "text-ink-2 hover:text-ink "
@@ -396,7 +396,7 @@ export function TrackedBillsView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search label or ref..."
-                className="w-full sm:w-56 min-h-[52px] pl-10 pr-4 rounded-full bg-surface-2 border border-line text-sm shadow-oneui focus:outline-none focus:border-oneui"
+                className="w-full sm:w-56 min-h-[52px] pl-10 pr-4 rounded-xl bg-surface-2 border border-line text-sm shadow-oneui focus:outline-none focus:border-oneui"
               />
             </div>
           </div>
