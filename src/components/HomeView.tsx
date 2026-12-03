@@ -1,4 +1,13 @@
-import { useState, useEffect, useMemo, FormEvent, ReactNode } from "react";
+import {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  FormEvent,
+  ReactNode,
+  PointerEvent as ReactPointerEvent,
+  TransitionEvent as ReactTransitionEvent,
+} from "react";
 import {
   CheckCircle2,
   Headphones,
@@ -40,30 +49,27 @@ interface HomeViewProps {
   }>;
 }
 
-/** Hero carousel slides: gradient backgrounds + MyBill's own copy. */
+/** Hero carousel slides: MyBill's own copy. The gradient is uniform —
+ * emerald to ocean blue — on the carousel surface, not per slide. */
 const HERO_SLIDES: Array<{
   title: string;
   accent: string;
   text: string;
-  gradient: string;
 }> = [
   {
     title: "Check any bill.",
     accent: "One tap, no queue.",
     text: "Duplicate electricity bills for all 11 DISCOs in Pakistan — free, no sign-up.",
-    gradient: "linear-gradient(90deg,#7AC142,#00A99D,#0096D6)",
   },
   {
     title: "11 DISCOs.",
     accent: "One place.",
     text: "IESCO, LESCO, MEPCO, FESCO, GEPCO and more — every bill behind one familiar screen.",
-    gradient: "linear-gradient(90deg,#00A99D,#0096D6,#1B2A6B)",
   },
   {
     title: "Your real bill.",
     accent: "Right here, free.",
     text: "Amount, due date and payment status from the official portal — plus a printable duplicate copy.",
-    gradient: "linear-gradient(90deg,#2FB457,#7AC142,#00A99D)",
   },
 ];
 
@@ -357,21 +363,111 @@ export function HomeView({
     onOpenProvider(lookupProvider.id, validation.cleaned);
   };
 
-  // Hero carousel: auto-rotates every 5.5 s (paused for reduced motion).
-  const [heroIndex, setHeroIndex] = useState(0);
+  // Hero carousel: stepped auto-scroll every 3 s on a horizontal track.
+  // Seamless infinite loop via cloned end slides: the track holds
+  // [last, 1, 2, 3, first]; when a transition lands on a clone, the
+  // track jumps back to the matching real slide with the transition
+  // disabled, so there is no snap or reverse rewind.
+  const HERO_TRACK = useMemo(
+    () => [
+      HERO_SLIDES[HERO_SLIDES.length - 1],
+      ...HERO_SLIDES,
+      HERO_SLIDES[0],
+    ],
+    [],
+  );
+  // Track position: 0 = clone of last, 1..3 = real slides, 4 = clone of first.
+  const [trackIndex, setTrackIndex] = useState(1);
+  const trackIndexRef = useRef(1);
+  const [heroAnimating, setHeroAnimating] = useState(true);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [heroDragX, setHeroDragX] = useState(0);
+  const heroTrackRef = useRef<HTMLDivElement | null>(null);
+  const heroDraggingRef = useRef(false);
+  const heroHoveringRef = useRef(false);
+  const heroDragStartX = useRef(0);
+
+  const goToHeroSlide = (next: number) => {
+    trackIndexRef.current = next;
+    setTrackIndex(next);
+  };
+  const advanceHero = (dir: 1 | -1) => {
+    const i = trackIndexRef.current;
+    // Never step past a clone while a wrap reset is still pending.
+    if (i + dir > HERO_SLIDES.length + 1 || i + dir < 0) return;
+    goToHeroSlide(i + dir);
+  };
+
+  // Auto-advance: one 3 s timeout chained after every slide change.
+  // Cleared while paused, so the next slide lands 3 s after the
+  // interaction ends. Reduced motion stops auto-scroll entirely.
   useEffect(() => {
+    if (heroPaused) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       return;
     }
-    const timer = window.setInterval(
-      () => setHeroIndex((i) => (i + 1) % HERO_SLIDES.length),
-      5500,
-    );
-    return () => window.clearInterval(timer);
-  }, []);
+    const timer = window.setTimeout(() => advanceHero(1), 3000);
+    return () => window.clearTimeout(timer);
+  }, [heroPaused, trackIndex]);
+
+  // Re-enable the track transition on the frame after a seamless wrap
+  // jump (double rAF: the jumped position is painted first, so the
+  // re-enable cannot animate the jump itself).
+  useEffect(() => {
+    if (!heroAnimating) {
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setHeroAnimating(true));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
+    }
+  }, [heroAnimating]);
+
+  const handleHeroTransitionEnd = (
+    e: ReactTransitionEvent<HTMLDivElement>,
+  ) => {
+    if (e.target !== e.currentTarget) return;
+    const i = trackIndexRef.current;
+    if (i === HERO_SLIDES.length + 1) {
+      setHeroAnimating(false);
+      goToHeroSlide(1);
+    } else if (i === 0) {
+      setHeroAnimating(false);
+      goToHeroSlide(HERO_SLIDES.length);
+    }
+  };
+
+  const onHeroPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    setHeroPaused(true);
+    heroDraggingRef.current = true;
+    heroDragStartX.current = e.clientX;
+    setHeroDragX(0);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onHeroPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!heroDraggingRef.current) return;
+    setHeroDragX(e.clientX - heroDragStartX.current);
+  };
+  const finishHeroDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!heroDraggingRef.current) return;
+    heroDraggingRef.current = false;
+    // A cancelled gesture has no reliable end position — just snap back.
+    if (e.type !== "pointercancel") {
+      const dx = e.clientX - heroDragStartX.current;
+      if (dx <= -50) advanceHero(1);
+      else if (dx >= 50) advanceHero(-1);
+    }
+    setHeroDragX(0);
+    // Stay paused while the cursor is still hovering the card.
+    setHeroPaused(heroHoveringRef.current);
+  };
 
   // Home FAQ accordion (content shared with the Help Center).
   const [openItem, setOpenItem] = useState<number | null>(0);
@@ -657,66 +753,116 @@ export function HomeView({
 
       </section>
 
-      {/* 2. Hero carousel — full-bleed gradient slides, dots, no arrows */}
+      {/* 2. Hero carousel — compact gradient slider, stepped auto-scroll, pill dots */}
       <section
         aria-roledescription="carousel"
         aria-label="MyBill highlights"
-        className="mx-[-18px] rounded-none sm:rounded-[24px] overflow-hidden"
+        onMouseEnter={() => {
+          heroHoveringRef.current = true;
+          setHeroPaused(true);
+        }}
+        onMouseLeave={() => {
+          heroHoveringRef.current = false;
+          if (!heroDraggingRef.current) setHeroPaused(false);
+        }}
+        style={{
+          background:
+            "radial-gradient(120% 90% at 88% -10%, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%), radial-gradient(90% 70% at 0% 110%, rgba(255,255,255,0.10), rgba(255,255,255,0) 50%), linear-gradient(135deg, #22C55E 0%, #0EA5E9 100%)",
+          boxShadow:
+            "inset 0 0 0 1px rgba(255,255,255,0.25), 0 12px 28px -8px rgba(14,165,233,0.28)",
+        }}
+        className="relative mx-auto w-[calc(100%-32px)] sm:w-full sm:max-w-[720px] rounded-[18px] sm:rounded-[20px] overflow-hidden"
       >
-        <div className="relative min-h-[340px] sm:min-h-[380px]">
-          {HERO_SLIDES.map((slide, i) => {
-            const active = i === heroIndex;
-            return (
-              <div
-                key={slide.title}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${i + 1} of ${HERO_SLIDES.length}`}
-                aria-hidden={!active}
-                style={{ background: slide.gradient }}
-                className={`hero-slide absolute inset-0 flex flex-col items-center justify-center text-center px-6 py-14 ${
-                  active ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
-              >
-                <h1
-                  className={`text-[clamp(28px,5.5vw,40px)] leading-[1.45] tracking-[-0.01em] font-semibold text-white ${
-                    i === 0 ? "" : "sr-only"
-                  }`}
+        {/* Faint geometric sheen: a soft ring peeking in from the top-right. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full border-[24px] border-white/10"
+        />
+        <div
+          className="overflow-hidden touch-pan-y cursor-grab select-none active:cursor-grabbing"
+          onPointerDown={onHeroPointerDown}
+          onPointerMove={onHeroPointerMove}
+          onPointerUp={finishHeroDrag}
+          onPointerCancel={finishHeroDrag}
+        >
+          <div
+            ref={heroTrackRef}
+            className="hero-track flex"
+            style={{
+              width: `${(HERO_SLIDES.length + 2) * 100}%`,
+              transform: `translateX(calc(${-trackIndex * (100 / (HERO_SLIDES.length + 2))}% - var(--hero-peek) + ${heroDragX}px))`,
+              transition:
+                heroDraggingRef.current || !heroAnimating
+                  ? "none"
+                  : "transform 500ms cubic-bezier(0.25, 1, 0.5, 1)",
+            }}
+            onTransitionEnd={handleHeroTransitionEnd}
+          >
+            {HERO_TRACK.map((slide, i) => {
+              const isClone = i === 0 || i === HERO_TRACK.length - 1;
+              const realIndex = isClone
+                ? i === 0
+                  ? HERO_SLIDES.length - 1
+                  : 0
+                : i - 1;
+              const visible = trackIndex === i;
+              return (
+                <div
+                  key={`${slide.title}-${i}`}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${realIndex + 1} of ${HERO_SLIDES.length}`}
+                  aria-hidden={isClone || !visible}
+                  style={{
+                    width: `${100 / (HERO_SLIDES.length + 2)}%`,
+                    // Faint left edge: marks each slide as its own card, so
+                    // the desktop peek reads as the adjacent card's edge.
+                    boxShadow: "inset 1px 0 0 rgba(255,255,255,0.18)",
+                  }}
+                  className="shrink-0 flex flex-col items-center justify-center text-center px-5 py-6 sm:px-6 sm:py-7 min-h-[170px] sm:min-h-[190px]"
                 >
-                  {slide.title}
-                  <br />
-                  {slide.accent}
-                </h1>
-                {i !== 0 && (
-                  <p
-                    aria-hidden="true"
-                    className="text-[clamp(28px,5.5vw,40px)] leading-[1.45] tracking-[-0.01em] font-semibold text-white"
-                  >
-                    {slide.title}
-                    <br />
-                    {slide.accent}
+                  {!isClone && realIndex === 0 ? (
+                    <h1 className="hero-slide-title">
+                      {slide.title}
+                      <br />
+                      {slide.accent}
+                    </h1>
+                  ) : (
+                    <p aria-hidden="true" className="hero-slide-title">
+                      {slide.title}
+                      <br />
+                      {slide.accent}
+                    </p>
+                  )}
+                  <p className="text-white/90 text-sm max-w-[44ch] mt-3 leading-relaxed">
+                    {slide.text}
                   </p>
-                )}
-                <p className="text-white/90 text-base sm:text-lg max-w-[560px] mt-4 leading-relaxed">
-                  {slide.text}
-                </p>
-              </div>
-            );
-          })}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
-            {HERO_SLIDES.map((slide, i) => (
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5">
+          {HERO_SLIDES.map((slide, i) => {
+            const activeDot =
+              ((trackIndex - 1 + HERO_SLIDES.length) %
+                HERO_SLIDES.length) ===
+              i;
+            return (
               <button
                 key={slide.title}
                 type="button"
-                onClick={() => setHeroIndex(i)}
+                onClick={() => goToHeroSlide(i + 1)}
                 aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === heroIndex}
-                className={`h-2.5 rounded-full transition-all ${
-                  i === heroIndex ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
+                aria-current={activeDot}
+                className={`rounded-full transition-all duration-300 ${
+                  activeDot
+                    ? "w-[22px] h-[6px] bg-white"
+                    : "w-1.5 h-1.5 bg-white/45 hover:bg-white/70"
                 }`}
               />
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 

@@ -259,9 +259,33 @@ h3 {
   animation: oneui-pulse 2s infinite;
 }
 
-/* Hero carousel slides crossfade. */
-.hero-slide {
-  transition: opacity 0.6s ease;
+/* Hero carousel title: the ONE explicit 700 exception to the airy-type
+ * 600 base rule (owner brief). Unlayered class, so it beats the unlayered
+ * h1-h3 base rule on specificity. */
+.hero-slide-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+/* Hero track peek: on desktop the next slide's edge peeks in at the
+ * right of the card (mobile: flush, no peek). Read by the inline track
+ * transform in HomeView via var(--hero-peek). */
+.hero-track {
+  --hero-peek: 0px;
+}
+@media (min-width: 640px) {
+  .hero-track {
+    --hero-peek: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-track {
+    transition: none !important;
+  }
 }
 
 /* Clean print styles for duplicate bill sheet */
