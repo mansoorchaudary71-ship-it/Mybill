@@ -253,12 +253,12 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         {/* Top bar: brand mark + live chip, nav links, theme toggle */}
         <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
           <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
-            {/* Brand: MYBIILS Concept A lockup */}
+            {/* Brand: MYBILL.PK Concept A lockup */}
             <button
               type="button"
               onClick={() => handleNavigateTab("home")}
               className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
-              aria-label="MYBIILS — home"
+              aria-label="MYBILL.PK — home"
             >
               <LogoLockup iconClassName="h-10 w-10 sm:h-12 sm:w-12" />
             </button>

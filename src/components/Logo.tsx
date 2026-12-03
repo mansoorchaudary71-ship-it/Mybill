@@ -1,5 +1,5 @@
 /**
- * MYBIILS logo — Concept A (Unified Electricity Bill + Checkmark).
+ * MYBILL.PK logo — Concept A (Unified Electricity Bill + Checkmark).
  *
  * Icon mark: a soft-rounded bill document (Electric Royal Blue #2563EB
  * outline, white paper fill) with a folded top-right corner, a Solar Amber
@@ -8,15 +8,15 @@
  * checkmark badge overlapping the bottom-right corner with a white cutout
  * ring so it separates crisply from the bill border.
  *
- * Wordmark: MYBIILS in Inter ExtraBold (800), tight tracking (-0.03em).
- * MY in the site ink token (#0F172A in light mode), BIILS in #2563EB with
- * the double II picked out in amber #F59E0B as the energy accent.
+ * Wordmark: MYBILL.PK in Inter ExtraBold (800), tight tracking (-0.03em).
+ * MY in the site ink token (#0F172A in light mode), BILL.PK in #2563EB with
+ * the I picked out in amber #F59E0B as the energy accent.
  *
  * The document stays white-filled in both themes (it is a paper bill);
  * the wordmark's MY uses text-ink so it stays legible in dark mode too.
  */
 
-const ARIA_LABEL = "MYBIILS - Pakistan Electricity Bill Checker";
+const ARIA_LABEL = "MYBILL.PK - Pakistan Electricity Bill Checker";
 
 export function IconMark({ className }: { className?: string }) {
   return (
@@ -85,8 +85,8 @@ export function LogoLockup({
         <span className="block text-[24px] font-extrabold tracking-[-0.03em] whitespace-nowrap">
           <span className="text-ink">MY</span>
           <span className="text-[#2563EB]">B</span>
-          <span className="text-[#F59E0B]">II</span>
-          <span className="text-[#2563EB]">LS</span>
+          <span className="text-[#F59E0B]">I</span>
+          <span className="text-[#2563EB]">LL.PK</span>
         </span>
       </span>
     </span>
