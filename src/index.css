@@ -122,7 +122,7 @@
 @theme inline {
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+  --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -175,6 +175,52 @@
 .urdu {
   font-family: var(--font-urdu);
   line-height: 2.1;
+}
+
+/* Jameel Noori Nastaleeq — primary Nastaliq face for the Urdu bill
+ * guides. First source is the cdnfonts copy (verified HTTP 200 with
+ * Access-Control-Allow-Origin: * on 2026-12-03); second is the
+ * self-hosted copy in public/fonts/ (upload via GitHub web UI — binaries
+ * cannot go through the API push). Until that file lands, the CDN copy
+ * serves it; if both fail, Noto Nastaliq Urdu (Google Fonts) renders.
+ * font-display: swap so text never blocks on the ~6.9 MB file. */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.cdnfonts.com/s/149204/JameelNooriNastaleeqRegular.woff') format('woff'),
+    url('/Mybill/fonts/jameel-noori-nastaleeq.woff') format('woff');
+}
+
+/* Urdu (RTL) content blocks: Nastaliq face at weight 400 (the face
+ * ships one weight — the global h2/h3 600 would synthesize a fake
+ * bold), tall line box so tall glyphs never clip. */
+.urdu-heading {
+  font-family: var(--font-urdu);
+  font-weight: 400;
+  line-height: 2;
+}
+
+/* Ordered markers sit on the right in RTL, so the padding goes right;
+ * markers render in the mono face (Nastaliq digits would look wrong). */
+.urdu-list {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+.urdu-list li::marker {
+  font-family: var(--font-mono);
+}
+
+/* Latin/digit runs inside RTL Urdu text (reference numbers, URLs,
+ * helplines, IDs): isolated left-to-right in the mono face so they
+ * read exactly as printed on the bill. */
+.urdu-ltr {
+  font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* Signature ePay gradient, used for primary CTA buttons. */

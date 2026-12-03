@@ -56,9 +56,25 @@ export interface RouteComponentProps {
  * design system and keeps the visible text identical to the JSON-LD.
  */
 export type ContentBlock =
-  | { type: "heading"; level: 2 | 3; text: string }
+  | {
+      type: "heading";
+      level: 2 | 3;
+      text: string;
+      /**
+       * lang "ur" = pure Urdu script: rendered right-to-left in the
+       * Nastaliq face (Jameel Noori Nastaleeq, Noto Nastaliq Urdu
+       * fallback), with Latin/digit runs isolated left-to-right.
+       */
+      lang?: "ur";
+    }
   | { type: "paragraph"; text: string }
-  | { type: "list"; items: string[]; ordered?: boolean }
+  | {
+      type: "list";
+      items: string[];
+      ordered?: boolean;
+      /** lang "ur" — see the heading block. */
+      lang?: "ur";
+    }
   | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "faq"; items: Array<{ q: string; a: string }> }
   | {
@@ -137,9 +153,9 @@ export interface RouteRecord {
    */
   lookup: "working" | "informational";
   /**
-   * True when the page shows Urdu text (home only — the tagline). The
-   * Noto Nastaliq Urdu stylesheet is emitted only for these routes, so
-   * other pages never download it.
+   * True when the page shows Urdu text (home tagline + the Urdu bill
+   * guides on the company pages). The Noto Nastaliq Urdu stylesheet is
+   * emitted only for these routes, so other pages never download it.
    */
   usesUrdu?: boolean;
 }
@@ -164,7 +180,7 @@ export const HOME_RECORD: RouteRecord = {
   ogTitle: "MyBill — Check Duplicate Electricity Bills 2026",
   ogDescription:
     "Check duplicate electricity bills for all 11 DISCOs across Pakistan in 2026. Free, no sign-up — your real bill from the official portal, right here.",
-  /** The home page is the only route that shows Urdu text (the tagline). */
+  /** The home page shows Urdu text (the tagline). */
   usesUrdu: true,
   jsonLd: [
     {

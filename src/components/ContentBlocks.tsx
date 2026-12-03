@@ -72,12 +72,60 @@ export function FaqAccordion({
   );
 }
 
+/**
+ * Urdu inline text: split a pure-Urdu string on Latin/digit runs
+ * (reference numbers, URLs, helplines, IDs, English UI words) and isolate
+ * each run left-to-right in the mono face, so numbers and URLs read
+ * correctly inside RTL Nastaliq text. Urdu segments render as-is.
+ */
+const LTR_RUN = /([A-Za-z0-9]+(?:[.\-/:@%][A-Za-z0-9]+)*[.\-/:@%]?)/g;
+/** Same pattern without /g — .test() on a global regex is stateful. */
+const LTR_RUN_SINGLE = /^[A-Za-z0-9]+(?:[.\-/:@%][A-Za-z0-9]+)*[.\-/:@%]?$/;
+
+function UrduInline({ text }: { text: string }) {
+  const parts = text.split(LTR_RUN);
+  return (
+    <>
+      {parts.map((part, i) =>
+        LTR_RUN_SINGLE.test(part) ? (
+          <bdi key={i} dir="ltr" className="urdu-ltr">
+            {part}
+          </bdi>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
+
 export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
   return (
     <div className="space-y-6">
       {blocks.map((block, i) => {
         switch (block.type) {
           case "heading":
+            if (block.lang === "ur") {
+              return block.level === 2 ? (
+                <h2
+                  key={i}
+                  dir="rtl"
+                  lang="ur"
+                  className="urdu-heading pt-2 text-2xl text-ink"
+                >
+                  {block.text}
+                </h2>
+              ) : (
+                <h3
+                  key={i}
+                  dir="rtl"
+                  lang="ur"
+                  className="urdu-heading pt-2 text-xl text-ink"
+                >
+                  {block.text}
+                </h3>
+              );
+            }
             return block.level === 2 ? (
               <h2
                 key={i}
@@ -97,6 +145,35 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
               </p>
             );
           case "list":
+            if (block.lang === "ur") {
+              return block.ordered ? (
+                <ol
+                  key={i}
+                  dir="rtl"
+                  lang="ur"
+                  className="urdu-list list-decimal space-y-2 text-[15px] text-ink-2"
+                >
+                  {block.items.map((item, j) => (
+                    <li key={j}>
+                      <UrduInline text={item} />
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <ul
+                  key={i}
+                  dir="rtl"
+                  lang="ur"
+                  className="urdu-list list-disc space-y-2 text-[15px] text-ink-2"
+                >
+                  {block.items.map((item, j) => (
+                    <li key={j}>
+                      <UrduInline text={item} />
+                    </li>
+                  ))}
+                </ul>
+              );
+            }
             return block.ordered ? (
               <ol
                 key={i}

@@ -107,7 +107,8 @@ export function useSeo(route: RouteRecord | undefined): void {
     upsertLinkCanonical(canonical);
     upsertJsonLd(route?.jsonLd ?? []);
     // Noto Nastaliq Urdu loads only on routes that show Urdu text
-    // (home only); remove it again when leaving such a route.
+    // (home tagline + the Urdu bill guides on company pages); remove
+    // it again when leaving such a route.
     const existing = document.querySelector<HTMLLinkElement>(
       "link[data-nastaliq-font]",
     );

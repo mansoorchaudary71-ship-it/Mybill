@@ -98,16 +98,18 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
     {
       type: "heading",
       level: 2,
-      text: "Bill Check Karne Ka Tarika (Roman Urdu)",
+      text: "بل چیک کرنے کا طریقہ",
+      lang: "ur",
     },
     {
       type: "list",
       ordered: true,
+      lang: "ur",
       items: [
-        `Apna purana ${p.name} bill nikalein aur upar left side wale box mein Reference No. dekhein — 14 digit ka number hai.`,
-        `Upar checker mein 14 digit likhein, baghair space ya dash ke, aur aakhir mein likha R ya U na likhein.`,
-        `Checker par dikhai dene wala 6 harf ka security code waisa hi type karein jaisa nazar aa raha hai.`,
-        `Aap ka asal bill screen par aa jayega — raqam, due date aur units dekhein, aur Download PDF button se PDF save karein.`,
+        `اپنا پرانا ${p.name} بل نکالیں اور اوپر بائیں جانب والے خانے میں Reference No. دیکھیں — یہ 14 ہندسوں کا نمبر ہے۔`,
+        `اوپر چیکر میں 14 ہندسے لکھیں، بغیر اسپیس یا ڈیش کے، اور آخر میں لکھا ہوا R یا U نہ لکھیں۔`,
+        `چیکر پر نظر آنے والا 6 حرفوں کا سیکیورٹی کوڈ ویسا ہی ٹائپ کریں جیسا نظر آ رہا ہے۔`,
+        `آپ کا اصل بل اسکرین پر آ جائے گا — رقم، آخری تاریخ اور یونٹ دیکھیں، اور Download PDF بٹن سے PDF محفوظ کریں۔`,
       ],
     },
     {
@@ -514,6 +516,8 @@ function buildDiscoRecord(p: ProviderInfo): RouteRecord {
     content: discoContent(p),
     faq: faqs,
     lookup: "working",
+    /** The Urdu bill guide below needs the Nastaliq fallback font. */
+    usesUrdu: true,
   };
 }
 
