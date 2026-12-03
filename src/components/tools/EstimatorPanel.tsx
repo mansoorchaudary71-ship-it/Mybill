@@ -545,7 +545,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
             </p>
           )}
           <p className="text-xs text-ink-3">
-            Last verified: 2 Dec 2026 · Source:{" "}
+            Source:{" "}
             <a
               href="https://www.nepra.org.pk"
               target="_blank"

@@ -43,8 +43,10 @@ interface GuideDef {
   intro: string;
   /** Cover illustration (public/guides/*.svg) — also the Article image. */
   cover: string;
-  /** Date the guide's facts were last verified (see the header note). */
-  verified: string;
+  /** First published date (defaults to 2026-12-02). */
+  published?: string;
+  /** Last modified date for Article JSON-LD (defaults to 2026-12-02). */
+  modified?: string;
   /** The official source the guide's facts come from. */
   source: { label: string; href: string };
   content: ContentBlock[];
@@ -78,9 +80,7 @@ function GuidePageView({ def }: { def: GuideDef }) {
       createElement(
         "p",
         { className: "text-xs text-ink-3" },
-        "Last verified: ",
-        def.verified,
-        " · Source: ",
+        "Source: ",
         createElement(
           "a",
           {
@@ -143,8 +143,8 @@ function guideJsonLd(def: GuideDef): Array<Record<string, unknown>> {
       description: def.description,
       image: `${SITE_URL}${def.cover}`,
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-      datePublished: "2026-12-02",
-      dateModified: "2026-12-02",
+      datePublished: def.published ?? "2026-12-02",
+      dateModified: def.modified ?? "2026-12-02",
       author: { "@type": "Organization", name: "MyBill" },
       publisher: { "@type": "Organization", name: "MyBill" },
     },
@@ -189,12 +189,11 @@ const GUIDES: GuideDef[] = [
   {
     path: "/guides/protected-vs-unprotected-electricity-slabs/",
     cover: "/guides/slabs.svg",
-    verified: "2 Dec 2026",
     source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Protected vs Unprotected Slabs",
-    title: "Protected vs Unprotected Electricity Slabs | MyBill",
+    title: "Protected vs Unprotected Electricity Slabs 2026 | MyBill",
     description:
-      "Protected or unprotected? The 200-unit rule, the 6-month test and the 200-vs-201 unit bill jump — worked out from the Feb 2026 NEPRA tariff.",
+      "Protected or unprotected? The 200-unit rule, the 6-month test and the 200-vs-201 unit bill jump in 2026 — worked out from the Feb 2026 NEPRA tariff.",
     heading: "Protected vs Unprotected Electricity Slabs",
     intro:
       "Two homes can use almost the same electricity and pay wildly different bills. The reason is the category printed on the bill: protected, unprotected or lifeline. This guide explains the 200-unit rule, the six-month test, the exact rates from the February 2026 NEPRA tariff, and — with the numbers worked out — what one extra unit really costs.",
@@ -319,6 +318,13 @@ const GUIDES: GuideDef[] = [
         label: "Open the meter tracker",
         href: "/tools/meter-reading-tracker/",
       },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "The slab decides the amount; the due date decides the extra. Work out the days left on your bill and the surcharge if you pay late.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
     ],
     faq: [
       {
@@ -350,12 +356,11 @@ const GUIDES: GuideDef[] = [
   {
     path: "/guides/electricity-bill-taxes-fca-qta-explained/",
     cover: "/guides/taxes-fca-qta.svg",
-    verified: "2 Dec 2026",
     source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Bill Taxes, FCA & QTA",
-    title: "Electricity Bill Taxes, FCA & QTA Explained | MyBill",
+    title: "Electricity Bill Taxes, FCA & QTA 2026 | MyBill",
     description:
-      "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST, electricity duty, PTV fee and income tax.",
+      "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST and income tax — plus the PTV fee, removed in July 2025.",
     heading: "Electricity Bill Taxes, FCA & QTA Explained",
     intro:
       "The units you used are often less than half of what you pay. The rest is adjustments, surcharges and taxes — each with its own rule, and each changing on its own schedule. This guide goes through every line on a Pakistani electricity bill, with the current figures from the February 2026 NEPRA tariff and two worked examples.",
@@ -467,6 +472,13 @@ const GUIDES: GuideDef[] = [
         label: "Browse electricity bills",
         href: "/electricity-bills/",
       },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "Taxes explain the total; the due date decides whether a surcharge is added. Work out the days left and the late fee on your bill.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
     ],
     faq: [
       {
@@ -498,12 +510,11 @@ const GUIDES: GuideDef[] = [
   {
     path: "/guides/find-reference-number-consumer-id/",
     cover: "/guides/find-reference-number.svg",
-    verified: "2 Dec 2026",
     source: { label: "Official bill portal (PITC)", href: "https://bill.pitc.com.pk" },
     crumb: "Find Your Reference Number",
-    title: "Find Your Reference Number & Consumer ID | MyBill",
+    title: "Find Your Reference Number & Consumer ID 2026 | MyBill",
     description:
-      "Where the 14-digit reference number, the 10-digit consumer ID and K-Electric's 13-digit account number sit on your bill — and what to do if the bill is lost.",
+      "Where the 14-digit reference number, the 10-digit consumer ID and K-Electric's 13-digit account number sit on your bill — and what to do if it is lost.",
     heading: "Find Your Reference Number & Consumer ID",
     intro:
       "Every electricity bill lookup in Pakistan starts with one number from an old bill. For the 11 government distribution companies it is the 14-digit reference number; the 10-digit consumer ID works too. K-Electric in Karachi uses a different number altogether. This guide shows exactly where each number sits, what it is for, and how to recover it if every old bill is gone.",
@@ -582,6 +593,20 @@ const GUIDES: GuideDef[] = [
         label: "Open the meter tracker",
         href: "/tools/meter-reading-tracker/",
       },
+      {
+        type: "cta",
+        title: "Estimate your bill from your units",
+        text: "Found the number? Run your monthly units through the estimator and see what the bill should be, line by line.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "With the bill in hand, work out the days left before the due date and the surcharge if you pay after it.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
     ],
     faq: [
       {
@@ -613,7 +638,6 @@ const GUIDES: GuideDef[] = [
   {
     path: "/guides/wapda-peak-hours-schedule/",
     cover: "/guides/peak-hours.svg",
-    verified: "2 Dec 2026",
     source: { label: "NEPRA schedule of tariff", href: "https://www.nepra.org.pk" },
     crumb: "Peak Hours Schedule",
     title: "WAPDA Peak Hours Schedule 2026 | MyBill",
@@ -720,6 +744,13 @@ const GUIDES: GuideDef[] = [
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
       },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "Peak hours decide the rate; the due date decides the surcharge. Work out the days left and the late fee on your bill.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
     ],
     faq: [
       {
@@ -751,10 +782,9 @@ const GUIDES: GuideDef[] = [
   {
     path: "/guides/new-electricity-connection-enc-guide/",
     cover: "/guides/new-connection.svg",
-    verified: "2 Dec 2026",
     source: { label: "PITC ENC portal", href: "https://enc.com.pk" },
     crumb: "New Connection (ENC) Guide",
-    title: "New Electricity Connection (ENC) Guide | MyBill",
+    title: "New Electricity Connection (ENC) Guide 2026 | MyBill",
     description:
       "Apply for a new electricity connection online on PITC's ENC portal: which portal for your DISCO, the documents, the demand notice and the timelines.",
     heading: "New Electricity Connection (ENC) Guide",
@@ -856,6 +886,13 @@ const GUIDES: GuideDef[] = [
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
       },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "Once the first bill arrives, work out the days left before its due date and the surcharge if you pay after it.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
     ],
     faq: [
       {
@@ -887,12 +924,11 @@ const GUIDES: GuideDef[] = [
   {
     path: "/guides/utility-helplines-complaint-numbers/",
     cover: "/guides/helplines.svg",
-    verified: "2 Dec 2026",
     source: { label: "PITC complaint system", href: "https://ccms.pitc.com.pk" },
     crumb: "Utility Helplines",
-    title: "Utility Helplines & Complaint Numbers | MyBill",
+    title: "Utility Helplines & Complaint Numbers 2026 | MyBill",
     description:
-      "Every utility complaint number in one place: electricity 118, all 11 DISCO lines, gas 1199, PTCL 1218, WASA 1334, NEPRA and the Wafaqi Mohtasib.",
+      "Every utility complaint number in one place for 2026: electricity 118, all 11 DISCO lines, gas 1199, PTCL 1218, WASA 1334, NEPRA and the Wafaqi Mohtasib.",
     heading: "Utility Helplines & Complaint Numbers",
     intro:
       "One wrong number can waste an afternoon. This guide puts every utility complaint number in one place — electricity, gas, phone and internet, and water — with the direct line for each electricity company and the escalation route for when the company does not fix the problem. Every number below was checked against the company's own published listings or the regulator.",
@@ -980,6 +1016,20 @@ const GUIDES: GuideDef[] = [
         label: "Browse all bill guides",
         href: "/guides/",
       },
+      {
+        type: "cta",
+        title: "Estimate the bill you are complaining about",
+        text: "Before you call, run your units through the estimator so you know what the bill should be.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "A complaint does not pause the due date. Work out the days left and the surcharge if you pay late.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
     ],
     faq: [
       {
@@ -1005,6 +1055,258 @@ const GUIDES: GuideDef[] = [
       {
         q: "Is there a fee for complaining to a utility or the ombudsman?",
         a: "No. Registering a complaint with your distribution company, NEPRA, OGRA, PTA or the Wafaqi Mohtasib is free. Never pay anyone who asks for cash to speed up a complaint — official charges come only as a demand notice or a bill, never as cash in hand.",
+      },
+    ],
+  },
+  {
+    path: "/guides/correct-wrong-meter-reading-overbilling/",
+    cover: "/guides/wrong-reading.svg",
+    published: "2026-12-03",
+    modified: "2026-12-03",
+    source: { label: "PITC complaint system (CCMS)", href: "https://ccms.pitc.com.pk" },
+    crumb: "Correct a Wrong Meter Reading",
+    title: "Correct a Wrong Meter Reading 2026 | MyBill",
+    description:
+      "Your bill shows more units than your meter? How to prove a wrong reading in 2026, complain on 118, SMS 8118 or CCMS, and what to take to the SDO office.",
+    heading: "How to Correct a Wrong Meter Reading or Overbilling Complaint",
+    intro:
+      "A bill that is far higher than usual usually starts with one thing: the reading. Either the meter reader wrote down the wrong number, or the reading on the bill does not match the meter on your wall. This guide shows how to prove it with a photograph, where to complain — 118, SMS 8118, the CCMS portal or your sub-division office — and what happens next.",
+    content: [
+      { type: "heading", level: 2, text: "First, check the reading yourself" },
+      {
+        type: "paragraph",
+        text: "Go to your meter and photograph the reading — the numbers on the dial or display, with the meter number visible in the same photo if you can. Then compare it with the bill: the bill prints the previous reading and the current reading, and the units charged are the current reading minus the previous reading. If the current reading on the bill is higher than the number on your meter right now, the bill is wrong — the meter cannot have gone backwards.",
+      },
+      {
+        type: "list",
+        items: [
+          "Photograph the meter reading today, with the date visible (a newspaper or your phone's date in the same shot helps).",
+          "Check the 12-month consumption history on the bill: a sudden jump in one month, against steady months before it, points to a reading error rather than real use.",
+          "Check whether the reading was estimated: if the reader could not reach the meter, the company may have billed an estimated reading, which is corrected when the real reading is taken.",
+          "Keep the photo and the bill together — every complaint route below asks for them.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How to complain: 118, SMS 8118 or CCMS" },
+      {
+        type: "paragraph",
+        text: "Start with the electricity helpline 118 — toll-free, 24 hours, for all 11 distribution companies. Tell them the reference number, the reading on the bill and the reading on your meter, and ask for a complaint reference number; write it down, because every later step needs it. You can also complain by SMS to 8118, or online at the PITC complaint system, ccms.pitc.com.pk (email ccms@pitc.com.pk). Billing complaints are normally resolved within about 3 days.",
+      },
+      {
+        type: "list",
+        items: [
+          "Call 118 and give your 14-digit reference number, the bill reading and the meter reading from your photograph.",
+          "Ask for — and write down — the complaint reference number.",
+          "If you prefer to write, use SMS 8118 or the CCMS portal at ccms.pitc.com.pk, and keep the tracking number.",
+          "If the complaint is not resolved in about 3 days, escalate with the complaint number: to NEPRA on 051-2013200 or through nepra.org.pk, or to the Wafaqi Mohtasib on 1055 for maladministration.",
+        ],
+      },
+      { type: "heading", level: 2, text: "What to take to the SDO office" },
+      {
+        type: "paragraph",
+        text: "If the phone complaint does not fix it, visit your sub-division office (SDO office) — the office that serves your street, named on your bill. Take your CNIC, the bill in question, and the photograph of your meter reading. The office can look the connection up, send a reader to re-check the meter, and correct the reading so the next bill is worked out on the real units. Ask for the correction in writing, and keep a copy.",
+      },
+      {
+        type: "list",
+        items: [
+          "Your CNIC and the address of the premises.",
+          "The bill with the wrong reading, plus any earlier bill for comparison.",
+          "The photograph of the meter reading, printed or on your phone.",
+          "Your complaint reference number from 118, SMS 8118 or CCMS, if you already complained.",
+        ],
+      },
+      { type: "heading", level: 2, text: "What happens after you complain?" },
+      {
+        type: "paragraph",
+        text: "The company re-checks the reading — usually by sending a reader to your meter — and if the bill reading was wrong, the units are corrected and the extra amount is adjusted on the next bill. The Consumer Service Manual requires a billing complaint to be fixed within 3 days. If the meter itself is faulty rather than misread, the company tests or replaces it; do not let anyone charge you cash for a meter test or a correction — official charges come only as a demand notice or a bill, never as cash in hand.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Never pay anyone personally by Easypaisa or JazzCash for a bill correction, a meter change or a connection — that is always a scam. Official payments only go through banks, apps and counters.",
+      },
+      { type: "heading", level: 2, text: "Can I still be charged a late surcharge while the complaint is open?" },
+      {
+        type: "paragraph",
+        text: "The due date still stands while a complaint is being checked, and the surcharge is added automatically if the bill is not paid in full by the due date. If the bill arrived late, the Consumer Service Manual says it must reach you at least 7 clear days before the due date — ask your sub-divisional officer for a date extension before the due date passes.",
+      },
+      {
+        type: "cta",
+        title: "Check the bill you are complaining about",
+        text: "Have the amount, due date and units in front of you before you call — it makes the complaint much faster.",
+        label: "Check your bill now",
+        href: "/",
+      },
+      {
+        type: "cta",
+        title: "Every helpline in one place",
+        text: "118, 8118, CCMS, NEPRA and the Wafaqi Mohtasib — with the direct line for each DISCO.",
+        label: "Open the Help Center",
+        href: "/help-center/",
+      },
+      {
+        type: "cta",
+        title: "Estimate the corrected bill",
+        text: "Once you know the right reading, run the corrected units through the estimator to see what the bill should have been.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "While the reading is being corrected, work out the days left on the bill and the surcharge if you pay after the due date.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I prove my meter reading is wrong?",
+        a: "Photograph the reading on your meter and compare it with the current reading printed on the bill. If the bill's reading is higher than the number on your meter right now, the bill is wrong. Keep the photo and the bill together — every complaint route asks for them.",
+      },
+      {
+        q: "Where do I complain about a wrong electricity bill?",
+        a: "Call the electricity helpline 118 (toll-free, 24 hours), send an SMS to 8118, or complain online at ccms.pitc.com.pk. Always ask for and write down the complaint reference number — escalation needs it.",
+      },
+      {
+        q: "What do I take to the SDO office for a wrong reading?",
+        a: "Your CNIC, the bill with the wrong reading, a photograph of your meter reading, and your complaint reference number from 118, SMS 8118 or CCMS if you already complained. The sub-division office can send a reader to re-check the meter and correct the reading.",
+      },
+      {
+        q: "How long does a billing complaint take to fix?",
+        a: "Billing complaints are normally resolved within about 3 days, and the Consumer Service Manual requires them to be fixed within 3 days. If yours is not, escalate with your complaint number to NEPRA on 051-2013200 or to the Wafaqi Mohtasib on 1055.",
+      },
+      {
+        q: "Will the extra amount be refunded if the reading was wrong?",
+        a: "The units are corrected and the extra amount is adjusted on the next bill once the company re-checks the reading. Keep the corrected bill and check that the adjustment appears on it.",
+      },
+      {
+        q: "My bill is estimated, not read — what do I do?",
+        a: "If the reader could not reach the meter, the company may bill an estimated reading. Photograph your meter, complain on 118 or CCMS with the real reading, and the estimate is corrected when the real reading is taken.",
+      },
+    ],
+  },
+  {
+    path: "/guides/net-metering-solar-import-export-readings/",
+    cover: "/guides/net-metering.svg",
+    published: "2026-12-03",
+    modified: "2026-12-03",
+    source: { label: "NEPRA (Prosumer) Regulations, 2026 — SRO 251(I)/2026", href: "https://www.nepra.org.pk" },
+    crumb: "Net Metering & Solar Export",
+    title: "Net Metering & Solar Export Units 2026 | MyBill",
+    description:
+      "How to read import and export readings on a solar bill: net billing for new connections, one-for-one netting for old agreements, and the export rates.",
+    heading: "Net Metering & Solar Export Units on DISCO Bills",
+    intro:
+      "A home with rooftop solar has a bidirectional meter: it counts the units you take from the grid (import) and the units your panels send back (export) separately. How those two numbers are turned into a bill changed in 2026. This guide shows how to read the import and export readings on your bill, and which rules apply to you.",
+    content: [
+      { type: "heading", level: 2, text: "Import and export: the two readings on your bill" },
+      {
+        type: "paragraph",
+        text: "Your bidirectional meter keeps two counts. Import is the electricity you took from the grid — at night, or when your panels were not producing enough. Export is the electricity your solar system sent to the grid — on sunny afternoons when your panels produced more than the house used. Your bill lists both: the import units, the export units, and how they were combined into the amount you pay.",
+      },
+      {
+        type: "list",
+        items: [
+          "Import units: what you took from the grid this month. These are billed at your normal tariff — slab rate, fixed charge, fuel and quarterly adjustments and GST — exactly as if you had no solar.",
+          "Export units: what your panels sent to the grid. These are credited separately, at the export rate — not swapped one-for-one with imports.",
+          "Check both numbers against your own meter: the meter shows import and export as separate readings, and the bill should match them.",
+        ],
+      },
+      { type: "heading", level: 2, text: "New connections: net billing since 9 February 2026" },
+      {
+        type: "paragraph",
+        text: "Since 9 February 2026, new solar connections are on net billing under NEPRA's (Prosumer) Regulations, 2026 (SRO 251(I)/2026). Imports are billed at your normal tariff and exports are credited separately at the national average energy purchase price — units are no longer swapped one for one. The default export rate is Rs 8.13 per unit (NEPRA's figure for April–June 2026, SRO 1501(I)/2026). NEPRA revises the rate by notification, so check your own bill for the current figure. New agreements last five years.",
+      },
+      { type: "heading", level: 2, text: "Existing agreements: old net metering until expiry" },
+      {
+        type: "paragraph",
+        text: "Agreements signed before 9 February 2026 keep the old terms until they expire, under the April 2026 amendment. That means one-for-one netting — exported units cancel imported units directly — and a surplus is credited at the old rate: Rs 25.32 per unit (NEPRA's figure for April–June 2026, SRO 1501(I)/2026). Existing agreements run to the end of their original term, against seven years under the old net metering rules.",
+      },
+      {
+        type: "table",
+        headers: ["", "New connections (net billing)", "Existing agreements (net metering)"],
+        rows: [
+          ["Applies to", "Agreements from 9 Feb 2026", "Agreements signed before 9 Feb 2026"],
+          ["How units combine", "Priced separately — no one-for-one swap", "One-for-one netting"],
+          ["Export credit", "Rs 8.13 / unit (default)", "Rs 25.32 / unit (default)"],
+          ["Agreement length", "5 years", "Original term (old rules: 7 years)"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to read the import/export lines on your bill" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find the import units: the units taken from the grid, billed at your normal tariff.",
+          "Find the export units: the units sent to the grid, credited at the export rate for your agreement.",
+          "Under net billing, the export credit is set against the import bill — the two are priced separately, so the credit is smaller than the import cost for the same number of units.",
+          "Under old net metering, the export units are subtracted from the import units first, and only the net units are billed; a surplus is credited at Rs 25.32 per unit.",
+          "If the export credit is bigger than the import bill, the surplus credit is carried forward to the next bill or paid out each quarter.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Why exporting earns less than importing costs" },
+      {
+        type: "paragraph",
+        text: "Under net billing your exports are worth far less per unit than your imports cost — Rs 8.13 a unit against a tariff that starts above Rs 22 a unit for unprotected homes. The saving comes from using your own solar during the day, not from exporting it: every unit you use yourself is a unit you do not buy at the full tariff.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "Both export rates are NEPRA's April–June 2026 figures and can be revised by notification. If your DISCO quotes a different rate, use the rate on your own bill — and the net metering calculator on this site lets you change the rate.",
+      },
+      {
+        type: "cta",
+        title: "Work out your solar month",
+        text: "Enter your import and export units and see the credit and payable balance under net billing or old net metering.",
+        label: "Open the net metering calculator",
+        href: "/tools/net-metering-calculator/",
+      },
+      {
+        type: "cta",
+        title: "Understand the import side of the bill",
+        text: "Slab rates, fixed charge, fuel and quarterly adjustments and GST — how the import bill is worked out.",
+        label: "Bill taxes, FCA & QTA — explained",
+        href: "/guides/electricity-bill-taxes-fca-qta-explained/",
+      },
+      {
+        type: "cta",
+        title: "Estimate the import side of your solar bill",
+        text: "Run your import units through the estimator to see what the grid side of a solar month costs.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+      {
+        type: "cta",
+        title: "Work out the due date and late surcharge",
+        text: "Solar or not, the due date still applies. Work out the days left and the surcharge if you pay late.",
+        label: "Check due date & surcharge",
+        href: "/tools/bill-payment-status/",
+      },
+    ],
+    faq: [
+      {
+        q: "What is the difference between import and export units on a solar bill?",
+        a: "Import is the electricity you took from the grid; export is the electricity your solar panels sent back to it. A bidirectional meter counts them separately, and your bill lists both.",
+      },
+      {
+        q: "Is net metering still available for new solar connections?",
+        a: "No. Since 9 February 2026, new connections are on net billing under NEPRA's (Prosumer) Regulations, 2026. Imports are billed at your normal tariff and exports are credited separately at the national average energy purchase price — units are no longer swapped one for one.",
+      },
+      {
+        q: "What are exported units worth now?",
+        a: "For new connections, the national average energy purchase price — NEPRA used Rs 8.13 per unit for April–June 2026. NEPRA can revise the rate by notification, so check your own bill for the current figure.",
+      },
+      {
+        q: "I already have a net metering agreement — do the new rules apply to me?",
+        a: "Agreements signed before 9 February 2026 keep the old terms until they expire. That means one-for-one netting and the old export rate — NEPRA used Rs 25.32 per unit for April–June 2026.",
+      },
+      {
+        q: "How do I read the import and export readings on my bill?",
+        a: "The bill lists import units (billed at your normal tariff) and export units (credited at your export rate) separately. Under net billing they are priced separately; under old net metering the exports are subtracted from the imports first and only the net units are billed.",
+      },
+      {
+        q: "What happens to a surplus credit I cannot use this month?",
+        a: "Under net billing the balance is credited to the next bill or paid out each quarter. Under old net metering a surplus is credited at Rs 25.32 per unit.",
       },
     ],
   },

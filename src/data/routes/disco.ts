@@ -75,7 +75,15 @@ function discoJsonLd(p: ProviderInfo, faqs: Array<{ q: string; a: string }>) {
 }
 
 function discoContent(p: ProviderInfo): ContentBlock[] {
+  const directLine = p.helpline.split(" / ")[1] ?? p.helpline;
+  const siblingLinks = PROVIDERS.filter((q) => q.id !== p.id)
+    .slice(0, 3)
+    .map((q) => ({ label: `${q.name} Bill`, href: `/${q.id}-bill/` }));
   return [
+    {
+      type: "paragraph",
+      text: `Check your ${p.name} electricity bill free on this page with the 14-digit reference number from any old bill. Type the number and the security code shown, and your real bill — amount, due date and units — appears straight from the official PITC portal, with a Download PDF button. No sign-up, no fee, and no visit to an office.`,
+    },
     { type: "heading", level: 2, text: `How to check your ${p.name} bill` },
     {
       type: "list",
@@ -90,11 +98,26 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
     {
       type: "heading",
       level: 2,
+      text: "Bill Check Karne Ka Tarika (Roman Urdu)",
+    },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        `Apna purana ${p.name} bill nikalein aur upar left side wale box mein Reference No. dekhein — 14 digit ka number hai.`,
+        `Upar checker mein 14 digit likhein, baghair space ya dash ke, aur aakhir mein likha R ya U na likhein.`,
+        `Checker par dikhai dene wala 6 harf ka security code waisa hi type karein jaisa nazar aa raha hai.`,
+        `Aap ka asal bill screen par aa jayega — raqam, due date aur units dekhein, aur Download PDF button se PDF save karein.`,
+      ],
+    },
+    {
+      type: "heading",
+      level: 2,
       text: "Where to find your 14-digit reference number",
     },
     {
       type: "paragraph",
-      text: `Every ${p.name} bill carries the reference number in the top-left summary box, labelled Reference No. It is 14 digits long (${p.idHint}). Enter all 14 digits without spaces or dashes, and leave off the trailing R or U letter printed after the number — the checker only needs the digits. Lost all your bills? Check a past JazzCash, Easypaisa or bank payment receipt — the reference number is on it. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.`,
+      text: `Every ${p.name} bill carries the reference number in the top-left summary box, labelled Reference No. It is 14 digits long (${p.idHint}). Enter all 14 digits without spaces or dashes, and leave off the trailing R or U letter printed after the number — the checker only needs the digits. The letter after the 14 digits says whether the connection is urban (U) or rural (R); it is not part of the number, so leave it off. The same top-left box also prints a 10-digit consumer ID directly below the reference number, and the official PITC portal accepts that instead if the reference number is faded or torn. The reference number is printed again in the payment block at the foot of the bill, beside the barcode. Lost all your bills? Check a past JazzCash, Easypaisa or bank payment receipt — the reference number is on it. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.`,
     },
     {
       type: "heading",
@@ -114,6 +137,46 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
         ["Helpline", p.helpline],
         ["SMS alerts", p.smsCode],
         ["Sign-up or fee", "None — checking is free"],
+      ],
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Official portal, helpline and complaints",
+    },
+    {
+      type: "table",
+      headers: ["Where to go", "Details"],
+      rows: [
+        ["Official bill portal", "bill.pitc.com.pk"],
+        ["Official company site", p.officialUrl.replace(/^https?:\/\//, "")],
+        ["Electricity helpline", "118 — toll-free, 24 hours a day, 7 days a week"],
+        ["Company direct line", directLine],
+        ["Complaints online", "ccms.pitc.com.pk"],
+        ["SMS bill information", "Text your reference number to 8118"],
+      ],
+    },
+    { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+    {
+      type: "paragraph",
+      text: "After your bill opens, press Download PDF on the bill itself for a clean one-page copy. Or use your browser: on a computer press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: `How to pay your ${p.name} bill`,
+    },
+    {
+      type: "paragraph",
+      text: "Pay the bill at any bank counter with the printed duplicate, or through JazzCash, Easypaisa or your bank’s mobile app using the 14-digit reference number. A duplicate bill is usually accepted for payment if it shows your reference number — confirm with your bank first if you are unsure. Keep the payment receipt until the next bill shows the payment; MyBill cannot confirm whether a bill has been paid, so check your receipt or call the electricity helpline 118.",
+    },
+    { type: "heading", level: 2, text: "Related bill checks and tools" },
+    {
+      type: "links",
+      items: [
+        ...siblingLinks,
+        { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+        { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
       ],
     },
     {
@@ -426,16 +489,18 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
 
 function buildDiscoRecord(p: ProviderInfo): RouteRecord {
   const faqs = DISCO_FAQS[p.id];
+  // First city of the verified service region, for the meta description.
+  const area = p.region.split(",")[0];
   if (!faqs || faqs.length !== 6) {
     throw new Error(`disco.ts: missing 6 FAQs for ${p.id}`);
   }
   return {
     path: `/${p.id}-bill/`,
-    title: `${p.name} Bill Check — ${p.fullName} | MyBill`,
-    description: `Check your ${p.name} duplicate bill online with your 14-digit reference number. Free, no sign-up — your real bill from the official portal.`,
+    title: `${p.name} Bill Check Online 2026 | MyBill`,
+    description: `Check your ${p.name} duplicate bill online — 14-digit reference no. ${area} and nearby areas, free, no sign-up; your real bill from the official portal.`,
     canonical: `${SITE_URL}/${p.id}-bill/`,
-    ogTitle: `${p.name} Bill Check — ${p.fullName} | MyBill`,
-    ogDescription: `Check your ${p.name} duplicate bill online with your 14-digit reference number. Free, no sign-up — your real bill from the official portal.`,
+    ogTitle: `${p.name} Bill Check Online 2026 | MyBill`,
+    ogDescription: `Check your ${p.name} duplicate bill online — 14-digit reference no. ${area} and nearby areas, free, no sign-up; your real bill from the official portal.`,
     jsonLd: discoJsonLd(p, faqs),
     kind: "disco",
     component: (props) =>

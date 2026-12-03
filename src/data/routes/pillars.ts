@@ -1,5 +1,5 @@
 /**
- * The 4 pillar hubs — informational overviews that link to the working
+ * The 5 pillar hubs — informational overviews that link to the working
  * DISCO pages, the home-page tools, and the official company sites.
  * lookup is 'informational' on all four: only the 11 electricity DISCO
  * pages perform a live lookup.
@@ -42,6 +42,7 @@ const HUBS = [
   { path: "/gas-bills/", label: "Gas Bills" },
   { path: "/water-bills/", label: "Water Bills" },
   { path: "/internet-bills/", label: "Internet Bills" },
+  { path: "/suthra-punjab/", label: "Suthra Punjab" },
 ];
 
 function hubSiblings(selfPath: string) {
@@ -54,6 +55,7 @@ function hubSiblings(selfPath: string) {
 function hubJsonLd(
   path: string,
   name: string,
+  description: string,
   faqs: Array<{ q: string; a: string }>,
 ) {
   return [
@@ -79,7 +81,7 @@ function hubJsonLd(
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: `${name} — MyBill`,
-      description: `Overview of ${name.toLowerCase()} in Pakistan: who supplies them, how tariffs work, and where to check and pay.`,
+      description,
     },
     {
       "@context": "https://schema.org",
@@ -223,6 +225,33 @@ const HUB_LINKS: Record<string, HubLink[]> = {
       href: "/nayatel-bill/",
     },
   ],
+  "/suthra-punjab/": [
+    {
+      label: "Suthra Punjab bill",
+      note: "Check with your 20-digit PSID on the official portal.",
+      href: "/suthra-punjab-bill/",
+    },
+    {
+      label: "Electricity bill calculator",
+      note: "Estimate your bill from the Feb 2026 NEPRA tariff.",
+      href: "/tools/electricity-bill-calculator/",
+    },
+    {
+      label: "Bill payment status",
+      note: "Saved bills, due dates and Paid/Unpaid marks.",
+      href: "/tools/bill-payment-status/",
+    },
+    {
+      label: "Utility helplines & complaint numbers",
+      note: "Suthra Punjab 1139, electricity 118, gas 1199 and more.",
+      href: "/guides/utility-helplines-complaint-numbers/",
+    },
+    {
+      label: "Help Center — all helplines",
+      note: "Every utility helpline, SMS code and complaint portal.",
+      href: "/help-center/",
+    },
+  ],
 };
 
 const LINK_HEADINGS: Record<string, string> = {
@@ -230,6 +259,7 @@ const LINK_HEADINGS: Record<string, string> = {
   "/gas-bills/": "SNGPL & SSGC bill pages",
   "/water-bills/": "Water bill pages by city",
   "/internet-bills/": "Internet bill pages",
+  "/suthra-punjab/": "Suthra Punjab — bill check, tools and help",
 };
 
 function HubPage(): ReactElement {
@@ -693,6 +723,118 @@ const internetFaqs = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* Civic & Municipal Services hub — Suthra Punjab                     */
+/*                                                                     */
+/* Facts come ONLY from the verified /suthra-punjab-bill/ info page:  */
+/* province-wide Punjab sanitation programme since 1 July 2025,      */
+/* 20-digit PSID, portal suthra.punjab.gov.pk/bill-check.php,         */
+/* helpline 1139 (toll-free), urban residential fee table from the    */
+/* Punjab notification of 21 Sep 2026, 10% surcharge after due date, */
+/* ePay Punjab / wallet payment, no cash to field staff. No district  */
+/* list is claimed — the programme covers Punjab province-wide.       */
+/* ------------------------------------------------------------------ */
+
+const civicContent: ContentBlock[] = [
+  {
+    type: "paragraph",
+    text: "Suthra Punjab is the Punjab government's province-wide sanitation programme — door-to-door waste collection, street sweeping, drain cleaning and waste disposal. Since 1 July 2025, property owners in Punjab pay a monthly sanitation fee (also called the cleanliness fee) for this service. The fee is billed separately from electricity, gas and water: it is not added to any of those bills. MyBill does not fetch Suthra Punjab bills — check them on the official Suthra Punjab portal with the 20-digit PSID from your bill.",
+  },
+  { type: "heading", level: 2, text: "What Suthra Punjab covers" },
+  {
+    type: "list",
+    items: [
+      "Door-to-door waste collection from homes and shops.",
+      "Street sweeping and cleaning of public places.",
+      "Drain cleaning and waste disposal across Punjab.",
+    ],
+  },
+  {
+    type: "paragraph",
+    text: "The programme covers Punjab province-wide. It is a sanitation service, not a water service: water supply, sewerage and drainage complaints go to your city's WASA on 1334, while missed rubbish collection and other sanitation complaints go to Suthra Punjab on 1139.",
+  },
+  { type: "heading", level: 2, text: "How to check your Suthra Punjab bill" },
+  {
+    type: "list",
+    ordered: true,
+    items: [
+      "Keep your printed Suthra Punjab bill (or a clear photo of it) in front of you and find the 20-digit PSID — the Payment Slip ID, printed in a field labelled PSID, Payment Slip ID or consumer reference.",
+      "Open the official Bill Check page at suthra.punjab.gov.pk/bill-check.php.",
+      "Enter the 20-digit PSID exactly as printed — all 20 digits — and submit.",
+      "The portal shows the billing month, the amount due, the due date and your service category (residential or commercial, and the property size). A 10% surcharge applies after the due date.",
+    ],
+  },
+  {
+    type: "paragraph",
+    text: "You do not need your CNIC, mobile number or consumer number to check the bill — the PSID is the only thing the bill check asks for. Never enter your PSID on any unofficial website.",
+  },
+  { type: "heading", level: 2, text: "Monthly sanitation fee (urban residential)" },
+  {
+    type: "paragraph",
+    text: "The fee depends on property size and category. The urban residential rates below are from the Government of Punjab (Local Government and Community Development Department) notification of 21 September 2026, effective 1 July 2026. Rural rates are lower, and commercial rates depend on the type and scale of the business. Fee rates can be revised — your printed bill is always the final word on what you owe.",
+  },
+  {
+    type: "table",
+    headers: ["Urban residential property", "Monthly fee"],
+    rows: [
+      ["Up to 5 marla", "Rs 300"],
+      ["Above 5 to 10 marla", "Rs 500"],
+      ["Above 10 to 20 marla (1 kanal)", "Rs 1,000"],
+      ["Above 20 to 40 marla (2 kanal)", "Rs 2,000"],
+      ["Above 40 marla (2+ kanal)", "Rs 5,000"],
+    ],
+  },
+  { type: "heading", level: 2, text: "How to pay a Suthra Punjab bill" },
+  {
+    type: "paragraph",
+    text: "Pay through the ePay Punjab app or web portal (Local Government and Community Development section, then Suthra Punjab Sanitation Fee) using the 20-digit PSID, or through JazzCash, Easypaisa or another wallet under Government Payments. There are no transaction charges through ePay Punjab — you pay only the amount on the bill. Never pay cash to field staff — all Suthra Punjab bills are paid digitally through ePay Punjab.",
+  },
+  { type: "heading", level: 2, text: "Helpline 1139" },
+  {
+    type: "paragraph",
+    text: "Call the citizen helpline on 1139 (toll-free) for billing help — including a PSID that is not accepted, a missing bill, or a wrong amount. You can also scan the QR code printed on your bill, which opens the official bill-verification page.",
+  },
+  {
+    type: "callout",
+    tone: "info",
+    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by Suthra Punjab, the Punjab government or any government body. Sanitation bills are issued by the Suthra Punjab programme and checked on its own portal.",
+  },
+  {
+    type: "cta",
+    title: "Check your Suthra Punjab bill",
+    text: "Use your 20-digit PSID on the official portal — these bills are checked there, not on MyBill.",
+    label: "Open the Suthra Punjab bill check",
+    href: "/suthra-punjab-bill/",
+  },
+];
+
+const civicFaqs = [
+  {
+    q: "What is Suthra Punjab?",
+    a: "The Punjab government's province-wide sanitation programme — door-to-door waste collection, street sweeping, drain cleaning and waste disposal. Since 1 July 2025, property owners in Punjab pay a monthly sanitation fee for this service.",
+  },
+  {
+    q: "Can I check a Suthra Punjab bill on MyBill?",
+    a: "No. MyBill's live lookup covers the 11 PITC electricity companies only. Check your sanitation bill on suthra.punjab.gov.pk/bill-check.php with your 20-digit PSID.",
+  },
+  {
+    q: "What is the PSID on a Suthra Punjab bill?",
+    a: "The PSID (Payment Slip ID) is a 20-digit number printed on your sanitation bill, in a field labelled PSID, Payment Slip ID or consumer reference. It is the only thing the official bill check asks for.",
+  },
+  {
+    q: "How much is the Suthra Punjab fee for my house?",
+    a: "For urban homes: Rs 300 a month up to 5 marla, Rs 500 above 5 to 10 marla, Rs 1,000 above 10 to 20 marla, Rs 2,000 above 20 to 40 marla, and Rs 5,000 above 40 marla. Rural rates are lower. Your printed bill is the final word — rates can be revised.",
+  },
+  {
+    q: "How do I pay my Suthra Punjab bill?",
+    a: "Through the ePay Punjab app or web portal using the 20-digit PSID, or through JazzCash, Easypaisa or another wallet under Government Payments. Never pay cash to field staff — manual cash collection is prohibited.",
+  },
+  {
+    q: "What is the Suthra Punjab helpline?",
+    a: "1139, toll-free. Call it for billing help — a PSID that is not accepted, a missing bill, or a wrong amount — or for sanitation complaints such as missed rubbish collection.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
 /* Records                                                             */
 /* ------------------------------------------------------------------ */
 
@@ -711,7 +853,7 @@ function buildHubRecord(
     canonical: `${SITE_URL}${path}`,
     ogTitle: title,
     ogDescription: description,
-    jsonLd: hubJsonLd(path, label, faqs),
+    jsonLd: hubJsonLd(path, label, description, faqs),
     kind: "hub",
     component: HubPage,
     breadcrumbs: [{ label: "Home", href: "/" }, { label }],
@@ -725,7 +867,7 @@ function buildHubRecord(
 export const routes: RouteRecord[] = [
   buildHubRecord(
     "/electricity-bills/",
-    "Electricity Bills in Pakistan — Check All 11 DISCOs | MyBill",
+    "Electricity Bills in Pakistan 2026 | MyBill",
     "Check electricity bills for all 11 DISCOs — IESCO, LESCO, MEPCO, FESCO, GEPCO and more — free, no sign-up. Plus the Feb 2026 NEPRA tariff and slab guide.",
     "Electricity Bills",
     electricityContent,
@@ -733,26 +875,34 @@ export const routes: RouteRecord[] = [
   ),
   buildHubRecord(
     "/gas-bills/",
-    "Gas Bills in Pakistan — SNGPL & SSGC Tariff Guide | MyBill",
-    "SNGPL and SSGC gas bills explained: who serves your area, the OGRA domestic tariff for 2026–27, helpline 1199, and where to check and pay.",
+    "Gas Bills in Pakistan 2026 — SNGPL & SSGC | MyBill",
+    "SNGPL and SSGC gas bills explained for 2026: who serves your area, the OGRA domestic tariff for 2026–27, helpline 1199, and where to check and pay.",
     "Gas Bills",
     gasContent,
     gasFaqs,
   ),
   buildHubRecord(
     "/water-bills/",
-    "Water Bills in Pakistan — WASA & KWSC Guide | MyBill",
-    "WASA and KWSC water bills explained: which agency serves your city, helpline 1334, and how to check your bill on the official portal.",
+    "Water Bills in Pakistan 2026 — WASA & KWSC | MyBill",
+    "WASA and KWSC water bills explained for 2026: which agency serves your city, helpline 1334, how to check your bill on the official portal, and how to pay.",
     "Water Bills",
     waterContent,
     waterFaqs,
   ),
   buildHubRecord(
     "/internet-bills/",
-    "Internet Bills in Pakistan — PTCL & Nayatel Guide | MyBill",
+    "Internet Bills in Pakistan 2026 — PTCL & Nayatel | MyBill",
     "PTCL and Nayatel internet bills explained: coverage, helplines 1218 and 1441, what to check when your internet is down, and how to escalate to PTA.",
     "Internet Bills",
     internetContent,
     internetFaqs,
+  ),
+  buildHubRecord(
+    "/suthra-punjab/",
+    "Suthra Punjab Sanitation Fee 2026 | MyBill",
+    "Suthra Punjab sanitation fee explained: the monthly fee by property size, how to check your bill with the 20-digit PSID, helpline 1139, and how to pay.",
+    "Suthra Punjab",
+    civicContent,
+    civicFaqs,
   ),
 ];

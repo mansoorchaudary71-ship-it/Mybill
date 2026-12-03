@@ -107,7 +107,7 @@ const GUIDE_CARDS: Array<{
     cover: "/guides/taxes-fca-qta.svg",
     title: "Electricity Bill Taxes, FCA & QTA Explained",
     excerpt:
-      "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST, electricity duty, PTV fee and income tax.",
+      "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST and income tax — plus the PTV fee, removed in July 2025.",
   },
   {
     path: "/guides/find-reference-number-consumer-id/",
@@ -376,6 +376,287 @@ function lookupSpec(provider: ProviderInfo): {
     hint: <>The consumer or account number printed on your bill.</>,
   };
 }
+
+/** "Saved Reference Numbers" — quick-save bar on the home page.
+ * Two sources, one row of 1-click chips:
+ *  - tracked bills (App-owned, localStorage key
+ *    billcheck_pk_tracked_bills_v1) — shown with their nickname as the
+ *    label, read-only here;
+ *  - manually saved numbers (this bar's own key below) — a provider,
+ *    a 14-digit reference and a custom label (Home / Shop / Office).
+ * Saving here never touches the tracker: it only adds a chip that
+ * opens the company page with the number, like a bookmark. */
+const SAVED_REFS_KEY = "mybill_saved_refs_v1";
+
+interface SavedRef {
+  providerId: string;
+  referenceNumber: string;
+  label: string;
+}
+
+function loadSavedRefs(): SavedRef[] {
+  try {
+    const raw = localStorage.getItem(SAVED_REFS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (r): r is SavedRef =>
+        r &&
+        typeof r.providerId === "string" &&
+        typeof r.referenceNumber === "string" &&
+        typeof r.label === "string",
+    );
+  } catch {
+    return [];
+  }
+}
+
+const REF_LABELS = ["Home", "Shop", "Office"] as const;
+
+function SavedRefsBar({
+  trackedBills,
+  onOpenProvider,
+}: {
+  trackedBills: TrackedBill[];
+  onOpenProvider: (providerId: string, referenceNumber?: string) => void;
+}) {
+  const [savedRefs, setSavedRefs] = useState<SavedRef[]>(() => loadSavedRefs());
+  const [providerId, setProviderId] = useState<string>("lesco");
+  const [ref, setRef] = useState("");
+  const [label, setLabel] = useState<string>("Home");
+  const [error, setError] = useState<string | null>(null);
+
+  const provider = PROVIDERS.find((p) => p.id === providerId) || PROVIDERS[0];
+
+  const persist = (next: SavedRef[]) => {
+    setSavedRefs(next);
+    try {
+      localStorage.setItem(SAVED_REFS_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors.
+    }
+  };
+
+  const handleSave = (e: FormEvent) => {
+    e.preventDefault();
+    const validation = validateReferenceNumber(provider, ref);
+    if (!validation.valid) {
+      setError(validation.error || "Please check the reference number format.");
+      return;
+    }
+    const cleaned = validation.cleaned;
+    if (
+      savedRefs.some(
+        (r) => r.providerId === provider.id && r.referenceNumber === cleaned,
+      ) ||
+      trackedBills.some(
+        (b) => b.providerId === provider.id && b.referenceNumber === cleaned,
+      )
+    ) {
+      setError("That number is already saved.");
+      return;
+    }
+    setError(null);
+    persist([
+      { providerId: provider.id, referenceNumber: cleaned, label },
+      ...savedRefs,
+    ]);
+    setRef("");
+  };
+
+  const removeSaved = (target: SavedRef) => {
+    persist(
+      savedRefs.filter(
+        (r) =>
+          !(
+            r.providerId === target.providerId &&
+            r.referenceNumber === target.referenceNumber
+          ),
+      ),
+    );
+  };
+
+  // Tracked bills first (nickname as label), then manually saved refs.
+  const chips: Array<SavedRef & { tracked: boolean }> = [
+    ...trackedBills.map((b) => ({
+      providerId: b.providerId,
+      referenceNumber: b.referenceNumber,
+      label: b.nickname || b.providerName,
+      tracked: true,
+    })),
+    ...savedRefs.map((r) => ({ ...r, tracked: false })),
+  ];
+
+  return (
+    <section
+      aria-label="Saved reference numbers"
+      className="bg-surface rounded-3xl border border-line shadow-oneui p-5 sm:p-6 space-y-4"
+    >
+      <div>
+        <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+          Saved Reference Numbers
+        </h2>
+        <p className="text-xs sm:text-sm text-ink-2 mt-0.5">
+          Save a number once with a label — Home, Shop or Office — and check
+          it with one tap next month. Saved only in this browser.
+        </p>
+      </div>
+      <form onSubmit={handleSave} noValidate className="flex flex-col sm:flex-row gap-2.5">
+        <label className="sr-only" htmlFor="saved-ref-provider">
+          Company
+        </label>
+        <select
+          id="saved-ref-provider"
+          value={providerId}
+          onChange={(e) => setProviderId(e.target.value)}
+          className="min-h-[48px] px-3 rounded-2xl bg-surface-2 border border-line text-sm font-medium text-ink focus:outline-none focus:border-oneui"
+        >
+          {PROVIDERS.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+        <label className="sr-only" htmlFor="saved-ref-number">
+          Reference number (14 digits)
+        </label>
+        <input
+          id="saved-ref-number"
+          type="text"
+          inputMode="numeric"
+          value={ref}
+          onChange={(e) => {
+            setRef(e.target.value);
+            setError(null);
+          }}
+          placeholder="14-digit reference number"
+          className="flex-1 min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-[15px] font-semibold font-mono-tabular text-ink placeholder:text-ink-3 placeholder:font-medium focus:outline-none focus:border-oneui"
+        />
+        <label className="sr-only" htmlFor="saved-ref-label">
+          Label
+        </label>
+        <select
+          id="saved-ref-label"
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+          className="min-h-[48px] px-3 rounded-2xl bg-surface-2 border border-line text-sm font-medium text-ink focus:outline-none focus:border-oneui"
+        >
+          {REF_LABELS.map((l) => (
+            <option key={l} value={l}>
+              {l}
+            </option>
+          ))}
+        </select>
+        <button
+          type="submit"
+          className="btn-gradient min-h-[42px] px-5 rounded-full text-sm font-medium self-center inline-flex items-center justify-center gap-2 whitespace-nowrap"
+        >
+          Save number
+        </button>
+      </form>
+      {error && (
+        <p
+          role="alert"
+          className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
+        >
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <span>{error}</span>
+        </p>
+      )}
+      {chips.length > 0 ? (
+        <div className="flex flex-wrap gap-2">
+          {chips.map((chip) => {
+            const p = PROVIDERS.find((x) => x.id === chip.providerId);
+            return (
+              <span
+                key={`${chip.providerId}-${chip.referenceNumber}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 pl-3 pr-1.5 py-1.5 text-xs"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenProvider(chip.providerId, chip.referenceNumber)
+                  }
+                  className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-oneui"
+                  aria-label={`Check ${chip.label} bill, ${p?.name ?? chip.providerId} ${chip.referenceNumber}`}
+                >
+                  <span className="text-oneui font-semibold">{chip.label}</span>
+                  <span className="text-ink-2">{p?.name ?? chip.providerId}</span>
+                  <span className="font-mono-tabular font-semibold">
+                    {chip.referenceNumber}
+                  </span>
+                </button>
+                {!chip.tracked && (
+                  <button
+                    type="button"
+                    onClick={() => removeSaved(chip)}
+                    aria-label={`Remove saved number ${chip.label}`}
+                    className="w-6 h-6 inline-flex items-center justify-center rounded-full text-ink-3 hover:text-oneui-red hover:bg-oneui-red-soft text-sm leading-none"
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="text-xs text-ink-3">
+          No numbers saved yet — save your home, shop or office number above
+          and it will appear here for one-tap checks.
+        </p>
+      )}
+    </section>
+  );
+}
+
+/** The 5 bill hubs, as overview cards on the home page. */
+const HUB_CARDS: Array<{ href: string; title: string; text: string }> = [
+  {
+    href: "/electricity-bills/",
+    title: "Electricity",
+    text: "All 11 DISCOs — live bill check, the Feb 2026 tariff and the slab guides.",
+  },
+  {
+    href: "/gas-bills/",
+    title: "Gas",
+    text: "SNGPL & SSGC — who serves you, the OGRA tariff and helpline 1199.",
+  },
+  {
+    href: "/water-bills/",
+    title: "Water & Sanitation",
+    text: "WASA by city and KWSC Karachi — helpline 1334 and the official portals.",
+  },
+  {
+    href: "/internet-bills/",
+    title: "Telecom / Internet",
+    text: "PTCL and Nayatel — helplines 1218 and 1441, and what to do when it is down.",
+  },
+  {
+    href: "/suthra-punjab/",
+    title: "Municipal / Civic",
+    text: "Suthra Punjab sanitation — the monthly fee, PSID bill check and helpline 1139.",
+  },
+];
+
+/** "How to Check & Download Duplicate Bills in 3 Steps" — home section. */
+const CHECK_STEPS: Array<{ n: string; title: string; text: string }> = [
+  {
+    n: "1",
+    title: "Select Company",
+    text: "Pick your electricity company from the checker above — IESCO, LESCO, MEPCO and the other 8 DISCOs.",
+  },
+  {
+    n: "2",
+    title: "Enter Reference / Consumer ID",
+    text: "Type the 14-digit reference number (or the 10-digit consumer ID) from the top-left box of any old bill.",
+  },
+  {
+    n: "3",
+    title: "View, Print, or Save PDF",
+    text: "Your real bill opens from the official portal — check the amount and due date, then print it or download the PDF.",
+  },
+];
 
 export function HomeView({
   onOpenProvider,
@@ -773,6 +1054,9 @@ export function HomeView({
       </p>
       </div>
 
+      {/* Saved reference numbers — label a number once, one-tap lookup after */}
+      <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
+
       {/* 3. Electricity companies */}
       <section aria-label="Electricity companies">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
@@ -821,6 +1105,8 @@ export function HomeView({
                 { label: "Gas Bills", href: "/gas-bills/" },
                 { label: "Water Bills", href: "/water-bills/" },
                 { label: "Internet Bills", href: "/internet-bills/" },
+                { label: "Suthra Punjab", href: "/suthra-punjab/" },
+                { label: "Help Center", href: "/help-center/" },
               ],
             },
             {
@@ -854,6 +1140,10 @@ export function HomeView({
                   label: "Net Metering Calculator",
                   href: "/tools/net-metering-calculator/",
                 },
+                {
+                  label: "Peak Hours",
+                  href: "/tools/peak-hours/",
+                },
               ],
             },
             {
@@ -883,6 +1173,14 @@ export function HomeView({
                   label: "Helplines & Complaints",
                   href: "/guides/utility-helplines-complaint-numbers/",
                 },
+                {
+                  label: "Correct a Wrong Meter Reading",
+                  href: "/guides/correct-wrong-meter-reading-overbilling/",
+                },
+                {
+                  label: "Net Metering & Solar Export",
+                  href: "/guides/net-metering-solar-import-export-readings/",
+                },
               ],
             },
           ].map((group) => (
@@ -903,6 +1201,82 @@ export function HomeView({
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* How to check & download duplicate bills in 3 steps */}
+      <section aria-label="How to check and download duplicate bills">
+        <SectionHead
+          eyebrow="How It Works"
+          title={
+            <>
+              Check &amp; Download Duplicate Bills in{" "}
+              <span className="text-oneui">3 Steps</span>
+            </>
+          }
+          intro="No sign-up, no queue — your real bill from the official portal, in under a minute."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+          {CHECK_STEPS.map((step) => (
+            <div
+              key={step.n}
+              className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-3"
+            >
+              <span className="w-10 h-10 rounded-full bg-oneui-soft text-oneui inline-flex items-center justify-center text-base font-semibold">
+                {step.n}
+              </span>
+              <h3 className="text-base font-semibold text-ink">{step.title}</h3>
+              <p className="text-sm text-ink-2 leading-relaxed">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Bill hubs — all five, including the new civic hub */}
+      <section aria-label="Bill hubs">
+        <SectionHead
+          eyebrow="All Your Bills"
+          title={
+            <>
+              Every Bill, <span className="text-oneui">One Place</span>
+            </>
+          }
+          intro="Electricity, gas, water, internet and civic services — each hub explains who supplies it, what it costs and where to check it."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+          {HUB_CARDS.map((hub) => (
+            <a
+              key={hub.href}
+              href={toHref(hub.href)}
+              className="disco-card group bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2 text-left"
+            >
+              <h3 className="text-base font-semibold text-ink group-hover:text-oneui transition-colors">
+                {hub.title}
+              </h3>
+              <p className="text-sm text-ink-2 leading-relaxed">{hub.text}</p>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui pt-1">
+                Open hub
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+          <a
+            href={toHref("/help-center/")}
+            className="disco-card group bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2 text-left"
+          >
+            <h3 className="text-base font-semibold text-ink group-hover:text-oneui transition-colors">
+              Help Center
+            </h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Every utility helpline, SMS code and complaint portal — 118,
+              1199, 1218, 1334, 1139 and the regulators — in one searchable
+              table.
+            </p>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui pt-1">
+              Search helplines
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </a>
         </div>
       </section>
 

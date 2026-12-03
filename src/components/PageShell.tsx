@@ -69,6 +69,17 @@ export function PageShell({
         </ol>
       </nav>
 
+      {/*
+        Last-updated badge — one shared home for every routed (non-home)
+        page. Month-level wording only: guide pages and the bill
+        estimator used to print their own "Last verified: 2 Dec 2026"
+        line, which would have shown a second, different date on the
+        same page, so those lines now print the source only. The exact
+        verification dates still live in each guide's Article JSON-LD
+        (dateModified) and the estimator's tariff source.
+      */}
+      <p className="text-xs text-ink-3">Last Updated: December 2026</p>
+
       {children}
 
       {/* Sibling pages (e.g. the other DISCOs) */}

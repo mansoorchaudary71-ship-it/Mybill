@@ -19,6 +19,7 @@
 
 import { createElement, type ReactElement } from "react";
 import { ContentBlocks } from "../../components/ContentBlocks";
+import { HelpCenter } from "../../components/HelpCenter";
 import {
   getRoute,
   type ContentBlock,
@@ -82,6 +83,8 @@ interface PageSpec {
   /** JSON-LD @type for the page itself. */
   pageType: "AboutPage" | "ContactPage" | "WebPage";
   content: ContentBlock[];
+  /** Optional FAQs — rendered by the page component and as FAQPage JSON-LD. */
+  faq?: Array<{ q: string; a: string }>;
 }
 
 const PAGE_SIBLINGS = [
@@ -89,6 +92,7 @@ const PAGE_SIBLINGS = [
   { label: "Contact", href: "/contact/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
   { label: "Terms of Use", href: "/terms/" },
+  { label: "Help Center", href: "/help-center/" },
 ];
 
 function pageRoute(spec: PageSpec): RouteRecord {
@@ -125,6 +129,19 @@ function pageRoute(spec: PageSpec): RouteRecord {
         url: `${SITE_URL}${spec.path}`,
         description: spec.description,
       },
+      ...(spec.faq
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: spec.faq.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
     ],
     kind: "info",
     component: PageView,
@@ -132,18 +149,87 @@ function pageRoute(spec: PageSpec): RouteRecord {
     siblings: PAGE_SIBLINGS.filter((s) => s.href !== spec.path),
     heading: spec.heading,
     content: spec.content,
+    ...(spec.faq ? { faq: spec.faq } : {}),
     lookup: "informational",
   };
 }
 
+const HELP_CENTER_FAQS = [
+  {
+    q: "Which number do I call for any electricity complaint in Pakistan?",
+    a: "Dial 118 — the universal, toll-free electricity helpline for all 11 distribution companies, available 24 hours a day. You can also complain by SMS to 8118 or online at ccms.pitc.com.pk. Always note the complaint reference number you are given.",
+  },
+  {
+    q: "What is the SMS code for electricity complaints?",
+    a: "8118. Send your complaint by SMS to 8118 and keep the complaint reference number. K-Electric customers in Karachi use 8119 instead — send REG followed by your 13-digit account number once to register, then BILL for the current bill.",
+  },
+  {
+    q: "Who do I call for a gas leak?",
+    a: "Call 1199 at once from outside the house — the helpline for both SNGPL and SSGC. Do not touch electric switches or use a phone inside the room, and get everyone out first. For a gas fire, call Rescue 1122.",
+  },
+  {
+    q: "What is the Suthra Punjab helpline?",
+    a: "1139, toll-free. Call it for sanitation complaints such as missed rubbish collection, and for billing help on the sanitation fee — a PSID that is not accepted, a missing bill, or a wrong amount.",
+  },
+  {
+    q: "What do I do if my utility does not resolve my complaint?",
+    a: "Escalate to the regulator: NEPRA on 051-2013200 for electricity, OGRA at complaint.ogra.org.pk for gas, or PTA on 0800-55055 for telecom. For maladministration by a federal body — delay, neglect or unfair treatment — the Wafaqi Mohtasib on 1055 is free and takes complaints within 3 months of the problem.",
+  },
+  {
+    q: "What are the emergency numbers in Pakistan?",
+    a: "Rescue 1122 for an electric shock, a fire, fallen wires or a sparking pole, and Police 15 for a crime or an immediate danger to people. The utility helplines in the table above are for billing, faults and service problems — they are not emergency lines.",
+  },
+];
+
 export const routes: RouteRecord[] = [
+  {
+    path: "/help-center/",
+    title: "Help Center 2026 — Utility Helplines & Complaints | MyBill",
+    description:
+      "Every Pakistani utility helpline in one searchable table: electricity 118, gas 1199, PTCL 1218, WASA 1334, Suthra Punjab 1139, plus SMS codes and more.",
+    canonical: `${SITE_URL}/help-center/`,
+    ogTitle: "Help Center 2026 — Utility Helplines & Complaints | MyBill",
+    ogDescription:
+      "Every Pakistani utility helpline in one searchable table: electricity 118, gas 1199, PTCL 1218, WASA 1334, Suthra Punjab 1139, plus SMS codes and more.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Help Center",
+            item: `${SITE_URL}/help-center/`,
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: HELP_CENTER_FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+    kind: "info",
+    component: HelpCenter,
+    breadcrumbs: [{ label: "Home", href: "/" }, { label: "Help Center" }],
+    siblings: PAGE_SIBLINGS.filter((s) => s.href !== "/help-center/"),
+    heading: "Help Center",
+    faq: HELP_CENTER_FAQS,
+    lookup: "informational",
+  },
   pageRoute({
     path: "/about/",
     label: "About MyBill",
     heading: "About MyBill",
-    title: "About MyBill — Who Runs This Site | MyBill",
+    title: "About MyBill 2026 — Who Runs This Site | MyBill",
     description:
-      "MyBill is a free, independent bill checker run by Muhammad Mansoor Haidar. It is not affiliated with PITC or any DISCO.",
+      "MyBill is a free, independent bill checker run by Muhammad Mansoor Haidar. It is not affiliated with PITC or any DISCO — learn who runs it and why.",
     pageType: "AboutPage",
     content: [
       { type: "heading", level: 2, text: "Who runs MyBill?" },
@@ -187,9 +273,9 @@ export const routes: RouteRecord[] = [
     path: "/contact/",
     label: "Contact",
     heading: "Contact MyBill",
-    title: "Contact MyBill — Get in Touch | MyBill",
+    title: "Contact MyBill 2026 — Get in Touch | MyBill",
     description:
-      "How to reach the person behind MyBill. The contact email is being set up — until then, use the helpline numbers listed here.",
+      "How to reach the person behind MyBill. The contact email is being set up — until then, use the helpline numbers listed here for any bill problem.",
     pageType: "ContactPage",
     content: [
       {
@@ -227,9 +313,9 @@ export const routes: RouteRecord[] = [
     path: "/privacy-policy/",
     label: "Privacy Policy",
     heading: "Privacy Policy",
-    title: "Privacy Policy | MyBill",
+    title: "Privacy Policy 2026 | MyBill",
     description:
-      "MyBill stores your saved bills and reference numbers only in your browser. No accounts, no database, no tracking cookies. Read the full policy.",
+      "MyBill stores your saved bills and reference numbers only in your browser. No accounts, no database, no tracking cookies. Read the full 2026 policy.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "What MyBill stores" },
@@ -267,9 +353,9 @@ export const routes: RouteRecord[] = [
     path: "/terms/",
     label: "Terms of Use",
     heading: "Terms of Use",
-    title: "Terms of Use | MyBill",
+    title: "Terms of Use 2026 | MyBill",
     description:
-      "MyBill is a free, independent tool provided as-is. Bills come from the official PITC portal; estimates are estimates. Read the terms.",
+      "MyBill is a free, independent tool provided as-is. Bills come from the official PITC portal; estimates are estimates only. Read the full terms here.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "The service" },

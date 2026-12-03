@@ -45,6 +45,18 @@ export const PAYMENT_STATUS_FAQS = [
     a: "Most often the payment was recorded after the due date, or the bill was paid in part: the surcharge applies unless the bill is paid in full by the due date. If you paid in full and on time, complain to your DISCO — the Consumer Service Manual requires it to be fixed within 3 days.",
   },
   {
+    q: "How do I verify my bill is really paid?",
+    a: "Re-check the bill on your DISCO's lookup page after payment. A paid bill carries a red PAID stamp on the payable card of the duplicate bill from the official portal — that stamp, not this page's Paid note, is the proof. This tool's Paid / Unpaid choice is only a note in your browser.",
+  },
+  {
+    q: "How long does a payment take to show as paid?",
+    a: "Bank and wallet payments (JazzCash, Easypaisa) usually take 24 to 48 hours to reach your DISCO's record and show on the bill. A payment made on a weekend or a public holiday can take longer — it clears on the next working day. Wait the full 48 hours before treating the bill as unpaid.",
+  },
+  {
+    q: "My bill still shows UNPAID more than 48 hours after I paid — what do I do?",
+    a: "Keep your payment receipt and its Transaction ID (TID) — the number the bank or wallet gave you when the payment went through. Then complain to your DISCO on 118 with the TID, the 14-digit reference number, the amount and the date of payment, and ask for the payment to be matched to your bill. If it is not fixed, escalate to NEPRA on 051-2013200 with the same details.",
+  },
+  {
     q: "Does marking a bill Paid here pay it or update my DISCO record?",
     a: "No. The Paid / Unpaid choice is only a note kept in this browser, so you can remember what you have paid. It changes nothing at your electricity company.",
   },
@@ -364,6 +376,52 @@ export function PaymentStatusTool() {
       </div>
 
       <ManualNotice text="This tool does not fetch a bill and cannot confirm a payment. It calculates from the numbers you type in. For the real bill — amount, due date and paid status — check it on your company's lookup page." />
+      <section aria-label="After you pay" className="space-y-4">
+        <h2 className="text-lg font-semibold text-ink">
+          After you pay — verify it, then wait
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-surface rounded-2xl border border-line p-5 space-y-2">
+            <h3 className="text-sm font-semibold text-ink">
+              1. Verify with the red PAID stamp
+            </h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Re-check the bill on your DISCO&apos;s lookup page. A paid bill
+              carries a red <strong className="text-ink">PAID</strong> stamp
+              on the payable card of the duplicate bill from the official
+              portal. That stamp is the proof — not the Paid note on this
+              page, which is only a reminder in your browser.
+            </p>
+          </div>
+          <div className="bg-surface rounded-2xl border border-line p-5 space-y-2">
+            <h3 className="text-sm font-semibold text-ink">
+              2. Allow 24–48 hours to settle
+            </h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Bank and wallet payments (JazzCash, Easypaisa) usually take{" "}
+              <strong className="text-ink">24 to 48 hours</strong> to reach
+              your DISCO&apos;s record. A payment made on a weekend or a
+              public holiday can take longer — it clears on the next working
+              day. Wait the full 48 hours before treating the bill as unpaid.
+            </p>
+          </div>
+          <div className="bg-surface rounded-2xl border border-line p-5 space-y-2">
+            <h3 className="text-sm font-semibold text-ink">
+              3. Still UNPAID after 48 hours?
+            </h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              Keep your payment receipt and its{" "}
+              <strong className="text-ink">Transaction ID (TID)</strong> —
+              the number the bank or wallet gave you when the payment went
+              through. Complain to your DISCO on{" "}
+              <strong className="text-ink">118</strong> with the TID, the
+              14-digit reference number, the amount and the date of payment,
+              and ask for the payment to be matched to your bill. If it is
+              not fixed, escalate to NEPRA on 051-2013200.
+            </p>
+          </div>
+        </div>
+      </section>
       <section aria-label="Check a real bill" className="space-y-3">
         <h2 className="text-lg font-semibold text-ink">
           Check a real bill instead

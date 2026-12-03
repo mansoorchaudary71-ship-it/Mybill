@@ -192,13 +192,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/ajk-electricity-bill/",
     label: "AJK Electricity Bill",
-    title: "AJK Electricity Bill Check Online | MyBill",
+    title: "AJK Electricity Bill Check Online 2026 | MyBill",
     description:
-      "How to check your AJK electricity bill online: the 18-digit reference number, the official PITC AJK portal, helpline 1912, and how to pay.",
+      "How to check your AJK electricity bill online in 2026: the 18-digit reference number, the official PITC AJK portal, helpline 1912, and how to pay it.",
     hubLabel: "Electricity Bills",
     hubHref: "/electricity-bills/",
     siblings: ELECTRICITY_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check an AJK electricity bill online on the official PITC AJK portal. You need the 18-digit reference number, or the 10-digit Customer ID, from any old bill, plus the security code shown on the portal. MyBill does not fetch AJK bills — the check happens on PITC’s own page, linked below, free and without sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -237,7 +241,33 @@ export const routes: RouteRecord[] = [
         label: "Open the official AJK bill portal",
         href: "https://bill.pitc.com.pk/ajkbill",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana AJK bill nikalein aur upar wale hisse mein Reference No. dekhein — maujooda bill par 18 digit ka number hota hai, purane bill par 14 digit bhi ho sakta hai.",
+          "Official PITC AJK page kholein (link neeche diya gaya hai).",
+          "18 digit ka reference number likhein, ya 10 digit ka Customer ID — baghair space ya dash ke.",
+          "Page par dikhai dene wala security code waisa hi type karein jaisa nazar aa raha hai.",
+          "Aap ka bill screen par khul jayega — billing month, units, raqam aur due date check karein, aur browser ke print option se PDF save kar lein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official AJK bill portal", "bill.pitc.com.pk/ajkbill"],
+          ["Helpline", "1912 — AJK Electricity Department"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "For a wrong amount, a missing bill or a number you cannot find, call the AJK Electricity Department helpline on 1912, or visit your local sub-division office with an old bill. A new or recently changed connection can take one billing cycle before its first bill appears online.",
@@ -247,7 +277,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Once you have the bill, pay it through Easypaisa or JazzCash (under electricity bills, then AJK, with your reference number), through your bank's mobile app, or at a bank counter with the printed duplicate. Always check the billing month on the bill before paying — until your new bill is issued, the portal shows last month's bill.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "IESCO Bill", href: "/iesco-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More electricity bills",
         text: "MyBill checks duplicate bills for the 11 PITC electricity companies, and explains the ones it does not cover.",
@@ -292,13 +333,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/k-electric-bill/",
     label: "K-Electric Bill",
-    title: "K-Electric Bill Check Online — Karachi | MyBill",
+    title: "K-Electric Bill Check Online 2026 | MyBill",
     description:
       "How to check your K-Electric bill online with the 13-digit account number: the official ke.com.pk portal, WhatsApp and SMS options, and helplines.",
     hubLabel: "Electricity Bills",
     hubHref: "/electricity-bills/",
     siblings: ELECTRICITY_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a K-Electric bill online with the 13-digit account number printed at the top right of any KE bill. Use the official ke.com.pk portal, the KE Live app, WhatsApp or SMS — MyBill does not fetch KE bills, because K-Electric runs its own billing system, separate from PITC. Checking is free and needs no sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -346,7 +391,35 @@ export const routes: RouteRecord[] = [
           "KE Live app: sign up once, add the account number, and open the bill or download the last six months of bills.",
         ],
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana K-Electric bill nikalein aur upar right side par 13 digit ka account number dekhein.",
+          "ke.com.pk kholein aur Bills & e-Payments section mein jayein.",
+          "13 digit ka account number likhein — 8 digit ka consumer number yahan kaam nahi aayega.",
+          "Aap ka bill screen par khul jayega — billing month, units, due date ke andar aur baad ki raqam dekhein.",
+          "Bill download karne ke liye KE Live app use karein, ya WhatsApp par 0348-0000118 ko Hi bhej kar duplicate bill mangwayein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official portal", "ke.com.pk"],
+          ["Helpline", "118 or 99000"],
+          ["WhatsApp", "0348-0000118 — send Hi for a duplicate bill"],
+          ["SMS", "Text REG + account number to 8119"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "If the number is correct and still does not work, call the electricity complaints helpline 118, or K-Electric on 99000. K-Electric also runs customer experience centres across Karachi for in-person help.",
@@ -356,7 +429,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay the full bill in the KE Live app or on ke.com.pk by card or bank account, or through your bank's mobile app or wallet using the 13-digit account number.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "IESCO Bill", href: "/iesco-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More electricity bills",
         text: "MyBill checks duplicate bills for the 11 PITC electricity companies, and explains the ones it does not cover.",
@@ -400,13 +484,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/sngpl-bill/",
     label: "SNGPL Bill",
-    title: "SNGPL Bill Check Online — Sui Northern Gas | MyBill",
+    title: "SNGPL Gas Bill Check Online 2026 | MyBill",
     description:
-      "How to check your SNGPL gas bill online with the 11-digit consumer number on sngpl.com.pk, plus helpline 1199 and gas safety advice.",
+      "How to check your SNGPL gas bill online with the 11-digit consumer number on sngpl.com.pk, plus helpline 1199, the OGRA tariff and gas safety advice.",
     hubLabel: "Gas Bills",
     hubHref: "/gas-bills/",
     siblings: GAS_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check an SNGPL gas bill online on sngpl.com.pk with the 11-digit consumer number from any old bill. Enter the number and the captcha, and the bill opens. MyBill does not fetch gas bills — they are not on the PITC electricity system — so the check happens on SNGPL’s own site, free, no sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -450,7 +538,33 @@ export const routes: RouteRecord[] = [
         tone: "warning",
         text: "If you smell gas: do not switch any light or appliance on or off, do not light a match, and do not use your phone inside the house. Turn the stove off, open the windows and doors, leave the house, and call 1199 from outside. Never try to fix a gas leak yourself.",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana SNGPL bill nikalein aur upar wale hisse mein 11 digit ka consumer number dekhein.",
+          "sngpl.com.pk kholein, Customer Services mein jayein aur Get Your Gas Bill chunein.",
+          "11 digit ka consumer number likhein — baghair space ya dash ke.",
+          "Captcha mein dikhai dene wale harf waisa hi type karein; mushkil lage to refresh button dabayein.",
+          "Submit dabayein — bill nayi window mein khulega, use print karein ya PDF save kar lein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official portal", "sngpl.com.pk"],
+          ["Helpline", "1199 — round the clock"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "For a gas leak, low pressure, no gas or a billing complaint, call SNGPL's helpline on 1199 — it runs round the clock. If you have no old bill at all, call 1199 or visit your nearest SNGPL office with your CNIC and address to get your consumer number. The SNGPL ConnectOn app also shows bills and takes complaints.",
@@ -460,7 +574,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "SNGPL lists internet banking, mobile banking, the SNGPL mobile app, Easypaisa, JazzCash and other wallets, ATMs, NADRA kiosks, any scheduled bank and post offices. The duplicate bill printout works at a bank counter.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "SSGC Bill", href: "/ssgc-bill/" },
+          { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More gas bills",
         text: "SNGPL covers the north; SSGC covers Sindh and Balochistan. See both gas bill guides.",
@@ -504,13 +629,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/ssgc-bill/",
     label: "SSGC Bill",
-    title: "SSGC Bill Check Online — Sui Southern Gas | MyBill",
+    title: "SSGC Gas Bill Check Online 2026 | MyBill",
     description:
-      "How to check your SSGC gas bill online with the 10-digit customer number at viewbill.ssgc.com.pk, plus helpline 1199 and gas safety advice.",
+      "How to check your SSGC gas bill online in 2026 with the 10-digit customer number at viewbill.ssgc.com.pk, plus helpline 1199 and gas safety advice.",
     hubLabel: "Gas Bills",
     hubHref: "/gas-bills/",
     siblings: GAS_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check an SSGC gas bill at viewbill.ssgc.com.pk with the 10-digit customer number from any old bill. Type the number and the bill opens as a PDF to download or print. MyBill does not fetch gas bills — they are not on the PITC system — so the check happens on SSGC’s portal, free, no sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -559,7 +688,33 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Under the OGRA notification effective 1 July 2025, the monthly fixed charge is Rs 600 for protected consumers, and Rs 1,500 for non-protected consumers using up to 1.5 hm3, or Rs 3,000 above that, plus Rs 40 meter rent. Per-unit slab rates change by OGRA notification, so confirm the current rates on your bill or on ssgc.com.pk.",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana SSGC bill nikalein aur upar wale hisse mein 10 digit ka customer number dekhein.",
+          "viewbill.ssgc.com.pk kholein.",
+          "10 digit ka customer number likhein — meter ka serial number yahan kaam nahi karega.",
+          "Submit dabayein — bill PDF mein khulega.",
+          "Naam aur pata check karein, phir bill download karein ya print kar lein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official bill portal", "viewbill.ssgc.com.pk"],
+          ["Helpline", "1199 or 021-99021000"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "For a gas leak, low pressure or a billing problem, call SSGC on 1199, or on 021-99021000 from a landline or mobile. If you have lost every old bill, call with your CNIC and the exact address of the connection, or visit a Customer Facilitation Centre with your original CNIC.",
@@ -569,7 +724,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay through your bank's mobile app or a wallet such as Easypaisa or JazzCash using your customer number, or at a bank counter or franchise with the printed duplicate bill.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "SNGPL Bill", href: "/sngpl-bill/" },
+          { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More gas bills",
         text: "SSGC covers the south; SNGPL covers Punjab, Khyber Pakhtunkhwa and Islamabad. See both gas bill guides.",
@@ -614,13 +780,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-lahore-bill/",
     label: "WASA Lahore Bill",
-    title: "WASA Lahore Bill Check Online | MyBill",
+    title: "WASA Lahore Water Bill Check Online 2026 | MyBill",
     description:
-      "How to check your WASA Lahore water bill online with the 8-digit account number on wasa.punjab.gov.pk, plus helpline 1334 and payment options.",
+      "How to check your WASA Lahore water bill online in 2026 with the 8-digit account number on wasa.punjab.gov.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a WASA Lahore water bill online on wasa.punjab.gov.pk with the 8-digit account number from any old bill. Open Billing, then Duplicate Bills, and enter the number. MyBill does not fetch WASA bills — each WASA keeps its own billing records — so the check happens on WASA Lahore’s own portal, free, no sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -658,7 +828,34 @@ export const routes: RouteRecord[] = [
         label: "Open the official WASA Lahore portal",
         href: "https://wasa.punjab.gov.pk",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana WASA Lahore bill nikalein aur upar 8 digit ka account number dekhein.",
+          "wasa.punjab.gov.pk kholein, Billing mein jayein aur Duplicate Bills chunein.",
+          "8 digit ka account number baghair space ke likhein aur submit karein.",
+          "Aap ka bill screen par aa jayega — raqam, due date aur arrears dekhein.",
+          "Bill download karein ya print kar lein; ya bill par chhapa Raast QR code scan kar ke seedha pay karein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official portal", "wasa.punjab.gov.pk"],
+          ["Helpline", "1334"],
+          ["WhatsApp", "0334-1334470"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call the Punjab WASA helpline on 1334 for water supply failures, sewer blockages, open manholes and billing complaints. WASA Lahore also takes complaints on WhatsApp at 0334-1334470. If you have lost every old bill, the number is also on old payment receipts and in your bank app's saved billers — otherwise visit a WASA office with your CNIC and house address.",
@@ -668,7 +865,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay through the ePay Punjab app, JazzCash or Easypaisa (under water bills), your bank's mobile app through 1Bill, or at a bank counter. Lahore bills also carry a Raast QR code you can scan in your bank or wallet app to pay without typing anything. WASA does not publish its current domestic tariff on its website, so the amount on your bill is the figure to pay.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "WASA Rawalpindi Bill", href: "/wasa-rawalpindi-bill/" },
+          { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
+          { label: "WASA Multan Bill", href: "/wasa-multan-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More water bills",
         text: "Every city runs its own water authority with its own portal. See the other Punjab WASAs, KWSC Karachi and Suthra Punjab.",
@@ -713,13 +921,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-rawalpindi-bill/",
     label: "WASA Rawalpindi Bill",
-    title: "WASA Rawalpindi Bill Check Online | MyBill",
+    title: "WASA Rawalpindi Water Bill Check Online 2026 | MyBill",
     description:
-      "How to check your WASA Rawalpindi water bill online with your consumer code (C-Code) on wasarwp.gop.pk, plus helpline 1334 and payment options.",
+      "How to check your WASA Rawalpindi water bill online in 2026 with your consumer code (C-Code) on wasarwp.gop.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a WASA Rawalpindi water bill on wasarwp.gop.pk with your consumer code, the C-Code: one letter followed by digits, up to 10 characters. Enter the code, letter first, and the bill opens on WASA’s own site. MyBill does not fetch WASA bills — each WASA bills separately — the check happens there, free.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -756,7 +968,34 @@ export const routes: RouteRecord[] = [
         label: "Open the official WASA Rawalpindi portal",
         href: "https://wasarwp.gop.pk",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana WASA Rawalpindi bill nikalein aur us par chhapa C-Code dekhein — ek harf aur phir digit, kul 10 harf tak, jaise A123456789.",
+          "wasarwp.gop.pk kholein aur bill section mein jayein.",
+          "C-Code likhein — harf bara (capital) likhein, jaisa bill par chhapa hai.",
+          "Bill seedha WASA ki apni site par khul jayega.",
+          "Browser ke print option se Save as PDF chunein aur digital copy save kar lein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official portal", "wasarwp.gop.pk"],
+          ["Helpline", "1334 — 24-hour"],
+          ["WhatsApp", "0334-1334480"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call 1334, the 24-hour helpline, for water supply failures, sewer blockages, billing complaints and water tanker (bowser) requests. WASA Rawalpindi also takes complaints on WhatsApp at 0334-1334480. If you have lost every old bill, visit the WASA office with your CNIC and house address.",
@@ -766,7 +1005,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay through the ePay Punjab app, JazzCash or Easypaisa (under water bills), your bank's mobile app through 1Bill, or at a bank counter with the printed duplicate bill.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "WASA Lahore Bill", href: "/wasa-lahore-bill/" },
+          { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
+          { label: "WASA Gujranwala Bill", href: "/wasa-gujranwala-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More water bills",
         text: "Every city runs its own water authority with its own portal. See the other Punjab WASAs, KWSC Karachi and Suthra Punjab.",
@@ -811,13 +1061,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-faisalabad-bill/",
     label: "WASA Faisalabad Bill",
-    title: "WASA Faisalabad Bill Check Online | MyBill",
+    title: "WASA Faisalabad Water Bill Check Online 2026 | MyBill",
     description:
       "How to check your WASA Faisalabad water bill online with the 10-digit account number on wasafaisalabad.gop.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a WASA Faisalabad water bill online on wasafaisalabad.gop.pk with the 10-digit account number from any old bill. Open the Duplicate Bill page, enter the number, and your current bill appears. MyBill does not fetch WASA bills — each WASA bills separately — so the check happens on WASA Faisalabad’s own portal, free, no sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -855,7 +1109,35 @@ export const routes: RouteRecord[] = [
         label: "Open the official WASA Faisalabad portal",
         href: "https://wasafaisalabad.gop.pk",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana WASA Faisalabad bill nikalein aur upar ke qareeb 10 digit ka account number dekhein.",
+          "wasafaisalabad.gop.pk kholein aur Duplicate Bill page kholein.",
+          "10 digit ka account number baghair space ke likhein aur submit karein.",
+          "Aap ka current water bill screen par aa jayega.",
+          "Bill print karein ya PDF save kar lein — bank, WASA counter ya mobile wallet se pay karne ke liye.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official portal", "wasafaisalabad.gop.pk"],
+          ["Helpline", "1334"],
+          ["WhatsApp", "0321-9991334"],
+          ["Head office", "(041) 9210049"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "For no water, low pressure, a blocked sewerage line or a billing problem, call 1334 and register the complaint with your account number. WASA Faisalabad also takes complaints on WhatsApp at 0321-9991334 and through the complaint form on its own website, and its head office near Allied Hospital, Jail Road, can be reached on (041) 9210049. If all your paper bills are lost, the number is also on old payment receipts and in the saved billers of the bank app you paid with.",
@@ -865,7 +1147,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay through the ePay Punjab app, JazzCash or Easypaisa (under water bills), your bank's mobile app through 1Bill, or at a bank counter with the printed duplicate bill.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "WASA Lahore Bill", href: "/wasa-lahore-bill/" },
+          { label: "WASA Rawalpindi Bill", href: "/wasa-rawalpindi-bill/" },
+          { label: "WASA Multan Bill", href: "/wasa-multan-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More water bills",
         text: "Every city runs its own water authority with its own portal. See the other Punjab WASAs, KWSC Karachi and Suthra Punjab.",
@@ -910,13 +1203,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-multan-bill/",
     label: "WASA Multan Bill",
-    title: "WASA Multan Bill Check Online | MyBill",
+    title: "WASA Multan Water Bill Check Online 2026 | MyBill",
     description:
-      "How to check your WASA Multan water bill online with your account number (three digits, a slash, six digits) on cms.wasamultan.gop.pk.",
+      "How to check your WASA Multan water bill online with your account number (three digits, a slash, six digits) on cms.wasamultan.gop.pk, plus helpline 1334.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a WASA Multan water bill online at cms.wasamultan.gop.pk/online_bill with your account number: three digits, a slash, then six digits, for example 001/000006. Type it exactly as printed, slash included, and the bill opens free with no login. MyBill does not fetch WASA bills — each WASA bills separately.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -954,7 +1251,34 @@ export const routes: RouteRecord[] = [
         label: "Open the official WASA Multan bill page",
         href: "https://cms.wasamultan.gop.pk/online_bill",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana WASA Multan bill nikalein aur account number dekhein — teen digit, slash, phir chhe digit, jaise 001/000006.",
+          "cms.wasamultan.gop.pk/online_bill kholein.",
+          "Account number bilkul waisa hi likhein jaisa bill par chhapa hai — slash samet; slash ke baghair search kuch nahi dikhata.",
+          "Aap ka current water aur sewerage bill muft mein khul jayega — login ki zaroorat nahi.",
+          "Bill download karein ya PDF print kar lein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official bill page", "cms.wasamultan.gop.pk/online_bill"],
+          ["Helpline", "1334 — 24/7 emergency"],
+          ["Head office", "061-9330051"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call 1334, WASA Multan's 24/7 emergency and complaint number, for supply faults, leaks or urgent billing issues. For billing queries during office hours, the head office at 316A Shamsabad Colony is on 061-9330051. Online complaints go through the Complaint Management System at cms.wasamultan.gop.pk, which asks you to sign up first with your CNIC, mobile number and WASA account number.",
@@ -964,7 +1288,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay with the 17-digit 1Link PSID generated on your duplicate bill, through ePay Punjab on any mobile banking app, Easypaisa or JazzCash, or over the counter at a 1Link bank branch. If the amount looks wrong, call 1334 before paying and ask for a bill correction, with your last few bills and receipts ready.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "WASA Lahore Bill", href: "/wasa-lahore-bill/" },
+          { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
+          { label: "WASA Gujranwala Bill", href: "/wasa-gujranwala-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More water bills",
         text: "Every city runs its own water authority with its own portal. See the other Punjab WASAs, KWSC Karachi and Suthra Punjab.",
@@ -1009,13 +1344,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-gujranwala-bill/",
     label: "WASA Gujranwala Bill",
-    title: "WASA Gujranwala Bill Check Online | MyBill",
+    title: "WASA Gujranwala Water Bill Check Online 2026 | MyBill",
     description:
-      "How to check your WASA Gujranwala water bill online with the 6-digit account number on onlinebill.wasagujranwala.gop.pk, plus helpline 1334.",
+      "How to check your WASA Gujranwala water bill online in 2026 with the 6-digit account number on onlinebill.wasagujranwala.gop.pk, plus helpline 1334.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a WASA Gujranwala water bill online at onlinebill.wasagujranwala.gop.pk with the 6-digit account number from any old bill — or the registration number in the second search box. Enter the number and your current bill appears. MyBill does not fetch WASA bills, so the check happens on WASA Gujranwala’s own bill site, free, no sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -1053,7 +1392,34 @@ export const routes: RouteRecord[] = [
         label: "Open the official WASA Gujranwala bill site",
         href: "https://onlinebill.wasagujranwala.gop.pk",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana WASA Gujranwala bill nikalein aur us par chhapa 6 digit ka account number dekhein.",
+          "onlinebill.wasagujranwala.gop.pk kholein.",
+          "6 digit ka account number likhein — ya doosre box mein registration number (00/00-000000) likhein.",
+          "Aap ka current bill screen par aa jayega.",
+          "Bill download karein ya print kar lein, aur bank, WASA counter ya mobile wallet se pay karein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official bill site", "onlinebill.wasagujranwala.gop.pk"],
+          ["Helpline", "1334"],
+          ["WhatsApp", "0330-0001334"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call 1334 for water supply failures, sewer blockages, open manholes and billing complaints, or message WASA Gujranwala on WhatsApp at 0330-0001334. WASA Gujranwala lists six complaint centres across the city, and its office is in X-Block, Peoples Colony, Gujranwala.",
@@ -1063,7 +1429,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay through the ePay Punjab app, JazzCash or Easypaisa (under water bills), your bank's mobile app through 1Bill, or at a bank counter with the printed duplicate bill.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "WASA Lahore Bill", href: "/wasa-lahore-bill/" },
+          { label: "WASA Rawalpindi Bill", href: "/wasa-rawalpindi-bill/" },
+          { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More water bills",
         text: "Every city runs its own water authority with its own portal. See the other Punjab WASAs, KWSC Karachi and Suthra Punjab.",
@@ -1108,13 +1485,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/kwsc-karachi-bill/",
     label: "KWSC Karachi Bill",
-    title: "KWSC Karachi Water Bill Check Online | MyBill",
+    title: "KWSC Karachi Water Bill Check Online 2026 | MyBill",
     description:
-      "How to check your KWSC Karachi water bill online with the 12-character consumer number on kwsc.gos.pk, plus helpline 1334 and payment options.",
+      "How to check your KWSC Karachi water bill online in 2026 with the 12-character consumer number on kwsc.gos.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a KWSC Karachi water bill online on kwsc.gos.pk with the 12-character consumer number from any old paper bill — it starts with a letter, for example H0020635000A. Press Get Your Bill, enter the number, and the full bill loads with a 12-month payment history. MyBill does not fetch KWSC bills.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -1152,7 +1533,34 @@ export const routes: RouteRecord[] = [
         label: "Open the official KWSC portal",
         href: "https://kwsc.gos.pk",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana KWSC bill nikalein aur us par chhapa 12 harf ka consumer number dekhein — pehle ek harf, jaise H0020635000A.",
+          "kwsc.gos.pk kholein aur Get Your Bill dabayein.",
+          "Consumer number bilkul waisa hi likhein jaisa bill par chhapa hai — pehle harf, baghair space ke.",
+          "Submit dabayein — poora bill khul jayega: naam, town, billing period, charges aur arrears.",
+          "Download Bill ya Print dabakar copy save kar lein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official portal", "kwsc.gos.pk"],
+          ["Helpline", "1334"],
+          ["Head office", "021 111 597 200"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call 1334 for help with your bill. KWSC's head office at 9th Mile Karsaz, Shahrah-e-Faisal, is on 021 111 597 200 (Monday to Friday, 9 am to 5 pm). If the site answers “please check your consumer ID”, the number was typed wrong — check for a missing letter, a zero typed as the letter O, or an extra space. Without the number, no KWSC bill check will return your bill; visit a KWSC customer centre with your property papers and CNIC.",
@@ -1162,7 +1570,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "The fastest way is straight from the bill page on kwsc.gos.pk through the Pay Via JazzCash button. The bill itself also lists the other payment details. KWSC bills every two months, not monthly.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "WASA Lahore Bill", href: "/wasa-lahore-bill/" },
+          { label: "WASA Rawalpindi Bill", href: "/wasa-rawalpindi-bill/" },
+          { label: "Suthra Punjab Bill", href: "/suthra-punjab-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More water bills",
         text: "Karachi's water is KWSC; Punjab's cities each run their own WASA. See all the water bill guides.",
@@ -1207,13 +1626,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/suthra-punjab-bill/",
     label: "Suthra Punjab Bill",
-    title: "Suthra Punjab Bill Check Online — PSID | MyBill",
+    title: "Suthra Punjab Bill Check Online 2026 | MyBill",
     description:
-      "How to check your Suthra Punjab sanitation bill online with the 20-digit PSID on suthra.punjab.gov.pk, plus the fee table and helpline 1139.",
+      "How to check your Suthra Punjab sanitation bill online in 2026 with the 20-digit PSID on suthra.punjab.gov.pk, plus the fee table and helpline 1139.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Suthra Punjab sanitation bill online on suthra.punjab.gov.pk with the 20-digit PSID printed on your sanitation bill. Enter all 20 digits and the portal shows the billing month, amount due, due date and service category. MyBill does not fetch Suthra bills — the sanitation fee is billed separately from electricity, gas and water.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -1267,7 +1690,33 @@ export const routes: RouteRecord[] = [
           ["Above 40 marla (2+ kanal)", "Rs 5,000"],
         ],
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna chhapa hua Suthra Punjab bill (ya us ki saaf photo) samne rakhein aur 20 digit ka PSID dekhein.",
+          "Official Bill Check page kholein (link neeche diya gaya hai).",
+          "20 digit ka PSID bilkul waisa hi likhein jaisa bill par chhapa hai, aur submit karein.",
+          "Portal billing month, raqam, due date aur service category dikhayega.",
+          "Due date ke baad 10% surcharge lagta hai, is liye waqt par pay karein — ePay Punjab se PSID ke zariye.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official bill check", "suthra.punjab.gov.pk/bill-check.php"],
+          ["Helpline", "1139 — toll-free"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call the citizen helpline on 1139 (toll-free) for billing help — including a PSID that is not accepted, a missing bill, or a wrong amount. You can also scan the QR code printed on your bill, which opens the official bill-verification page. Never enter your PSID on any unofficial website, and never pay cash to field staff — all Suthra Punjab bills are paid digitally through ePay Punjab with the PSID.",
@@ -1277,7 +1726,19 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay through the ePay Punjab app or web portal (Local Government and Community Development section, then Suthra Punjab Sanitation Fee) using the 20-digit PSID, or through JazzCash, Easypaisa or another wallet under Government Payments. There are no transaction charges through ePay Punjab — you pay only the amount on the bill.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "Suthra Punjab — Sanitation Fee", href: "/suthra-punjab/" },
+          { label: "WASA Lahore Bill", href: "/wasa-lahore-bill/" },
+          { label: "KWSC Karachi Bill", href: "/kwsc-karachi-bill/" },
+          { label: "WASA Multan Bill", href: "/wasa-multan-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More water and sanitation bills",
         text: "Suthra Punjab covers sanitation across the province; the WASAs and KWSC cover water and sewerage by city. See all the water bill guides.",
@@ -1322,13 +1783,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/ptcl-bill/",
     label: "PTCL Bill",
-    title: "PTCL Bill Check Online — Duplicate Bill | MyBill",
+    title: "PTCL Bill Check Online 2026 | MyBill",
     description:
-      "How to check your PTCL bill online: the 10-digit Account ID, the DBill duplicate-bill portal, the bill inquiry page, and helpline 1218.",
+      "How to check your PTCL bill online in 2026: the 10-digit Account ID, the DBill portal, the bill inquiry page, helpline 1218, and payment options.",
     hubLabel: "Internet Bills",
     hubHref: "/internet-bills/",
     siblings: INTERNET_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a PTCL bill with your phone number and 10-digit Account ID from an old bill. The DBill portal at dbill.ptcl.net.pk gives the duplicate bill as a PDF, while the Bill Inquiry page on ptcl.com.pk shows the amount due. MyBill does not fetch PTCL bills — the check happens on PTCL’s pages, free, no sign-up.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -1366,7 +1831,34 @@ export const routes: RouteRecord[] = [
         label: "Open the official PTCL DBill portal",
         href: "https://dbill.ptcl.net.pk",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna purana PTCL bill nikalein aur upar right corner mein 10 digit ka Account ID dekhein.",
+          "Printable duplicate bill ke liye dbill.ptcl.net.pk kholein aur Search PTCL Bill chunein.",
+          "Apna PTCL phone number (area code ke baghair) aur Account ID likhein, captcha hal karein aur Search dabayein.",
+          "Bill PDF mein khulega — use print karein ya save kar lein.",
+          "Sirf raqam dekhni ho to ptcl.com.pk par Bill Inquiry page use karein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official duplicate-bill portal", "dbill.ptcl.net.pk"],
+          ["Bill inquiry", "ptcl.com.pk — Bill Payment and Recharge"],
+          ["Helpline", "1218; 1200 from a PTCL landline; UAN 111-20-20-20"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call 1218 for help on any PTCL service, including a wrong or missing bill. From a PTCL landline, 1200 gives billing information. You can also call the UAN 111-20-20-20, write to care@ptcl.net.pk, or message PTCL on WhatsApp at 0331 2181218. If you have lost your Account ID, call 1218 with your registered number and CNIC — after verification they give it to you — or use Know your Account ID on the eBill Registration page.",
@@ -1376,7 +1868,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay through the UPTCL app, on ptcl.com.pk by card, through your bank's mobile app, or through Easypaisa, JazzCash or UPaisa. Only enter your phone number and Account ID on PTCL's official pages — dbill.ptcl.net.pk or ptcl.com.pk.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "Nayatel Bill", href: "/nayatel-bill/" },
+          { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More internet bills",
         text: "PTCL is the national landline and broadband operator; Nayatel is the fibre provider in several cities. See both internet bill guides.",
@@ -1421,13 +1924,17 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/nayatel-bill/",
     label: "Nayatel Bill",
-    title: "Nayatel Bill Check Online — Customer Portal | MyBill",
+    title: "Nayatel Bill Check Online 2026 | MyBill",
     description:
-      "How to check your Nayatel bill online in the Customer Portal with your User ID and NTL number, plus helpline 1441 and payment options.",
+      "How to check your Nayatel bill online in 2026 in the Customer Portal with your User ID and NTL number, plus helpline 1441, payment options and support.",
     hubLabel: "Internet Bills",
     hubHref: "/internet-bills/",
     siblings: INTERNET_SIBLINGS,
     content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Nayatel bill at customer.nayatel.com with your User ID and password, or the current bill without logging in using your User ID and NTL number. Both numbers are printed at the top right of your invoice. MyBill does not fetch Nayatel bills — a bill lives behind your own account login.",
+      },
       {
         type: "callout",
         tone: "info",
@@ -1466,7 +1973,34 @@ export const routes: RouteRecord[] = [
         label: "Open the official Nayatel Customer Portal",
         href: "https://customer.nayatel.com",
       },
-      { type: "heading", level: 2, text: "Helpline and help" },
+            { type: "heading", level: 2, text: "Bill Check Karne Ka Tarika (Roman Urdu)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apna Nayatel invoice nikalein aur upar right side par User ID aur NTL number dekhein.",
+          "customer.nayatel.com kholein.",
+          "Apna User ID aur password likh kar login karein — password sirf Nayatel ki apni site par likhein.",
+          "Billing ya Invoices section kholein — wahan poori billing history hoti hai.",
+          "Login ke baghair current bill dekhna ho to Nayatel ke online bill payment page par User ID aur NTL number likh kar Review Details dabayein.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official Customer Portal", "customer.nayatel.com"],
+          ["Helpline", "1441 — billing is extension 3"],
+          ["SMS helpline", "8116"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
       {
         type: "paragraph",
         text: "Call the Nayatel helpline on 1441 — billing is extension 3, technical support runs 24/7 on extension 1. There is also an SMS helpline on 8116. If you have forgotten your User ID, check your registered SMS inbox for a previous monthly bill alert, or send ID to the SMS helpline.",
@@ -1476,7 +2010,18 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Pay by card in the Customer Portal or the My Nayatel app, or through your bank's mobile app, Easypaisa or JazzCash using your NTL number. Keep both numbers on nayatel.com only — never type them into a random bill-check website.",
       },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
       {
+        type: "links",
+        items: [
+          { label: "PTCL Bill", href: "/ptcl-bill/" },
+          { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
         type: "cta",
         title: "More internet bills",
         text: "Nayatel is the fibre provider in several cities; PTCL is the national landline and broadband operator. See both internet bill guides.",

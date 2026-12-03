@@ -39,16 +39,26 @@ const GUIDES: Array<{ href: string; title: string; text: string }> = [
     title: "Utility Helplines & Complaint Numbers",
     text: "Every official helpline — 118, DISCO numbers, SNGPL 1199, PTCL 1218, WASA 1334 — plus NEPRA and Wafaqi Mohtasib escalation.",
   },
+  {
+    href: "/guides/correct-wrong-meter-reading-overbilling/",
+    title: "Correct a Wrong Meter Reading or Overbilling",
+    text: "Prove a wrong reading with a photo, complain on 118, SMS 8118 or CCMS, and what to take to the SDO office.",
+  },
+  {
+    href: "/guides/net-metering-solar-import-export-readings/",
+    title: "Net Metering & Solar Export Units on DISCO Bills",
+    text: "How to read import and export readings: net billing for new connections, one-for-one netting for old agreements.",
+  },
 ];
 
 export const routes: RouteRecord[] = [
   {
     path: "/guides/",
-    title: "Bill Guides — Read, Pay & Understand Your Bill | MyBill",
+    title: "Bill Guides 2026 — Read, Pay & Understand | MyBill",
     description:
       "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
     canonical: `${SITE_URL}/guides/`,
-    ogTitle: "Bill Guides — Read, Pay & Understand Your Bill | MyBill",
+    ogTitle: "Bill Guides 2026 — Read, Pay & Understand | MyBill",
     ogDescription:
       "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
     jsonLd: [

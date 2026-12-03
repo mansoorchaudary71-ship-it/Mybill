@@ -1,5 +1,5 @@
 /**
- * The four /tools/ routes (Wave 2D). All kind 'tool', all lookup
+ * The five /tools/ routes (Wave 2D + Peak Hours tool). All kind 'tool', all lookup
  * 'informational' — none of them performs a bill lookup or fetches a
  * bill; the meter tracker and bill calculator estimate from typed-in
  * figures, the payment status tool is a manual calculator, and the
@@ -18,12 +18,14 @@ import { MeterTrackerTool, METER_TRACKER_FAQS } from "../../components/tools/Met
 import { BillCalculatorTool, BILL_CALCULATOR_FAQS } from "../../components/tools/BillCalculatorTool";
 import { PaymentStatusTool, PAYMENT_STATUS_FAQS } from "../../components/tools/PaymentStatusTool";
 import { NetMeteringTool, NET_METERING_FAQS } from "../../components/tools/NetMeteringTool";
+import { PeakHoursTool, PEAK_HOURS_TOOL_FAQS } from "../../components/tools/PeakHoursTool";
 
 const TOOL_SIBLINGS = [
   { label: "Meter Reading Tracker", href: "/tools/meter-reading-tracker/" },
   { label: "Bill Calculator", href: "/tools/electricity-bill-calculator/" },
   { label: "Payment Status", href: "/tools/bill-payment-status/" },
   { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
+  { label: "Peak Hours", href: "/tools/peak-hours/" },
 ];
 
 function toolJsonLd(path: string, name: string, faqs: Array<{ q: string; a: string }>) {
@@ -67,13 +69,13 @@ function toolBreadcrumbs(label: string) {
 export const routes: RouteRecord[] = [
   {
     path: "/tools/meter-reading-tracker/",
-    title: "Meter Reading Tracker — Project Your Bill | MyBill",
+    title: "Meter Reading Tracker & Bill Predictor 2026 | MyBill",
     description:
       "Track your meter readings and forecast your month-end units and bill before you cross the 200-unit protected limit. Free — readings stay on your device.",
     canonical: `${SITE_URL}/tools/meter-reading-tracker/`,
-    ogTitle: "Meter Reading Tracker — Project Your Bill | MyBill",
+    ogTitle: "Meter Reading Tracker & Bill Predictor 2026 | MyBill",
     ogDescription:
-      "Read your meter today and know where the month is heading — month-end units, estimated bill, and a warning before the 200-unit protected limit.",
+      "Track your meter readings and forecast your month-end units and bill before you cross the 200-unit protected limit. Free — readings stay on your device.",
     jsonLd: toolJsonLd(
       "/tools/meter-reading-tracker/",
       "Meter Reading Tracker",
@@ -88,13 +90,13 @@ export const routes: RouteRecord[] = [
   },
   {
     path: "/tools/electricity-bill-calculator/",
-    title: "Electricity Bill Calculator — Estimate by Units | MyBill",
+    title: "Electricity Bill Calculator 2026 | MyBill",
     description:
-      "Estimate your Pakistani electricity bill from units, consumer type and sanctioned load — energy, fixed charge, FPA, QTA and taxes, line by line.",
+      "Estimate your Pakistani electricity bill from units, consumer type and sanctioned load — energy, fixed charge, FPA, QTA and taxes, line by line, for 2026.",
     canonical: `${SITE_URL}/tools/electricity-bill-calculator/`,
-    ogTitle: "Electricity Bill Calculator — Estimate by Units | MyBill",
+    ogTitle: "Electricity Bill Calculator 2026 | MyBill",
     ogDescription:
-      "Type your units and see what the month should cost — energy, fixed charge, adjustments and taxes, line by line, on the current NEPRA tariff.",
+      "Estimate your Pakistani electricity bill from units, consumer type and sanctioned load — energy, fixed charge, FPA, QTA and taxes, line by line, for 2026.",
     jsonLd: toolJsonLd(
       "/tools/electricity-bill-calculator/",
       "Electricity Bill Calculator",
@@ -102,20 +104,20 @@ export const routes: RouteRecord[] = [
     ),
     kind: "tool",
     component: BillCalculatorTool,
-    breadcrumbs: toolBreadcrumbs("Bill Calculator"),
+    breadcrumbs: toolBreadcrumbs("Electricity Bill Calculator"),
     siblings: TOOL_SIBLINGS,
     faq: BILL_CALCULATOR_FAQS,
     lookup: "informational",
   },
   {
     path: "/tools/bill-payment-status/",
-    title: "Bill Payment Status — Due Date & Late Surcharge | MyBill",
+    title: "Bill Payment Status 2026 — Due Date & Surcharge | MyBill",
     description:
-      "Work out a bill's payment status from your bill details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
+      "Work out a bill's payment status from its details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
     canonical: `${SITE_URL}/tools/bill-payment-status/`,
-    ogTitle: "Bill Payment Status — Due Date & Late Surcharge | MyBill",
+    ogTitle: "Bill Payment Status 2026 — Due Date & Surcharge | MyBill",
     ogDescription:
-      "Days left before the due date, and the exact late surcharge after it — worked out from the details on your bill. A manual calculator, not a live lookup.",
+      "Work out a bill's payment status from its details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
     jsonLd: toolJsonLd(
       "/tools/bill-payment-status/",
       "Bill Payment Status",
@@ -123,20 +125,20 @@ export const routes: RouteRecord[] = [
     ),
     kind: "tool",
     component: PaymentStatusTool,
-    breadcrumbs: toolBreadcrumbs("Payment Status"),
+    breadcrumbs: toolBreadcrumbs("Bill Payment Status"),
     siblings: TOOL_SIBLINGS,
     faq: PAYMENT_STATUS_FAQS,
     lookup: "informational",
   },
   {
     path: "/tools/net-metering-calculator/",
-    title: "Net Metering Calculator — Solar Import & Export | MyBill",
+    title: "Net Metering Calculator 2026 | MyBill",
     description:
-      "Work out a month of rooftop solar: import and export units, the export credit and the payable balance — under net billing or old net metering.",
+      "Work out a month of rooftop solar in 2026: import and export units, the export credit and the payable balance — under net billing or old net metering.",
     canonical: `${SITE_URL}/tools/net-metering-calculator/`,
-    ogTitle: "Net Metering Calculator — Solar Import & Export | MyBill",
+    ogTitle: "Net Metering Calculator 2026 | MyBill",
     ogDescription:
-      "Import and export units, export credit and monthly balance — under net billing for new solar connections or old net metering for existing agreements.",
+      "Work out a month of rooftop solar in 2026: import and export units, the export credit and the payable balance — under net billing or old net metering.",
     jsonLd: toolJsonLd(
       "/tools/net-metering-calculator/",
       "Net Metering Calculator",
@@ -147,6 +149,27 @@ export const routes: RouteRecord[] = [
     breadcrumbs: toolBreadcrumbs("Net Metering Calculator"),
     siblings: TOOL_SIBLINGS,
     faq: NET_METERING_FAQS,
+    lookup: "informational",
+  },
+  {
+    path: "/tools/peak-hours/",
+    title: "Peak & Off-Peak Hours 2026 | MyBill",
+    description:
+      "Live peak-hours status and the seasonal time-of-use timetable for all DISCOs and K-Electric in 2026, plus energy-saving tips for the expensive hours.",
+    canonical: `${SITE_URL}/tools/peak-hours/`,
+    ogTitle: "Peak & Off-Peak Hours 2026 | MyBill",
+    ogDescription:
+      "Live peak-hours status and the seasonal time-of-use timetable for all DISCOs and K-Electric in 2026, plus energy-saving tips for the expensive hours.",
+    jsonLd: toolJsonLd(
+      "/tools/peak-hours/",
+      "Peak Hours",
+      PEAK_HOURS_TOOL_FAQS,
+    ),
+    kind: "tool",
+    component: PeakHoursTool,
+    breadcrumbs: toolBreadcrumbs("Peak Hours"),
+    siblings: TOOL_SIBLINGS,
+    faq: PEAK_HOURS_TOOL_FAQS,
     lookup: "informational",
   },
 ];

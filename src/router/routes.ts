@@ -157,13 +157,13 @@ export interface RouteRecord {
  */
 export const HOME_RECORD: RouteRecord = {
   path: "/",
-  title: "MyBill — Check Duplicate Electricity Bills (All 11 DISCOs)",
+  title: "MyBill — Check Duplicate Electricity Bills 2026",
   description:
-    "Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here.",
+    "Check duplicate electricity bills for all 11 DISCOs across Pakistan in 2026. Free, no sign-up — your real bill from the official portal, right here.",
   canonical: `${SITE_URL}/`,
-  ogTitle: "MyBill — Check Duplicate Electricity Bills (All 11 DISCOs)",
+  ogTitle: "MyBill — Check Duplicate Electricity Bills 2026",
   ogDescription:
-    "Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here.",
+    "Check duplicate electricity bills for all 11 DISCOs across Pakistan in 2026. Free, no sign-up — your real bill from the official portal, right here.",
   /** The home page is the only route that shows Urdu text (the tagline). */
   usesUrdu: true,
   jsonLd: [
