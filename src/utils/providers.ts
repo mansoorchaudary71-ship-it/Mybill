@@ -286,35 +286,39 @@ function rgbToHex(c: { r: number; g: number; b: number }): string {
 }
 
 export interface SpotlightStops {
-  /** Luminous near-white center behind the logo badge. */
+  /** Soft, airy near-white center behind the logo badge. */
   light: string;
   /** The card's existing pastel tone (brand at ~8% over white). */
   mid: string;
-  /** Rich, deeper shade of the same hue at the edges. */
-  deep: string;
+  /** Gentle, slightly richer pastel of the same hue at the edges — never dark. */
+  edge: string;
 }
 
 /**
- * Radial studio-spotlight stops for a company card's logo area, derived
- * from the brand color so the glow stays inside the card's own color
- * family: a near-white luminous center, the existing pastel tone at the
- * middle, and a deeper shade of the same hue at the edge (vignette).
+ * Ultra-soft ambient radial-wash stops for a company card's logo area,
+ * derived from the brand color so the glow stays inside the card's own
+ * color family: a near-white airy center, the existing pastel tone at
+ * the middle, and only a slightly richer pastel of the same hue at the
+ * edge — a 6–10 point tonal shift, never dark or muddy.
  */
 export function spotlightGradientStops(brandColor: string): SpotlightStops {
   const brand = hexToRgb(brandColor);
   const white = { r: 255, g: 255, b: 255 };
-  const black = { r: 0, g: 0, b: 0 };
   return {
     light: rgbToHex(mixRgb(white, brand, 0.04)),
     mid: rgbToHex(mixRgb(white, brand, 0.08)),
-    deep: rgbToHex(mixRgb(brand, black, 0.4)),
+    edge: rgbToHex(mixRgb(white, brand, 0.15)),
   };
 }
 
-/** Full radial-gradient value for a company card's logo area. */
+/**
+ * Full radial-gradient value for a company card's logo area: an oversized
+ * ellipse (145% x 135%) centered high (50% 35%) so the wash spans the
+ * whole container with no visible ring or harsh boundary.
+ */
 export function companySpotlightGradient(brandColor: string): string {
-  const { light, mid, deep } = spotlightGradientStops(brandColor);
-  return `radial-gradient(circle at 50% 50%, ${light} 0%, ${mid} 55%, ${deep} 100%)`;
+  const { light, mid, edge } = spotlightGradientStops(brandColor);
+  return `radial-gradient(ellipse 145% 135% at 50% 35%, ${light} 0%, ${mid} 55%, ${edge} 100%)`;
 }
 
 /**

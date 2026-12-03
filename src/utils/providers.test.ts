@@ -149,22 +149,40 @@ function hueDegrees(hex: string): number {
   return h < 0 ? h + 360 : h;
 }
 
-test('company spotlight gradient: luminous center, existing pastel mid, deeper same-hue edge', () => {
+/** HSL lightness (0–100) of a 6-digit hex color. */
+function hslLightness(hex: string): number {
+  const { r, g, b } = hexToRgb(hex);
+  const max = Math.max(r, g, b) / 255;
+  const min = Math.min(r, g, b) / 255;
+  return ((max + min) / 2) * 100;
+}
+
+test('company spotlight gradient: soft ambient wash, subtle tonal shift, no dark edge', () => {
   for (const provider of PROVIDERS) {
     const brand = getProviderIdentity(provider).brandColor;
     const stops = spotlightGradientStops(brand);
     const gradient = companySpotlightGradient(brand);
     assert.match(
       gradient,
-      /^radial-gradient\(circle at 50% 50%, #[0-9A-F]{6} 0%, #[0-9A-F]{6} 55%, #[0-9A-F]{6} 100%\)$/,
+      /^radial-gradient\(ellipse 145% 135% at 50% 35%, #[0-9A-F]{6} 0%, #[0-9A-F]{6} 55%, #[0-9A-F]{6} 100%\)$/,
       `${provider.id}: gradient shape`,
     );
-    // Luminance strictly decreases center -> mid -> edge (studio spotlight).
+    // Luminance still falls center -> mid -> edge, but gently (soft wash).
     const l = relativeLuminance(stops.light);
     const m = relativeLuminance(stops.mid);
-    const d = relativeLuminance(stops.deep);
-    assert.ok(l > m && m > d, `${provider.id}: luminance must fall light > mid > deep`);
-    assert.ok(l > 0.9, `${provider.id}: center must be luminous`);
+    const e = relativeLuminance(stops.edge);
+    assert.ok(l > m && m > e, `${provider.id}: luminance must fall light > mid > edge`);
+    assert.ok(l > 0.93, `${provider.id}: center must be airy near-white`);
+    // Edge stays a light pastel, never dark. The brief's own example edge
+    // tones measure ~0.75–0.79, so the bar is 0.75: a 0.80 bar would force
+    // the edge paler than the brief's examples for saturated brands.
+    assert.ok(e > 0.75, `${provider.id}: edge must stay light, never dark`);
+    // Tonal shift from center to edge is a whisper: 5–10 HSL-lightness points.
+    const shift = hslLightness(stops.light) - hslLightness(stops.edge);
+    assert.ok(
+      shift >= 5 && shift <= 10,
+      `${provider.id}: tonal shift must be 5–10 points, got ${shift.toFixed(1)}`,
+    );
     // Mid is exactly the old flat fill (brand at ~8% over white).
     const brandRgb = hexToRgb(brand);
     const expectedMid =
@@ -179,10 +197,10 @@ test('company spotlight gradient: luminous center, existing pastel mid, deeper s
         .join('');
     assert.equal(stops.mid, expectedMid, `${provider.id}: mid must equal the existing pastel`);
     // Edge keeps the brand hue (within 15 degrees).
-    const hueDiff = Math.abs(hueDegrees(stops.deep) - hueDegrees(brand));
+    const hueDiff = Math.abs(hueDegrees(stops.edge) - hueDegrees(brand));
     assert.ok(
       Math.min(hueDiff, 360 - hueDiff) < 15,
-      `${provider.id}: deep edge must keep the brand hue`,
+      `${provider.id}: edge must keep the brand hue`,
     );
   }
 });
