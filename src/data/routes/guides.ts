@@ -1,0 +1,968 @@
+/**
+ * Wave 2E — the 6 SEO guides. One file, one RouteRecord per guide,
+ * rendered from content + faq (no bespoke page components).
+ *
+ * RENDERING NOTE (contract gap found while building): src/router/routes.ts
+ * says a record may omit `component` and "the page renders from content +
+ * faq via the generic renderers", but src/App.tsx only renders
+ * `route && RouteComponent` — a component-less route renders the 404
+ * page (head is still correct). So each record here carries a tiny
+ * inline component (GuidePageView, via createElement — this file is .ts,
+ * not .tsx) that renders the record's own content + faq exactly the way
+ * DiscoPage does. If Wave 1 later adds a generic fallback to App.tsx,
+ * these inline components can be deleted and the records left as data.
+ *
+ * SOURCES: every rate/tax figure is from src/utils/calculator.ts
+ * (NEPRA uniform tariff S.R.O. 279(I)/2026, FPA 2.3673, QTA 0.5194,
+ * GST 18%, duty defaults 0, PTV fee removed July 2025). The 200-vs-201
+ * worked totals were computed by running calculateElectricityEstimate
+ * (1 kW, FPA 2.3673, QTA 0.5194, duty 0, filer): 200 protected =
+ * Rs 3,915; 201 unprotected = Rs 9,714; 200 unprotected = Rs 8,620.
+ * DISCO helplines/regions are from src/utils/providers.ts. Peak-hour
+ * windows, the 6-month protected rule, ENC steps, KE's 13-digit account
+ * number and the non-DISCO helplines were verified against public
+ * sources by browser search on 2026-12-02 (see the wave report for the
+ * source list and the numbers that were dropped as unverifiable).
+ */
+
+import { createElement } from "react";
+import { ContentBlocks } from "../../components/ContentBlocks";
+import type { ContentBlock, RouteRecord } from "../../router/routes";
+import { SITE_URL } from "../../router/router";
+
+const GUIDES_HUB = "/guides/";
+
+interface GuideDef {
+  path: string;
+  /** Short label used for the breadcrumb + sibling pills. */
+  crumb: string;
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  content: ContentBlock[];
+  faq: Array<{ q: string; a: string }>;
+}
+
+/** H1 + intro + content blocks + FAQ accordion, mirroring DiscoPage. */
+function GuidePageView({ def }: { def: GuideDef }) {
+  return createElement(
+    "div",
+    { className: "space-y-8" },
+    createElement(
+      "section",
+      { className: "pt-2 space-y-3" },
+      createElement(
+        "h1",
+        {
+          className:
+            "text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink",
+        },
+        def.heading,
+      ),
+      createElement(
+        "p",
+        {
+          className:
+            "text-[15px] leading-relaxed text-ink-2 max-w-[68ch]",
+        },
+        def.intro,
+      ),
+    ),
+    createElement(
+      "section",
+      {
+        className:
+          "bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8",
+      },
+      createElement(ContentBlocks, { blocks: def.content }),
+    ),
+    createElement(
+      "section",
+      { className: "space-y-4" },
+      createElement(
+        "h2",
+        {
+          className: "text-2xl font-extrabold tracking-tight text-ink",
+        },
+        "Frequently asked questions",
+      ),
+      createElement(ContentBlocks, {
+        blocks: [{ type: "faq", items: def.faq }],
+      }),
+    ),
+  );
+}
+
+function guideJsonLd(def: GuideDef): Array<Record<string, unknown>> {
+  const canonical = `${SITE_URL}${def.path}`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: `${SITE_URL}${GUIDES_HUB}`,
+        },
+        { "@type": "ListItem", position: 3, name: def.crumb, item: canonical },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: def.heading,
+      description: def.description,
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+      datePublished: "2026-12-02",
+      dateModified: "2026-12-02",
+      author: { "@type": "Organization", name: "MyBill" },
+      publisher: { "@type": "Organization", name: "MyBill" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: def.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+}
+
+function makeGuide(def: GuideDef, all: GuideDef[]): RouteRecord {
+  return {
+    path: def.path,
+    title: def.title,
+    description: def.description,
+    canonical: `${SITE_URL}${def.path}`,
+    ogTitle: def.title,
+    ogDescription: def.description,
+    jsonLd: guideJsonLd(def),
+    kind: "guide",
+    component: () => createElement(GuidePageView, { def }),
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Guides", href: GUIDES_HUB },
+      { label: def.crumb },
+    ],
+    siblings: all
+      .filter((d) => d.path !== def.path)
+      .map((d) => ({ label: d.crumb, href: d.path })),
+    content: def.content,
+    faq: def.faq,
+    lookup: "informational",
+  };
+}
+
+const GUIDES: GuideDef[] = [
+  {
+    path: "/guides/protected-vs-unprotected-electricity-slabs/",
+    crumb: "Protected vs Unprotected Slabs",
+    title: "Protected vs Unprotected Electricity Slabs | MyBill",
+    description:
+      "Protected or unprotected? The 200-unit rule, the 6-month test and the 200-vs-201 unit bill jump — worked out from the Feb 2026 NEPRA tariff.",
+    heading: "Protected vs Unprotected Electricity Slabs",
+    intro:
+      "Two homes can use almost the same electricity and pay wildly different bills. The reason is the category printed on the bill: protected, unprotected or lifeline. This guide explains the 200-unit rule, the six-month test, the exact rates from the February 2026 NEPRA tariff, and — with the numbers worked out — what one extra unit really costs.",
+    content: [
+      { type: "heading", level: 2, text: "Who is a protected consumer?" },
+      {
+        type: "paragraph",
+        text: "A protected consumer is a home (domestic) connection on an ordinary, non time-of-use meter, with a sanctioned load below 5 kW, that has used 200 units or less in each of the previous six months. You do not apply for the category — your distribution company assigns it automatically from the meter readings recorded against your reference number, and your current category is printed on your bill, usually near the tariff code.",
+      },
+      {
+        type: "paragraph",
+        text: "Protected homes get the previous-slab benefit: the first 100 units are charged at the lower rate even when the month's total is above 100. Unprotected homes do not — every unit in the month is charged at the rate of the slab the month's total reaches. That single difference is why the same 200 units can cost roughly half as much for a protected home.",
+      },
+      { type: "heading", level: 2, text: "The 200-unit rule, in plain words" },
+      {
+        type: "paragraph",
+        text: "The test looks at each of the previous six months, one by one — not at a six-month average. Every one of those months must be at or below 200 units. Use 201 units in any one month and that month is billed at unprotected rates, and the heavy month stays inside your six-month window until it rolls out. There is no separate penalty clause in the tariff schedule that locks you out for a fixed period; the six-month look-back itself decides when the protected rate comes back — once the last six months are all at or below 200 again.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Check your bill, not a website's guess: your bill prints your category — Protected, Unprotected or Lifeline — near the tariff code. That is the category you were actually charged on, and it is the one that decides your rate.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Protected vs unprotected rates (February 2026 tariff)",
+      },
+      {
+        type: "paragraph",
+        text: "Rates below are the energy charge per unit from the NEPRA uniform tariff notified as S.R.O. 279(I)/2026 (12 February 2026), before fuel and quarterly adjustments, surcharge and tax. The fixed charge is per kW of sanctioned load per month, and the FC surcharge is charged per unit.",
+      },
+      {
+        type: "table",
+        headers: ["Category", "Units in the month", "Energy rate", "Fixed charge", "FC surcharge"],
+        rows: [
+          ["Protected", "1 – 100", "Rs 10.54 / unit", "Rs 200 / kW", "Rs 0.43 / unit"],
+          ["Protected", "101 – 200", "Rs 13.01 / unit *", "Rs 300 / kW", "Rs 0.43 / unit"],
+          ["Unprotected", "1 – 100", "Rs 22.44 / unit", "Rs 275 / kW", "Rs 3.23 / unit"],
+          ["Unprotected", "101 – 200", "Rs 28.91 / unit", "Rs 300 / kW", "Rs 3.23 / unit"],
+          ["Unprotected", "201 – 300", "Rs 33.10 / unit", "Rs 350 / kW", "Rs 3.23 / unit"],
+          ["Unprotected", "301 – 400", "Rs 36.46 / unit", "Rs 400 / kW", "Rs 3.23 / unit"],
+          ["Unprotected", "401 – 500", "Rs 38.95 / unit", "Rs 500 / kW", "Rs 3.23 / unit"],
+          ["Unprotected", "501 – 600", "Rs 40.22 / unit", "Rs 675 / kW", "Rs 3.23 / unit"],
+          ["Unprotected", "601 – 700", "Rs 41.85 / unit", "Rs 675 / kW", "Rs 3.23 / unit"],
+          ["Unprotected", "Above 700", "Rs 47.20 / unit", "Rs 675 / kW", "Rs 3.23 / unit"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "* Protected homes pay the first 100 units at Rs 10.54 and only the units above 100 at Rs 13.01 — the one previous-slab benefit. Unprotected homes pay every unit at the single slab rate the month reaches.",
+      },
+      {
+        type: "paragraph",
+        text: "Lifeline is a third, cheaper category for the lightest users: up to 50 units at Rs 3.95 per unit, and 51 to 100 units at Rs 7.74, with no fixed charge, no fuel or quarterly adjustment, no FC surcharge, no GST and no duty. The minimum bill is Rs 75. Use more than 100 units in a month and the lifeline rate no longer applies to that month.",
+      },
+      { type: "heading", level: 2, text: "The 200-vs-201 unit jump, worked out" },
+      {
+        type: "paragraph",
+        text: "Assumptions for the worked example below: sanctioned load 1 kW, fuel price adjustment Rs 2.3673 per unit (November 2026 bills), quarterly tariff adjustment Rs 0.5194 per unit (September–November 2026 bills), no electricity duty, and a filer (so no income tax). The totals were computed with the same method as this site's bill estimator — energy, fixed charge, adjustments and surcharge first, then 18% GST on that subtotal.",
+      },
+      {
+        type: "table",
+        headers: ["Bill line", "200 units, protected", "201 units, unprotected", "200 units, unprotected"],
+        rows: [
+          ["Energy charge", "Rs 2,355", "Rs 6,653", "Rs 5,782"],
+          ["Fixed charge (1 kW)", "Rs 300", "Rs 350", "Rs 300"],
+          ["Fuel adjustment (FPA)", "Rs 473", "Rs 476", "Rs 473"],
+          ["Quarterly adjustment (QTA)", "Rs 104", "Rs 104", "Rs 104"],
+          ["FC surcharge", "Rs 86", "Rs 649", "Rs 646"],
+          ["GST (18%)", "Rs 597", "Rs 1,482", "Rs 1,315"],
+          ["Total bill", "Rs 3,915", "Rs 9,714", "Rs 8,620"],
+          ["Effective rate per unit", "Rs 19.57", "Rs 48.33", "Rs 43.10"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "One extra unit — from 200 to 201 — raises the bill by Rs 5,799, from Rs 3,915 to Rs 9,714. The unit itself costs almost nothing; what changes is the whole month: every unit is repriced from Rs 13.01 to Rs 33.10, the FC surcharge jumps from Rs 0.43 to Rs 3.23 per unit, and GST is then charged on the much larger subtotal. Even without crossing 200, losing protected status is expensive: the same 200 units cost Rs 8,620 unprotected — Rs 4,705 more than the protected Rs 3,915.",
+      },
+      { type: "heading", level: 2, text: "Why the jump is so big" },
+      {
+        type: "list",
+        items: [
+          "Unprotected billing is not telescopic: crossing a slab boundary reprices the whole month, not just the units above the line.",
+          "The energy rate more than doubles at the boundary — from Rs 13.01 to Rs 33.10 per unit.",
+          "The FC surcharge rises more than sevenfold, from Rs 0.43 to Rs 3.23 per unit.",
+          "GST at 18% is charged on the higher energy, surcharge and adjustments, so the tax grows with the rest of the bill.",
+          "The heavy month then sits in your six-month window, so the higher rate can follow you for months after a single heavy month.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How to stay under 200 units" },
+      {
+        type: "list",
+        items: [
+          "Read your meter once a week and write the reading down — a month rarely jumps by surprise if you are watching it.",
+          "Check the reading again a few days before the month ends; if you are close to 200, hold off the washing machine, water pump and iron until after the reading date.",
+          "Run the biggest loads — water pump, washing machine, geyser — once a day instead of in short bursts across the day.",
+          "Fix a running water pump, a faulty fridge thermostat or a geyser left on all day; a stuck appliance can add dozens of units in a month.",
+          "Compare this month with the same month last year on the 12-month history printed on your bill, and treat a sudden rise as a fault to check, not a habit to accept.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "My bill says unprotected but I used under 200 units",
+      },
+      {
+        type: "paragraph",
+        text: "That is normal when an earlier heavy month is still inside your six-month window: the category is decided by the previous six months, not by this month alone. Look at the 12-month consumption history on your bill — if all six previous months are at or below 200 and the category still says unprotected, take the bill to your sub-division office or complain on 118 and ask for the category to be corrected.",
+      },
+      {
+        type: "cta",
+        title: "See what your units would cost",
+        text: "Run your own units through the estimator — protected and unprotected side by side — before the month ends.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+      {
+        type: "cta",
+        title: "Track your readings, stay protected",
+        text: "Save each meter reading and watch your monthly total climb toward 200 before the bill does.",
+        label: "Open the meter tracker",
+        href: "/tools/meter-reading-tracker/",
+      },
+    ],
+    faq: [
+      {
+        q: "What is a protected electricity consumer in Pakistan?",
+        a: "A home connection on an ordinary (non time-of-use) meter, with a sanctioned load below 5 kW, that has used 200 units or less in each of the previous six months. Protected homes pay Rs 10.54 per unit for the first 100 units and Rs 13.01 for units 101 to 200.",
+      },
+      {
+        q: "What happens if I use 201 units in one month?",
+        a: "That month is billed at unprotected rates: every unit is charged at the 201–300 slab rate of Rs 33.10, the FC surcharge rises to Rs 3.23 per unit, and GST is charged on the higher total. On a 1 kW connection the bill jumps from about Rs 3,915 at 200 protected units to about Rs 9,714 at 201 units.",
+      },
+      {
+        q: "How do I get protected status back after losing it?",
+        a: "Keep your usage at or below 200 units every month. The category is decided by the previous six months, so once the last six months are all at or below 200, the protected rate applies again. There is no separate penalty period in the tariff schedule — the six-month look-back itself decides it.",
+      },
+      {
+        q: "Is the 200-unit rule based on a six-month average?",
+        a: "No. The test is applied month by month: every one of the previous six months must be at or below 200 units. A single heavy month breaks the run even if the six-month average is under 200. Some guides describe it as an average, but the tariff rule — and this site's estimator — use the month-by-month test.",
+      },
+      {
+        q: "Where do I see my category on my electricity bill?",
+        a: "Your bill prints your category — Protected, Unprotected or Lifeline — near the tariff code, and the 12-month consumption history on the bill shows the units that decided it. That printed category is what you were actually charged on.",
+      },
+      {
+        q: "Do protected rates apply to time-of-use (ToU) meters?",
+        a: "No. The protected category is for ordinary non-ToU connections with a sanctioned load below 5 kW. Homes at 5 kW and above are on a time-of-use meter and tariff A-1(b), with separate peak and off-peak rates instead of protected slabs.",
+      },
+    ],
+  },
+  {
+    path: "/guides/electricity-bill-taxes-fca-qta-explained/",
+    crumb: "Bill Taxes, FCA & QTA",
+    title: "Electricity Bill Taxes, FCA & QTA Explained | MyBill",
+    description:
+      "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST, electricity duty, PTV fee and income tax.",
+    heading: "Electricity Bill Taxes, FCA & QTA Explained",
+    intro:
+      "The units you used are often less than half of what you pay. The rest is adjustments, surcharges and taxes — each with its own rule, and each changing on its own schedule. This guide goes through every line on a Pakistani electricity bill, with the current figures from the February 2026 NEPRA tariff and two worked examples.",
+    content: [
+      { type: "heading", level: 2, text: "Energy charge — the units you used" },
+      {
+        type: "paragraph",
+        text: "The energy charge is your month's units multiplied by the per-unit rate of your category and slab. Protected homes pay Rs 10.54 per unit for the first 100 units and Rs 13.01 for units 101 to 200; unprotected homes pay one slab rate on every unit, from Rs 22.44 up to Rs 47.20 above 700 units; lifeline homes pay Rs 3.95 up to 50 units and Rs 7.74 for 51 to 100 units. All the other lines on the bill are built on top of this charge, so a wrong slab here makes everything else wrong too.",
+      },
+      { type: "heading", level: 2, text: "Fuel Price Adjustment (FPA / FCA)" },
+      {
+        type: "paragraph",
+        text: "The FPA — also written FCA, fuel cost adjustment — is the gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. NEPRA sets it every month, so it changes every month and can be positive or, rarely, negative. On November 2026 bills it is Rs 2.3673 per unit, for September 2026 consumption (NEPRA notification of 6 November 2026). Because it moves monthly, never copy last month's FPA into an estimate — read it off your own bill.",
+      },
+      { type: "heading", level: 2, text: "Quarterly Tariff Adjustment (QTA)" },
+      {
+        type: "paragraph",
+        text: "The QTA is a quarterly adjustment that passes through costs the tariff did not cover in the previous quarter, such as capacity payments. It changes once a quarter rather than monthly. For September to November 2026 bills it is Rs 0.5194 per unit (S.R.O. 1501(I)/2026, 7 September 2026). Like the FPA, it is charged per unit on top of the energy charge.",
+      },
+      { type: "heading", level: 2, text: "FC surcharge" },
+      {
+        type: "paragraph",
+        text: "The FC surcharge — the financing cost / debt servicing surcharge — is a per-unit surcharge set in the tariff. Protected consumers pay Rs 0.43 per unit; unprotected consumers pay Rs 3.23 per unit. It is one of the quiet reasons a 200-unit bill costs so much more unprotected than protected: on 200 units the surcharge is Rs 86 protected and Rs 646 unprotected.",
+      },
+      { type: "heading", level: 2, text: "Fixed charge" },
+      {
+        type: "paragraph",
+        text: "The fixed charge is a monthly charge per kW of your sanctioned load — the load printed on your bill — and it depends on your slab: Rs 200 per kW for protected homes up to 100 units, Rs 300 per kW for protected homes at 101 to 200 units, and Rs 275 to Rs 675 per kW for unprotected homes, rising with the slab. A bigger sanctioned load means a bigger fixed charge every month, even in a month you barely use electricity.",
+      },
+      { type: "heading", level: 2, text: "GST — 18%" },
+      {
+        type: "paragraph",
+        text: "General Sales Tax of 18% is charged on the subtotal of energy charge, fixed charge, FPA, QTA and FC surcharge — not on the total after other taxes. Lifeline consumers are exempt from GST. Because GST is charged on the FPA and QTA as well, a high fuel adjustment month also raises the tax line.",
+      },
+      { type: "heading", level: 2, text: "Worked example 1: 150 units, protected, 1 kW" },
+      {
+        type: "table",
+        headers: ["Bill line", "How it is worked out", "Rs"],
+        rows: [
+          ["Energy charge", "100 × 10.54 + 50 × 13.01", "1,705"],
+          ["Fixed charge", "1 kW × 300", "300"],
+          ["Fuel adjustment (FPA)", "150 × 2.3673", "355"],
+          ["Quarterly adjustment (QTA)", "150 × 0.5194", "78"],
+          ["FC surcharge", "150 × 0.43", "65"],
+          ["GST (18%)", "18% of 2,503", "451"],
+          ["Total bill", "", "2,954"],
+        ],
+      },
+      { type: "heading", level: 2, text: "Worked example 2: 300 units, unprotected, 2 kW" },
+      {
+        type: "table",
+        headers: ["Bill line", "How it is worked out", "Rs"],
+        rows: [
+          ["Energy charge", "300 × 33.10", "9,930"],
+          ["Fixed charge", "2 kW × 350", "700"],
+          ["Fuel adjustment (FPA)", "300 × 2.3673", "710"],
+          ["Quarterly adjustment (QTA)", "300 × 0.5194", "156"],
+          ["FC surcharge", "300 × 3.23", "969"],
+          ["GST (18%)", "18% of 12,465", "2,244"],
+          ["Total bill", "", "14,709"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Both examples use the November 2026 FPA and the September–November 2026 QTA, no electricity duty, and a filer (no income tax). Your own bill will differ when the FPA or QTA changes — that is expected, and it is why the estimator on this site lets you overwrite both rates from your bill.",
+      },
+      { type: "heading", level: 2, text: "Electricity duty — mostly gone" },
+      {
+        type: "paragraph",
+        text: "Electricity duty was a provincial charge of 1.5% of the energy charge plus fixed charge. It was removed from most Punjab bills in July 2025, so the estimator and the worked examples above use a duty rate of zero. If your own bill still shows a duty line, the duty applies at the rate printed there; if it does not, you are not paying it.",
+      },
+      { type: "heading", level: 2, text: "PTV fee — removed in July 2025" },
+      {
+        type: "paragraph",
+        text: "The Rs 35 PTV (television) fee used to appear on every electricity bill. It was removed from bills from July 2025 and should not appear on any current bill. Do not use the old Rs 35 figure in any estimate, and if a current bill still shows a TV fee line, raise it with your distribution company on 118.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Old guides still list the Rs 35 PTV fee and 1.5% electricity duty as current charges. Both were removed from most Punjab bills in July 2025. If a bill calculator still adds them, its total will be too high.",
+      },
+      { type: "heading", level: 2, text: "Income tax — Section 236 (non-filers only)" },
+      {
+        type: "paragraph",
+        text: "Under Section 236 of the Income Tax Ordinance, an advance income tax of 7.5% is charged when the pre-tax bill reaches Rs 25,000 and the consumer is not a filer. It is an adjustable advance tax — it counts against the income tax you owe for the year — not a final charge, and filers do not pay it. Most home bills never reach Rs 25,000, so most homes never see this line.",
+      },
+      { type: "heading", level: 2, text: "What to check on your own bill" },
+      {
+        type: "list",
+        items: [
+          "Read the FPA and QTA off your bill before believing any estimate — both change regularly and drive the total.",
+          "Check that the GST is 18% of energy + fixed + FPA + QTA + FC surcharge, and nothing else.",
+          "Look for a PTV fee or electricity duty line: on a current Punjab bill neither should be there.",
+          "If the bill is Rs 25,000 or more and you are a filer, check that no income tax was charged — and keep your filer status updated with the company.",
+          "Compare the units on the bill with your own meter reading; a wrong reading makes every tax line wrong too.",
+        ],
+      },
+      {
+        type: "cta",
+        title: "Estimate your own bill, line by line",
+        text: "Enter your units and load, overwrite the FPA and QTA from your latest bill, and see every line before the bill arrives.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+      {
+        type: "cta",
+        title: "Not sure which bill is yours?",
+        text: "Start from the electricity bills hub and pick your company to check the real bill from the official portal.",
+        label: "Browse electricity bills",
+        href: "/electricity-bills/",
+      },
+    ],
+    faq: [
+      {
+        q: "What is FCA / FPA on an electricity bill?",
+        a: "The Fuel Price Adjustment (also called FCA, fuel cost adjustment) is the monthly gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. NEPRA sets it every month. On November 2026 bills it is Rs 2.3673 per unit, for September 2026 consumption.",
+      },
+      {
+        q: "What is QTA on an electricity bill?",
+        a: "The Quarterly Tariff Adjustment passes through costs the tariff did not cover in the previous quarter. It changes once a quarter. For September to November 2026 bills it is Rs 0.5194 per unit (S.R.O. 1501(I)/2026, 7 September 2026).",
+      },
+      {
+        q: "Why is GST charged on the fuel adjustment too?",
+        a: "GST at 18% is charged on the subtotal of energy charge, fixed charge, FPA, QTA and FC surcharge — so when the fuel adjustment rises, the tax rises with it. Lifeline consumers are exempt from GST.",
+      },
+      {
+        q: "Is there still a Rs 35 PTV fee on electricity bills?",
+        a: "No. The Rs 35 PTV (television) fee was removed from bills from July 2025 and should not appear on any current bill. If a current bill still shows a TV fee line, raise it with your distribution company on 118.",
+      },
+      {
+        q: "Do I still pay electricity duty on my bill?",
+        a: "In most cases no. Electricity duty (1.5% of energy plus fixed charge) was removed from most Punjab bills in July 2025, so the duty is zero unless your own bill still prints a duty line. If it does, the duty applies at the rate printed there.",
+      },
+      {
+        q: "When is income tax charged on an electricity bill?",
+        a: "Under Section 236, a 7.5% advance income tax is charged when the pre-tax bill reaches Rs 25,000 and the consumer is a non-filer. Filers do not pay it, and it is adjustable against the income tax owed for the year. Most home bills never reach Rs 25,000.",
+      },
+    ],
+  },
+  {
+    path: "/guides/find-reference-number-consumer-id/",
+    crumb: "Find Your Reference Number",
+    title: "Find Your Reference Number & Consumer ID | MyBill",
+    description:
+      "Where the 14-digit reference number, the 10-digit consumer ID and K-Electric's 13-digit account number sit on your bill — and what to do if the bill is lost.",
+    heading: "Find Your Reference Number & Consumer ID",
+    intro:
+      "Every electricity bill lookup in Pakistan starts with one number from an old bill. For the 11 government distribution companies it is the 14-digit reference number; the 10-digit consumer ID works too. K-Electric in Karachi uses a different number altogether. This guide shows exactly where each number sits, what it is for, and how to recover it if every old bill is gone.",
+    content: [
+      { type: "heading", level: 2, text: "The three numbers on your bill" },
+      {
+        type: "table",
+        headers: ["Number", "Digits", "Where it sits", "What it is used for"],
+        rows: [
+          ["Reference No.", "14 digits", "Top-left Consumer Detail box, labelled Reference No.", "Checking your bill on the official PITC portal and on MyBill"],
+          ["Consumer ID", "10 digits", "Directly below the reference number, in the same box", "Also opens your bill on the PITC portal, when the reference number is unreadable"],
+          ["K-Electric Account No.", "13 digits", "On a KE bill, often starting with 0400", "KE bills on ke.com.pk, the KE Live app, SMS and WhatsApp"],
+        ],
+      },
+      { type: "heading", level: 2, text: "Where to find the 14-digit reference number" },
+      {
+        type: "paragraph",
+        text: "Take any old bill for the same connection — any month will do, because the number never changes. Look at the Consumer Detail box at the top left of the bill, under the heading Reference No. The number is also printed again in the payment block at the foot of the bill, beside the barcode, so if the top of the bill is torn, check the bottom.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Copy all 14 digits, with no spaces and no dashes.",
+          "Leave off the letter printed after the digits — U for urban or R for rural. The checker only needs the digits; the portal may ask you to pick U or R separately.",
+          "Enter the digits exactly as printed. One wrong digit opens someone else's bill or no bill at all.",
+          "Save the number in your phone. It belongs to the connection, not to you, so it stays the same every month, even if the tenant or owner changes.",
+        ],
+      },
+      { type: "heading", level: 2, text: "What the trailing R or U means" },
+      {
+        type: "paragraph",
+        text: "The letter after the 14 digits says whether the connection is urban (U) or rural (R). It is not part of the number. The official PITC portal sometimes asks you to choose U or R after entering the digits — pick the letter printed on your bill. If a checker asks for the number only, enter the 14 digits and nothing else.",
+      },
+      { type: "heading", level: 2, text: "The 10-digit Consumer ID" },
+      {
+        type: "paragraph",
+        text: "The consumer ID is the 10-digit number printed in the same top-left box, directly below the reference number — and in the payment block at the foot of the bill, directly above it. The official PITC portal accepts it instead of the reference number, so it is the fallback when the reference number is faded, torn or smudged. Either number opens the same bill. Keep both numbers saved; a bank, JazzCash or Easypaisa payment receipt may store only one of them.",
+      },
+      { type: "heading", level: 2, text: "K-Electric is different" },
+      {
+        type: "paragraph",
+        text: "K-Electric is not on the PITC portal — it runs its own billing system for Karachi. Its bill carries a 13-digit account number, printed near the top of the bill and usually starting with 0400. That is the only number KE's online bill check wants: enter it on the Digital Bills and Payments page at ke.com.pk, or in the KE Live app. The 8-digit consumer number also printed on a KE bill is for manual complaints and new connection applications, not for checking a bill.",
+      },
+      {
+        type: "paragraph",
+        text: "Without the website, KE customers can register once by sending REG followed by the 13-digit account number to 8119, and then text BILL to 8119 for the current bill. KE also gives duplicate bills on WhatsApp at 0348-0000118. MyBill's checker covers the 11 PITC companies only; for a KE bill, use KE's own channels above.",
+      },
+      { type: "heading", level: 2, text: "I lost every old bill" },
+      {
+        type: "list",
+        items: [
+          "Check an old bank, JazzCash or Easypaisa payment receipt — the reference number is printed on it.",
+          "Call the electricity helpline 118 with your name and address and ask for your reference number.",
+          "Visit your sub-division office with your CNIC and the address of the premises; the office can look the connection up.",
+          "Ask a neighbour for their bill only to confirm which company and sub-division serves your street — a neighbour's reference number will not open your bill.",
+          "Once you have the number, save it in your phone and in the meter tracker so you never have to hunt for it again.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Never share your reference number publicly or with strangers — anyone who has it can view your bill and its payment history. MyBill never asks for your CNIC, password or bank details to check a bill.",
+      },
+      {
+        type: "cta",
+        title: "Have the number? Check your bill",
+        text: "Enter the 14 digits and your real bill appears from the official portal — amount, due date and a Download PDF button.",
+        label: "Check your bill now",
+        href: "/",
+      },
+      {
+        type: "cta",
+        title: "Save the number for next month",
+        text: "Store the reference number and each meter reading in the tracker, so next month's check is one tap.",
+        label: "Open the meter tracker",
+        href: "/tools/meter-reading-tracker/",
+      },
+    ],
+    faq: [
+      {
+        q: "Where exactly is the reference number on my electricity bill?",
+        a: "In the Consumer Detail box at the top left of any old bill, under the heading Reference No. It is 14 digits long and is printed again in the payment block at the foot of the bill, beside the barcode.",
+      },
+      {
+        q: "Can I check my electricity bill with my CNIC?",
+        a: "No. The official PITC system finds bills by the 14-digit reference number or the 10-digit consumer ID, not by CNIC, name, address or meter number. If you have neither number, call 118 with your name and address to get the reference number.",
+      },
+      {
+        q: "What is the difference between the reference number and the consumer ID?",
+        a: "The reference number has 14 digits and the consumer ID has 10 digits; both are printed in the same top-left box, the consumer ID directly below the reference number. Either one opens the same bill on the official PITC portal.",
+      },
+      {
+        q: "What does the R or U after my reference number mean?",
+        a: "U stands for urban and R for rural. The letter is not part of the number — enter only the 14 digits, and pick U or R separately if the portal asks for it.",
+      },
+      {
+        q: "What if the portal says my reference number is not found?",
+        a: "Count the digits — it must be exactly 14, with no spaces, dashes or letters. Check you picked the right company for your area, and check the U or R choice. If it still fails, try the 10-digit consumer ID instead, or check the number against a different old bill.",
+      },
+      {
+        q: "Does my reference number change if I move house?",
+        a: "The reference number belongs to the connection, not to the person, so it stays with the premises. A new home has a new reference number; your old number will not open the new home's bill.",
+      },
+    ],
+  },
+  {
+    path: "/guides/wapda-peak-hours-schedule/",
+    crumb: "Peak Hours Schedule",
+    title: "WAPDA Peak Hours Schedule 2026 | MyBill",
+    description:
+      "Seasonal time-of-use peak hours for all DISCOs and K-Electric: Dec–Feb 5–9 PM, Mar–May and Sep–Nov 6–10 PM, Jun–Aug 7–11 PM, plus who actually pays them.",
+    heading: "WAPDA Peak Hours Schedule",
+    intro:
+      "On a time-of-use meter, a unit used at 8 in the evening costs more than the same unit used at noon — but only during the four peak hours, and only if your meter is a time-of-use meter at all. The peak window moves with the seasons, so a fixed idea of peak time is wrong for most of the year. This guide gives the seasonal timetable for every distribution company and for K-Electric, and explains who it actually applies to.",
+    content: [
+      { type: "heading", level: 2, text: "Peak hours, season by season" },
+      {
+        type: "paragraph",
+        text: "NEPRA writes the peak windows into each distribution company's schedule of tariff, and the same table applies across all the former WAPDA companies — LESCO, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO and TESCO. The peak block is always four hours; only its position moves, tracking sunset and the evening demand spike. The other 20 hours of the day are off-peak.",
+      },
+      {
+        type: "table",
+        headers: ["Months", "Peak hours (all DISCOs)", "Off-peak"],
+        rows: [
+          ["December – February", "5:00 PM – 9:00 PM", "Remaining 20 hours"],
+          ["March – May", "6:00 PM – 10:00 PM", "Remaining 20 hours"],
+          ["June – August", "7:00 PM – 11:00 PM", "Remaining 20 hours"],
+          ["September – November", "6:00 PM – 10:00 PM", "Remaining 20 hours"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "In December 2026, that means peak is 5 to 9 in the evening for every government distribution company. The next change comes on 1 March, when the window moves to 6 to 10 PM.",
+      },
+      { type: "heading", level: 2, text: "K-Electric (Karachi) is different" },
+      {
+        type: "table",
+        headers: ["Months", "Peak hours (K-Electric)", "Off-peak"],
+        rows: [
+          ["November – March", "6:00 PM – 10:00 PM", "Remaining 20 hours"],
+          ["April – October", "6:30 PM – 10:30 PM", "Remaining 20 hours"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "K-Electric uses a simpler two-season split published on its own tariff page: 6 to 10 PM from November to March, and 6:30 to 10:30 PM from April to October. So in December, Karachi's peak starts an hour later than the rest of the country.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "The peak window applies seven days a week. No Sunday or public-holiday exemption is written into the tariff — a unit used at 8 PM on a Sunday is a peak unit, same as on a weekday.",
+      },
+      { type: "heading", level: 2, text: "Who actually pays peak rates?" },
+      {
+        type: "paragraph",
+        text: "Peak hours change your bill only if you have a time-of-use (ToU) meter. A ToU meter keeps two counts — units used in the four peak hours and units used in the other 20 hours — and the bill charges them at different rates. Homes with a sanctioned load of 5 kW or more are on a ToU meter and tariff A-1(b). Homes below 5 kW pay the single-rate tariff A-1(a): for them a unit at 8 PM costs exactly the same as a unit at noon, and what matters is only the month's total units. Shops, offices and small industry follow the same 5 kW line in their own tariff categories.",
+      },
+      { type: "heading", level: 2, text: "Peak vs off-peak rates" },
+      {
+        type: "paragraph",
+        text: "The rates below are the variable charges as of August 2026 under S.R.O. 279(I)/2026, before adjustments and taxes. Rates are revised by notification, so treat these as the reference figures and check your own bill for the current ones.",
+      },
+      {
+        type: "table",
+        headers: ["Category", "Peak rate", "Off-peak rate", "Difference"],
+        rows: [
+          ["Residential ToU — DISCOs", "Rs 46.85 / unit", "Rs 34.53 / unit", "Rs 12.32"],
+          ["Residential ToU — K-Electric", "Rs 46.85 / unit", "Rs 34.53 / unit", "Rs 12.32"],
+          ["Commercial ToU — DISCOs", "Rs 43.82 / unit", "Rs 35.15 / unit", "Rs 8.67"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Time-of-use connections also carry a fixed charge of Rs 675 per kW per month, applied to the greater of 50% of your sanctioned load or your recorded maximum demand (MDI). On a ToU bill, shifting even a few units a day out of the peak window is worth more than it looks: each shifted unit saves the peak-to-off-peak difference, and it does not change your total consumption at all.",
+      },
+      { type: "heading", level: 2, text: "How to tell if you are on a ToU meter" },
+      {
+        type: "list",
+        items: [
+          "Your bill shows tariff A-1(b) instead of A-1(a) — that is the ToU tariff for homes.",
+          "Your bill lists peak units and off-peak units as two separate lines, instead of one total.",
+          "Your sanctioned load, printed on the bill, is 5 kW or more.",
+          "If none of these apply, you are on a single-rate meter and peak hours do not change what you pay — your month's total units decide the bill.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How to shift load out of peak hours" },
+      {
+        type: "list",
+        items: [
+          "Run the washing machine, water pump and iron before the peak window starts, or after it ends — these are the biggest movable loads in most homes.",
+          "Heat the geyser before peak hours and switch it off during them; a full geyser stays hot for hours.",
+          "Pre-cool rooms with the air conditioner before 5 PM in winter (or 7 PM in summer) and run it on a lower setting during the peak window.",
+          "Charge phones, laptops and power banks overnight or in the afternoon, not in the evening peak.",
+          "If you run a tube well or a shop motor, schedule it for the morning — the off-peak rate is roughly a quarter cheaper per unit for residential ToU.",
+          "Do not run everything at once the moment peak ends: the saving is the same whenever you use the unit in off-peak hours.",
+        ],
+      },
+      {
+        type: "cta",
+        title: "Track your readings against the peak window",
+        text: "Save each meter reading and see your monthly total before the bill arrives — so a heavy month never surprises you.",
+        label: "Open the meter tracker",
+        href: "/tools/meter-reading-tracker/",
+      },
+      {
+        type: "cta",
+        title: "Estimate a ToU-style month",
+        text: "The estimator uses the standard domestic tariff — run your units through it to see the scale of a heavy month.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+    ],
+    faq: [
+      {
+        q: "What are peak hours for electricity in Pakistan?",
+        a: "For the government distribution companies, peak is 5–9 PM from December to February, 6–10 PM from March to May, 7–11 PM from June to August, and 6–10 PM from September to November. K-Electric in Karachi uses 6–10 PM from November to March and 6:30–10:30 PM from April to October. The other 20 hours are off-peak.",
+      },
+      {
+        q: "Do peak hours apply to my home electricity bill?",
+        a: "Only if you have a time-of-use (ToU) meter, which applies to homes with a sanctioned load of 5 kW or more (tariff A-1(b)). Homes below 5 kW pay the single-rate tariff A-1(a), where the time of day makes no difference to the price.",
+      },
+      {
+        q: "What are the peak hours right now, in December 2026?",
+        a: "In December, peak is 5 to 9 PM for LESCO, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO and TESCO, and 6 to 10 PM for K-Electric in Karachi. The DISCO window moves to 6–10 PM on 1 March.",
+      },
+      {
+        q: "Do peak hours change on weekends or public holidays?",
+        a: "No. The peak window applies seven days a week, including Sundays and public holidays — no weekend exemption is written into the tariff.",
+      },
+      {
+        q: "How do I know if I have a time-of-use meter?",
+        a: "Your bill shows tariff A-1(b) instead of A-1(a), lists peak and off-peak units as two separate lines, and shows a sanctioned load of 5 kW or more. If your bill has a single units total and tariff A-1(a), you are on a single-rate meter.",
+      },
+      {
+        q: "How much more does a peak unit cost than an off-peak unit?",
+        a: "As of August 2026 under S.R.O. 279(I)/2026, a residential ToU unit costs Rs 46.85 in peak hours and Rs 34.53 off-peak — a difference of Rs 12.32 per unit. The tariff is uniform nationwide, so K-Electric customers in Karachi pay the same ToU rates as the DISCOs. Rates are revised by notification, so check your own bill for the current figures.",
+      },
+    ],
+  },
+  {
+    path: "/guides/new-electricity-connection-enc-guide/",
+    crumb: "New Connection (ENC) Guide",
+    title: "New Electricity Connection (ENC) Guide | MyBill",
+    description:
+      "Apply for a new electricity connection online on PITC's ENC portal: which portal for your DISCO, the documents, the demand notice and the timelines.",
+    heading: "New Electricity Connection (ENC) Guide",
+    intro:
+      "A new electricity connection for a home or shop is now applied for online, on PITC's Electricity New Connection (ENC) portal — no visit needed to start. This guide covers which portal serves your company, the five documents to upload, the demand notice, how to track the application, and how long the connection should take once you have paid.",
+    content: [
+      { type: "heading", level: 2, text: "Which portal is yours?" },
+      {
+        type: "table",
+        headers: ["Portal", "For these companies"],
+        rows: [
+          ["enc.com.pk", "LESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, TESCO, HAZECO"],
+          ["fesco.enc.com.pk", "FESCO (Faisalabad area)"],
+          ["iesco.enc.com.pk", "IESCO (Islamabad and Rawalpindi area)"],
+          ["MEPCO Smart App / PowerSmart app, or a Customer Facilitation Centre", "MEPCO (Multan area)"],
+          ["K-Electric website or app, or a Customer Care Centre", "K-Electric (Karachi)"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "The ENC portal is run by PITC, the same company behind the bill portal. It handles the application, the tracking, the form printout and the demand notice in one place. MEPCO customers do not use the ENC website — MEPCO takes new connection applications through its apps and facilitation centres — and Karachi is served by K-Electric, which runs its own application process.",
+      },
+      { type: "heading", level: 2, text: "Documents you need" },
+      {
+        type: "paragraph",
+        text: "The ENC form asks you to upload five documents. Each file must be a JPG or PDF under 300 KB, so compress phone photos before uploading. The ENC Downloads section also has specimen forms — an NOC, an affidavit and undertakings — that some offices ask for.",
+      },
+      {
+        type: "list",
+        items: [
+          "Property document: registry, fard, allotment letter or sale deed in your name. Tenants need the owner's NOC instead.",
+          "Attested CNIC copy of the applicant.",
+          "Attested CNIC copy of a witness.",
+          "A neighbour's electricity bill — a recent bill from the house next door. If there is already a connection at your premises, give that reference number instead.",
+          "Wiring test report from a licensed electrical contractor, confirming the house wiring is safe.",
+          "Wiring must be complete before you apply — the connection cannot be energised on unfinished wiring.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How to apply, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open your company's ENC portal and choose Apply. FESCO and IESCO customers use their own portals listed above.",
+          "Select your distribution company and sub-division, then the category and load. Most homes need Load up to 15 kW.",
+          "Enter the neighbour's reference number (or your existing connection's reference number), the connection type (domestic, commercial and so on), your details and the premises address in English.",
+          "Enter the covered area in square feet and add your appliances — type, quantity and watts. This decides your sanctioned load, so list what you will actually run.",
+          "Upload the five documents, accept the terms and submit.",
+          "Save the Tracking ID you are given, and print the application form from Print Form.",
+          "Site inspection: company staff visit and inspect the site. A company representative may collect hard copies of your documents during the survey.",
+          "Demand notice: once the application is approved, print the demand notice with Print DN and pay it — through Pay DN on the portal, or at a bank.",
+          "Meter installation: the meter is installed after the payment is confirmed, and supply is switched on.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How long does it take?" },
+      {
+        type: "paragraph",
+        text: "NEPRA's Consumer Service Manual sets the time from payment of the demand notice to installation. The clock starts when you pay, not when you apply — so pay the demand notice promptly once it is issued.",
+      },
+      {
+        type: "table",
+        headers: ["Load", "Time from paying the demand notice"],
+        rows: [
+          ["Up to 15 kW (most homes and small shops)", "Within 20 days"],
+          ["Above 15 kW up to 70 kW", "Within 34 days"],
+        ],
+      },
+      { type: "heading", level: 2, text: "The demand notice (DN)" },
+      {
+        type: "paragraph",
+        text: "The demand notice is the bill for your connection charges, issued after the application is approved and the site is inspected. It is printed from the portal with Print DN and paid at a bank or through Pay DN. Nothing moves until it is paid — the meter is installed only after the payment is confirmed — so keep the paid receipt safe. If the demand notice amount looks wrong for your load, ask the sub-division office for the breakup before paying.",
+      },
+      { type: "heading", level: 2, text: "How to track your application" },
+      {
+        type: "paragraph",
+        text: "Use Track on the ENC portal with your Tracking ID (or your CNIC without dashes) to see the current status. Note the Tracking ID the day you apply — without it, tracking means a visit to the office. If the status does not move for weeks, take the Tracking ID and the printed form to your sub-division office and ask in person.",
+      },
+      { type: "heading", level: 2, text: "Name change and load change" },
+      {
+        type: "paragraph",
+        text: "After a connection is live, changing the name on it or increasing or reducing the sanctioned load is handled by your distribution company — apply at the sub-division office or customer service centre, or through the ENC portal where that option is offered. A load increase is assessed afresh and can bring a new demand notice, because the company must check whether the line and transformer can carry it. The exact form, fee and documents change from time to time, so confirm the current requirement with your own distribution company before paying anything, and never pay a fee that does not come with an official demand notice or receipt.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Never pay cash to anyone who promises a faster connection. The official route gives you a demand notice and a bank challan — if someone asks for cash in hand, it is not the official process.",
+      },
+      {
+        type: "cta",
+        title: "Meter installed? Check your first bill",
+        text: "Once supply is on, your first bill arrives with your new 14-digit reference number — check it here from the official portal.",
+        label: "Check your bill now",
+        href: "/",
+      },
+      {
+        type: "cta",
+        title: "Estimate the bill before you apply",
+        text: "Work out what your planned load will cost each month, so you apply for the right sanctioned load the first time.",
+        label: "Open the bill estimator",
+        href: "/tools/electricity-bill-calculator/",
+      },
+    ],
+    faq: [
+      {
+        q: "Which website do I use to apply for a new electricity connection?",
+        a: "Use enc.com.pk for LESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, TESCO and HAZECO; fesco.enc.com.pk for FESCO; and iesco.enc.com.pk for IESCO. MEPCO customers use the MEPCO Smart App or PowerSmart app, or a Customer Facilitation Centre. Karachi customers apply to K-Electric directly.",
+      },
+      {
+        q: "What documents are needed for a new electricity connection?",
+        a: "Five uploads: a property document (registry, fard, allotment letter or sale deed), an attested CNIC copy of the applicant, an attested CNIC copy of a witness, a neighbour's electricity bill (or the existing connection's reference number), and a wiring test report from a licensed contractor. Each file must be JPG or PDF under 300 KB. Tenants need the owner's NOC.",
+      },
+      {
+        q: "How do I track my new connection application?",
+        a: "Use Track on the ENC portal with the Tracking ID you received when you submitted the form — or your CNIC without dashes. Save the Tracking ID on the day you apply; without it, tracking means a visit to the sub-division office.",
+      },
+      {
+        q: "How long does a new connection take after I pay the demand notice?",
+        a: "Under NEPRA's Consumer Service Manual, a connection up to 15 kW should be installed within 20 days of paying the demand notice, and a connection above 15 kW up to 70 kW within 34 days. The clock starts at payment, not at application.",
+      },
+      {
+        q: "What is a demand notice (DN)?",
+        a: "The demand notice is the bill for your connection charges, issued after your application is approved and the site is inspected. Print it with Print DN on the ENC portal and pay it through Pay DN or at a bank. The meter is installed only after the payment is confirmed.",
+      },
+      {
+        q: "Can I apply for a new connection if I am a tenant?",
+        a: "Yes, with the property owner's NOC — the property document is normally in the owner's name, so a tenant applies with the owner's no-objection certificate plus the other documents. Confirm the exact NOC format from the ENC Downloads section before submitting.",
+      },
+    ],
+  },
+  {
+    path: "/guides/utility-helplines-complaint-numbers/",
+    crumb: "Utility Helplines",
+    title: "Utility Helplines & Complaint Numbers | MyBill",
+    description:
+      "Every utility complaint number in one place: electricity 118, all 11 DISCO lines, gas 1199, PTCL 1218, WASA 1334, NEPRA and the Wafaqi Mohtasib.",
+    heading: "Utility Helplines & Complaint Numbers",
+    intro:
+      "One wrong number can waste an afternoon. This guide puts every utility complaint number in one place — electricity, gas, phone and internet, and water — with the direct line for each electricity company and the escalation route for when the company does not fix the problem. Every number below was checked against the company's own published listings or the regulator.",
+    content: [
+      { type: "heading", level: 2, text: "Start here: 118 for any electricity complaint" },
+      {
+        type: "paragraph",
+        text: "One number reaches every distribution company in Pakistan: dial 118, toll-free from any mobile or landline, 24 hours a day, 7 days a week. It covers billing errors, power cuts, meter faults, transformer failures and new connection delays. Always ask for — and write down — the complaint reference number you are given; every later step, including escalation, needs it. You can also complain by SMS to 8118, online at the PITC complaint system (ccms.pitc.com.pk), or by email to ccms@pitc.com.pk.",
+      },
+      { type: "heading", level: 2, text: "Your DISCO's direct number" },
+      {
+        type: "paragraph",
+        text: "118 routes to your company automatically, but if you prefer to call the company directly, use the numbers below. Each line is the number the company itself publishes, and the 118 short code works for all of them as well.",
+      },
+      {
+        type: "table",
+        headers: ["Company", "Areas served", "Helpline"],
+        rows: [
+          ["IESCO", "Islamabad, Rawalpindi, Attock, Chakwal, Jhelum", "118 / 051-9252933"],
+          ["LESCO", "Lahore, Sheikhupura, Kasur, Okara, Nankana", "118 / 042-99204811"],
+          ["MEPCO", "Multan, Bahawalpur, DG Khan, Sahiwal, Vehari", "118 / 061-9220313"],
+          ["FESCO", "Faisalabad, Jhang, Sargodha, Mianwali, Toba Tek Singh", "118 / 041-9220229"],
+          ["GEPCO", "Gujranwala, Sialkot, Gujrat, Narowal, Mandi Bahauddin", "118 / 055-9200516"],
+          ["PESCO", "Peshawar, Mardan, Swat, Kohat", "118 / 091-9212010"],
+          ["HESCO", "Hyderabad, Mirpurkhas, Nawabshah, Thatta, Badin", "118 / 022-9260161"],
+          ["HAZECO", "Abbottabad, Mansehra, Haripur, Battagram, Kohistan", "118 / 0992-9310124"],
+          ["SEPCO", "Sukkur, Larkana, Shikarpur, Jacobabad, Dadu", "118 / 071-9310801"],
+          ["QESCO", "Quetta, Gwadar, Turbat, Khuzdar, Sibi", "118 / 081-9202211"],
+          ["TESCO", "Khyber, Bajaur, Kurram, Mohmand, Waziristan", "118 / 091-9217065"],
+        ],
+      },
+      { type: "heading", level: 2, text: "K-Electric (Karachi)" },
+      {
+        type: "paragraph",
+        text: "K-Electric customers can also dial 118, and KE runs its own channels alongside it: SMS to 8119 (send REG followed by your 13-digit account number once to register, then BILL for the current bill), WhatsApp at 0348-0000118 for a duplicate bill and complaints, and the KE Live app. KE is not on the PITC complaint system, so its online complaints go through ke.com.pk.",
+      },
+      { type: "heading", level: 2, text: "Gas — SNGPL and SSGC: 1199" },
+      {
+        type: "paragraph",
+        text: "Both gas companies use 1199 as their helpline. If you smell gas, call 1199 at once from outside the house — do not touch electric switches, do not use a phone inside the room, and get everyone out first. For a wrong bill, low pressure or a meter problem, lodge the complaint online (SNGPL's Lodge Complaint and Track Your Complaint pages on sngpl.com.pk, or SSGC's complaint form on ssgc.com.pk) and keep the complaint number. SSGC also lists 021-99021000 for Karachi. If the company does not resolve a gas complaint, escalate to the regulator OGRA at complaint.ogra.org.pk within 90 days.",
+      },
+      { type: "heading", level: 2, text: "PTCL — landline, broadband and Smart TV: 1218" },
+      {
+        type: "paragraph",
+        text: "PTCL's one-window helpline is 1218, for any fault, billing or service problem on a landline, broadband or TV line. You can also complain by SMS to 1219 (send CMP, your full number, and LL for landline, BB for internet or TV for television), on WhatsApp at 0331-2181218 (send Hi, type 3 to register a complaint and 6 to check its status), or by email to care@ptcl.net.pk. Keep the complaint number: you can track it on ptcl.com.pk under Complaint Status. If PTCL does not fix the fault, escalate to the regulator, the Pakistan Telecommunication Authority, on 0800-55055 or at complaint.pta.gov.pk.",
+      },
+      { type: "heading", level: 2, text: "Water and sewerage — WASA: 1334" },
+      {
+        type: "paragraph",
+        text: "For water supply, sewerage and drainage complaints in the Punjab WASA cities — Lahore, Rawalpindi, Faisalabad, Multan and Gujranwala — call 1334, which runs 24 hours. Use it for no water, low pressure, dirty water, a blocked sewer, an overflowing drain or a missing manhole cover, and for billing questions; keep your account number and address ready and note the complaint number. In Lahore, complaints are also taken on WhatsApp at 0334-1334470, and the Central Complaint Center at the Gulberg II head office is (042) 99268439. Karachi's water utility, KW&SC, also lists 1334.",
+      },
+      { type: "heading", level: 2, text: "If nobody fixes it — escalate" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Complain to your company first — 118 or its own helpline for electricity, 1199 for gas, 1218 for PTCL, 1334 for water — and keep the complaint number and the date.",
+          "Electricity: if the company does not resolve it, file with NEPRA, the regulator, on 051-2013200 or through the complaint system at nepra.org.pk (the NEPRA Asaan Approach app gives you a tracking ID). NEPRA can order refunds and penalties.",
+          "Gas: escalate to OGRA at complaint.ogra.org.pk within 90 days of the company's reply.",
+          "Telecom: escalate to PTA on 0800-55055 or complaint.pta.gov.pk with your PTCL complaint number.",
+          "Last step for federal agencies: the Wafaqi Mohtasib (Federal Ombudsman) on 1055, online at mohtasib.gov.pk, or by email to complaints@mohtasib.gov.pk. It is free, needs no lawyer, and complaints should be filed within 3 months of the problem. It covers maladministration — delay, neglect or unfair treatment — by federal bodies including the DISCOs, SNGPL and SSGC. K-Electric is private, so the Mohtasib route does not apply to it; use NEPRA instead.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Emergencies — not complaint numbers" },
+      {
+        type: "paragraph",
+        text: "For an electric shock, a fire, fallen wires or a sparking pole, call Rescue 1122 — not 118. For a crime or an immediate danger to people, call Police 15. The complaint numbers above are for billing, faults and service problems; they are not emergency lines.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Numbers change. If a number here does not connect, check the company's own website before trusting any other list — and never pay anyone who calls you claiming to be from a helpline and asking for a fee to fix your complaint. Complaints are free.",
+      },
+      {
+        type: "cta",
+        title: "Check the bill you are complaining about",
+        text: "Have the amount, due date and units in front of you before you call — it makes the complaint much faster.",
+        label: "Check your bill now",
+        href: "/",
+      },
+      {
+        type: "cta",
+        title: "More bill guides",
+        text: "Reference numbers, protected slabs, taxes and peak hours — the guides that explain what is on your bill.",
+        label: "Browse all bill guides",
+        href: "/guides/",
+      },
+    ],
+    faq: [
+      {
+        q: "What number do I call for any electricity complaint in Pakistan?",
+        a: "Dial 118 — the universal, toll-free electricity helpline for all 11 distribution companies, available 24 hours a day. You can also complain by SMS to 8118 or online at ccms.pitc.com.pk. Always note the complaint reference number you are given.",
+      },
+      {
+        q: "What do I do if 118 does not resolve my electricity complaint?",
+        a: "Escalate to NEPRA, the regulator, on 051-2013200 or through the complaint system at nepra.org.pk (the NEPRA Asaan Approach app gives a tracking ID). If it is maladministration — delay, neglect or unfair treatment — you can also go to the Wafaqi Mohtasib on 1055 or mohtasib.gov.pk, free and within 3 months of the problem.",
+      },
+      {
+        q: "Who do I call for a gas leak?",
+        a: "Call 1199 at once from outside the house — the helpline for both SNGPL and SSGC. Do not touch electric switches or use a phone inside the room, and get everyone out first. For a gas fire, call Rescue 1122.",
+      },
+      {
+        q: "What is the PTCL complaint number?",
+        a: "Call 1218, PTCL's one-window helpline, or complain by SMS to 1219, on WhatsApp at 0331-2181218, or by email to care@ptcl.net.pk. If PTCL does not fix it, escalate to the PTA on 0800-55055 or complaint.pta.gov.pk.",
+      },
+      {
+        q: "What is the WASA complaint number?",
+        a: "Call 1334 for water supply, sewerage and drainage complaints in the Punjab WASA cities (Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala), 24 hours a day. In Lahore you can also use WhatsApp at 0334-1334470. Karachi's KW&SC also lists 1334.",
+      },
+      {
+        q: "Is there a fee for complaining to a utility or the ombudsman?",
+        a: "No. Registering a complaint with your distribution company, NEPRA, OGRA, PTA or the Wafaqi Mohtasib is free. Never pay anyone who asks for cash to speed up a complaint — official charges come only as a demand notice or a bill, never as cash in hand.",
+      },
+    ],
+  },
+];
+
+export const routes: RouteRecord[] = GUIDES.map((def) => makeGuide(def, GUIDES));

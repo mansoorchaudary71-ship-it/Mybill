@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mansoorchaudary71-ship-it.github.io/Mybill/sitemap.xml

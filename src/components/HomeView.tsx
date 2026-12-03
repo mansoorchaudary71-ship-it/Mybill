@@ -27,6 +27,7 @@ import {
 import { TrackedBill } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { FAQS } from "./GuidesView";
+import { toHref } from "../router/router";
 
 interface HomeViewProps {
   onOpenProvider: (providerId: string, referenceNumber?: string) => void;
@@ -751,7 +752,113 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 4. Auto-saved references */}
+      {/* 4. Explore MyBill — real links to hubs, tools, top utilities, guides (SEO internal linking) */}
+      <section aria-label="Explore MyBill">
+        <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
+          <div>
+            <h2 className="text-[22px] font-extrabold tracking-[-0.02em] text-ink">
+              Explore MyBill
+            </h2>
+            <p className="text-[13.5px] font-semibold text-ink-3 mt-0.5">
+              Bill hubs, tools, top utilities and guides
+            </p>
+          </div>
+        </div>
+        <div className="space-y-5">
+          {[
+            {
+              label: "Bill hubs",
+              links: [
+                { label: "Electricity Bills", href: "/electricity-bills/" },
+                { label: "Gas Bills", href: "/gas-bills/" },
+                { label: "Water Bills", href: "/water-bills/" },
+                { label: "Internet Bills", href: "/internet-bills/" },
+              ],
+            },
+            {
+              label: "Top utilities",
+              links: [
+                { label: "LESCO Bill", href: "/lesco-bill/" },
+                { label: "MEPCO Bill", href: "/mepco-bill/" },
+                { label: "FESCO Bill", href: "/fesco-bill/" },
+                { label: "IESCO Bill", href: "/iesco-bill/" },
+                { label: "GEPCO Bill", href: "/gepco-bill/" },
+                { label: "K-Electric Bill", href: "/k-electric-bill/" },
+                { label: "SNGPL Bill", href: "/sngpl-bill/" },
+              ],
+            },
+            {
+              label: "Tools",
+              links: [
+                {
+                  label: "Meter Reading Tracker",
+                  href: "/tools/meter-reading-tracker/",
+                },
+                {
+                  label: "Electricity Bill Calculator",
+                  href: "/tools/electricity-bill-calculator/",
+                },
+                {
+                  label: "Bill Payment Status",
+                  href: "/tools/bill-payment-status/",
+                },
+                {
+                  label: "Net Metering Calculator",
+                  href: "/tools/net-metering-calculator/",
+                },
+              ],
+            },
+            {
+              label: "Guides",
+              links: [
+                {
+                  label: "Protected vs Unprotected Slabs",
+                  href: "/guides/protected-vs-unprotected-electricity-slabs/",
+                },
+                {
+                  label: "Bill Taxes — FCA & QTA",
+                  href: "/guides/electricity-bill-taxes-fca-qta-explained/",
+                },
+                {
+                  label: "Find Your Reference Number",
+                  href: "/guides/find-reference-number-consumer-id/",
+                },
+                {
+                  label: "Peak Hours Schedule",
+                  href: "/guides/wapda-peak-hours-schedule/",
+                },
+                {
+                  label: "New Connection (ENC)",
+                  href: "/guides/new-electricity-connection-enc-guide/",
+                },
+                {
+                  label: "Helplines & Complaints",
+                  href: "/guides/utility-helplines-complaint-numbers/",
+                },
+              ],
+            },
+          ].map((group) => (
+            <div key={group.label} className="space-y-2">
+              <h3 className="text-sm font-bold text-ink-2 mx-1">
+                {group.label}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={toHref(link.href)}
+                    className="min-h-[40px] inline-flex items-center px-4 rounded-full border border-line bg-surface text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Auto-saved references */}
       {(recentRefs.length > 0 || visibleTrackedBills.length > 0) && (
         <section
           aria-label="Auto-saved bill references"
@@ -821,7 +928,7 @@ export function HomeView({
         </section>
       )}
 
-      {/* 5. Meter Reading Tracker & Bill Predictor */}
+      {/* 6. Meter Reading Tracker & Bill Predictor */}
       <section aria-label="Meter reading tracker" className="space-y-8">
         <SectionHead
           eyebrow="Smart Tool"
@@ -1068,7 +1175,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 6. Bill & Slab Estimator */}
+      {/* 7. Bill & Slab Estimator */}
       <section aria-label="Electricity bill and slab estimator" className="space-y-8">
         <SectionHead
           eyebrow="Estimate"
@@ -1368,7 +1475,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 7. Peak hours */}
+      {/* 8. Peak hours */}
       <section aria-label="Electricity peak hours" className="space-y-8">
         <SectionHead
           eyebrow="Daily Info"
@@ -1496,7 +1603,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 8. Payment verification and helpline shortcuts */}
+      {/* 9. Payment verification and helpline shortcuts */}
       <section
         aria-label="Payment verification and helpline shortcuts"
         className="grid grid-cols-1 md:grid-cols-2 gap-6"
@@ -1548,7 +1655,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 9. FAQs — questions + bill guides & tips (merged, old One UI design) */}
+      {/* 10. FAQs — questions + bill guides & tips (merged, old One UI design) */}
       <section aria-label="Frequently asked questions" className="space-y-6">
         <div className="mx-1 space-y-1">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">

@@ -1,0 +1,469 @@
+/**
+ * The 11 PITC DISCO pages — full working lookup via DiscoPage.
+ *
+ * Every fact comes from src/utils/providers.ts (region, helpline,
+ * smsCode, officialUrl, idHint) or from site copy that already exists
+ * (HomeView guides, GuidesView FAQS, the LESCO proof page). Nothing is
+ * invented: no rate, helpline, coverage area or portal URL appears here
+ * that is not in one of those two sources.
+ *
+ * Each page carries 6 FAQs. The sets are built from the same verified
+ * fact pool but each company mixes different angles (coverage, helpline,
+ * lost bill, security code, late payment, SMS alerts, arrears, payment
+ * status, duplicate-bill acceptance) so no two pages share a set.
+ */
+
+import { createElement } from "react";
+import { PROVIDERS, type ProviderInfo } from "../../utils/providers";
+import type { ContentBlock, RouteRecord } from "../../router/routes";
+import { SITE_URL } from "../../router/router";
+import { DiscoPage } from "../../components/DiscoPage";
+
+const ELECTRICITY_HUB = "/electricity-bills/";
+
+function discoSiblings(selfId: string) {
+  return PROVIDERS.filter((p) => p.id !== selfId).map((p) => ({
+    label: `${p.name} Bill`,
+    href: `/${p.id}-bill/`,
+  }));
+}
+
+function discoJsonLd(p: ProviderInfo, faqs: Array<{ q: string; a: string }>) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Electricity Bills",
+          item: `${SITE_URL}${ELECTRICITY_HUB}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: `${p.name} Bill`,
+          item: `${SITE_URL}/${p.id}-bill/`,
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: `${p.name} Bill Checker — MyBill`,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Web",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+}
+
+function discoContent(p: ProviderInfo): ContentBlock[] {
+  return [
+    { type: "heading", level: 2, text: `How to check your ${p.name} bill` },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        `Find your 14-digit reference number in the top-left box of any previous ${p.name} bill.`,
+        "Enter the 14 digits in the checker above — no spaces, no dashes, no trailing R/U letter.",
+        "Type the security code shown by the checker, exactly as it appears.",
+        "Your real bill appears on this page, with the amount, due date and a Download PDF button.",
+      ],
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Where to find your 14-digit reference number",
+    },
+    {
+      type: "paragraph",
+      text: `Every ${p.name} bill carries the reference number in the top-left summary box, labelled Reference No. It is 14 digits long (${p.idHint}). Enter all 14 digits without spaces or dashes, and leave off the trailing R or U letter printed after the number — the checker only needs the digits. Lost all your bills? Check a past JazzCash, Easypaisa or bank payment receipt — the reference number is on it. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.`,
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: `Which areas does ${p.name} cover?`,
+    },
+    {
+      type: "paragraph",
+      text: `${p.fullName} supplies electricity to ${p.region}. If your bill is issued by ${p.name}, this page checks it — no matter which of those districts you live in.`,
+    },
+    {
+      type: "table",
+      headers: ["What you need", "Details"],
+      rows: [
+        ["Reference number", "14 digits, from the top-left of your bill"],
+        ["Security code", "Shown by the checker — type it once"],
+        ["Helpline", p.helpline],
+        ["SMS alerts", p.smsCode],
+        ["Sign-up or fee", "None — checking is free"],
+      ],
+    },
+    {
+      type: "callout",
+      tone: "info",
+      text: `MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by ${p.name}, PITC, NEPRA or any government body. All bills are issued by ${p.name} and checked here from its official portal.`,
+    },
+    {
+      type: "cta",
+      title: `Visit the official ${p.name} website`,
+      text: "For new connections, complaints and the official duplicate-bill portal, go to the company's own site.",
+      label: p.officialUrl.replace(/^https?:\/\//, ""),
+      href: p.officialUrl,
+    },
+  ];
+}
+
+/* ------------------------------------------------------------------ */
+/* Per-company FAQs — 6 each, different angles per company.            */
+/* ------------------------------------------------------------------ */
+
+const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
+  lesco: [
+    {
+      q: "Where is the 14-digit reference number on a LESCO bill?",
+      a: "Look at the top-left summary box on any previous LESCO bill, labelled Reference No. Enter all 14 digits without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Why does the checker ask for a security code?",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+    },
+    {
+      q: "How do I pay my LESCO bill after checking it?",
+      a: "Your bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals. It is accepted at banks and through JazzCash and Easypaisa, and you can download it as a PDF with the Download PDF button.",
+    },
+    {
+      q: "How can I check whether my LESCO bill has been paid?",
+      a: "Open the Payment Status tab from the navigation bar to view all saved electricity accounts, check due dates, and mark bills as Paid or Unpaid with automatic local saving.",
+    },
+    {
+      q: "How do I get free SMS alerts before my LESCO due date?",
+      a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
+    },
+    {
+      q: "Who do I call if my LESCO bill has a wrong reading or never arrived?",
+      a: "Call the electricity complaints helpline 118, or LESCO directly on 042-99204811.",
+    },
+  ],
+  iesco: [
+    {
+      q: "Where is the 14-digit reference number on an IESCO bill?",
+      a: "Look at the top-left summary box on any previous IESCO bill, labelled Reference No. Enter 14 digits printed at top-left of your IESCO bill, without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which areas does IESCO cover?",
+      a: "Islamabad Electric Supply Company serves Islamabad, Rawalpindi, Attock, Chakwal and Jhelum. If your bill is issued by IESCO, this page checks it.",
+    },
+    {
+      q: "What happens if I pay my IESCO bill after the due date?",
+      a: "Paying late adds a 10% surcharge. Your bill prints the Payable Within Due Date and After Due Date amounts side by side, so you can see the difference before you pay.",
+    },
+    {
+      q: "I lost my IESCO bill — how do I find my reference number?",
+      a: "Check a past JazzCash, Easypaisa or bank payment receipt — the reference number is on it. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.",
+    },
+    {
+      q: "How do I get free SMS alerts before my IESCO due date?",
+      a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
+    },
+    {
+      q: "Who do I call about a wrong meter reading on my IESCO bill?",
+      a: "Call the electricity complaints helpline 118, or IESCO directly on 051-9252933.",
+    },
+  ],
+  mepco: [
+    {
+      q: "Where is the 14-digit reference number on a MEPCO bill?",
+      a: "Look at the top-left summary box on any previous MEPCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which districts does MEPCO serve?",
+      a: "Multan Electric Power Company serves Multan, Bahawalpur, DG Khan, Sahiwal and Vehari. If your bill is issued by MEPCO, this page checks it.",
+    },
+    {
+      q: "Can I check my MEPCO bill without the paper bill?",
+      a: "Yes, if you know the 14-digit reference number — it is printed on past JazzCash, Easypaisa or bank payment receipts. Saved bills also appear under the Payment Status tab. If you have no record of it, visit your subdivision office with your CNIC and address, or call 118.",
+    },
+    {
+      q: "What is the security code the checker asks for?",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+    },
+    {
+      q: "Is the duplicate MEPCO bill from MyBill accepted for payment?",
+      a: "Yes. The bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals, and can be downloaded as a PDF with the Download PDF button. It is accepted at banks and through JazzCash and Easypaisa.",
+    },
+    {
+      q: "How do I get SMS alerts before my MEPCO due date?",
+      a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
+    },
+  ],
+  fesco: [
+    {
+      q: "Where is the 14-digit reference number on a FESCO bill?",
+      a: "Look at the top-left summary box on any previous FESCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which areas does FESCO cover?",
+      a: "Faisalabad Electric Supply Company serves Faisalabad, Jhang, Sargodha, Mianwali and Toba Tek Singh. If your bill is issued by FESCO, this page checks it.",
+    },
+    {
+      q: "Why is my FESCO bill different from last month with the same units?",
+      a: "The Fuel Price Adjustment (FPA) changes every month with fuel costs, so two months with the same units can cost differently. Crossing a slab boundary also changes the rate on every unit, because unprotected billing charges all units at the rate of the slab the month's total falls into.",
+    },
+    {
+      q: "How do I pay my FESCO bill after checking it?",
+      a: "Your bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals. It is accepted at banks and through JazzCash and Easypaisa, and you can download it as a PDF with the Download PDF button.",
+    },
+    {
+      q: "My FESCO bill never arrived — what do I do?",
+      a: "Check it here with your 14-digit reference number — the bill is fetched live from the official portal, so a missing paper bill does not stop you. If the bill never arrives for several months, call the electricity complaints helpline 118, or FESCO directly on 041-9220229.",
+    },
+    {
+      q: "How do I check whether my FESCO bill is paid?",
+      a: "Open the Payment Status tab from the navigation bar to view all saved electricity accounts, check due dates, and mark bills as Paid or Unpaid with automatic local saving.",
+    },
+  ],
+  gepco: [
+    {
+      q: "Where is the 14-digit reference number on a GEPCO bill?",
+      a: "Look at the top-left summary box on any previous GEPCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or dashes.",
+    },
+    {
+      q: "Which districts does GEPCO serve?",
+      a: "Gujranwala Electric Power Company serves Gujranwala, Sialkot, Gujrat, Narowal and Mandi Bahauddin. If your bill is issued by GEPCO, this page checks it.",
+    },
+    {
+      q: "Do I type the R or U letter after my GEPCO reference number?",
+      a: "No. Enter the 14 digits only and leave off the trailing R or U letter printed after the number — the checker only needs the digits.",
+    },
+    {
+      q: "How do I get free SMS alerts for my GEPCO bill?",
+      a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
+    },
+    {
+      q: "What happens if I pay my GEPCO bill after the due date?",
+      a: "Paying late adds a 10% surcharge. Your bill prints the Payable Within Due Date and After Due Date amounts side by side, so you can see the difference before you pay.",
+    },
+    {
+      q: "Who do I call if my GEPCO bill has a wrong reading?",
+      a: "Call the electricity complaints helpline 118, or GEPCO directly on 055-9200516.",
+    },
+  ],
+  pesco: [
+    {
+      q: "Where is the 14-digit reference number on a PESCO bill?",
+      a: "Look at the top-left summary box on any previous PESCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which areas does PESCO cover?",
+      a: "Peshawar Electric Supply Company serves Peshawar, Mardan, Swat and Kohat. If your bill is issued by PESCO, this page checks it. Abbottabad and the rest of Hazara Division are served by HAZECO since 1 July 2025.",
+    },
+    {
+      q: "How do I check my PESCO bill if I lost the paper bill?",
+      a: "Your reference number is printed on past JazzCash, Easypaisa or bank payment receipts. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.",
+    },
+    {
+      q: "Is the duplicate PESCO bill from MyBill accepted at banks?",
+      a: "Yes. The bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals, and can be downloaded as a PDF with the Download PDF button. It is accepted at banks and through JazzCash and Easypaisa.",
+    },
+    {
+      q: "How do I check whether my PESCO bill has been paid?",
+      a: "Open the Payment Status tab from the navigation bar to view all saved electricity accounts, check due dates, and mark bills as Paid or Unpaid with automatic local saving.",
+    },
+    {
+      q: "Who do I call for a PESCO billing complaint?",
+      a: "Call the electricity complaints helpline 118, or PESCO directly on 091-9212010.",
+    },
+  ],
+  hesco: [
+    {
+      q: "Where is the 14-digit reference number on a HESCO bill?",
+      a: "Look at the top-left summary box on any previous HESCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which districts does HESCO serve?",
+      a: "Hyderabad Electric Supply Company serves Hyderabad, Mirpurkhas, Nawabshah, Thatta and Badin. If your bill is issued by HESCO, this page checks it.",
+    },
+    {
+      q: "Why does the checker ask for a security code?",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+    },
+    {
+      q: "How do I pay my HESCO bill after checking it?",
+      a: "Your bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals. It is accepted at banks and through JazzCash and Easypaisa, and you can download it as a PDF with the Download PDF button.",
+    },
+    {
+      q: "How do I get SMS alerts before my HESCO due date?",
+      a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
+    },
+    {
+      q: "What should I do if my HESCO bill shows arrears?",
+      a: "Arrears are amounts unpaid from previous months, carried into this bill. Pay the full payable amount shown. If the arrears are wrong — for example a bill you already paid — call the electricity complaints helpline 118, or HESCO directly on 022-9260161, with your payment receipt ready.",
+    },
+  ],
+  hazeco: [
+    {
+      q: "Where is the 14-digit reference number on a HAZECO bill?",
+      a: "Look at the top-left summary box on any previous HAZECO bill, labelled Reference No. Enter the 14-digit HAZECO Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which areas does HAZECO cover?",
+      a: "Hazara Electric Supply Company serves Abbottabad, Mansehra, Haripur, Battagram and Kohistan. If your bill is issued by HAZECO, this page checks it.",
+    },
+    {
+      q: "My old bill says PESCO — can I still check it here?",
+      a: "Check the bill on the page of the company that issued it. If the bill header says HAZECO, use this page. If it still says PESCO, use the PESCO bill page instead — the reference number works on the issuing company's page.",
+    },
+    {
+      q: "How do I get free SMS alerts for my HAZECO bill?",
+      a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
+    },
+    {
+      q: "What happens if I pay my HAZECO bill late?",
+      a: "Paying late adds a 10% surcharge. Your bill prints the Payable Within Due Date and After Due Date amounts side by side, so you can see the difference before you pay.",
+    },
+    {
+      q: "Who do I call about a wrong reading on my HAZECO bill?",
+      a: "Call the electricity complaints helpline 118, or HAZECO directly on 0992-9310124.",
+    },
+  ],
+  sepco: [
+    {
+      q: "Where is the 14-digit reference number on a SEPCO bill?",
+      a: "Look at the top-left summary box on any previous SEPCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which districts does SEPCO serve?",
+      a: "Sukkur Electric Power Company serves Sukkur, Larkana, Shikarpur, Jacobabad and Dadu. If your bill is issued by SEPCO, this page checks it.",
+    },
+    {
+      q: "How do I check my SEPCO bill without the paper bill?",
+      a: "Your reference number is printed on past JazzCash, Easypaisa or bank payment receipts. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.",
+    },
+    {
+      q: "Why does the checker ask for a security code?",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+    },
+    {
+      q: "How do I check whether my SEPCO bill has been paid?",
+      a: "Open the Payment Status tab from the navigation bar to view all saved electricity accounts, check due dates, and mark bills as Paid or Unpaid with automatic local saving.",
+    },
+    {
+      q: "Who do I call if my SEPCO bill never arrived?",
+      a: "Call the electricity complaints helpline 118, or SEPCO directly on 071-9310801. You can still check the bill here with your 14-digit reference number while you wait.",
+    },
+  ],
+  qesco: [
+    {
+      q: "Where is the 14-digit reference number on a QESCO bill?",
+      a: "Look at the top-left summary box on any previous QESCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which areas does QESCO cover?",
+      a: "Quetta Electric Supply Company serves Quetta, Gwadar, Turbat, Khuzdar and Sibi. If your bill is issued by QESCO, this page checks it.",
+    },
+    {
+      q: "How do I pay my QESCO bill after checking it?",
+      a: "Your bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals. It is accepted at banks and through JazzCash and Easypaisa, and you can download it as a PDF with the Download PDF button.",
+    },
+    {
+      q: "How do I get SMS alerts before my QESCO due date?",
+      a: "Text your Reference Number to 8118 to get free SMS alerts before your due date.",
+    },
+    {
+      q: "What is the security code the checker asks for?",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+    },
+    {
+      q: "Who do I call if my QESCO bill has a wrong reading?",
+      a: "Call the electricity complaints helpline 118, or QESCO directly on 081-9202211.",
+    },
+  ],
+  tesco: [
+    {
+      q: "Where is the 14-digit reference number on a TESCO bill?",
+      a: "Look at the top-left summary box on any previous TESCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
+    },
+    {
+      q: "Which areas does TESCO cover?",
+      a: "Tribal Areas Electric Supply Company serves Khyber, Bajaur, Kurram, Mohmand and Waziristan. If your bill is issued by TESCO, this page checks it.",
+    },
+    {
+      q: "I lost my TESCO bill — how do I find my reference number?",
+      a: "Check a past JazzCash, Easypaisa or bank payment receipt — the reference number is on it. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.",
+    },
+    {
+      q: "Is the duplicate TESCO bill from MyBill accepted for payment?",
+      a: "Yes. The bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals, and can be downloaded as a PDF with the Download PDF button. It is accepted at banks and through JazzCash and Easypaisa.",
+    },
+    {
+      q: "What happens if I pay my TESCO bill after the due date?",
+      a: "Paying late adds a 10% surcharge. Your bill prints the Payable Within Due Date and After Due Date amounts side by side, so you can see the difference before you pay.",
+    },
+    {
+      q: "Who do I call about a TESCO billing problem?",
+      a: "Call the electricity complaints helpline 118, or TESCO directly on 091-9217065.",
+    },
+  ],
+};
+
+function buildDiscoRecord(p: ProviderInfo): RouteRecord {
+  const faqs = DISCO_FAQS[p.id];
+  if (!faqs || faqs.length !== 6) {
+    throw new Error(`disco.ts: missing 6 FAQs for ${p.id}`);
+  }
+  return {
+    path: `/${p.id}-bill/`,
+    title: `${p.name} Bill Check — ${p.fullName} | MyBill`,
+    description: `Check your ${p.name} duplicate bill online with your 14-digit reference number. Free, no sign-up — your real bill from the official portal.`,
+    canonical: `${SITE_URL}/${p.id}-bill/`,
+    ogTitle: `${p.name} Bill Check — ${p.fullName} | MyBill`,
+    ogDescription: `Check your ${p.name} duplicate bill online with your 14-digit reference number. Free, no sign-up — your real bill from the official portal.`,
+    jsonLd: discoJsonLd(p, faqs),
+    kind: "disco",
+    component: (props) =>
+      createElement(DiscoPage, { providerId: p.id, ...props }),
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Electricity Bills", href: ELECTRICITY_HUB },
+      { label: `${p.name} Bill` },
+    ],
+    siblings: discoSiblings(p.id),
+    content: discoContent(p),
+    faq: faqs,
+    lookup: "working",
+  };
+}
+
+export const routes: RouteRecord[] = PROVIDERS.filter((p) =>
+  [
+    "lesco",
+    "iesco",
+    "mepco",
+    "fesco",
+    "gepco",
+    "pesco",
+    "hazeco",
+    "hesco",
+    "sepco",
+    "qesco",
+    "tesco",
+  ].includes(p.id),
+).map(buildDiscoRecord);

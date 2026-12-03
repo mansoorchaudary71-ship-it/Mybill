@@ -19,6 +19,20 @@ import { BillCheckerView } from "./components/BillCheckerView";
 import { TrackedBillsView } from "./components/TrackedBillsView";
 import { GuidesView } from "./components/GuidesView";
 import { LogoLockup } from "./components/Logo";
+import { PageShell } from "./components/PageShell";
+import { GenericRoutePage } from "./components/GenericRoutePage";
+import { NotFoundPage } from "./components/NotFoundPage";
+import {
+  getCurrentLocation,
+  navigate,
+  splitLocation,
+  isRouterLink,
+  normalizePath,
+  RouteContext,
+  ROUTE_CHANGE_EVENT,
+} from "./router/router";
+import { getRoute } from "./router/routes";
+import { useSeo } from "./router/useSeo";
 
 type ActiveTab = "home" | "check" | "status" | "help";
 
@@ -37,15 +51,63 @@ const POPULAR_BILLS: Array<{ id: string; label: string }> = [
   { id: "gepco", label: "GEPCO Bill" },
 ];
 
-export default function App() {
+export default function App({ initialPath }: { initialPath?: string } = {}) {
   const [activeTab, setActiveTab] = useState<ActiveTab>("home");
-  const [prefillLookup, setPrefillLookup] = useState<{
-    providerId: string;
-    referenceNumber?: string;
-  } | null>(null);
   const [recentRefs, setRecentRefs] = useState<
     Array<{ providerId: string; providerName: string; referenceNumber: string }>
   >([]);
+
+  // --- Routing ---------------------------------------------------------
+  // Route state is derived from window.location.pathname (SSR: from the
+  // initialPath prop). The home route '/' renders the tab UI exactly as
+  // before; every other registered route renders its component inside
+  // PageShell; unknown paths render the 404 page.
+  const [location, setLocation] = useState(() =>
+    initialPath ? splitLocation(initialPath) : getCurrentLocation(),
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sync = () => setLocation(getCurrentLocation());
+    window.addEventListener("popstate", sync);
+    window.addEventListener(ROUTE_CHANGE_EVENT, sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener(ROUTE_CHANGE_EVENT, sync);
+    };
+  }, []);
+
+  // Back/forward navigation lands at the top of the new page.
+  const routePath = location.path;
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [routePath]);
+
+  // Intercept same-origin page links so they navigate client-side
+  // (pushState) instead of reloading. External links, asset links,
+  // anchors and modified clicks are left to the browser.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      const anchor = (event.target as HTMLElement | null)?.closest?.("a");
+      if (!anchor) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      const href = anchor.getAttribute("href");
+      if (!isRouterLink(href)) return;
+      event.preventDefault();
+      navigate(href as string);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  const route = getRoute(location.path);
+  useSeo(route);
 
   const [trackedBills, setTrackedBills] = useState<TrackedBill[]>(() => {
     try {
@@ -121,26 +183,33 @@ export default function App() {
     setTrackedBills((prev) => prev.filter((b) => b.id !== id));
   }, []);
 
+  // Opening a provider now navigates to its DISCO page (/<id>-bill/),
+  // which hosts the checker preselected to that company. A reference
+  // number travels as ?ref= so the lookup starts there, exactly like
+  // the old home → checker-tab flow.
   const handleOpenProvider = useCallback(
     (providerId: string, referenceNumber?: string) => {
-      setPrefillLookup({ providerId, referenceNumber });
-      setActiveTab("check");
-      scrollTopSmooth();
+      const query = referenceNumber
+        ? `?ref=${encodeURIComponent(referenceNumber)}`
+        : "";
+      navigate(`/${providerId}-bill/${query}`);
     },
-    [scrollTopSmooth],
+    [],
   );
 
   const handleNavigateHome = useCallback(() => {
     setActiveTab("home");
     scrollTopSmooth();
-  }, [scrollTopSmooth]);
+    if (normalizePath(location.path) !== "/") navigate("/");
+  }, [scrollTopSmooth, location.path]);
 
   const handleNavigateTab = useCallback(
     (tab: ActiveTab) => {
       setActiveTab(tab);
       scrollTopSmooth();
+      if (normalizePath(location.path) !== "/") navigate("/");
     },
-    [scrollTopSmooth],
+    [scrollTopSmooth, location.path],
   );
 
   const handleRecordRecentRef = useCallback(
@@ -185,237 +254,260 @@ export default function App() {
     { id: "help", label: "Help Center", mobileLabel: "Help", icon: HelpCircle },
   ];
 
+  const isHome = route?.kind === "home" || normalizePath(location.path) === "/";
+  const RouteComponent = route?.component;
+
   return (
-    <div className="min-h-screen flex flex-col bg-bg text-ink transition-colors">
-      {/* Skip to Main Content Accessibility Link */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-oneui focus:text-white focus:font-semibold"
-      >
-        Skip to main content
-      </a>
+    <RouteContext.Provider value={location}>
+      <div className="min-h-screen flex flex-col bg-bg text-ink transition-colors">
+        {/* Skip to Main Content Accessibility Link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-oneui focus:text-white focus:font-semibold"
+        >
+          Skip to main content
+        </a>
 
-      {/* Top bar: brand mark + live chip, nav links, theme toggle */}
-      <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
-        <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
-          {/* Brand: MYBIILS Concept A lockup */}
-          <button
-            type="button"
-            onClick={() => handleNavigateTab("home")}
-            className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
-            aria-label="MYBIILS — home"
-          >
-            <LogoLockup
-              subtitle
-              subtitleClassName="hidden sm:block"
-              iconClassName="h-8 w-8 sm:h-10 sm:w-10"
-            />
-          </button>
-
-          {/* Desktop nav links */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1"
-          >
-            {navItems.map((item) => {
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavigateTab(item.id)}
-                  aria-current={active ? "page" : undefined}
-                  className={`min-h-[40px] px-3.5 py-2 rounded-full text-[17px] font-medium whitespace-nowrap shrink-0 transition-colors ${
-                    active
-                      ? "bg-oneui-soft text-oneui font-semibold"
-                      : "text-ink-2 hover:bg-surface hover:text-ink"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2.5 shrink-0">
+        {/* Top bar: brand mark + live chip, nav links, theme toggle */}
+        <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
+          <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
+            {/* Brand: MYBIILS Concept A lockup */}
             <button
               type="button"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              aria-label={
-                theme === "dark"
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-              }
-              title={theme === "dark" ? "Light mode" : "Dark mode"}
-              className="min-h-[40px] min-w-[40px] px-2.5 py-2 rounded-full bg-surface border border-line text-ink-2 hover:text-ink hover:border-surface-3 inline-flex items-center justify-center transition-colors shrink-0"
+              onClick={() => handleNavigateTab("home")}
+              className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
+              aria-label="MYBIILS — home"
             >
-              {theme === "dark" ? (
-                <Sun className="w-5 h-5" />
-              ) : (
-                <Moon className="w-5 h-5" />
-              )}
+              <LogoLockup
+                subtitle
+                subtitleClassName="hidden sm:block"
+                iconClassName="h-8 w-8 sm:h-10 sm:w-10"
+              />
             </button>
-          </div>
-        </div>
-      </header>
 
-      {/* Main Content Area */}
-      <main
-        id="main-content"
-        className="flex-1 max-w-[1060px] w-full mx-auto px-[18px] py-6 sm:py-8 pb-28 md:pb-12"
-      >
-        {activeTab === "home" && (
-          <HomeView
-            onOpenProvider={handleOpenProvider}
-            onNavigateTab={handleNavigateTab}
-            trackedBills={trackedBills}
-            recentRefs={recentRefs}
-          />
-        )}
-
-        {activeTab === "check" && (
-          <BillCheckerView
-            trackedBills={trackedBills}
-            prefillLookup={prefillLookup}
-            onClearPrefill={() => setPrefillLookup(null)}
-            onNavigateHome={handleNavigateHome}
-            onRecordRecentRef={handleRecordRecentRef}
-          />
-        )}
-
-        {activeTab === "status" && (
-          <TrackedBillsView
-            bills={trackedBills}
-            onTogglePaid={handleTogglePaid}
-            onDeleteBill={handleDeleteBill}
-            onAddBill={handleSaveBill}
-            onOpenInChecker={(provId, refNo) =>
-              handleOpenProvider(provId, refNo)
-            }
-          />
-        )}
-
-        {activeTab === "help" && <GuidesView />}
-      </main>
-
-      {/* Footer: independence note, 3 columns, copyright */}
-      <footer className="mt-16 pt-10 pb-28 md:pb-10 border-t border-line text-sm text-ink-2 no-print bg-white dark:bg-surface">
-        <div className="max-w-[1060px] mx-auto px-[18px]">
-          <div className="bg-surface border border-line rounded-[20px] px-[18px] py-4 mb-10">
-            <b className="text-ink">
-              MyBill is an independent helper site.
-            </b>{" "}
-            It is not affiliated with, authorised or endorsed by any
-            electricity company, PITC, NEPRA or
-            any government body. All bills are issued by your electricity company
-            and checked here from its official portal.
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
-            {/* Brand + short paragraph */}
-            <div className="space-y-3">
-              <LogoLockup subtitle iconClassName="h-10 w-10" />
-              <p className="leading-relaxed">
-                Check duplicate electricity bills for
-                all 11 DISCOs in Pakistan. Free, no sign-up — your real
-                bill, from the official portal, right here.
-              </p>
-            </div>
-
-            {/* Contact + quick links */}
-            <div className="space-y-3">
-              <h3 className="text-sm font-bold text-ink">
-                Contact &amp; Links
-              </h3>
-              <p>
-                Official bill portal:{" "}
-                <a
-                  href="https://bill.pitc.com.pk"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-bold text-oneui"
-                >
-                  bill.pitc.com.pk
-                </a>
-              </p>
-              <p>
-                Electricity complaints:{" "}
-                <a href="tel:118" className="font-bold text-oneui">
-                  118
-                </a>
-              </p>
-              <nav
-                aria-label="Footer navigation"
-                className="flex flex-col items-start gap-1.5 pt-1"
-              >
-                {navItems.map((item) => (
+            {/* Desktop nav links */}
+            <nav
+              aria-label="Primary navigation"
+              className="hidden md:flex items-center gap-1"
+            >
+              {navItems.map((item) => {
+                const active = isHome && activeTab === item.id;
+                return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => handleNavigateTab(item.id)}
-                    className="font-semibold text-ink-2 hover:text-oneui transition-colors"
+                    aria-current={active ? "page" : undefined}
+                    className={`min-h-[40px] px-3.5 py-2 rounded-full text-[17px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      active
+                        ? "bg-oneui-soft text-oneui font-semibold"
+                        : "text-ink-2 hover:bg-surface hover:text-ink"
+                    }`}
                   >
                     {item.label}
                   </button>
-                ))}
-              </nav>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                aria-label={
+                  theme === "dark"
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
+                }
+                title={theme === "dark" ? "Light mode" : "Dark mode"}
+                className="min-h-[40px] min-w-[40px] px-2.5 py-2 rounded-full bg-surface border border-line text-ink-2 hover:text-ink hover:border-surface-3 inline-flex items-center justify-center transition-colors shrink-0"
+              >
+                {theme === "dark" ? (
+                  <Sun className="w-5 h-5" />
+                ) : (
+                  <Moon className="w-5 h-5" />
+                )}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Content Area */}
+        <main
+          id="main-content"
+          className="flex-1 max-w-[1060px] w-full mx-auto px-[18px] py-6 sm:py-8 pb-28 md:pb-12"
+        >
+          {isHome ? (
+            <>
+              {activeTab === "home" && (
+                <HomeView
+                  onOpenProvider={handleOpenProvider}
+                  onNavigateTab={handleNavigateTab}
+                  trackedBills={trackedBills}
+                  recentRefs={recentRefs}
+                />
+              )}
+
+              {activeTab === "check" && (
+                <BillCheckerView
+                  trackedBills={trackedBills}
+                  onNavigateHome={handleNavigateHome}
+                  onRecordRecentRef={handleRecordRecentRef}
+                />
+              )}
+
+              {activeTab === "status" && (
+                <TrackedBillsView
+                  bills={trackedBills}
+                  onTogglePaid={handleTogglePaid}
+                  onDeleteBill={handleDeleteBill}
+                  onAddBill={handleSaveBill}
+                  onOpenInChecker={(provId, refNo) =>
+                    handleOpenProvider(provId, refNo)
+                  }
+                />
+              )}
+
+              {activeTab === "help" && <GuidesView />}
+            </>
+          ) : route && RouteComponent ? (
+            <PageShell route={route}>
+              <RouteComponent
+                trackedBills={trackedBills}
+                onNavigateHome={handleNavigateHome}
+                onRecordRecentRef={handleRecordRecentRef}
+              />
+            </PageShell>
+          ) : route ? (
+            // Content-only record (no `component`): render from its own
+            // `content` + `faq` data via the generic renderer.
+            <PageShell route={route}>
+              <GenericRoutePage route={route} />
+            </PageShell>
+          ) : (
+            <NotFoundPage />
+          )}
+        </main>
+
+        {/* Footer: independence note, 3 columns, copyright */}
+        <footer className="mt-16 pt-10 pb-28 md:pb-10 border-t border-line text-sm text-ink-2 no-print bg-white dark:bg-surface">
+          <div className="max-w-[1060px] mx-auto px-[18px]">
+            <div className="bg-surface border border-line rounded-[20px] px-[18px] py-4 mb-10">
+              <b className="text-ink">
+                MyBill is an independent helper site.
+              </b>{" "}
+              It is not affiliated with, authorised or endorsed by any
+              electricity company, PITC, NEPRA or
+              any government body. All bills are issued by your electricity company
+              and checked here from its official portal.
             </div>
 
-            {/* Popular bills */}
-            <div className="space-y-3">
-              <h3 className="text-sm font-bold text-ink">Popular Bills</h3>
-              <div className="flex flex-wrap gap-2">
-                {POPULAR_BILLS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleOpenProvider(item.id)}
-                    className="min-h-[40px] px-4 rounded-full bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
+              {/* Brand + short paragraph */}
+              <div className="space-y-3">
+                <LogoLockup subtitle iconClassName="h-10 w-10" />
+                <p className="leading-relaxed">
+                  Check duplicate electricity bills for
+                  all 11 DISCOs in Pakistan. Free, no sign-up — your real
+                  bill, from the official portal, right here.
+                </p>
+              </div>
+
+              {/* Contact + quick links */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold text-ink">
+                  Contact &amp; Links
+                </h3>
+                <p>
+                  Official bill portal:{" "}
+                  <a
+                    href="https://bill.pitc.com.pk"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-bold text-oneui"
                   >
-                    {item.label}
-                  </button>
-                ))}
+                    bill.pitc.com.pk
+                  </a>
+                </p>
+                <p>
+                  Electricity complaints:{" "}
+                  <a href="tel:118" className="font-bold text-oneui">
+                    118
+                  </a>
+                </p>
+                <nav
+                  aria-label="Footer navigation"
+                  className="flex flex-col items-start gap-1.5 pt-1"
+                >
+                  {navItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleNavigateTab(item.id)}
+                      className="font-semibold text-ink-2 hover:text-oneui transition-colors"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </nav>
+              </div>
+
+              {/* Popular bills */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold text-ink">Popular Bills</h3>
+                <div className="flex flex-wrap gap-2">
+                  {POPULAR_BILLS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleOpenProvider(item.id)}
+                      className="min-h-[40px] px-4 rounded-full bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="mt-10 pt-5 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-ink-3">
-            <p>
-              &copy; 2026 MyBill — Made for everyone who has ever waited for
-              a paper bill that never came.
-            </p>
-            <p>
-              Independent helper — not affiliated with any electricity company or
-              government body.
-            </p>
+            <div className="mt-10 pt-5 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-ink-3">
+              <p>
+                &copy; 2026 MyBill — Made for everyone who has ever waited for
+                a paper bill that never came.
+              </p>
+              <p>
+                Independent helper — not affiliated with any electricity company or
+                government body.
+              </p>
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
 
-      {/* Floating bottom dock (thumb reach zone) */}
-      <nav
-        aria-label="Mobile bottom navigation"
-        className="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex gap-0.5 bg-white dark:bg-surface border border-line rounded-full p-1.5 shadow-oneui-lg max-w-[calc(100vw-20px)] no-print"
-      >
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleNavigateTab(item.id)}
-              aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center justify-center gap-px min-h-[52px] px-[13px] rounded-full text-[10.5px] font-extrabold transition-colors ${
-                active ? "bg-oneui-soft text-oneui" : "text-ink-3"
-              }`}
-            >
-              <Icon className="w-[21px] h-[21px]" />
-              <span className="whitespace-nowrap">{item.mobileLabel}</span>
-            </button>
-          );
-        })}
-      </nav>
-    </div>
+        {/* Floating bottom dock (thumb reach zone) */}
+        <nav
+          aria-label="Mobile bottom navigation"
+          className="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex gap-0.5 bg-white dark:bg-surface border border-line rounded-full p-1.5 shadow-oneui-lg max-w-[calc(100vw-20px)] no-print"
+        >
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = isHome && activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavigateTab(item.id)}
+                aria-current={active ? "page" : undefined}
+                className={`flex flex-col items-center justify-center gap-px min-h-[52px] px-[13px] rounded-full text-[10.5px] font-extrabold transition-colors ${
+                  active ? "bg-oneui-soft text-oneui" : "text-ink-3"
+                }`}
+              >
+                <Icon className="w-[21px] h-[21px]" />
+                <span className="whitespace-nowrap">{item.mobileLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </RouteContext.Provider>
   );
 }

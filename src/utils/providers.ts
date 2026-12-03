@@ -128,7 +128,7 @@ export const PROVIDERS: ProviderInfo[] = [
     name: 'PESCO',
     fullName: 'Peshawar Electric Supply Company',
     category: 'electricity',
-    region: 'Peshawar, Mardan, Abbottabad, Swat, Kohat',
+    region: 'Peshawar, Mardan, Swat, Kohat',
     idLabel: '14-Digit Reference Number',
     idHint: 'Enter 14-digit Reference No',
     expectedDigits: [14],

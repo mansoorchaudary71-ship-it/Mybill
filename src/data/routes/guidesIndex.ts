@@ -1,0 +1,106 @@
+/**
+ * Guides index — /guides/ (content-only record: no `component`, so it
+ * renders through the generic App.tsx fallback from `content` below).
+ * Gives the guides' "Guides" breadcrumb and "Browse all bill guides"
+ * links a real target instead of a dead /bill-guides/ URL.
+ */
+
+import type { RouteRecord } from "../../router/routes";
+import { SITE_URL } from "../../router/router";
+
+const GUIDES: Array<{ href: string; title: string; text: string }> = [
+  {
+    href: "/guides/protected-vs-unprotected-electricity-slabs/",
+    title: "Protected vs Unprotected Electricity Slabs",
+    text: "The 200-unit rule, the 6-month test, and the 200-vs-201 unit bill jump — worked out from the Feb 2026 NEPRA tariff.",
+  },
+  {
+    href: "/guides/electricity-bill-taxes-fca-qta-explained/",
+    title: "Electricity Bill Taxes — FCA, QTA & More",
+    text: "FPA, QTA, GST, duty and income tax — what each line on your bill means and how it is calculated.",
+  },
+  {
+    href: "/guides/find-reference-number-consumer-id/",
+    title: "Find Your Reference Number & Consumer ID",
+    text: "Where the 14-digit reference number and 10-digit consumer ID sit on your bill, and the K-Electric 13-digit account number.",
+  },
+  {
+    href: "/guides/wapda-peak-hours-schedule/",
+    title: "WAPDA Peak Hours Schedule",
+    text: "Seasonal Time-of-Use peak windows and how shifting usage off-peak lowers your bill.",
+  },
+  {
+    href: "/guides/new-electricity-connection-enc-guide/",
+    title: "New Electricity Connection (ENC) Guide",
+    text: "How to apply for a new connection through the PITC ENC portal — documents, demand notice and timelines.",
+  },
+  {
+    href: "/guides/utility-helplines-complaint-numbers/",
+    title: "Utility Helplines & Complaint Numbers",
+    text: "Every official helpline — 118, DISCO numbers, SNGPL 1199, PTCL 1218, WASA 1334 — plus NEPRA and Wafaqi Mohtasib escalation.",
+  },
+];
+
+export const routes: RouteRecord[] = [
+  {
+    path: "/guides/",
+    title: "Bill Guides — Read, Pay & Understand Your Utility Bill | MyBill",
+    description:
+      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, finding your reference number, peak hours, new connections and helplines.",
+    canonical: `${SITE_URL}/guides/`,
+    ogTitle: "Bill Guides — Read, Pay & Understand Your Utility Bill | MyBill",
+    ogDescription:
+      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, finding your reference number, peak hours, new connections and helplines.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Bill Guides",
+            item: `${SITE_URL}/guides/`,
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Bill Guides",
+        description:
+          "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, finding your reference number, peak hours, new connections and helplines.",
+        hasPart: GUIDES.map((g) => ({
+          "@type": "WebPage",
+          "@id": `${SITE_URL}${g.href}`,
+          name: g.title,
+        })),
+      },
+    ],
+    kind: "guide",
+    heading: "Bill Guides",
+    breadcrumbs: [{ label: "Home", href: "/" }, { label: "Bill Guides" }],
+    content: [
+      {
+        type: "paragraph",
+        text: "Everything about your Pakistani utility bill, explained in plain words — what each line means, which slab you are on, where your reference number sits, and who to call when something is wrong. Start with the guide you need, or work through them in order.",
+      },
+      ...GUIDES.map((g) => ({
+        type: "cta" as const,
+        title: g.title,
+        text: g.text,
+        label: "Read the guide",
+        href: g.href,
+      })),
+      {
+        type: "cta",
+        title: "Electricity Bill & Slab Estimator",
+        text: "Want a number first? Run the estimator with your monthly units to see the same tariff these guides explain.",
+        label: "Estimate my bill",
+        href: "/tools/electricity-bill-calculator/",
+      },
+    ],
+    lookup: "informational",
+  },
+];

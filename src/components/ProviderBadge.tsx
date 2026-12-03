@@ -2,9 +2,9 @@ import { useState } from "react";
 import {
   ProviderCategory,
   PROVIDERS,
-  assetUrl,
   getProviderIdentity,
 } from "../utils/providers";
+import { publicAsset } from "../router/router";
 
 interface ProviderBadgeProps {
   providerId: string;
@@ -78,7 +78,7 @@ export function ProviderBadge({
         className={`${dims} shrink-0 flex items-center justify-center bg-white shadow-sm ring-1 ring-line relative overflow-hidden select-none`}
       >
         <img
-          src={assetUrl(identity.logoImage)}
+          src={publicAsset(identity.logoImage)}
           alt=""
           onError={() => setLogoFailed(true)}
           loading="lazy"

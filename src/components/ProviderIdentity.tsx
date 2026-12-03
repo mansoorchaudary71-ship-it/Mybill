@@ -1,10 +1,10 @@
 import { useState } from "react";
 import {
   ProviderInfo,
-  assetUrl,
   getProviderIdentity,
   providerInitials,
 } from "../utils/providers";
+import { publicAsset } from "../router/router";
 
 /** Append a two-digit hex alpha to a 6-digit hex color (e.g. '#0373FC' + '14'). */
 function withAlpha(hex: string, alpha: string): string {
@@ -42,7 +42,7 @@ export function ProviderLogo({
         className={`inline-flex shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-line ${className}`}
       >
         <img
-          src={assetUrl(identity.logoImage)}
+          src={publicAsset(identity.logoImage)}
           alt={alt}
           onError={() => setFailed(true)}
           loading="lazy"

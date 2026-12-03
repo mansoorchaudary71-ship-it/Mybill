@@ -3,10 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- ROUTE_HEAD_START -->
+    <!-- Route-specific head (title, meta, canonical, OG, JSON-LD). The
+         home defaults live here so `vite dev` and the un-prerendered
+         build still have a complete head; scripts/prerender.mjs replaces
+         everything between these markers with the per-route head at
+         build time. Home keeps its 4 FAQs as FAQPage JSON-LD. -->
     <title>MyBill — Instant Electricity Bill Checker</title>
     <meta
       name="description"
       content="Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here."
+    />
+    <link
+      rel="canonical"
+      href="https://mansoorchaudary71-ship-it.github.io/Mybill/"
     />
     <meta
       property="og:title"
@@ -17,8 +27,12 @@
       content="Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here."
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://mansoorchaudary71-ship-it.github.io/Mybill/"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-route-jsonld="true">
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -58,6 +72,7 @@
         ]
       }
     </script>
+    <!-- ROUTE_HEAD_END -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />

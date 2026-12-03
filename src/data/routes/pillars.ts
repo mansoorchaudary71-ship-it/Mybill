@@ -1,0 +1,758 @@
+/**
+ * The 4 pillar hubs — informational overviews that link to the working
+ * DISCO pages, the home-page tools, and the official company sites.
+ * lookup is 'informational' on all four: only the 11 electricity DISCO
+ * pages perform a live lookup.
+ *
+ * Why HubPage lives in this file: App.tsx only renders a route when it
+ * has a `component`, so a content-only record would 404. The component
+ * is written with React.createElement (no JSX) so this file stays `.ts`
+ * as specified. It renders the H1 from the last breadcrumb, a card grid
+ * of links (HUB_LINKS below), the route's content blocks, and its FAQs.
+ *
+ * Facts: electricity rates come from src/utils/calculator.ts (NEPRA
+ * S.R.O. 279(I)/2026, 12 Feb 2026; FPA/QTA constants interpolated so the
+ * copy can never drift from the estimator). Gas rates are the OGRA
+ * domestic tariff, notification OGRA-10-3(8)/2024 (29 Jun 2025, effective
+ * 1 Jul 2025), unchanged for FY2026-27 — confirmed against four
+ * independent sources on 2026-12-02. Helplines 1199 (SNGPL/SSGC), 1218
+ * (PTCL), 1441 (Nayatel), 1334 (Punjab WASAs + KWSC), 1139 (Suthra
+ * Punjab) and 0800-55055 (PTA) were verified by web search on 2026-12-02.
+ * No guide/tool route is linked until it exists in the repo — the
+ * estimator, tracker and Help Center guides live on the home page today,
+ * so hub cards point at "/" with that note. (Updated 2026-12-02: the
+ * Wave 2C/2D tool and guide routes have since landed, and the hub cards
+ * now link to them directly.)
+ */
+
+import { createElement, type ReactElement } from "react";
+import { PROVIDERS } from "../../utils/providers";
+import {
+  CURRENT_FPA_RATE,
+  CURRENT_QTA_RATE,
+  TARIFF_SOURCE,
+} from "../../utils/calculator";
+import type { ContentBlock, RouteRecord } from "../../router/routes";
+import { SITE_URL, toHref, useRouteLocation } from "../../router/router";
+import { getRoute } from "../../router/routes";
+import { ContentBlocks } from "../../components/ContentBlocks";
+
+const HUBS = [
+  { path: "/electricity-bills/", label: "Electricity Bills" },
+  { path: "/gas-bills/", label: "Gas Bills" },
+  { path: "/water-bills/", label: "Water Bills" },
+  { path: "/internet-bills/", label: "Internet Bills" },
+];
+
+function hubSiblings(selfPath: string) {
+  return HUBS.filter((h) => h.path !== selfPath).map((h) => ({
+    label: h.label,
+    href: h.path,
+  }));
+}
+
+function hubJsonLd(
+  path: string,
+  name: string,
+  faqs: Array<{ q: string; a: string }>,
+) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name,
+          item: `${SITE_URL}${path}`,
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: `${name} — MyBill`,
+      description: `Overview of ${name.toLowerCase()} in Pakistan: who supplies them, how tariffs work, and where to check and pay.`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+}
+
+/* ------------------------------------------------------------------ */
+/* Link cards rendered above the content on each hub.                  */
+/* ------------------------------------------------------------------ */
+
+interface HubLink {
+  label: string;
+  note: string;
+  href: string;
+  external?: boolean;
+}
+
+const HUB_LINKS: Record<string, HubLink[]> = {
+  "/electricity-bills/": [
+    ...PROVIDERS.filter((p) =>
+      [
+        "iesco",
+        "lesco",
+        "mepco",
+        "fesco",
+        "gepco",
+        "pesco",
+        "hesco",
+        "hazeco",
+        "sepco",
+        "qesco",
+        "tesco",
+      ].includes(p.id),
+    ).map((p) => ({
+      label: `${p.name} Bill`,
+      note: p.region,
+      href: `/${p.id}-bill/`,
+    })),
+    {
+      label: "Electricity bill calculator",
+      note: "Estimate your bill from the Feb 2026 NEPRA tariff.",
+      href: "/tools/electricity-bill-calculator/",
+    },
+    {
+      label: "Meter reading tracker",
+      note: "Project your month's usage from weekly readings.",
+      href: "/tools/meter-reading-tracker/",
+    },
+    {
+      label: "Bill payment status",
+      note: "Saved bills, due dates and Paid/Unpaid marks.",
+      href: "/tools/bill-payment-status/",
+    },
+    {
+      label: "Protected vs unprotected slabs",
+      note: "Why a 201-unit bill costs so much more than 199 units.",
+      href: "/guides/protected-vs-unprotected-electricity-slabs/",
+    },
+    {
+      label: "Electricity bill taxes explained",
+      note: "FCA, QTA, GST and the other lines on your bill.",
+      href: "/guides/electricity-bill-taxes-fca-qta-explained/",
+    },
+    {
+      label: "Find your reference number",
+      note: "Where the 14-digit number sits on every DISCO bill.",
+      href: "/guides/find-reference-number-consumer-id/",
+    },
+  ],
+  "/gas-bills/": [
+    {
+      label: "SNGPL bill",
+      note: "How to check, tariff and helpline 1199.",
+      href: "/sngpl-bill/",
+    },
+    {
+      label: "SSGC bill",
+      note: "How to check, tariff and helpline 1199.",
+      href: "/ssgc-bill/",
+    },
+    {
+      label: "OGRA — tariff notifications",
+      note: "The regulator that notifies gas sale prices.",
+      href: "https://ogra.org.pk",
+      external: true,
+    },
+  ],
+  "/water-bills/": [
+    {
+      label: "WASA Lahore bill",
+      note: "Check, account number and helpline 1334.",
+      href: "/wasa-lahore-bill/",
+    },
+    {
+      label: "WASA Rawalpindi bill",
+      note: "Check, account number and helpline 1334.",
+      href: "/wasa-rawalpindi-bill/",
+    },
+    {
+      label: "WASA Faisalabad bill",
+      note: "Check, account number and helpline 1334.",
+      href: "/wasa-faisalabad-bill/",
+    },
+    {
+      label: "WASA Multan bill",
+      note: "Check, account number and helpline 1334.",
+      href: "/wasa-multan-bill/",
+    },
+    {
+      label: "WASA Gujranwala bill",
+      note: "Check, account number and helpline 1334.",
+      href: "/wasa-gujranwala-bill/",
+    },
+    {
+      label: "KWSC Karachi bill",
+      note: "Check, consumer number and helpline 1334.",
+      href: "/kwsc-karachi-bill/",
+    },
+    {
+      label: "Suthra Punjab",
+      note: "Sanitation complaints on 1139 — not a water bill.",
+      href: "/suthra-punjab-bill/",
+    },
+  ],
+  "/internet-bills/": [
+    {
+      label: "PTCL bill",
+      note: "How to check and helpline 1218.",
+      href: "/ptcl-bill/",
+    },
+    {
+      label: "Nayatel bill",
+      note: "How to check and helpline 1441.",
+      href: "/nayatel-bill/",
+    },
+  ],
+};
+
+const LINK_HEADINGS: Record<string, string> = {
+  "/electricity-bills/": "Check a DISCO bill — tools and guides",
+  "/gas-bills/": "SNGPL & SSGC bill pages",
+  "/water-bills/": "Water bill pages by city",
+  "/internet-bills/": "Internet bill pages",
+};
+
+function HubPage(): ReactElement {
+  const { path } = useRouteLocation();
+  const route = getRoute(path);
+  if (!route) {
+    return createElement(
+      "p",
+      { className: "text-[15px] text-ink-2" },
+      "Page not found.",
+    );
+  }
+  const h1 =
+    route.breadcrumbs[route.breadcrumbs.length - 1]?.label ?? "Bills";
+  const links = HUB_LINKS[route.path] ?? [];
+  const content = route.content ?? [];
+  const faq = route.faq ?? [];
+
+  return createElement(
+    "div",
+    { className: "space-y-8" },
+    createElement(
+      "section",
+      { className: "pt-2 space-y-3" },
+      createElement(
+        "h1",
+        {
+          className:
+            "text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink",
+        },
+        h1,
+      ),
+    ),
+    links.length > 0 &&
+      createElement(
+        "section",
+        { className: "space-y-3", "aria-label": "Where to check" },
+        createElement(
+          "h2",
+          { className: "text-lg font-bold text-ink" },
+          LINK_HEADINGS[route.path] ?? "Where to check",
+        ),
+        createElement(
+          "div",
+          { className: "grid gap-3 sm:grid-cols-2" },
+          links.map((l) =>
+            createElement(
+              "a",
+              {
+                key: l.href + l.label,
+                href: l.external ? l.href : toHref(l.href),
+                ...(l.external
+                  ? { target: "_blank", rel: "noreferrer" }
+                  : {}),
+                className:
+                  "block rounded-3xl border border-line bg-surface shadow-oneui p-5 transition-colors hover:border-oneui",
+              },
+              createElement(
+                "span",
+                { className: "block text-[15px] font-bold text-ink" },
+                l.label,
+              ),
+              createElement(
+                "span",
+                { className: "mt-1 block text-sm text-ink-2" },
+                l.note,
+              ),
+            ),
+          ),
+        ),
+      ),
+    content.length > 0 &&
+      createElement(
+        "section",
+        {
+          className:
+            "bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8",
+        },
+        createElement(ContentBlocks, { blocks: content }),
+      ),
+    faq.length > 0 &&
+      createElement(
+        "section",
+        { className: "space-y-4" },
+        createElement(
+          "h2",
+          {
+            className:
+              "text-2xl font-extrabold tracking-tight text-ink",
+          },
+          "Frequently asked questions",
+        ),
+        createElement(ContentBlocks, {
+          blocks: [{ type: "faq", items: faq }],
+        }),
+      ),
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Electricity hub                                                     */
+/* ------------------------------------------------------------------ */
+
+const electricityContent: ContentBlock[] = [
+  {
+    type: "paragraph",
+    text: "Electricity bills in Pakistan come from 11 distribution companies (DISCOs), one per region. MyBill checks all 11 live from the official PITC portal — free, no sign-up, with your 14-digit reference number. Pick your company above to check a bill, or read on for how the tariff works.",
+  },
+  { type: "heading", level: 2, text: "The 11 electricity companies" },
+  {
+    type: "table",
+    headers: ["Company", "Areas served", "Helpline"],
+    rows: PROVIDERS.filter((p) =>
+      [
+        "iesco",
+        "lesco",
+        "mepco",
+        "fesco",
+        "gepco",
+        "pesco",
+        "hesco",
+        "hazeco",
+        "sepco",
+        "qesco",
+        "tesco",
+      ].includes(p.id),
+    ).map((p) => [p.name, p.region, p.helpline]),
+  },
+  {
+    type: "heading",
+    level: 2,
+    text: "How electricity tariffs work (February 2026)",
+  },
+  {
+    type: "paragraph",
+    text: `Domestic bills follow the NEPRA uniform tariff (${TARIFF_SOURCE}). There are three kinds of consumer. Lifeline homes using up to 100 units a month pay the cheapest rates and no taxes. Protected homes — those that used 200 units or fewer in each of the last 6 months — pay the protected rates below. Everyone else is unprotected: every unit in the month is charged at the rate of the slab the month's total falls into, so crossing a slab boundary raises the rate on all units, not just the extra ones.`,
+  },
+  {
+    type: "table",
+    headers: [
+      "Category",
+      "Units in a month",
+      "Energy rate (Rs/unit)",
+      "Fixed charge (Rs/kW)",
+    ],
+    rows: [
+      ["Lifeline", "Up to 50", "3.95", "—"],
+      ["Lifeline", "51 – 100", "7.74", "—"],
+      ["Protected", "1 – 100", "10.54", "200"],
+      ["Protected", "101 – 200", "13.01", "300"],
+      ["Unprotected", "1 – 100", "22.44", "275"],
+      ["Unprotected", "101 – 200", "28.91", "300"],
+      ["Unprotected", "201 – 300", "33.10", "350"],
+      ["Unprotected", "301 – 400", "36.46", "400"],
+      ["Unprotected", "401 – 500", "38.95", "500"],
+      ["Unprotected", "501 – 600", "40.22", "675"],
+      ["Unprotected", "601 – 700", "41.85", "675"],
+      ["Unprotected", "Above 700", "47.20", "675"],
+    ],
+  },
+  {
+    type: "paragraph",
+    text: `On top of the energy charge, bills carry a Fuel Price Adjustment of Rs ${CURRENT_FPA_RATE} per unit (on November 2026 bills) and a Quarterly Tariff Adjustment of Rs ${CURRENT_QTA_RATE} per unit (September–November 2026 bills) — both change regularly, so always read them from your own bill. GST is 18% on the energy, fixed, FPA, QTA and surcharge lines. The FC/DSS surcharge is Rs 0.43 per unit for protected consumers and Rs 3.23 for unprotected. There is no TV fee and no electricity duty on most Punjab bills since July 2025. The bill estimator on the home page uses exactly these figures.`,
+  },
+  { type: "heading", level: 2, text: "Free tools on this site" },
+  {
+    type: "paragraph",
+    text: "The site carries an electricity bill calculator (units, consumer type and sanctioned load in, estimated bill out), a meter reading tracker that projects your month's usage from weekly readings, and a bill payment status view where saved bills keep their due dates and can be marked Paid or Unpaid. The guides linked above explain protected vs unprotected slabs, the tax lines on your bill, and where the reference number sits.",
+  },
+  {
+    type: "callout",
+    tone: "info",
+    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by any electricity company, PITC, NEPRA or any government body. All bills are issued by your electricity company and checked here from its official portal.",
+  },
+  {
+    type: "cta",
+    title: "Check your electricity bill",
+    text: "Pick your company above, or open the checker on the home page.",
+    label: "Open the bill checker",
+    href: "/",
+  },
+];
+
+const electricityFaqs = [
+  {
+    q: "Which company supplies my electricity?",
+    a: "Look at the header of any previous bill — it names the company (IESCO, LESCO, MEPCO and so on). The table above maps each company to its districts, so your city tells you too.",
+  },
+  {
+    q: "Can I check any DISCO bill on MyBill?",
+    a: "Yes. All 11 electricity companies are checked live from the official PITC portal, free and with no sign-up. Pick your company from the cards above and enter your 14-digit reference number.",
+  },
+  {
+    q: "What is the 14-digit reference number?",
+    a: "It is the Reference No. printed in the top-left summary box of every electricity bill. Enter all 14 digits without spaces, dashes or the trailing R/U letter.",
+  },
+  {
+    q: "Why did my bill jump when I crossed 200 units?",
+    a: "Protected status is lost for any month over 200 units, so the whole month is billed at unprotected rates — and unprotected billing charges every unit at the rate of the slab the month's total falls into. A 199-unit bill and a 201-unit bill can cost nearly double.",
+  },
+  {
+    q: "What is FPA on my bill?",
+    a: "Fuel Price Adjustment — a monthly per-unit charge (or credit) that follows fuel costs. It is the main reason two months with the same units cost differently. On November 2026 bills it was Rs 2.3673 per unit; it changes every month, so read it from your own bill.",
+  },
+  {
+    q: "How do I pay my electricity bill online?",
+    a: "At banks and through JazzCash and Easypaisa, using the reference number on the bill. The duplicate bill you download from MyBill shows the Reference Number, Consumer ID and both payable amounts, and is accepted at banks and through JazzCash and Easypaisa.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Gas hub                                                             */
+/* ------------------------------------------------------------------ */
+
+const gasContent: ContentBlock[] = [
+  {
+    type: "paragraph",
+    text: "Gas bills in Pakistan come from two companies: SNGPL in the north and SSGC in the south. MyBill does not check gas bills live — this page is an overview of who serves you, the current OGRA tariff, and where to check and pay. Gas lookup may be added later; electricity lookup is the only live check on this site today.",
+  },
+  { type: "heading", level: 2, text: "SNGPL and SSGC — who serves you" },
+  {
+    type: "table",
+    headers: ["Company", "Areas", "Helpline"],
+    rows: [
+      ["SNGPL", "Punjab, Khyber Pakhtunkhwa, Islamabad", "1199"],
+      ["SSGC", "Sindh, Balochistan", "1199 / 021-99021000"],
+    ],
+  },
+  {
+    type: "heading",
+    level: 2,
+    text: "Domestic gas tariff (OGRA, in force 2026–27)",
+  },
+  {
+    type: "paragraph",
+    text: "OGRA notified the domestic gas sale prices in notification OGRA-10-3(8)/2024, dated 29 June 2025 and effective 1 July 2025. The government kept consumer prices unchanged for FY2026-27, so these are the rates on your bill today. A protected consumer is a home whose average use over the four winter months (November to February) is 0.9 hm³ or less.",
+  },
+  {
+    type: "table",
+    headers: [
+      "Monthly use",
+      "Protected (Rs/MMBTU)",
+      "Non-protected (Rs/MMBTU)",
+    ],
+    rows: [
+      ["Up to 0.25 hm³", "200", "500"],
+      ["Up to 0.5 hm³", "250", "—"],
+      ["Up to 0.6 hm³", "300", "850"],
+      ["Up to 0.9 hm³", "350", "—"],
+      ["Up to 1 hm³", "—", "1,250"],
+      ["Up to 1.5 hm³", "—", "1,450"],
+      ["Up to 2 hm³", "—", "1,900"],
+      ["Up to 3 hm³", "—", "3,300"],
+      ["Up to 4 hm³", "—", "3,800"],
+      ["Above 4 hm³", "—", "4,200"],
+    ],
+  },
+  {
+    type: "paragraph",
+    text: "Fixed charges are Rs 600 a month for protected consumers and Rs 1,500 a month for non-protected consumers using up to 1.5 hm³, rising to Rs 3,000 above 1.5 hm³. Meter rent is Rs 40 a month. GST applies on top, as on your bill.",
+  },
+  { type: "heading", level: 2, text: "Gas safety" },
+  {
+    type: "callout",
+    tone: "warning",
+    text: "If you smell gas, do not switch anything on or off and do not use a phone inside the room. Get everyone out, let fresh air in, and call 1199 from outside, well away from the smell. If there is a fire or someone feels unwell, call Rescue 1122.",
+  },
+  {
+    type: "callout",
+    tone: "info",
+    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by SNGPL, SSGC, OGRA or any government body. Gas bills are issued by your gas company and checked on its own website.",
+  },
+  {
+    type: "cta",
+    title: "Check your gas bill on the official site",
+    text: "SNGPL customers use the SNGPL website; SSGC customers use the SSGC website.",
+    label: "sngpl.com.pk",
+    href: "https://sngpl.com.pk",
+  },
+];
+
+const gasFaqs = [
+  {
+    q: "Can MyBill check my SNGPL or SSGC gas bill?",
+    a: "No — not yet. MyBill's live lookup covers the 11 electricity companies only. Check a gas bill on the SNGPL or SSGC website, or pay it from your bank app, JazzCash or Easypaisa using the consumer number on the bill.",
+  },
+  {
+    q: "What is the gas helpline number?",
+    a: "1199 for both SNGPL and SSGC — it is the gas emergency and complaint line. SSGC also lists 021-99021000 for its Karachi head office.",
+  },
+  {
+    q: "What are the current domestic gas rates?",
+    a: "Protected homes pay Rs 200 to Rs 350 per MMBTU across four slabs, plus a Rs 600 monthly fixed charge. Non-protected homes pay Rs 500 to Rs 4,200 per MMBTU across eight slabs, plus Rs 1,500 (or Rs 3,000 above 1.5 hm³). These are the OGRA rates effective 1 July 2025, unchanged for FY2026-27.",
+  },
+  {
+    q: "What is a protected gas consumer?",
+    a: "A domestic consumer whose average use over the four winter months — November, December, January and February — is 0.9 hm³ or less (90 m³ a month, 360 m³ in total). Protected homes get the cheaper slabs.",
+  },
+  {
+    q: "What should I do if I smell gas at home?",
+    a: "Treat it as an emergency. Do not switch lights or appliances on or off, do not light anything, and do not use a phone in the room. Get everyone outside and call 1199 from a safe distance. If there is a fire or someone feels unwell, call Rescue 1122.",
+  },
+  {
+    q: "What is my SNGPL consumer number?",
+    a: "It is the 11-digit consumer number printed on your SNGPL bill. You need it for the online complaint form and for most bill checks and payments. SSGC bills use a customer number instead — both are printed on the bill itself.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Water hub                                                           */
+/* ------------------------------------------------------------------ */
+
+const waterContent: ContentBlock[] = [
+  {
+    type: "paragraph",
+    text: "Water bills in Pakistan come from city agencies, not one national company. MyBill does not check water bills live — this page is an overview of who supplies water in each city, the helplines, and where to check your bill. Electricity lookup is the only live check on this site today.",
+  },
+  { type: "heading", level: 2, text: "Who supplies water in your city" },
+  {
+    type: "table",
+    headers: ["Agency", "Cities", "Helpline"],
+    rows: [
+      ["WASA Lahore", "Lahore", "1334"],
+      ["WASA Rawalpindi", "Rawalpindi", "1334"],
+      ["WASA Faisalabad", "Faisalabad", "1334"],
+      ["WASA Multan", "Multan", "1334"],
+      ["WASA Gujranwala", "Gujranwala", "1334"],
+      ["KWSC", "Karachi", "1334"],
+      ["Suthra Punjab", "Punjab (sanitation)", "1139"],
+    ],
+  },
+  { type: "heading", level: 2, text: "How to check your water bill" },
+  {
+    type: "paragraph",
+    text: "For the Punjab WASAs, open the WASA Punjab portal (wasa.punjab.gov.pk), go to Billing and then Duplicate Bills, and enter the account number from any old bill — Lahore bills use an 8-digit account number. For Karachi, open the KWSC website (kwsc.gos.pk) and enter your 12-character consumer number, which starts with a letter. If you have lost every old bill, call 1334 with your home address and CNIC ready, or visit your nearest WASA customer centre with your property papers and CNIC.",
+  },
+  {
+    type: "heading",
+    level: 2,
+    text: "Suthra Punjab is not a water bill",
+  },
+  {
+    type: "paragraph",
+    text: "Suthra Punjab (helpline 1139) handles solid waste and sanitation complaints across Punjab — missed rubbish collection, for example. It does not issue water bills and cannot help with a water bill. Water supply, sewerage and drainage complaints go to WASA on 1334.",
+  },
+  {
+    type: "callout",
+    tone: "info",
+    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by any WASA, KWSC, Suthra Punjab or any government body. Water bills are issued by your city's water agency and checked on its own portal.",
+  },
+  {
+    type: "cta",
+    title: "Check your water bill on the official portal",
+    text: "Punjab WASA customers use the WASA Punjab portal; Karachi customers use the KWSC website.",
+    label: "wasa.punjab.gov.pk",
+    href: "https://wasa.punjab.gov.pk",
+  },
+];
+
+const waterFaqs = [
+  {
+    q: "Can MyBill check my WASA water bill?",
+    a: "No — not yet. MyBill's live lookup covers the 11 electricity companies only. Check a water bill on your city's official portal: wasa.punjab.gov.pk for the Punjab WASAs, or kwsc.gos.pk for Karachi.",
+  },
+  {
+    q: "What is the WASA helpline number?",
+    a: "1334. It is the complaint helpline for the Punjab WASAs (Lahore, Rawalpindi, Faisalabad, Multan and Gujranwala) and KWSC Karachi lists it too. WASA Lahore also takes complaints on WhatsApp at 0334-1334470.",
+  },
+  {
+    q: "How do I check my WASA Lahore bill online?",
+    a: "Open wasa.punjab.gov.pk, go to Billing and then Duplicate Bills, and enter the 8-digit account number from any old bill. You can also pay from your bank app or wallet — Lahore bills carry a Raast QR code you can scan to pay without typing anything.",
+  },
+  {
+    q: "How do I check my Karachi water bill?",
+    a: "Open the KWSC website (kwsc.gos.pk) and enter your consumer number. It is 12 characters long and starts with a letter. KWSC was formerly called KWSB — the consumer number, bill history and website are the same, only the name changed.",
+  },
+  {
+    q: "What is Suthra Punjab's 1139 number for?",
+    a: "Sanitation and solid waste complaints in Punjab, such as missed rubbish collection. It is not a water billing line — water supply, sewerage and drainage go to WASA on 1334.",
+  },
+  {
+    q: "I lost my water bill — how do I find my account number?",
+    a: "Call 1334 with your home address and CNIC ready, or visit your nearest WASA customer centre with your property papers and CNIC. The number cannot be recovered online without an old bill.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Internet hub                                                        */
+/* ------------------------------------------------------------------ */
+
+const internetContent: ContentBlock[] = [
+  {
+    type: "paragraph",
+    text: "Home internet in Pakistan comes mainly from PTCL (nationwide, including Flash Fiber) and fibre providers such as Nayatel. MyBill does not check internet bills live — this page is an overview of the main providers, their helplines, and what to do when your connection is down. Electricity lookup is the only live check on this site today.",
+  },
+  { type: "heading", level: 2, text: "PTCL and Nayatel" },
+  {
+    type: "table",
+    headers: ["Provider", "Coverage", "Helpline"],
+    rows: [
+      ["PTCL / Flash Fiber", "Nationwide — the widest reach", "1218"],
+      ["Nayatel", "Islamabad, Rawalpindi, Faisalabad, selected Lahore areas", "1441"],
+    ],
+  },
+  { type: "heading", level: 2, text: "If your internet is down" },
+  {
+    type: "list",
+    ordered: true,
+    items: [
+      "Check whether mobile data still works on your phone — if it does, the fault is with your home line, not the whole network.",
+      "Look at the lights on your router and restart it once.",
+      "Ask neighbours on the same company whether they are offline too — if they are, it is a street or area fault.",
+      "Call your provider: PTCL on 1218, Nayatel on 1441 (press 1 for technical support). Note the complaint number they give you.",
+      "If the fault drags on, escalate to the Pakistan Telecommunication Authority (PTA) on 0800-55055 or at complaint.pta.gov.pk, with your complaint number and dates.",
+    ],
+  },
+  { type: "heading", level: 2, text: "Paying your internet bill" },
+  {
+    type: "paragraph",
+    text: "Pay through your provider's app or website, your bank's bill payment, or JazzCash and Easypaisa, using the account or customer number on the bill. Keep the payment receipt and any complaint number until the next bill confirms the payment.",
+  },
+  {
+    type: "callout",
+    tone: "info",
+    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by PTCL, Nayatel, PTA or any government body. Internet bills are issued by your provider and checked on its own app or website.",
+  },
+  {
+    type: "cta",
+    title: "Check your internet bill on the official site",
+    text: "PTCL customers use the PTCL website and app; Nayatel customers use the My Nayatel app.",
+    label: "ptcl.com.pk",
+    href: "https://ptcl.com.pk",
+  },
+];
+
+const internetFaqs = [
+  {
+    q: "Can MyBill check my PTCL or Nayatel bill?",
+    a: "No — not yet. MyBill's live lookup covers the 11 electricity companies only. Check an internet bill on your provider's app or website, or pay it from your bank app, JazzCash or Easypaisa.",
+  },
+  {
+    q: "What is the PTCL helpline?",
+    a: "1218, 24 hours. PTCL also takes complaints on WhatsApp at 0331 2181218 — send “Hi” and follow the menu — and by email at care@ptcl.net.pk.",
+  },
+  {
+    q: "What is the Nayatel helpline?",
+    a: "1441, then press 1 for technical support, which runs 24 hours. Nayatel also takes queries on WhatsApp at +92 51 111 11 44 44 and by SMS on 8116, and faults can be reported in the My Nayatel app.",
+  },
+  {
+    q: "My internet is down — what do I check first?",
+    a: "Three things: whether mobile data still works on your phone, what the lights on your router show, and whether neighbours on the same company are also offline. Those checks tell you whether the fault is yours, your street's or the whole network — then call your provider with that information.",
+  },
+  {
+    q: "How do I escalate an unresolved internet complaint?",
+    a: "Complain to your provider first and keep the complaint number and dates. If 48 hours pass with no resolution, take the ticket to the Pakistan Telecommunication Authority (PTA) at complaint.pta.gov.pk, through the PTA CMS app, or on the toll-free helpline 0800-55055.",
+  },
+  {
+    q: "How do I pay my internet bill?",
+    a: "Through your provider's app or website, your bank's bill payment, or JazzCash and Easypaisa, using the account or customer number printed on the bill. Keep the receipt until the next bill confirms the payment.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Records                                                             */
+/* ------------------------------------------------------------------ */
+
+function buildHubRecord(
+  path: string,
+  title: string,
+  description: string,
+  label: string,
+  content: ContentBlock[],
+  faqs: Array<{ q: string; a: string }>,
+): RouteRecord {
+  return {
+    path,
+    title,
+    description,
+    canonical: `${SITE_URL}${path}`,
+    ogTitle: title,
+    ogDescription: description,
+    jsonLd: hubJsonLd(path, label, faqs),
+    kind: "hub",
+    component: HubPage,
+    breadcrumbs: [{ label: "Home", href: "/" }, { label }],
+    siblings: hubSiblings(path),
+    content,
+    faq: faqs,
+    lookup: "informational",
+  };
+}
+
+export const routes: RouteRecord[] = [
+  buildHubRecord(
+    "/electricity-bills/",
+    "Electricity Bills in Pakistan — Check All 11 DISCOs | MyBill",
+    "Check electricity bills for all 11 DISCOs — IESCO, LESCO, MEPCO, FESCO, GEPCO and more — free, no sign-up. Plus the Feb 2026 NEPRA tariff and slab guide.",
+    "Electricity Bills",
+    electricityContent,
+    electricityFaqs,
+  ),
+  buildHubRecord(
+    "/gas-bills/",
+    "Gas Bills in Pakistan — SNGPL & SSGC Tariff Guide | MyBill",
+    "SNGPL and SSGC gas bills explained: who serves your area, the OGRA domestic tariff for 2026–27, helpline 1199, and where to check and pay.",
+    "Gas Bills",
+    gasContent,
+    gasFaqs,
+  ),
+  buildHubRecord(
+    "/water-bills/",
+    "Water Bills in Pakistan — WASA & KWSC Guide | MyBill",
+    "WASA and KWSC water bills explained: which agency serves your city, helpline 1334, and how to check your bill on the official portal.",
+    "Water Bills",
+    waterContent,
+    waterFaqs,
+  ),
+  buildHubRecord(
+    "/internet-bills/",
+    "Internet Bills in Pakistan — PTCL & Nayatel Guide | MyBill",
+    "PTCL and Nayatel internet bills explained: coverage, helplines 1218 and 1441, what to check when your internet is down, and how to escalate to PTA.",
+    "Internet Bills",
+    internetContent,
+    internetFaqs,
+  ),
+];

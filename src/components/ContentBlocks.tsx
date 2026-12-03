@@ -1,0 +1,186 @@
+/**
+ * Generic renderer for ContentBlock[] (see src/router/routes.ts).
+ * Wave 2 agents write data, not JSX — this keeps every content page on
+ * the same design system and keeps visible text identical to its JSON-LD.
+ * All text is plain text (rendered as React children, never innerHTML).
+ */
+
+import { useState } from "react";
+import { AlertTriangle, Info } from "lucide-react";
+import type { ContentBlock } from "../router/routes";
+import { toHref } from "../router/router";
+
+function CtaLink({ href, label }: { href: string; label: string }) {
+  // Internal route paths go through the router (client-side nav);
+  // absolute URLs are plain links.
+  const internal = href.startsWith("/") && !href.startsWith("//");
+  return (
+    <a
+      href={internal ? toHref(href) : href}
+      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-oneui px-6 py-2.5 text-[15px] font-bold text-white shadow-oneui transition-colors hover:bg-oneui/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+    >
+      {label}
+    </a>
+  );
+}
+
+function FaqAccordion({ items }: { items: Array<{ q: string; a: string }> }) {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <div className="space-y-3">
+      {items.map((item, i) => {
+        const isOpen = open === i;
+        return (
+          <div
+            key={i}
+            className="rounded-2xl border border-line bg-white dark:bg-surface overflow-hidden"
+          >
+            <button
+              type="button"
+              onClick={() => setOpen(isOpen ? null : i)}
+              aria-expanded={isOpen}
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-bold text-ink"
+            >
+              <span>{item.q}</span>
+              <span
+                aria-hidden="true"
+                className={`shrink-0 text-xl leading-none text-oneui transition-transform ${isOpen ? "rotate-45" : ""}`}
+              >
+                +
+              </span>
+            </button>
+            {isOpen && (
+              <p className="px-5 pb-5 text-sm leading-relaxed text-ink-2">
+                {item.a}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
+  return (
+    <div className="space-y-6">
+      {blocks.map((block, i) => {
+        switch (block.type) {
+          case "heading":
+            return block.level === 2 ? (
+              <h2
+                key={i}
+                className="text-2xl font-extrabold tracking-tight text-ink pt-2"
+              >
+                {block.text}
+              </h2>
+            ) : (
+              <h3 key={i} className="text-xl font-bold tracking-tight text-ink pt-2">
+                {block.text}
+              </h3>
+            );
+          case "paragraph":
+            return (
+              <p key={i} className="text-[15px] leading-relaxed text-ink-2">
+                {block.text}
+              </p>
+            );
+          case "list":
+            return block.ordered ? (
+              <ol
+                key={i}
+                className="list-decimal space-y-2 pl-6 text-[15px] leading-relaxed text-ink-2"
+              >
+                {block.items.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ol>
+            ) : (
+              <ul
+                key={i}
+                className="list-disc space-y-2 pl-6 text-[15px] leading-relaxed text-ink-2"
+              >
+                {block.items.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+            );
+          case "table":
+            return (
+              <div key={i} className="overflow-x-auto rounded-2xl border border-line">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="bg-surface-2">
+                      {block.headers.map((h, j) => (
+                        <th
+                          key={j}
+                          className="px-4 py-3 font-bold text-ink whitespace-nowrap"
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, r) => (
+                      <tr
+                        key={r}
+                        className="border-t border-line bg-white dark:bg-surface"
+                      >
+                        {row.map((cell, c) => (
+                          <td key={c} className="px-4 py-3 text-ink-2">
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          case "faq":
+            return <FaqAccordion key={i} items={block.items} />;
+          case "callout":
+            return (
+              <div
+                key={i}
+                className={`flex gap-3 rounded-2xl border p-4 text-sm leading-relaxed ${
+                  block.tone === "warning"
+                    ? "border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-800"
+                    : "border-line bg-surface text-ink-2"
+                }`}
+              >
+                {block.tone === "warning" ? (
+                  <AlertTriangle
+                    className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Info
+                    className="mt-0.5 h-5 w-5 shrink-0 text-oneui"
+                    aria-hidden="true"
+                  />
+                )}
+                <p>{block.text}</p>
+              </div>
+            );
+          case "cta":
+            return (
+              <div
+                key={i}
+                className="rounded-3xl border border-line bg-surface p-6 text-center space-y-2"
+              >
+                <h3 className="text-lg font-bold text-ink">{block.title}</h3>
+                <p className="text-sm text-ink-2">{block.text}</p>
+                <div className="pt-2">
+                  <CtaLink href={block.href} label={block.label} />
+                </div>
+              </div>
+            );
+          default:
+            return null;
+        }
+      })}
+    </div>
+  );
+}

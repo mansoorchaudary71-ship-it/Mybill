@@ -60,8 +60,18 @@ export function BillCheckerView({
   onNavigateHome,
   onRecordRecentRef,
 }: BillCheckerViewProps) {
-  const [selectedProviderId, setSelectedProviderId] = useState<string>("iesco");
-  const [referenceInput, setReferenceInput] = useState<string>("");
+  // Initialize from prefillLookup so the prerendered HTML (and first paint)
+  // already shows the right company — the prefill effect below re-asserts
+  // the same values on mount. Falls back to IESCO when there is no prefill.
+  const [selectedProviderId, setSelectedProviderId] = useState<string>(() =>
+    prefillLookup &&
+    PROVIDERS.some((p) => p.id === prefillLookup.providerId)
+      ? prefillLookup.providerId
+      : "iesco",
+  );
+  const [referenceInput, setReferenceInput] = useState<string>(
+    () => prefillLookup?.referenceNumber ?? "",
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [stage, setStage] = useState<LookupStage>("idle");
   const [sessionId, setSessionId] = useState<string | null>(null);
