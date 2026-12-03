@@ -44,13 +44,13 @@ const GUIDES: Array<{ href: string; title: string; text: string }> = [
 export const routes: RouteRecord[] = [
   {
     path: "/guides/",
-    title: "Bill Guides — Read, Pay & Understand Your Utility Bill | MyBill",
+    title: "Bill Guides — Read, Pay & Understand Your Bill | MyBill",
     description:
-      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, finding your reference number, peak hours, new connections and helplines.",
+      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
     canonical: `${SITE_URL}/guides/`,
-    ogTitle: "Bill Guides — Read, Pay & Understand Your Utility Bill | MyBill",
+    ogTitle: "Bill Guides — Read, Pay & Understand Your Bill | MyBill",
     ogDescription:
-      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, finding your reference number, peak hours, new connections and helplines.",
+      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -70,7 +70,7 @@ export const routes: RouteRecord[] = [
         "@type": "CollectionPage",
         name: "Bill Guides",
         description:
-          "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, finding your reference number, peak hours, new connections and helplines.",
+          "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
         hasPart: GUIDES.map((g) => ({
           "@type": "WebPage",
           "@id": `${SITE_URL}${g.href}`,

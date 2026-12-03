@@ -12,14 +12,36 @@ import { SITE_URL } from "../../router/router";
 export const routes: RouteRecord[] = [
   {
     path: "/",
-    title: "MyBill — Instant Electricity Bill Checker",
+    title: "MyBill — Check Duplicate Electricity Bills (All 11 DISCOs)",
     description:
       "Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here.",
     canonical: `${SITE_URL}/`,
-    ogTitle: "MyBill — Instant Electricity Bill Checker",
+    ogTitle: "MyBill — Check Duplicate Electricity Bills (All 11 DISCOs)",
     ogDescription:
       "Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here.",
+    /** The home page is the only route that shows Urdu text (the tagline). */
+    usesUrdu: true,
     jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "MyBill",
+        url: `${SITE_URL}/`,
+        inLanguage: "en-PK",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "MyBill",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/favicon.svg`,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        name: "About MyBill",
+        url: `${SITE_URL}/about/`,
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",

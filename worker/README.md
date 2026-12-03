@@ -59,6 +59,27 @@ curl https://mybill-bill-api.<your-subdomain>.workers.dev/health
 # {"ok":true,"service":"mybill-bill-api"}
 ```
 
+## CORS + rate limit
+
+- **Allowed origins only.** The API answers browsers only from the live
+  site origin (`https://mansoorchaudary71-ship-it.github.io`) and localhost
+  (`http://localhost:3000`, `http://localhost:5173` for dev), via the
+  `ALLOWED_ORIGINS` variable in `worker/wrangler.toml` (comma-separated;
+  change it if the site moves to its own domain). Requests from any other
+  `Origin` get `403 { ok: false, error: "forbidden_origin" }` on the POST
+  endpoints, and preflight (`OPTIONS`) is refused the same way. Requests
+  with no `Origin` header (curl, health checks) are allowed. The
+  `Access-Control-Allow-Origin` header is set only for allowed origins —
+  never `*`.
+- **Per-IP soft limit.** 120 POST requests per IP per 10 minutes across
+  `/challenge`, `/bill` and `/bill/check`, then `429 { ok: false, error:
+  "rate_limited" }`. A real visitor makes ~2 requests per bill check, so
+  the limit only bites a hammering client. It is best-effort and
+  in-memory: Cloudflare isolates rotate, so the count is per-isolate and
+  resets when the isolate does. The free plan has no built-in rate
+  limiting; a stricter rule would need a paid WAF rule, which this
+  project does not use.
+
 ## Known limits
 
 - **Sessions are stateless, so the old per-isolate limit NO LONGER

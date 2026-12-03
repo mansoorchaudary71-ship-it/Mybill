@@ -75,6 +75,13 @@ export type ContentBlock =
       label: string;
       /** Internal route path (e.g. '/lesco-bill/') or absolute URL. */
       href: string;
+    }
+  | {
+      type: "links";
+      /** Link list, e.g. related pages on this site. Internal paths
+          (starting with "/") navigate through the router; absolute URLs
+          open in a new tab. */
+      items: Array<{ label: string; href: string }>;
     };
 
 export type RouteKind = "home" | "hub" | "disco" | "info" | "tool" | "guide";
@@ -129,6 +136,12 @@ export interface RouteRecord {
    * else; these pages must NEVER present a lookup as working.
    */
   lookup: "working" | "informational";
+  /**
+   * True when the page shows Urdu text (home only — the tagline). The
+   * Noto Nastaliq Urdu stylesheet is emitted only for these routes, so
+   * other pages never download it.
+   */
+  usesUrdu?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -144,14 +157,36 @@ export interface RouteRecord {
  */
 export const HOME_RECORD: RouteRecord = {
   path: "/",
-  title: "MyBill — Instant Electricity Bill Checker",
+  title: "MyBill — Check Duplicate Electricity Bills (All 11 DISCOs)",
   description:
     "Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here.",
   canonical: `${SITE_URL}/`,
-  ogTitle: "MyBill — Instant Electricity Bill Checker",
+  ogTitle: "MyBill — Check Duplicate Electricity Bills (All 11 DISCOs)",
   ogDescription:
     "Check duplicate electricity bills for all 11 DISCOs across Pakistan. Free, no sign-up — your real bill, from the official portal, right here.",
+  /** The home page is the only route that shows Urdu text (the tagline). */
+  usesUrdu: true,
   jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "MyBill",
+      url: `${SITE_URL}/`,
+      inLanguage: "en-PK",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "MyBill",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/favicon.svg`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      name: "About MyBill",
+      url: `${SITE_URL}/about/`,
+    },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",

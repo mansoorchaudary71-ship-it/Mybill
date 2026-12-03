@@ -175,6 +175,32 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                 <p>{block.text}</p>
               </div>
             );
+          case "links":
+            return (
+              <ul key={i} className="space-y-2">
+                {block.items.map((item, j) => {
+                  const internal =
+                    item.href.startsWith("/") &&
+                    !item.href.startsWith("//");
+                  return (
+                    <li key={j}>
+                      <a
+                        href={internal ? toHref(item.href) : item.href}
+                        {...(internal
+                          ? {}
+                          : {
+                              target: "_blank",
+                              rel: "noopener noreferrer",
+                            })}
+                        className="font-medium text-oneui hover:underline"
+                      >
+                        {item.label} →
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            );
           case "cta":
             return (
               <div

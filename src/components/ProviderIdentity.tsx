@@ -150,9 +150,11 @@ export function ProviderHeroBanner({ provider }: { provider: ProviderInfo }) {
               {identity.scopeLabel}
             </span>
           )}
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
+          {/* h2, not h1: DiscoPage already renders the page title as the
+              single h1; this banner is a section heading. */}
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
             {provider.name} Online Bill
-          </h1>
+          </h2>
           <p className="text-sm text-ink-2 max-w-2xl mx-auto">
             Check your latest {provider.fullName} bill in seconds. Enter your{" "}
             {provider.idLabel.toLowerCase()} below to view the amount due, due

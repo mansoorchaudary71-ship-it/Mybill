@@ -39,6 +39,18 @@
  * on a different Cloudflare isolate than its /challenge start still works.
  * No replay storage either: a replayed token simply fails at PITC, because
  * the captcha and the form tokens are spent server-side there.
+ *
+ * CORS: only the live site origin (and localhost for dev) may call the
+ * API. See ALLOWED_ORIGINS below — requests from any other Origin get
+ * 403 `forbidden_origin`. Requests with no Origin header (curl, health
+ * checks) are allowed.
+ *
+ * Rate limit (best-effort, in-memory): 120 POST requests per IP per
+ * 10 minutes across /challenge, /bill and /bill/check, then 429
+ * `rate_limited`. Workers isolates rotate, so the limit is per-isolate
+ * and soft — it stops a casual hammering, not a distributed one. The
+ * Cloudflare free plan has no built-in rate limiting; a stricter rule
+ * would need a paid WAF rule, which this project does not use.
  */
 import { parsePitcBillHtml } from '../../src/utils/parseBill';
 import { sanitizeBillHtml } from '../../src/utils/sanitizeBillHtml';
@@ -55,22 +67,97 @@ import { sealSession, openSession } from './session';
 interface Env {
   PITC_ORIGIN?: string;
   SESSION_SECRET: string;
+  /**
+   * Comma-separated list of origins allowed to call the API. Defaults to
+   * the live site origin + localhost dev origins. Set it in
+   * worker/wrangler.toml [vars] or as a secret; never put "*" here.
+   */
+  ALLOWED_ORIGINS?: string;
 }
 
 const SESSION_TTL_MS = 8 * 60 * 1000;
+
+// The live site origin, plus localhost for local development.
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://mansoorchaudary71-ship-it.github.io',
+  'http://localhost:3000',
+  'http://localhost:5173',
+];
+
+function allowedOrigins(env: Env): string[] {
+  if (!env.ALLOWED_ORIGINS) return DEFAULT_ALLOWED_ORIGINS;
+  return env.ALLOWED_ORIGINS.split(',')
+    .map((o) => o.trim())
+    .filter((o) => o.length > 0);
+}
+
+/** null = no Origin header (curl, health checks) — always allowed. */
+function originAllowed(request: Request, env: Env): boolean {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  return allowedOrigins(env).includes(origin);
+}
+
+// --- Best-effort per-IP rate limit (in-memory, per isolate) -------------
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_REQUESTS = 120;
+const rateBuckets = new Map<string, { count: number; windowStart: number }>();
+
+function clientIp(request: Request): string | null {
+  return (
+    request.headers.get('CF-Connecting-IP') ??
+    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ??
+    null
+  );
+}
+
+/** True when this IP has used up its window — the caller should 429. */
+function isRateLimited(request: Request): boolean {
+  const ip = clientIp(request);
+  if (!ip) return false; // Cannot attribute the request — do not block it.
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || now - bucket.windowStart >= RATE_WINDOW_MS) {
+    rateBuckets.set(ip, { count: 1, windowStart: now });
+    // Keep the map bounded: drop expired buckets when it grows large.
+    if (rateBuckets.size > 5000) {
+      for (const [key, value] of rateBuckets) {
+        if (now - value.windowStart >= RATE_WINDOW_MS) rateBuckets.delete(key);
+      }
+    }
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_MAX_REQUESTS;
+}
 
 function json(body: unknown, status = 200, extraHeaders?: Record<string, string>): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
+      // No Access-Control-Allow-Origin here: the fetch handler below adds
+      // it only for allowed origins (see withCors).
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
       'Cache-Control': 'no-store',
       ...extraHeaders,
     },
   });
+}
+
+/**
+ * Add the CORS origin header for allowed origins only. A response to a
+ * disallowed origin carries no ACAO header, so a browser will not expose
+ * it to that site's JavaScript.
+ */
+function withCors(response: Response, request: Request, env: Env): Response {
+  const origin = request.headers.get('Origin');
+  if (origin && allowedOrigins(env).includes(origin)) {
+    response.headers.set('Access-Control-Allow-Origin', origin);
+    response.headers.set('Vary', 'Origin');
+  }
+  return response;
 }
 
 function arrayBufferToBase64(buffer: ArrayBuffer): string {
@@ -257,20 +344,48 @@ async function handleBillCheck(request: Request, env: Env): Promise<Response> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return json({ ok: true });
+    const isApiPost =
+      request.method === 'POST' &&
+      (url.pathname === '/challenge' ||
+        url.pathname === '/bill' ||
+        url.pathname === '/bill/check');
+
+    // Preflight: answer allowed origins, refuse the rest.
+    if (request.method === 'OPTIONS') {
+      if (!originAllowed(request, env)) {
+        return json({ ok: false, error: 'forbidden_origin' }, 403);
+      }
+      return withCors(json({ ok: true }), request, env);
+    }
+
+    // API endpoints: a disallowed Origin gets 403, not the bill.
+    if (isApiPost && !originAllowed(request, env)) {
+      return json({ ok: false, error: 'forbidden_origin' }, 403);
+    }
+
+    // Generous per-IP soft limit on the API endpoints (best-effort,
+    // per-isolate — see the header comment).
+    if (isApiPost && isRateLimited(request)) {
+      return withCors(
+        json({ ok: false, error: 'rate_limited' }, 429),
+        request,
+        env,
+      );
+    }
+
+    let response: Response;
     if (request.method === 'GET' && url.pathname === '/health') {
-      return json({ ok: true, service: 'mybill-bill-api' });
-    }
-    if (request.method === 'POST' && url.pathname === '/challenge') {
-      return handleChallenge(request, env, false);
-    }
-    if (request.method === 'POST' && url.pathname === '/bill') {
+      response = json({ ok: true, service: 'mybill-bill-api' });
+    } else if (request.method === 'POST' && url.pathname === '/challenge') {
+      response = await handleChallenge(request, env, false);
+    } else if (request.method === 'POST' && url.pathname === '/bill') {
       // Alias of /challenge for the old client; also returns sessionId.
-      return handleChallenge(request, env, true);
+      response = await handleChallenge(request, env, true);
+    } else if (request.method === 'POST' && url.pathname === '/bill/check') {
+      response = await handleBillCheck(request, env);
+    } else {
+      response = json({ ok: false, error: 'not_found' }, 404);
     }
-    if (request.method === 'POST' && url.pathname === '/bill/check') {
-      return handleBillCheck(request, env);
-    }
-    return json({ ok: false, error: 'not_found' }, 404);
+    return withCors(response, request, env);
   },
 };

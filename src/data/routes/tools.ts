@@ -69,7 +69,7 @@ export const routes: RouteRecord[] = [
     path: "/tools/meter-reading-tracker/",
     title: "Meter Reading Tracker — Project Your Bill | MyBill",
     description:
-      "Track your meter readings and forecast your month-end units and bill before you cross the 200-unit protected limit. Free, no sign-up — readings stay on your device.",
+      "Track your meter readings and forecast your month-end units and bill before you cross the 200-unit protected limit. Free — readings stay on your device.",
     canonical: `${SITE_URL}/tools/meter-reading-tracker/`,
     ogTitle: "Meter Reading Tracker — Project Your Bill | MyBill",
     ogDescription:
@@ -90,7 +90,7 @@ export const routes: RouteRecord[] = [
     path: "/tools/electricity-bill-calculator/",
     title: "Electricity Bill Calculator — Estimate by Units | MyBill",
     description:
-      "Estimate your Pakistani electricity bill from units, consumer type and sanctioned load — energy, fixed charge, FPA, QTA and taxes, line by line, on the current NEPRA tariff.",
+      "Estimate your Pakistani electricity bill from units, consumer type and sanctioned load — energy, fixed charge, FPA, QTA and taxes, line by line.",
     canonical: `${SITE_URL}/tools/electricity-bill-calculator/`,
     ogTitle: "Electricity Bill Calculator — Estimate by Units | MyBill",
     ogDescription:
@@ -111,7 +111,7 @@ export const routes: RouteRecord[] = [
     path: "/tools/bill-payment-status/",
     title: "Bill Payment Status — Due Date & Late Surcharge | MyBill",
     description:
-      "Work out a bill's payment status from your own bill details: days left before the due date and the exact late payment surcharge after it. A manual calculator — it does not fetch your bill.",
+      "Work out a bill's payment status from your bill details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
     canonical: `${SITE_URL}/tools/bill-payment-status/`,
     ogTitle: "Bill Payment Status — Due Date & Late Surcharge | MyBill",
     ogDescription:
@@ -132,7 +132,7 @@ export const routes: RouteRecord[] = [
     path: "/tools/net-metering-calculator/",
     title: "Net Metering Calculator — Solar Import & Export | MyBill",
     description:
-      "Work out a month of rooftop solar: import and export units, the export credit and the payable balance — under net billing for new connections or old net metering for existing agreements.",
+      "Work out a month of rooftop solar: import and export units, the export credit and the payable balance — under net billing or old net metering.",
     canonical: `${SITE_URL}/tools/net-metering-calculator/`,
     ogTitle: "Net Metering Calculator — Solar Import & Export | MyBill",
     ogDescription:

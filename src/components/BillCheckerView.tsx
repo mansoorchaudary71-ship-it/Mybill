@@ -1304,7 +1304,7 @@ export function BillCheckerView({
                   <a
                     href={selectedProvider.officialUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-oneui font-medium hover:underline"
                   >
                     <span>

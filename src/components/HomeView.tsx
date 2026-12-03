@@ -15,8 +15,6 @@ import {
   Clock,
   AlertTriangle,
   Search,
-  Sun,
-  Moon,
   Gauge,
   CalendarDays,
 } from "lucide-react";
@@ -33,6 +31,11 @@ import {
   TARIFF_SOURCE,
   ConsumerType,
 } from "../utils/calculator";
+import {
+  PEAK_PERIODS,
+  peakHoursLabel,
+  peakPeriodForMonth,
+} from "../utils/peakHours";
 import { TrackedBill } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { FAQS } from "./GuidesView";
@@ -58,7 +61,7 @@ const HERO_SLIDES: Array<{
   text: string;
 }> = [
   {
-    title: "Check any bill.",
+    title: "Check your electricity bill.",
     accent: "One tap, no queue.",
     text: "Duplicate electricity bills for all 11 DISCOs in Pakistan — free, no sign-up.",
   },
@@ -546,36 +549,25 @@ export function HomeView({
   };
 
   // Meter Reading Tracker: readings stay in this browser only.
-  const [startReading, setStartReading] = useState<string>(() => {
+  // Saved readings load after mount, so the server HTML and the first
+  // client render match (no hydration mismatch from localStorage).
+  const [startReading, setStartReading] = useState<string>("");
+  const [todayReading, setTodayReading] = useState<string>("");
+  const [daysElapsed, setDaysElapsed] = useState<string>("");
+  useEffect(() => {
     try {
       const saved = JSON.parse(
         localStorage.getItem(TRACKER_STORAGE_KEY) || "null",
       );
-      return saved?.startReading ?? "";
+      if (saved) {
+        setStartReading(saved?.startReading ?? "");
+        setTodayReading(saved?.todayReading ?? "");
+        setDaysElapsed(saved?.daysElapsed ?? "");
+      }
     } catch {
-      return "";
+      // Ignore storage errors
     }
-  });
-  const [todayReading, setTodayReading] = useState<string>(() => {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem(TRACKER_STORAGE_KEY) || "null",
-      );
-      return saved?.todayReading ?? "";
-    } catch {
-      return "";
-    }
-  });
-  const [daysElapsed, setDaysElapsed] = useState<string>(() => {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem(TRACKER_STORAGE_KEY) || "null",
-      );
-      return saved?.daysElapsed ?? "";
-    } catch {
-      return "";
-    }
-  });
+  }, []);
   const [targetUnits, setTargetUnits] = useState<number>(300);
   const [trackerError, setTrackerError] = useState<string | null>(null);
   const [trackerResult, setTrackerResult] = useState<TrackerResult | null>(
@@ -708,30 +700,42 @@ export function HomeView({
   };
 
   // Peak hours: live Pakistan time (Asia/Karachi), checked every 30 s.
-  const [pkNow, setPkNow] = useState(() => new Date());
+  // The clock starts after mount so the server HTML and the first
+  // client render match (no hydration mismatch from the live time).
+  // Windows come from the single source of truth in
+  // src/utils/peakHours.ts (four NEPRA periods).
+  const [mounted, setMounted] = useState(false);
+  const [pkNow, setPkNow] = useState<Date | null>(null);
   useEffect(() => {
+    setMounted(true);
+    setPkNow(new Date());
     const timer = window.setInterval(() => setPkNow(new Date()), 30000);
     return () => window.clearInterval(timer);
   }, []);
-  const pkParts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Karachi",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: false,
-    month: "numeric",
-  }).formatToParts(pkNow);
+  const pkParts = pkNow
+    ? new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Karachi",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: false,
+        month: "numeric",
+      }).formatToParts(pkNow)
+    : [];
   const pkHour = Number(pkParts.find((p) => p.type === "hour")?.value ?? 0);
   const pkMonth = Number(pkParts.find((p) => p.type === "month")?.value ?? 1);
-  const isSummer = pkMonth >= 4 && pkMonth <= 10;
-  const peakStart = isSummer ? 19 : 17;
-  const peakEnd = isSummer ? 23 : 21;
-  const inPeak = pkHour >= peakStart && pkHour < peakEnd;
-  const pkClock = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Karachi",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  }).format(pkNow);
+  const peakPeriod = peakPeriodForMonth(pkMonth);
+  const inPeak =
+    mounted &&
+    pkHour >= peakPeriod.startHour &&
+    pkHour < peakPeriod.endHour;
+  const pkClock = pkNow
+    ? new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Karachi",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      }).format(pkNow)
+    : "--:--";
 
   return (
     <div className="space-y-20 sm:space-y-24">
@@ -1718,13 +1722,16 @@ export function HomeView({
             />
             <div className="min-w-0">
               <div className="text-sm font-medium text-ink">
-                {inPeak
-                  ? "Peak hours are on right now — electricity costs more per unit."
-                  : "Off-peak right now — the cheaper window is open."}
+                {!mounted
+                  ? "Checking Pakistan time…"
+                  : inPeak
+                    ? "Peak hours are on right now — electricity costs more per unit."
+                    : "Off-peak right now — the cheaper window is open."}
               </div>
               <div className="text-xs text-ink-3">
-                {isSummer ? "Summer schedule" : "Winter schedule"} · Pakistan
-                time (Asia/Karachi).
+                {mounted
+                  ? `${peakPeriod.label} schedule · Pakistan time (Asia/Karachi).`
+                  : "Pakistan time (Asia/Karachi)."}
               </div>
             </div>
             <span className="text-xs font-mono-tabular font-semibold text-ink-3 ml-auto shrink-0">
@@ -1733,48 +1740,34 @@ export function HomeView({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-surface-2 rounded-2xl border border-line p-5 space-y-2">
-              <div className="flex items-center gap-3 flex-wrap">
-                <span className="w-11 h-11 rounded-[12px] bg-oneui-amber-soft text-oneui-amber inline-flex items-center justify-center">
-                  <Sun className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <span className="text-base font-medium text-ink">Summer</span>
-                {isSummer && (
-                  <span className="ml-auto text-xs font-medium text-oneui bg-oneui-soft rounded-full px-3 py-1">
-                    Current season
-                  </span>
-                )}
-              </div>
-              <div className="text-xl font-semibold font-mono-tabular text-ink">
-                7:00 PM – 11:00 PM
-              </div>
-              <p className="text-xs text-ink-3">April – October</p>
-              <p className="text-sm text-ink-2">
-                Long, hot evenings: fans and air conditioners push demand up
-                after sunset, so the expensive window runs later.
-              </p>
-            </div>
-            <div className="bg-surface-2 rounded-2xl border border-line p-5 space-y-2">
-              <div className="flex items-center gap-3 flex-wrap">
-                <span className="w-11 h-11 rounded-[12px] bg-oneui-sky-soft text-oneui-sky inline-flex items-center justify-center">
-                  <Moon className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <span className="text-base font-medium text-ink">Winter</span>
-                {!isSummer && (
-                  <span className="ml-auto text-xs font-medium text-oneui bg-oneui-soft rounded-full px-3 py-1">
-                    Current season
-                  </span>
-                )}
-              </div>
-              <div className="text-xl font-semibold font-mono-tabular text-ink">
-                5:00 PM – 9:00 PM
-              </div>
-              <p className="text-xs text-ink-3">November – March</p>
-              <p className="text-sm text-ink-2">
-                Shorter days move the rush earlier: lights, heaters and geysers
-                all switch on as people reach home.
-              </p>
-            </div>
+            {PEAK_PERIODS.map((period) => {
+              const current = mounted && period.label === peakPeriod.label;
+              return (
+                <div
+                  key={period.label}
+                  className="bg-surface-2 rounded-2xl border border-line p-5 space-y-2"
+                >
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="w-11 h-11 rounded-[12px] bg-oneui-amber-soft text-oneui-amber inline-flex items-center justify-center">
+                      <Clock className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-base font-medium text-ink">
+                      {period.label}
+                    </span>
+                    {current && (
+                      <span className="ml-auto text-xs font-medium text-oneui bg-oneui-soft rounded-full px-3 py-1">
+                        Current season
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xl font-semibold font-mono-tabular text-ink">
+                    {peakHoursLabel(period)}
+                  </div>
+                  <p className="text-xs text-ink-3">{period.monthsLabel}</p>
+                  <p className="text-sm text-ink-2">{period.blurb}</p>
+                </div>
+              );
+            })}
           </div>
 
           <div>

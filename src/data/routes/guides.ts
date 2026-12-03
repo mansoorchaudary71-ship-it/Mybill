@@ -29,6 +29,7 @@ import { createElement } from "react";
 import { ContentBlocks } from "../../components/ContentBlocks";
 import type { ContentBlock, RouteRecord } from "../../router/routes";
 import { SITE_URL } from "../../router/router";
+import { PEAK_PERIODS, peakHoursLabel } from "../../utils/peakHours";
 
 const GUIDES_HUB = "/guides/";
 
@@ -40,6 +41,12 @@ interface GuideDef {
   description: string;
   heading: string;
   intro: string;
+  /** Cover illustration (public/guides/*.svg) — also the Article image. */
+  cover: string;
+  /** Date the guide's facts were last verified (see the header note). */
+  verified: string;
+  /** The official source the guide's facts come from. */
+  source: { label: string; href: string };
   content: ContentBlock[];
   faq: Array<{ q: string; a: string }>;
 }
@@ -67,6 +74,24 @@ function GuidePageView({ def }: { def: GuideDef }) {
             "text-[15px] leading-relaxed text-ink-2 max-w-[68ch]",
         },
         def.intro,
+      ),
+      createElement(
+        "p",
+        { className: "text-xs text-ink-3" },
+        "Last verified: ",
+        def.verified,
+        " · Source: ",
+        createElement(
+          "a",
+          {
+            href: def.source.href,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "font-medium text-oneui hover:underline",
+          },
+          def.source.label,
+        ),
+        ".",
       ),
     ),
     createElement(
@@ -116,6 +141,7 @@ function guideJsonLd(def: GuideDef): Array<Record<string, unknown>> {
       "@type": "Article",
       headline: def.heading,
       description: def.description,
+      image: `${SITE_URL}${def.cover}`,
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
       datePublished: "2026-12-02",
       dateModified: "2026-12-02",
@@ -162,6 +188,9 @@ function makeGuide(def: GuideDef, all: GuideDef[]): RouteRecord {
 const GUIDES: GuideDef[] = [
   {
     path: "/guides/protected-vs-unprotected-electricity-slabs/",
+    cover: "/guides/slabs.svg",
+    verified: "2 Dec 2026",
+    source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Protected vs Unprotected Slabs",
     title: "Protected vs Unprotected Electricity Slabs | MyBill",
     description:
@@ -320,6 +349,9 @@ const GUIDES: GuideDef[] = [
   },
   {
     path: "/guides/electricity-bill-taxes-fca-qta-explained/",
+    cover: "/guides/taxes-fca-qta.svg",
+    verified: "2 Dec 2026",
+    source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Bill Taxes, FCA & QTA",
     title: "Electricity Bill Taxes, FCA & QTA Explained | MyBill",
     description:
@@ -465,6 +497,9 @@ const GUIDES: GuideDef[] = [
   },
   {
     path: "/guides/find-reference-number-consumer-id/",
+    cover: "/guides/find-reference-number.svg",
+    verified: "2 Dec 2026",
+    source: { label: "Official bill portal (PITC)", href: "https://bill.pitc.com.pk" },
     crumb: "Find Your Reference Number",
     title: "Find Your Reference Number & Consumer ID | MyBill",
     description:
@@ -577,6 +612,9 @@ const GUIDES: GuideDef[] = [
   },
   {
     path: "/guides/wapda-peak-hours-schedule/",
+    cover: "/guides/peak-hours.svg",
+    verified: "2 Dec 2026",
+    source: { label: "NEPRA schedule of tariff", href: "https://www.nepra.org.pk" },
     crumb: "Peak Hours Schedule",
     title: "WAPDA Peak Hours Schedule 2026 | MyBill",
     description:
@@ -593,12 +631,13 @@ const GUIDES: GuideDef[] = [
       {
         type: "table",
         headers: ["Months", "Peak hours (all DISCOs)", "Off-peak"],
-        rows: [
-          ["December – February", "5:00 PM – 9:00 PM", "Remaining 20 hours"],
-          ["March – May", "6:00 PM – 10:00 PM", "Remaining 20 hours"],
-          ["June – August", "7:00 PM – 11:00 PM", "Remaining 20 hours"],
-          ["September – November", "6:00 PM – 10:00 PM", "Remaining 20 hours"],
-        ],
+        // Rows come from the single source of truth (peakHours.ts) —
+        // the same schedule the home widget reads.
+        rows: PEAK_PERIODS.map((p) => [
+          p.monthsLabel,
+          peakHoursLabel(p),
+          "Remaining 20 hours",
+        ]),
       },
       {
         type: "paragraph",
@@ -711,6 +750,9 @@ const GUIDES: GuideDef[] = [
   },
   {
     path: "/guides/new-electricity-connection-enc-guide/",
+    cover: "/guides/new-connection.svg",
+    verified: "2 Dec 2026",
+    source: { label: "PITC ENC portal", href: "https://enc.com.pk" },
     crumb: "New Connection (ENC) Guide",
     title: "New Electricity Connection (ENC) Guide | MyBill",
     description:
@@ -844,6 +886,9 @@ const GUIDES: GuideDef[] = [
   },
   {
     path: "/guides/utility-helplines-complaint-numbers/",
+    cover: "/guides/helplines.svg",
+    verified: "2 Dec 2026",
+    source: { label: "PITC complaint system", href: "https://ccms.pitc.com.pk" },
     crumb: "Utility Helplines",
     title: "Utility Helplines & Complaint Numbers | MyBill",
     description:

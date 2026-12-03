@@ -354,7 +354,16 @@ export function BillCalculatorTool() {
               </p>
             )}
             <p className="text-xs text-ink-3">
-              {TARIFF_SOURCE}. Lifeline homes pay no GST, fuel or quarterly
+              Last verified: 2 Dec 2026 · Source:{" "}
+              <a
+                href="https://www.nepra.org.pk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-oneui hover:underline"
+              >
+                NEPRA
+              </a>
+              . {TARIFF_SOURCE}. Lifeline homes pay no GST, fuel or quarterly
               adjustment. Arrears, late surcharge and instalments are not
               included.
             </p>

@@ -47,6 +47,7 @@ export function buildHead(route: RouteRecord | undefined): string {
   const canonical = route?.canonical ?? `${SITE_URL}/`;
   const ogTitle = route?.ogTitle ?? title;
   const ogDescription = route?.ogDescription ?? description;
+  const ogImage = `${SITE_URL}/og-default.png`;
   const lines = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
@@ -55,7 +56,20 @@ export function buildHead(route: RouteRecord | undefined): string {
     `<meta property="og:description" content="${esc(ogDescription)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
+    `<meta property="og:image" content="${esc(ogImage)}" />`,
+    `<meta property="og:site_name" content="MyBill" />`,
+    `<meta property="og:locale" content="en_PK" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(ogTitle)}" />`,
+    `<meta name="twitter:description" content="${esc(ogDescription)}" />`,
+    `<meta name="twitter:image" content="${esc(ogImage)}" />`,
+    `<meta name="theme-color" content="#2FB457" />`,
+    // Noto Nastaliq Urdu only on routes that show Urdu text (home only).
+    ...(route?.usesUrdu
+      ? [
+          `<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet" />`,
+        ]
+      : []),
     ...(route?.jsonLd ?? []).map(jsonLdScript),
   ];
   return lines.join("\n    ");

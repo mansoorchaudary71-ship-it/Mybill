@@ -1,6 +1,6 @@
 {
-  "name": "billcheck.pk",
-  "description": "Fast, accessible Pakistani utility and cellular bill checker and tracker inspired by Samsung One UI 9.",
+  "name": "MyBill",
+  "description": "Free, independent Pakistani electricity bill checker and tracker for all 11 DISCOs — duplicate bills from the official portal, a bill calculator, meter tracker and guides.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

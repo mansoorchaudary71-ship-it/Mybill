@@ -28,6 +28,7 @@ import {
   splitLocation,
   isRouterLink,
   normalizePath,
+  toHref,
   RouteContext,
   ROUTE_CHANGE_EVENT,
 } from "./router/router";
@@ -423,7 +424,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                   <a
                     href="https://bill.pitc.com.pk"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="font-medium text-oneui"
                   >
                     bill.pitc.com.pk
@@ -448,6 +449,25 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                     >
                       {item.label}
                     </button>
+                  ))}
+                </nav>
+                <nav
+                  aria-label="Site pages"
+                  className="flex flex-col items-start gap-1.5 pt-1"
+                >
+                  {[
+                    { label: "About MyBill", href: "/about/" },
+                    { label: "Contact", href: "/contact/" },
+                    { label: "Privacy Policy", href: "/privacy-policy/" },
+                    { label: "Terms of Use", href: "/terms/" },
+                  ].map((link) => (
+                    <a
+                      key={link.href}
+                      href={toHref(link.href)}
+                      className="font-medium text-ink-2 hover:text-oneui transition-colors"
+                    >
+                      {link.label}
+                    </a>
                   ))}
                 </nav>
               </div>
