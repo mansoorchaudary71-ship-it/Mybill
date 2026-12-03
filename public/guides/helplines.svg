@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A phone handset with signal waves">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDF1EF"/>
+      <stop offset="0.55" stop-color="#FDECEA"/>
+      <stop offset="1" stop-color="#FDEBF2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="94" cy="84" r="62" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="700" cy="388" r="56" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="130" cy="392" r="8" fill="#EF4444" opacity="0.2"/>
+  <circle cx="668" cy="76" r="6" fill="#EC4899" opacity="0.3"/>
+  <ellipse cx="400" cy="342" rx="130" ry="12" fill="#B91C1C" opacity="0.07"/>
+  <g fill="none" stroke="#EC4899" stroke-linecap="round">
+    <path d="M 433.6 124.4 A 130 130 0 0 1 525.6 216.4" stroke-width="9" opacity="0.9"/>
+    <path d="M 442.7 90.6 A 165 165 0 0 1 559.4 207.3" stroke-width="9" opacity="0.55"/>
+    <path d="M 451.8 56.8 A 200 200 0 0 1 593.2 198.2" stroke-width="9" opacity="0.3"/>
+  </g>
+  <path d="M 316 206 Q 400 336 484 206" fill="none" stroke="#EF4444" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="316" cy="206" r="30" fill="#EF4444"/>
+  <circle cx="484" cy="206" r="30" fill="#EF4444"/>
+  <circle cx="316" cy="206" r="13" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="484" cy="206" r="13" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="150" y="110" width="90" height="54" rx="16" fill="#FFFFFF" stroke="#F6C6C2" stroke-width="2"/>
+  <circle cx="178" cy="137" r="5" fill="#EC4899"/>
+  <circle cx="195" cy="137" r="5" fill="#EC4899"/>
+  <circle cx="212" cy="137" r="5" fill="#EC4899"/>
+  <circle cx="580" cy="330" r="7" fill="#EC4899" opacity="0.5"/>
+  <circle cx="606" cy="352" r="5" fill="#EF4444" opacity="0.35"/>
+</svg>

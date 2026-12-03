@@ -19,11 +19,6 @@ import {
   Sun,
   Moon,
   Gauge,
-  Zap,
-  ReceiptText,
-  ScanSearch,
-  PlugZap,
-  PhoneCall,
   CalendarDays,
 } from "lucide-react";
 import {
@@ -42,7 +37,7 @@ import {
 import { TrackedBill } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { FAQS } from "./GuidesView";
-import { toHref } from "../router/router";
+import { toHref, publicAsset } from "../router/router";
 
 interface HomeViewProps {
   onOpenProvider: (providerId: string, referenceNumber?: string) => void;
@@ -85,17 +80,16 @@ const HERO_SLIDES: Array<{
  * (commit ae86bb10), reborn as real cards linking to the six standalone
  * guide pages built in the A-to-Z push. Titles and excerpts are our own
  * guide copy (from src/data/routes/guides.ts) — nothing copied from
- * billhelp.pk. Cover art is a CSS gradient + icon in each guide's color
- * family (no external images). Date is the day the guide pages were
- * published (3 Dec 2026, commit 481bcf6c); attribution is MYBIILS only.
+ * billhelp.pk. Cover art is a flat SVG illustration per guide
+ * (public/guides/*.svg, no external images, no fake numbers or logos).
+ * Date is the day the guide pages were published (3 Dec 2026,
+ * commit 481bcf6c); attribution is MYBIILS only.
  */
 const GUIDE_CARDS: Array<{
   path: string;
   pill: string;
   pillClass: string;
-  icon: typeof Zap;
-  coverClass: string;
-  iconClass: string;
+  cover: string;
   title: string;
   excerpt: string;
 }> = [
@@ -103,9 +97,7 @@ const GUIDE_CARDS: Array<{
     path: "/guides/protected-vs-unprotected-electricity-slabs/",
     pill: "Slabs",
     pillClass: "bg-oneui-green-soft text-oneui-green",
-    icon: Zap,
-    coverClass: "from-oneui-green-soft to-oneui-teal-soft",
-    iconClass: "text-oneui-green",
+    cover: "/guides/slabs.svg",
     title: "Protected vs Unprotected Electricity Slabs",
     excerpt:
       "Protected or unprotected? The 200-unit rule, the 6-month test and the 200-vs-201 unit bill jump — worked out from the Feb 2026 NEPRA tariff.",
@@ -114,9 +106,7 @@ const GUIDE_CARDS: Array<{
     path: "/guides/electricity-bill-taxes-fca-qta-explained/",
     pill: "Taxes & FCA",
     pillClass: "bg-oneui-amber-soft text-oneui-amber",
-    icon: ReceiptText,
-    coverClass: "from-oneui-amber-soft to-oneui-orange-soft",
-    iconClass: "text-oneui-amber",
+    cover: "/guides/taxes-fca-qta.svg",
     title: "Electricity Bill Taxes, FCA & QTA Explained",
     excerpt:
       "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST, electricity duty, PTV fee and income tax.",
@@ -125,9 +115,7 @@ const GUIDE_CARDS: Array<{
     path: "/guides/find-reference-number-consumer-id/",
     pill: "Reference No.",
     pillClass: "bg-oneui-sky-soft text-oneui-sky",
-    icon: ScanSearch,
-    coverClass: "from-oneui-sky-soft to-oneui-navy-soft",
-    iconClass: "text-oneui-sky",
+    cover: "/guides/find-reference-number.svg",
     title: "Find Your Reference Number & Consumer ID",
     excerpt:
       "Where the 14-digit reference number, the 10-digit consumer ID and K-Electric's 13-digit account number sit on your bill — and what to do if the bill is lost.",
@@ -136,9 +124,7 @@ const GUIDE_CARDS: Array<{
     path: "/guides/wapda-peak-hours-schedule/",
     pill: "Peak Hours",
     pillClass: "bg-oneui-violet-soft text-oneui-violet",
-    icon: Clock,
-    coverClass: "from-oneui-violet-soft to-oneui-pink-soft",
-    iconClass: "text-oneui-violet",
+    cover: "/guides/peak-hours.svg",
     title: "WAPDA Peak Hours Schedule 2026",
     excerpt:
       "Seasonal time-of-use peak hours for all DISCOs and K-Electric: Dec–Feb 5–9 PM, Mar–May and Sep–Nov 6–10 PM, Jun–Aug 7–11 PM, plus who actually pays them.",
@@ -147,9 +133,7 @@ const GUIDE_CARDS: Array<{
     path: "/guides/new-electricity-connection-enc-guide/",
     pill: "New Connection",
     pillClass: "bg-oneui-teal-soft text-oneui-teal",
-    icon: PlugZap,
-    coverClass: "from-oneui-teal-soft to-oneui-green-soft",
-    iconClass: "text-oneui-teal",
+    cover: "/guides/new-connection.svg",
     title: "New Electricity Connection (ENC) Guide",
     excerpt:
       "Apply for a new electricity connection online on PITC's ENC portal: which portal for your DISCO, the documents, the demand notice and the timelines.",
@@ -158,9 +142,7 @@ const GUIDE_CARDS: Array<{
     path: "/guides/utility-helplines-complaint-numbers/",
     pill: "Helplines",
     pillClass: "bg-oneui-red-soft text-oneui-red",
-    icon: PhoneCall,
-    coverClass: "from-oneui-red-soft to-oneui-pink-soft",
-    iconClass: "text-oneui-red",
+    cover: "/guides/helplines.svg",
     title: "Utility Helplines & Complaint Numbers",
     excerpt:
       "Every utility complaint number in one place: electricity 118, all 11 DISCO lines, gas 1199, PTCL 1218, WASA 1334, NEPRA and the Wafaqi Mohtasib.",
@@ -1913,23 +1895,12 @@ export function HomeView({
               href={toHref(card.path)}
               className="disco-card group bg-surface rounded-3xl border border-line shadow-oneui overflow-hidden flex flex-col text-left"
             >
-              <div
-                className={`relative h-36 sm:h-40 bg-gradient-to-br ${card.coverClass} flex items-center justify-center overflow-hidden shrink-0`}
-              >
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 120% 100% at 50% 30%, rgba(255,255,255,0.55), rgba(255,255,255,0))",
-                  }}
-                  aria-hidden="true"
-                />
-                <card.icon
-                  className={`relative w-12 h-12 ${card.iconClass}`}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-              </div>
+              <img
+                src={publicAsset(card.cover)}
+                alt={card.title}
+                loading="lazy"
+                className="h-36 sm:h-40 w-full object-cover shrink-0"
+              />
               <div className="p-5 space-y-2.5 flex flex-col flex-1">
                 <span
                   className={`self-start inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.08em] ${card.pillClass}`}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A bill document with line items and a small calculator">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDF6E3"/>
+      <stop offset="0.55" stop-color="#FDF0D9"/>
+      <stop offset="1" stop-color="#FDEEE6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="92" cy="76" r="64" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="712" cy="384" r="58" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="660" cy="72" r="8" fill="#F2A413" opacity="0.25"/>
+  <circle cx="128" cy="392" r="6" fill="#F97316" opacity="0.25"/>
+  <ellipse cx="400" cy="402" rx="160" ry="12" fill="#B45309" opacity="0.07"/>
+  <g transform="rotate(-3 400 225)">
+    <rect x="272" y="66" width="236" height="318" rx="18" fill="#FFFFFF" stroke="#F3E2C2" stroke-width="2"/>
+    <rect x="302" y="94" width="118" height="15" rx="7.5" fill="#F2A413" opacity="0.85"/>
+    <rect x="302" y="118" width="76" height="9" rx="4.5" fill="#E7DCC8"/>
+    <line x1="302" y1="146" x2="478" y2="146" stroke="#F3E2C2" stroke-width="2"/>
+    <rect x="302" y="162" width="104" height="11" rx="5.5" fill="#EDE3CE"/>
+    <rect x="436" y="162" width="42" height="11" rx="5.5" fill="#F6D9A8"/>
+    <rect x="302" y="194" width="88" height="11" rx="5.5" fill="#EDE3CE"/>
+    <rect x="436" y="194" width="42" height="11" rx="5.5" fill="#F6D9A8"/>
+    <rect x="302" y="226" width="112" height="11" rx="5.5" fill="#EDE3CE"/>
+    <rect x="436" y="226" width="42" height="11" rx="5.5" fill="#F6D9A8"/>
+    <rect x="302" y="258" width="96" height="11" rx="5.5" fill="#EDE3CE"/>
+    <rect x="436" y="258" width="42" height="11" rx="5.5" fill="#F6D9A8"/>
+    <rect x="302" y="290" width="108" height="11" rx="5.5" fill="#EDE3CE"/>
+    <rect x="436" y="290" width="42" height="11" rx="5.5" fill="#F6D9A8"/>
+    <line x1="302" y1="330" x2="478" y2="330" stroke="#F3E2C2" stroke-width="2"/>
+    <rect x="302" y="344" width="88" height="12" rx="6" fill="#D97706"/>
+    <rect x="428" y="344" width="50" height="12" rx="6" fill="#F2A413"/>
+  </g>
+  <g transform="rotate(4 544 328)">
+    <rect x="478" y="264" width="132" height="128" rx="16" fill="#FFFFFF" stroke="#F3E2C2" stroke-width="2"/>
+    <rect x="494" y="280" width="100" height="26" rx="8" fill="#FDF0D9"/>
+    <rect x="494" y="318" width="28" height="20" rx="6" fill="#FDF0D9"/>
+    <rect x="530" y="318" width="28" height="20" rx="6" fill="#FDEEE6"/>
+    <rect x="566" y="318" width="28" height="20" rx="6" fill="#FDF0D9"/>
+    <rect x="494" y="344" width="28" height="20" rx="6" fill="#FDEEE6"/>
+    <rect x="530" y="344" width="28" height="20" rx="6" fill="#FDF0D9"/>
+    <rect x="566" y="344" width="28" height="20" rx="6" fill="#FDEEE6"/>
+    <rect x="494" y="370" width="28" height="20" rx="6" fill="#FDF0D9"/>
+    <rect x="530" y="370" width="28" height="20" rx="6" fill="#FDEEE6"/>
+    <rect x="566" y="370" width="28" height="20" rx="6" fill="#F2A413"/>
+  </g>
+  <circle cx="180" cy="360" r="26" fill="#F6D9A8" stroke="#F2A413" stroke-width="3"/>
+  <circle cx="180" cy="360" r="14" fill="none" stroke="#F2A413" stroke-width="2.5"/>
+  <circle cx="222" cy="384" r="18" fill="#FDE9C8" stroke="#F2A413" stroke-width="2.5"/>
+</svg>
