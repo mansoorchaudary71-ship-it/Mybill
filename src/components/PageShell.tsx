@@ -1,7 +1,7 @@
 /**
  * PageShell — chrome for every routed (non-home) page: breadcrumbs,
- * sibling-provider pills, and the content card. The header, footer and
- * bottom nav stay in App (same chrome as home). Client-side SEO is
+ * sibling-provider pills, and the content card. The header and footer
+ * stay in App (same chrome as home). Client-side SEO is
  * handled by useSeo in App, not here, so the home route gets it too.
  */
 

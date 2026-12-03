@@ -1,12 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import {
-  Home,
-  FileSearch,
-  CheckCircle2,
-  HelpCircle,
-  Sun,
-  Moon,
-} from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import {
   INITIAL_TRACKED_BILLS,
   TrackedBill,
@@ -236,23 +229,11 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   const navItems: Array<{
     id: ActiveTab;
     label: string;
-    mobileLabel: string;
-    icon: typeof Home;
   }> = [
-    { id: "home", label: "Home", mobileLabel: "Home", icon: Home },
-    {
-      id: "check",
-      label: "Check Bill",
-      mobileLabel: "Check",
-      icon: FileSearch,
-    },
-    {
-      id: "status",
-      label: "Payment Status",
-      mobileLabel: "Status",
-      icon: CheckCircle2,
-    },
-    { id: "help", label: "Help Center", mobileLabel: "Help", icon: HelpCircle },
+    { id: "home", label: "Home" },
+    { id: "check", label: "Check Bill" },
+    { id: "status", label: "Payment Status" },
+    { id: "help", label: "Help Center" },
   ];
 
   const isHome = route?.kind === "home" || normalizePath(location.path) === "/";
@@ -336,7 +317,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         {/* Main Content Area */}
         <main
           id="main-content"
-          className="flex-1 max-w-[1060px] w-full mx-auto px-[18px] py-6 sm:py-8 pb-28 md:pb-12"
+          className="flex-1 max-w-[1060px] w-full mx-auto px-[18px] py-6 sm:py-8 md:pb-12"
         >
           {isHome ? (
             <>
@@ -391,7 +372,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         </main>
 
         {/* Footer: independence note, 3 columns, copyright */}
-        <footer className="mt-16 pt-10 pb-28 md:pb-10 border-t border-line text-sm text-ink-2 no-print bg-white dark:bg-surface">
+        <footer className="mt-16 py-10 border-t border-line text-sm text-ink-2 no-print bg-white dark:bg-surface">
           <div className="max-w-[1060px] mx-auto px-[18px]">
             <div className="bg-surface border border-line rounded-[20px] px-[18px] py-4 mb-10">
               <b className="text-ink">
@@ -502,31 +483,6 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             </div>
           </div>
         </footer>
-
-        {/* Floating bottom dock (thumb reach zone) */}
-        <nav
-          aria-label="Mobile bottom navigation"
-          className="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex gap-0.5 bg-white dark:bg-surface border border-line rounded-full p-1.5 shadow-oneui-lg max-w-[calc(100vw-20px)] no-print"
-        >
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = isHome && activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavigateTab(item.id)}
-                aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center justify-center gap-px min-h-[44px] px-3 rounded-full text-[10.5px] font-semibold transition-colors ${
-                  active ? "bg-oneui-soft text-oneui" : "text-ink-3"
-                }`}
-              >
-                <Icon className="w-[21px] h-[21px]" />
-                <span className="whitespace-nowrap">{item.mobileLabel}</span>
-              </button>
-            );
-          })}
-        </nav>
       </div>
     </RouteContext.Provider>
   );
