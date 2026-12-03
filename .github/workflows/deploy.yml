@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -23,15 +23,41 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
       - name: Install dependencies
         run: npm ci
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      - name: Bundle size report
+        run: |
+          echo "### Bundle sizes" >> "$GITHUB_STEP_SUMMARY"
+          ls -lS dist/assets/*.js | awk '{printf "- %s: %.0f KB\n", $9, $5/1024}' >> "$GITHUB_STEP_SUMMARY"
+          MAIN=$(ls -S dist/assets/index-*.js | head -1)
+          SIZE=$(wc -c < "$MAIN")
+          echo "Largest entry chunk: $SIZE bytes"
+          # Fail if the main chunk grows past 900 KB (PDF libs must stay lazy-loaded).
+          test "$SIZE" -lt 921600
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Bill layout tests
+        run: npx playwright test tests/bill-layout.spec.ts
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
