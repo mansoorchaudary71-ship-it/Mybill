@@ -5,7 +5,10 @@ import { fileURLToPath } from 'node:url';
 import {
   PROVIDERS,
   PITC_DISCO_IDS,
+  companySpotlightGradient,
   getProviderIdentity,
+  hexToRgb,
+  spotlightGradientStops,
   validateReferenceNumber,
   normalizeReferenceInput,
 } from './providers';
@@ -118,5 +121,68 @@ test('no provider carries a portal live-check URL (no portal fallback left)', ()
   assert.ok(!moduleText.includes('buildLiveCheckUrl'), 'buildLiveCheckUrl must be gone');
   for (const provider of PROVIDERS) {
     assert.ok(!('liveCheckUrl' in provider), `${provider.id}: must not carry liveCheckUrl`);
+  }
+});
+
+/** WCAG relative luminance of a 6-digit hex color. */
+function relativeLuminance(hex: string): number {
+  const { r, g, b } = hexToRgb(hex);
+  const f = (v: number) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+
+/** Hue in degrees (0–360) of a 6-digit hex color. */
+function hueDegrees(hex: string): number {
+  const { r, g, b } = hexToRgb(hex);
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  if (max === min) return 0;
+  const d = max - min;
+  let h = max === rn ? (gn - bn) / d : max === gn ? (bn - rn) / d + 2 : (rn - gn) / d + 4;
+  h *= 60;
+  return h < 0 ? h + 360 : h;
+}
+
+test('company spotlight gradient: luminous center, existing pastel mid, deeper same-hue edge', () => {
+  for (const provider of PROVIDERS) {
+    const brand = getProviderIdentity(provider).brandColor;
+    const stops = spotlightGradientStops(brand);
+    const gradient = companySpotlightGradient(brand);
+    assert.match(
+      gradient,
+      /^radial-gradient\(circle at 50% 50%, #[0-9A-F]{6} 0%, #[0-9A-F]{6} 55%, #[0-9A-F]{6} 100%\)$/,
+      `${provider.id}: gradient shape`,
+    );
+    // Luminance strictly decreases center -> mid -> edge (studio spotlight).
+    const l = relativeLuminance(stops.light);
+    const m = relativeLuminance(stops.mid);
+    const d = relativeLuminance(stops.deep);
+    assert.ok(l > m && m > d, `${provider.id}: luminance must fall light > mid > deep`);
+    assert.ok(l > 0.9, `${provider.id}: center must be luminous`);
+    // Mid is exactly the old flat fill (brand at ~8% over white).
+    const brandRgb = hexToRgb(brand);
+    const expectedMid =
+      '#' +
+      [brandRgb.r, brandRgb.g, brandRgb.b]
+        .map((v) =>
+          Math.round(255 + (v - 255) * 0.08)
+            .toString(16)
+            .padStart(2, '0')
+            .toUpperCase(),
+        )
+        .join('');
+    assert.equal(stops.mid, expectedMid, `${provider.id}: mid must equal the existing pastel`);
+    // Edge keeps the brand hue (within 15 degrees).
+    const hueDiff = Math.abs(hueDegrees(stops.deep) - hueDegrees(brand));
+    assert.ok(
+      Math.min(hueDiff, 360 - hueDiff) < 15,
+      `${provider.id}: deep edge must keep the brand hue`,
+    );
   }
 });

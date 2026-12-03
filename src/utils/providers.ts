@@ -256,6 +256,67 @@ export function getProviderIdentity(provider: ProviderInfo): ProviderIdentity {
   };
 }
 
+/** Parse a 6-digit hex color ("#1D4ED8") into RGB channels. */
+export function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const clean = hex.replace('#', '');
+  return {
+    r: parseInt(clean.slice(0, 2), 16),
+    g: parseInt(clean.slice(2, 4), 16),
+    b: parseInt(clean.slice(4, 6), 16),
+  };
+}
+
+/** Linear mix of two RGB colors: t = 0 gives `a`, t = 1 gives `b`. */
+function mixRgb(
+  a: { r: number; g: number; b: number },
+  b: { r: number; g: number; b: number },
+  t: number,
+): { r: number; g: number; b: number } {
+  return {
+    r: Math.round(a.r + (b.r - a.r) * t),
+    g: Math.round(a.g + (b.g - a.g) * t),
+    b: Math.round(a.b + (b.b - a.b) * t),
+  };
+}
+
+/** Format RGB channels as an uppercase 6-digit hex color. */
+function rgbToHex(c: { r: number; g: number; b: number }): string {
+  const part = (v: number) => v.toString(16).padStart(2, '0').toUpperCase();
+  return `#${part(c.r)}${part(c.g)}${part(c.b)}`;
+}
+
+export interface SpotlightStops {
+  /** Luminous near-white center behind the logo badge. */
+  light: string;
+  /** The card's existing pastel tone (brand at ~8% over white). */
+  mid: string;
+  /** Rich, deeper shade of the same hue at the edges. */
+  deep: string;
+}
+
+/**
+ * Radial studio-spotlight stops for a company card's logo area, derived
+ * from the brand color so the glow stays inside the card's own color
+ * family: a near-white luminous center, the existing pastel tone at the
+ * middle, and a deeper shade of the same hue at the edge (vignette).
+ */
+export function spotlightGradientStops(brandColor: string): SpotlightStops {
+  const brand = hexToRgb(brandColor);
+  const white = { r: 255, g: 255, b: 255 };
+  const black = { r: 0, g: 0, b: 0 };
+  return {
+    light: rgbToHex(mixRgb(white, brand, 0.04)),
+    mid: rgbToHex(mixRgb(white, brand, 0.08)),
+    deep: rgbToHex(mixRgb(brand, black, 0.4)),
+  };
+}
+
+/** Full radial-gradient value for a company card's logo area. */
+export function companySpotlightGradient(brandColor: string): string {
+  const { light, mid, deep } = spotlightGradientStops(brandColor);
+  return `radial-gradient(circle at 50% 50%, ${light} 0%, ${mid} 55%, ${deep} 100%)`;
+}
+
 /**
  * Resolve a public/ asset path (e.g. '/logos/x.png') against the Vite
  * base, so images load both from a domain root and from a subpath

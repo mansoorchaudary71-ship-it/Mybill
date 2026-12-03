@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   ProviderInfo,
+  companySpotlightGradient,
   getProviderIdentity,
   providerInitials,
 } from "../utils/providers";
@@ -94,7 +95,7 @@ export function CompanyIdentityCard({
     >
       <div
         className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden"
-        style={{ backgroundColor: withAlpha(identity.brandColor, "14") }}
+        style={{ background: companySpotlightGradient(identity.brandColor) }}
       >
         <ProviderLogo
           provider={provider}
