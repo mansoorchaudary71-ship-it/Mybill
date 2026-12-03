@@ -157,27 +157,27 @@ function hslLightness(hex: string): number {
   return ((max + min) / 2) * 100;
 }
 
-test('company spotlight gradient: soft ambient wash, subtle tonal shift, no dark edge', () => {
+test('company spotlight gradient: diagonal studio sweep, subtle tonal shift, no dark edge', () => {
   for (const provider of PROVIDERS) {
     const brand = getProviderIdentity(provider).brandColor;
     const stops = spotlightGradientStops(brand);
     const gradient = companySpotlightGradient(brand);
     assert.match(
       gradient,
-      /^radial-gradient\(ellipse 145% 135% at 50% 35%, #[0-9A-F]{6} 0%, #[0-9A-F]{6} 55%, #[0-9A-F]{6} 100%\)$/,
+      /^linear-gradient\(135deg, #[0-9A-F]{6} 0%, #[0-9A-F]{6} 55%, #[0-9A-F]{6} 100%\)$/,
       `${provider.id}: gradient shape`,
     );
-    // Luminance still falls center -> mid -> edge, but gently (soft wash).
+    // Luminance still falls top-left -> mid -> bottom-right, but gently (soft sweep).
     const l = relativeLuminance(stops.light);
     const m = relativeLuminance(stops.mid);
     const e = relativeLuminance(stops.edge);
     assert.ok(l > m && m > e, `${provider.id}: luminance must fall light > mid > edge`);
-    assert.ok(l > 0.93, `${provider.id}: center must be airy near-white`);
+    assert.ok(l > 0.93, `${provider.id}: top-left light must be airy near-white`);
     // Edge stays a light pastel, never dark. The brief's own example edge
     // tones measure ~0.75–0.79, so the bar is 0.75: a 0.80 bar would force
     // the edge paler than the brief's examples for saturated brands.
     assert.ok(e > 0.75, `${provider.id}: edge must stay light, never dark`);
-    // Tonal shift from center to edge is a whisper: 5–10 HSL-lightness points.
+    // Tonal shift from top-left light to bottom-right edge is a whisper: 5–10 HSL-lightness points.
     const shift = hslLightness(stops.light) - hslLightness(stops.edge);
     assert.ok(
       shift >= 5 && shift <= 10,

@@ -19,7 +19,16 @@ interface ProviderLogoProps {
   /** Alt text when the logo is the main visual; empty (decorative) by default. */
   alt?: string;
   className?: string;
+  /**
+   * Lift the badge off its background with the soft studio drop shadow
+   * (used by the company cards; other usages keep the flat shadow-sm).
+   */
+  elevated?: boolean;
 }
+
+/** Soft studio drop shadow for an elevated logo badge. */
+const BADGE_ELEVATION_SHADOW =
+  "0 6px 16px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04)";
 
 /**
  * Round company logo. Falls back to a two-letter monogram on the brand
@@ -30,6 +39,7 @@ export function ProviderLogo({
   size = 40,
   alt = "",
   className = "",
+  elevated = false,
 }: ProviderLogoProps) {
   const identity = getProviderIdentity(provider);
   const [failed, setFailed] = useState(false);
@@ -39,7 +49,11 @@ export function ProviderLogo({
     return (
       <span
         aria-hidden={alt === "" ? true : undefined}
-        style={{ width: size, height: size }}
+        style={{
+          width: size,
+          height: size,
+          ...(elevated ? { boxShadow: BADGE_ELEVATION_SHADOW } : {}),
+        }}
         className={`inline-flex shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-line ${className}`}
       >
         <img
@@ -60,6 +74,7 @@ export function ProviderLogo({
         width: size,
         height: size,
         backgroundColor: identity.brandColor,
+        ...(elevated ? { boxShadow: BADGE_ELEVATION_SHADOW } : {}),
       }}
       className={`inline-flex shrink-0 items-center justify-center rounded-full text-white font-semibold shadow-sm ${className}`}
     >
@@ -95,12 +110,17 @@ export function CompanyIdentityCard({
     >
       <div
         className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden"
-        style={{ background: companySpotlightGradient(identity.brandColor) }}
+        style={{
+          background: companySpotlightGradient(identity.brandColor),
+          // Faint inner top highlight for crisp spatial depth.
+          boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.6)",
+        }}
       >
         <ProviderLogo
           provider={provider}
           size={76}
           alt={`${provider.name} logo`}
+          elevated
         />
       </div>
       <div className="space-y-0.5 px-3 py-3">

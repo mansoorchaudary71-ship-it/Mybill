@@ -286,7 +286,7 @@ function rgbToHex(c: { r: number; g: number; b: number }): string {
 }
 
 export interface SpotlightStops {
-  /** Soft, airy near-white center behind the logo badge. */
+  /** Soft, airy near-white tint at the top-left of the sweep, behind the logo badge. */
   light: string;
   /** The card's existing pastel tone (brand at ~8% over white). */
   mid: string;
@@ -295,11 +295,11 @@ export interface SpotlightStops {
 }
 
 /**
- * Ultra-soft ambient radial-wash stops for a company card's logo area,
- * derived from the brand color so the glow stays inside the card's own
- * color family: a near-white airy center, the existing pastel tone at
+ * Ultra-soft ambient studio-sweep stops for a company card's logo area,
+ * derived from the brand color so the sweep stays inside the card's own
+ * color family: a near-white airy light, the existing pastel tone at
  * the middle, and only a slightly richer pastel of the same hue at the
- * edge — a 6–10 point tonal shift, never dark or muddy.
+ * deep end — a 6–10 point tonal shift, never dark or muddy.
  */
 export function spotlightGradientStops(brandColor: string): SpotlightStops {
   const brand = hexToRgb(brandColor);
@@ -312,13 +312,15 @@ export function spotlightGradientStops(brandColor: string): SpotlightStops {
 }
 
 /**
- * Full radial-gradient value for a company card's logo area: an oversized
- * ellipse (145% x 135%) centered high (50% 35%) so the wash spans the
- * whole container with no visible ring or harsh boundary.
+ * Full studio-sweep gradient value for a company card's logo area: a
+ * subtle diagonal sweep (135deg) from the airy light tint at the top-left
+ * through the existing pastel tone into a slightly richer pastel of the
+ * same hue toward the bottom-right edges — a soft studio backdrop, with
+ * no ring, no vignette, and no banding.
  */
 export function companySpotlightGradient(brandColor: string): string {
   const { light, mid, edge } = spotlightGradientStops(brandColor);
-  return `radial-gradient(ellipse 145% 135% at 50% 35%, ${light} 0%, ${mid} 55%, ${edge} 100%)`;
+  return `linear-gradient(135deg, ${light} 0%, ${mid} 55%, ${edge} 100%)`;
 }
 
 /**
