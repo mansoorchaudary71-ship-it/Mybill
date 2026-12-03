@@ -5,7 +5,7 @@
  * All text is plain text (rendered as React children, never innerHTML).
  */
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AlertTriangle, Info } from "lucide-react";
 import type { ContentBlock } from "../router/routes";
 import { toHref } from "../router/router";
@@ -24,7 +24,18 @@ function CtaLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function FaqAccordion({ items }: { items: Array<{ q: string; a: string }> }) {
+/**
+ * Shared FAQ accordion — used by every DISCO page (plain-text answers) and
+ * by the home page FAQ section (rich ReactNode answers). One component, one
+ * look: white rounded-2xl cards, green "+" that rotates into an "×".
+ * Answers render in a div (not a <p>) so multi-block bodies — paragraphs,
+ * lists — are valid HTML; plain-text answers render identically.
+ */
+export function FaqAccordion({
+  items,
+}: {
+  items: Array<{ q: string; a: ReactNode }>;
+}) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="space-y-3">
@@ -50,9 +61,9 @@ function FaqAccordion({ items }: { items: Array<{ q: string; a: string }> }) {
               </span>
             </button>
             {isOpen && (
-              <p className="px-5 pb-5 text-sm leading-relaxed text-ink-2">
+              <div className="px-5 pb-5 text-sm leading-relaxed text-ink-2 space-y-2.5">
                 {item.a}
-              </p>
+              </div>
             )}
           </div>
         );

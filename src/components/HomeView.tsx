@@ -15,7 +15,6 @@ import {
   Clock,
   AlertTriangle,
   Search,
-  ChevronDown,
   Sun,
   Moon,
   Gauge,
@@ -37,6 +36,7 @@ import {
 import { TrackedBill } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { FAQS } from "./GuidesView";
+import { FaqAccordion } from "./ContentBlocks";
 import { toHref, publicAsset } from "../router/router";
 
 interface HomeViewProps {
@@ -544,9 +544,6 @@ export function HomeView({
     // Stay paused while the cursor is still hovering the card.
     setHeroPaused(heroHoveringRef.current);
   };
-
-  // Home FAQ accordion (content shared with the Help Center).
-  const [openItem, setOpenItem] = useState<number | null>(0);
 
   // Meter Reading Tracker: readings stay in this browser only.
   const [startReading, setStartReading] = useState<string>(() => {
@@ -1944,54 +1941,16 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 11. FAQs — questions + bill guides & tips (merged, old One UI design) */}
-      <section aria-label="Frequently asked questions" className="space-y-6">
-        <div className="mx-1 space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui">
-            Questions
-          </p>
-          <h2 className="text-xl leading-[1.45] font-semibold tracking-[-0.01em] text-ink">
-            Frequently asked questions
-          </h2>
-          <p className="text-[13.5px] font-normal text-ink-3">
-            Understand your bill, lower your bill.
-          </p>
-        </div>
-        <div className="space-y-2.5">
-          {FAQ_ITEMS.map((item, idx) => {
-            const expanded = openItem === idx;
-            return (
-              <div
-                key={item.q}
-                className="bg-surface rounded-[22px] border border-line shadow-oneui overflow-hidden"
-              >
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setOpenItem(expanded ? null : idx)}
-                  className="w-full min-h-[48px] flex items-center justify-between gap-3 text-left px-5 py-3 font-medium text-[15px] text-ink"
-                >
-                  <span>{item.q}</span>
-                  <span
-                    aria-hidden="true"
-                    className="w-[30px] h-[30px] shrink-0 rounded-full bg-surface-2 grid place-items-center"
-                  >
-                    <ChevronDown
-                      className={`w-4 h-4 text-ink-3 transition-transform ${
-                        expanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </span>
-                </button>
-                {expanded && (
-                  <div className="px-5 pb-5 text-[14.5px] text-ink-2 leading-relaxed space-y-2.5">
-                    {item.body}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+      {/* 11. FAQs — same component and look as the DISCO pages' FAQ
+          section (shared FaqAccordion). Content is the home's own 10
+          items, unchanged and in their existing order. */}
+      <section aria-label="Frequently asked questions" className="space-y-4">
+        <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+          Frequently asked questions
+        </h2>
+        <FaqAccordion
+          items={FAQ_ITEMS.map((item) => ({ q: item.q, a: item.body }))}
+        />
       </section>
     </div>
   );
