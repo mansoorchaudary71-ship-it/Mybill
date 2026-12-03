@@ -73,34 +73,21 @@ export function IconMark({ className }: { className?: string }) {
 }
 
 export function LogoLockup({
-  subtitle = false,
-  subtitleClassName = "",
-  iconClassName = "h-10 w-10",
+  iconClassName = "h-12 w-12",
 }: {
-  /** Show the "Pakistan Electricity Bills Online" tagline under the wordmark. */
-  subtitle?: boolean;
-  /** Extra classes for the tagline (e.g. "hidden sm:block" for the header). */
-  subtitleClassName?: string;
-  /** Size classes for the icon mark (e.g. "h-8 w-8 sm:h-10 sm:w-10"). */
+  /** Size classes for the icon mark (e.g. "h-10 w-10 sm:h-12 sm:w-12"). */
   iconClassName?: string;
 }) {
   return (
     <span className="flex items-center gap-[11px]">
       <IconMark className={`${iconClassName} shrink-0`} />
       <span className="text-left leading-none">
-        <span className="block text-[19px] font-extrabold tracking-[-0.03em] whitespace-nowrap">
+        <span className="block text-[24px] font-extrabold tracking-[-0.03em] whitespace-nowrap">
           <span className="text-ink">MY</span>
           <span className="text-[#2563EB]">B</span>
           <span className="text-[#F59E0B]">II</span>
           <span className="text-[#2563EB]">LS</span>
         </span>
-        {subtitle && (
-          <span
-            className={`block text-[11.5px] font-semibold text-ink-3 mt-0.5 ${subtitleClassName}`}
-          >
-            Pakistan Electricity Bills Online
-          </span>
-        )}
       </span>
     </span>
   );

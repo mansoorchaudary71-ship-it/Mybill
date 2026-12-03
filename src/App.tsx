@@ -260,11 +260,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
               aria-label="MYBIILS — home"
             >
-              <LogoLockup
-                subtitle
-                subtitleClassName="hidden sm:block"
-                iconClassName="h-8 w-8 sm:h-10 sm:w-10"
-              />
+              <LogoLockup iconClassName="h-10 w-10 sm:h-12 sm:w-12" />
             </button>
 
             {/* Desktop nav links */}
@@ -387,7 +383,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
               {/* Brand + short paragraph */}
               <div className="space-y-3">
-                <LogoLockup subtitle iconClassName="h-10 w-10" />
+                <LogoLockup iconClassName="h-12 w-12" />
                 <p className="leading-relaxed">
                   Check duplicate electricity bills for
                   all 11 DISCOs in Pakistan. Free, no sign-up — your real
