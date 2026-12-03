@@ -210,7 +210,7 @@ export function PaymentStatusTool() {
             {error && (
               <p
                 role="alert"
-                className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-bold text-sm px-[15px] py-[11px] rounded-[14px]"
+                className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
               >
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
@@ -218,7 +218,7 @@ export function PaymentStatusTool() {
             )}
             <button
               type="submit"
-              className="btn-gradient min-h-[52px] px-6 rounded-full text-sm font-bold inline-flex items-center gap-2"
+              className="btn-gradient min-h-[42px] px-5 rounded-full text-sm font-medium inline-flex items-center gap-2"
             >
               <Clock className="w-4 h-4" aria-hidden="true" />
               <span>Check payment status</span>
@@ -231,7 +231,7 @@ export function PaymentStatusTool() {
           >
             {!canShow ? (
               <>
-                <div className="text-base font-bold text-ink">
+                <div className="text-base font-medium text-ink">
                   Your payment status will appear here
                 </div>
                 <p className="text-sm text-ink-2 leading-relaxed">
@@ -248,26 +248,26 @@ export function PaymentStatusTool() {
               </>
             ) : (
               <>
-                <div className="text-base font-bold text-ink">
+                <div className="text-base font-medium text-ink">
                   Payment status — manual entry
                 </div>
                 <dl className="divide-y divide-line text-sm">
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Reference number</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {refDigits}
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Due date</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {dueDate}
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Countdown</dt>
                     <dd
-                      className={`font-bold ${
+                      className={`font-semibold ${
                         days !== null && days < 0
                           ? "text-oneui-red"
                           : "text-oneui-green"
@@ -278,7 +278,7 @@ export function PaymentStatusTool() {
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Payable within due date</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(amountNum)}
                     </dd>
                   </div>
@@ -286,7 +286,7 @@ export function PaymentStatusTool() {
                     <dt className="text-ink-2">
                       Late surcharge ({Math.round(surcharge.rate * 100)}%)
                     </dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {surcharge.surcharge > 0
                         ? formatPKR(surcharge.surcharge)
                         : "Rs 0 — no surcharge yet"}
@@ -294,7 +294,7 @@ export function PaymentStatusTool() {
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Payable after due date</dt>
-                    <dd className="font-mono-tabular font-bold text-oneui text-base">
+                    <dd className="font-mono-tabular font-semibold text-oneui text-base">
                       {formatPKR(surcharge.totalAfterDueDate)}
                     </dd>
                   </div>
@@ -315,13 +315,13 @@ export function PaymentStatusTool() {
                   </p>
                 )}
                 <div className="space-y-1.5 pt-1">
-                  <span className="block text-sm font-semibold" id="status-paid-label">
+                  <span className="block text-sm font-medium" id="status-paid-label">
                     Have you paid this bill?
                   </span>
                   <div
                     role="group"
                     aria-labelledby="status-paid-label"
-                    className="flex flex-wrap gap-2"
+                    className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
                   >
                     {(
                       [
@@ -334,10 +334,10 @@ export function PaymentStatusTool() {
                         type="button"
                         aria-pressed={isPaid === opt.id}
                         onClick={() => togglePaid(opt.id)}
-                        className={`min-h-[44px] px-4 rounded-full text-xs font-semibold transition-colors ${
+                        className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
                           isPaid === opt.id
-                            ? "bg-oneui text-white"
-                            : "bg-surface border border-line text-ink-2 hover:text-ink"
+                            ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
+                            : "text-ink-2 hover:text-ink"
                         }`}
                       >
                         {opt.label}
@@ -365,7 +365,7 @@ export function PaymentStatusTool() {
 
       <ManualNotice text="This tool does not fetch a bill and cannot confirm a payment. It calculates from the numbers you type in. For the real bill — amount, due date and paid status — check it on your company's lookup page." />
       <section aria-label="Check a real bill" className="space-y-3">
-        <h2 className="text-lg font-bold text-ink">
+        <h2 className="text-lg font-semibold text-ink">
           Check a real bill instead
         </h2>
         <div className="flex flex-wrap gap-2">
@@ -373,7 +373,7 @@ export function PaymentStatusTool() {
             <a
               key={p.id}
               href={toHref(`/${p.id}-bill/`)}
-              className="min-h-[40px] inline-flex items-center px-4 rounded-full border border-line bg-surface text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+              className="min-h-[36px] inline-flex items-center px-3.5 rounded-full border border-line bg-surface text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
             >
               {p.name} Bill
             </a>

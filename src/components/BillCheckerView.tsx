@@ -678,7 +678,7 @@ export function BillCheckerView({
             className="checker-bar bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4 no-print"
           >
             <div>
-              <h2 className="text-xl font-extrabold tracking-[-0.02em]">
+              <h2 className="text-xl font-semibold tracking-[-0.01em]">
                 Check {selectedProvider.name} Bill
               </h2>
               <p className="text-xs sm:text-sm text-ink-2 mt-0.5">
@@ -690,7 +690,7 @@ export function BillCheckerView({
 
             {savedForProvider.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="text-xs font-semibold text-ink-3">
+                <span className="text-xs font-normal text-ink-3">
                   Saved {selectedProvider.name}:
                 </span>
                 {savedForProvider.map((saved) => (
@@ -713,7 +713,7 @@ export function BillCheckerView({
               <div className="space-y-2">
                 <label
                   htmlFor="reference-number-input"
-                  className="block text-sm font-semibold text-ink-2"
+                  className="block text-sm font-medium text-ink-2"
                 >
                   {selectedProvider.idLabel}
                 </label>
@@ -775,7 +775,7 @@ export function BillCheckerView({
                 <div className="min-h-0 overflow-hidden">
                   <div className="space-y-4 pt-4">
                     <div className="space-y-1">
-                      <h2 className="text-base font-bold tracking-tight">
+                      <h2 className="text-base font-medium tracking-[-0.01em]">
                         Security code from the official portal
                       </h2>
                       <p className="text-xs sm:text-sm text-ink-2">
@@ -796,7 +796,7 @@ export function BillCheckerView({
                           className="h-[60px] w-[200px] rounded-xl border border-line bg-surface-2 grid place-items-center"
                           aria-hidden="true"
                         >
-                          <span className="text-xs font-semibold text-ink-3">
+                          <span className="text-xs font-normal text-ink-3">
                             Loading fresh code…
                           </span>
                         </div>
@@ -805,7 +805,7 @@ export function BillCheckerView({
                         type="button"
                         onClick={handleRefreshCaptcha}
                         disabled={busy}
-                        className="min-h-[44px] px-3 rounded-xl bg-surface-2 border border-line hover:border-oneui text-xs font-semibold text-ink-2 inline-flex items-center gap-1.5 disabled:opacity-60 transition-colors"
+                        className="min-h-[38px] px-3 rounded-xl bg-surface-2 border border-line hover:border-oneui text-xs font-medium text-ink-2 inline-flex items-center gap-1.5 disabled:opacity-60 transition-colors"
                       >
                         <RefreshCw className="w-4 h-4" aria-hidden="true" />
                         <span>New code</span>
@@ -814,7 +814,7 @@ export function BillCheckerView({
                     <div className="space-y-2">
                       <label
                         htmlFor="captcha-input"
-                        className="block text-sm font-semibold text-ink-2"
+                        className="block text-sm font-medium text-ink-2"
                       >
                         Type the 6 characters
                       </label>
@@ -833,7 +833,7 @@ export function BillCheckerView({
                           if (captchaError) setCaptchaError(null);
                         }}
                         placeholder="6 characters"
-                        className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-bold text-ink focus:outline-none focus:border-oneui"
+                        className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-medium text-ink focus:outline-none focus:border-oneui"
                       />
                       {captchaError && (
                         <p
@@ -853,7 +853,7 @@ export function BillCheckerView({
                 <button
                   type="submit"
                   disabled={busy}
-                  className={`flex-1 min-h-[56px] px-5 py-3 rounded-full disabled:opacity-60 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                  className={`flex-1 min-h-[42px] px-5 py-2 rounded-full disabled:opacity-60 text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
                     showCaptcha
                       ? "bg-[#10B981] hover:bg-[#0B9E77]"
                       : "btn-gradient"
@@ -877,7 +877,7 @@ export function BillCheckerView({
                     setErrorMsg(null);
                   }}
                   aria-label="Clear reference number input"
-                  className="min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-2xl bg-surface-2 text-ink-2 hover:bg-surface-3 transition-colors"
+                  className="min-h-[42px] min-w-[42px] inline-flex items-center justify-center rounded-2xl bg-surface-2 text-ink-2 hover:bg-surface-3 transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -904,11 +904,11 @@ export function BillCheckerView({
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-line">
                 <div className="space-y-1">
-                  <div className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">
+                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui">
                     Duplicate Bill
                     {activeBill.billMonth ? ` · ${activeBill.billMonth}` : ""}
                   </div>
-                  <h2 className="text-2xl font-bold tracking-tight text-ink">
+                  <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
                     {activeBill.consumerName}
                   </h2>
                   <div className="text-xs font-medium text-ink-2">
@@ -939,7 +939,7 @@ export function BillCheckerView({
                       onClick={handlePrint}
                       disabled={printing}
                       title="Print the full original bill"
-                      className="relative z-10 min-h-[44px] px-4 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors disabled:opacity-60 no-print"
+                      className="relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors disabled:opacity-60 no-print"
                     >
                       {printing ? (
                         <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -957,7 +957,7 @@ export function BillCheckerView({
                   <div className="text-xs font-medium text-ink-2">
                     Payable Within Due Date
                   </div>
-                  <div className="text-3xl font-bold font-mono-tabular text-ink mt-1">
+                  <div className="text-3xl font-semibold font-mono-tabular text-ink mt-1">
                     {activeBill.payableWithinDueDate !== undefined
                       ? formatPKR(activeBill.payableWithinDueDate)
                       : "—"}
@@ -983,7 +983,7 @@ export function BillCheckerView({
                     {activeBill.lpSurcharge !== undefined &&
                       ` (+${formatPKR(activeBill.lpSurcharge)} surcharge)`}
                   </div>
-                  <div className="text-xl font-bold font-mono-tabular text-ink-2 mt-1.5">
+                  <div className="text-xl font-semibold font-mono-tabular text-ink-2 mt-1.5">
                     {afterDueTotal !== undefined
                       ? formatPKR(afterDueTotal)
                       : "—"}
@@ -999,7 +999,7 @@ export function BillCheckerView({
                 </div>
                 <div>
                   <div className="text-xs font-medium text-ink-2">Units</div>
-                  <div className="text-xl font-bold font-mono-tabular text-oneui mt-1.5">
+                  <div className="text-xl font-semibold font-mono-tabular text-oneui mt-1.5">
                     {activeBill.units !== undefined
                       ? `${activeBill.units} units`
                       : "—"}
@@ -1014,12 +1014,12 @@ export function BillCheckerView({
               </div>
 
               <div className="space-y-5 pb-6 border-b border-line">
-                <h3 className="text-sm font-bold tracking-tight">
+                <h3 className="text-sm font-medium tracking-[-0.01em]">
                   Bill Details
                 </h3>
                 {detailGroups.map((group) => (
                   <div key={group.label} className="space-y-1">
-                    <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-oneui">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-oneui">
                       {group.label}
                     </div>
                     <dl className="divide-y divide-line rounded-2xl border border-line overflow-hidden">
@@ -1046,11 +1046,11 @@ export function BillCheckerView({
                 {/* Payable total band — the amount due, at a glance. */}
                 {activeBill.payableWithinDueDate !== undefined && (
                   <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl bg-oneui-green-soft px-4 py-3.5">
-                    <span className="text-sm font-bold text-ink">
+                    <span className="text-sm font-medium text-ink">
                       Total payable
                       {activeBill.dueDate ? ` · by ${activeBill.dueDate}` : ""}
                     </span>
-                    <span className="text-xl font-bold font-mono-tabular text-oneui-green">
+                    <span className="text-xl font-semibold font-mono-tabular text-oneui-green">
                       {formatPKR(activeBill.payableWithinDueDate)}
                     </span>
                   </div>
@@ -1059,7 +1059,7 @@ export function BillCheckerView({
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold tracking-tight">
+                  <h3 className="text-sm font-medium tracking-[-0.01em]">
                     6-Month History
                   </h3>
                   <span className="text-xs text-ink-3">PKR / Month</span>
@@ -1109,7 +1109,7 @@ export function BillCheckerView({
                   <button
                     type="button"
                     onClick={() => setShowFullBill((v) => !v)}
-                    className="min-h-[50px] px-5 py-2 rounded-full bg-oneui text-white hover:bg-oneui-dark text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                    className="min-h-[40px] px-5 py-2 rounded-full bg-oneui text-white hover:bg-oneui-dark text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                   >
                     <FileText className="w-4 h-4" />
                     <span>{showFullBill ? "Hide Full Bill" : "View Full Bill"}</span>
@@ -1121,7 +1121,7 @@ export function BillCheckerView({
                   onClick={handleDownloadPdf}
                   disabled={pdfBusy}
                   title={`Download the original bill as ${activeBill ? billPdfFileName(activeBill.referenceDigits) : "a PDF"}`}
-                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+                  className="min-h-[40px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
                 >
                   {pdfBusy ? (
                     <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -1134,7 +1134,7 @@ export function BillCheckerView({
                 <button
                   type="button"
                   onClick={handleCopyRef}
-                  className="min-h-[50px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[40px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   {copiedRef ? (
                     <>
@@ -1212,7 +1212,7 @@ export function BillCheckerView({
             aria-label="Provider quick info"
             className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4"
           >
-            <div className="flex items-center gap-2 text-base font-bold">
+            <div className="flex items-center gap-2 text-base font-medium">
               <Info className="w-4 h-4 text-oneui" aria-hidden="true" />
               <h2>Quick Info</h2>
             </div>
@@ -1243,7 +1243,7 @@ export function BillCheckerView({
                     href={selectedProvider.officialUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-oneui font-semibold hover:underline"
+                    className="inline-flex items-center gap-1 text-oneui font-medium hover:underline"
                   >
                     <span>
                       {selectedProvider.officialUrl.replace("https://", "")}
@@ -1260,7 +1260,7 @@ export function BillCheckerView({
             aria-label={`Other ${CATEGORY_LABELS[selectedProvider.category]} companies`}
             className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4"
           >
-            <h2 className="text-base font-bold">
+            <h2 className="text-base font-medium">
               Other {CATEGORY_LABELS[selectedProvider.category]} Companies
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -1269,7 +1269,7 @@ export function BillCheckerView({
                   key={prov.id}
                   type="button"
                   onClick={() => handleSelectProvider(prov)}
-                  className="min-h-[40px] px-3.5 py-2 rounded-2xl bg-surface-2 border border-line hover:border-oneui text-xs font-semibold text-ink transition-colors inline-flex items-center gap-2"
+                  className="disco-card min-h-[36px] px-3 py-1.5 rounded-2xl bg-surface-2 border border-line hover:border-oneui text-xs font-medium text-ink transition-colors inline-flex items-center gap-2"
                 >
                   <ProviderLogo provider={prov} size={20} />
                   {prov.name}

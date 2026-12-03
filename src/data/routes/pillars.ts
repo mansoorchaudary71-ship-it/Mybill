@@ -258,7 +258,7 @@ function HubPage(): ReactElement {
         "h1",
         {
           className:
-            "text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink",
+            "text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink",
         },
         h1,
       ),
@@ -269,7 +269,7 @@ function HubPage(): ReactElement {
         { className: "space-y-3", "aria-label": "Where to check" },
         createElement(
           "h2",
-          { className: "text-lg font-bold text-ink" },
+          { className: "text-lg font-semibold text-ink" },
           LINK_HEADINGS[route.path] ?? "Where to check",
         ),
         createElement(
@@ -289,7 +289,7 @@ function HubPage(): ReactElement {
               },
               createElement(
                 "span",
-                { className: "block text-[15px] font-bold text-ink" },
+                { className: "block text-sm font-medium text-ink" },
                 l.label,
               ),
               createElement(
@@ -318,7 +318,7 @@ function HubPage(): ReactElement {
           "h2",
           {
             className:
-              "text-2xl font-extrabold tracking-tight text-ink",
+              "text-2xl font-semibold tracking-[-0.01em] text-ink",
           },
           "Frequently asked questions",
         ),

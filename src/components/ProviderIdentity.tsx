@@ -60,7 +60,7 @@ export function ProviderLogo({
         height: size,
         backgroundColor: identity.brandColor,
       }}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full text-white font-bold shadow-sm ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full text-white font-semibold shadow-sm ${className}`}
     >
       <span style={{ fontSize: Math.max(10, Math.round(size * 0.32)) }}>
         {providerInitials(provider)}
@@ -90,7 +90,7 @@ export function CompanyIdentityCard({
     <button
       type="button"
       onClick={() => onOpen(provider.id)}
-      className="group min-h-[180px] overflow-hidden rounded-[24px] bg-surface border border-line shadow-oneui hover:border-oneui transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="group disco-card min-h-[180px] overflow-hidden rounded-[24px] bg-surface border border-line shadow-oneui hover:border-oneui transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
       <div
         className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden"
@@ -103,13 +103,13 @@ export function CompanyIdentityCard({
         />
       </div>
       <div className="space-y-0.5 px-3 py-3">
-        <div className="text-sm font-bold text-ink group-hover:text-oneui transition-colors">
+        <div className="text-sm font-medium text-ink group-hover:text-oneui transition-colors">
           {provider.name}
         </div>
         {caption && (
           <div className="text-[11px] text-ink-3 line-clamp-1">{caption}</div>
         )}
-        <div className="text-[12.5px] font-extrabold text-oneui">
+        <div className="text-[12.5px] font-semibold text-oneui">
           Check bill →
         </div>
       </div>
@@ -149,7 +149,7 @@ export function ProviderHeroBanner({ provider }: { provider: ProviderInfo }) {
               {identity.scopeLabel}
             </span>
           )}
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
             {provider.name} Online Bill
           </h1>
           <p className="text-sm text-ink-2 max-w-2xl mx-auto">

@@ -75,7 +75,7 @@ export function DiscoPage({
         <p className="text-sm font-medium text-ink-2">
           {provider.fullName} · {provider.region}
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
           {provider.name} Bill — Check Duplicate Bill Online
         </h1>
         <p className="text-[15px] leading-relaxed text-ink-2 max-w-[68ch]">
@@ -86,21 +86,21 @@ export function DiscoPage({
         </p>
         <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <div className="flex gap-2">
-            <dt className="font-bold text-ink">Helpline:</dt>
+            <dt className="font-medium text-ink">Helpline:</dt>
             <dd className="text-ink-2">{provider.helpline}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-bold text-ink">SMS alerts:</dt>
+            <dt className="font-medium text-ink">SMS alerts:</dt>
             <dd className="text-ink-2">{provider.smsCode}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="font-bold text-ink">Official site:</dt>
+            <dt className="font-medium text-ink">Official site:</dt>
             <dd>
               <a
                 href={provider.officialUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-oneui hover:underline"
+                className="font-medium text-oneui hover:underline"
               >
                 {provider.officialUrl.replace(/^https?:\/\//, "")}
               </a>
@@ -128,7 +128,7 @@ export function DiscoPage({
       {/* FAQs — the same questions as the page's FAQPage JSON-LD. */}
       {faq.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-2xl font-extrabold tracking-tight text-ink">
+          <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
             Frequently asked questions
           </h2>
           <ContentBlocks blocks={[{ type: "faq", items: faq }]} />

@@ -51,7 +51,7 @@ export function PageShell({
                 {crumb.href && !isLast ? (
                   <a
                     href={toHref(crumb.href)}
-                    className="font-semibold text-oneui hover:underline"
+                    className="font-medium text-oneui hover:underline"
                   >
                     {crumb.label}
                   </a>
@@ -77,7 +77,7 @@ export function PageShell({
           aria-label={siblingHeading(route.kind)}
           className="space-y-3"
         >
-          <h2 className="text-lg font-bold text-ink">
+          <h2 className="text-lg font-semibold text-ink">
             {siblingHeading(route.kind)}
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -89,9 +89,9 @@ export function PageShell({
                   key={s.href}
                   href={toHref(s.href)}
                   aria-current={active ? "page" : undefined}
-                  className={`min-h-[40px] inline-flex items-center px-4 rounded-full border text-xs font-semibold transition-colors ${
+                  className={`${route.kind === "disco" ? "disco-card " : ""}min-h-[36px] inline-flex items-center px-3.5 rounded-full border text-xs font-medium transition-colors ${
                     active
-                      ? "bg-oneui text-white border-oneui"
+                      ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
                       : "bg-surface border-line text-ink-2 hover:border-oneui hover:text-oneui"
                   }`}
                 >

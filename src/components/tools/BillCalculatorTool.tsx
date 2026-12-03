@@ -116,13 +116,13 @@ export function BillCalculatorTool() {
             </div>
 
             <div className="space-y-1.5">
-              <span className="block text-sm font-semibold" id="calc-type-label">
+              <span className="block text-sm font-medium" id="calc-type-label">
                 Consumer type
               </span>
               <div
                 role="group"
                 aria-labelledby="calc-type-label"
-                className="flex flex-wrap gap-2"
+                className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
               >
                 {(
                   [
@@ -136,10 +136,10 @@ export function BillCalculatorTool() {
                     type="button"
                     aria-pressed={estType === opt.id}
                     onClick={() => setEstType(opt.id)}
-                    className={`min-h-[44px] px-4 rounded-full text-xs font-semibold transition-colors ${
+                    className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
                       estType === opt.id
-                        ? "bg-oneui text-white"
-                        : "bg-surface-2 border border-line text-ink-2 hover:text-ink"
+                        ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
+                        : "text-ink-2 hover:text-ink"
                     }`}
                   >
                     {opt.label}
@@ -184,10 +184,10 @@ export function BillCalculatorTool() {
             </div>
 
             <div className="space-y-3 rounded-2xl border border-line bg-surface-2 p-4">
-              <div className="text-sm font-bold text-ink">Adjustments</div>
+              <div className="text-sm font-medium text-ink">Adjustments</div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
-                  <label htmlFor="calc-fpa" className="block text-xs font-semibold">
+                  <label htmlFor="calc-fpa" className="block text-xs font-medium">
                     FPA (Rs/unit)
                   </label>
                   <input
@@ -202,7 +202,7 @@ export function BillCalculatorTool() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="calc-qta" className="block text-xs font-semibold">
+                  <label htmlFor="calc-qta" className="block text-xs font-medium">
                     QTA (Rs/unit)
                   </label>
                   <input
@@ -217,7 +217,7 @@ export function BillCalculatorTool() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="calc-duty" className="block text-xs font-semibold">
+                  <label htmlFor="calc-duty" className="block text-xs font-medium">
                     Duty (%)
                   </label>
                   <input
@@ -256,7 +256,7 @@ export function BillCalculatorTool() {
             <button
               type="button"
               onClick={handleReset}
-              className="min-h-[48px] px-5 rounded-full bg-surface-2 border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
+              className="min-h-[40px] px-5 rounded-full bg-surface-2 border border-line text-sm font-medium text-ink-2 hover:text-ink transition-colors"
             >
               Reset to November 2026 defaults
             </button>
@@ -267,19 +267,19 @@ export function BillCalculatorTool() {
             className="bg-surface-2 rounded-2xl border border-line p-6 space-y-4"
           >
             <div>
-              <div className="text-base font-bold text-ink">
+              <div className="text-base font-medium text-ink">
                 Your estimated bill
               </div>
               <div className="text-xs text-ink-3 mt-0.5">
                 {estimate.slabLabel}
               </div>
             </div>
-            <div className="text-3xl font-bold font-mono-tabular text-oneui">
+            <div className="text-3xl font-semibold font-mono-tabular text-oneui">
               {formatPKR(estimate.totalEstimatedBill)}
             </div>
             <div className="text-sm text-ink-2">
               About{" "}
-              <span className="font-mono-tabular font-bold text-ink">
+              <span className="font-mono-tabular font-semibold text-ink">
                 Rs {estimate.effectiveRatePerUnit}
               </span>{" "}
               per unit
@@ -287,13 +287,13 @@ export function BillCalculatorTool() {
             <dl className="divide-y divide-line text-sm">
               <div className="py-2.5 flex items-center justify-between gap-4">
                 <dt className="text-ink-2">Energy cost</dt>
-                <dd className="font-mono-tabular font-bold text-ink">
+                <dd className="font-mono-tabular font-semibold text-ink">
                   {formatPKR(estimate.energyCost)}
                 </dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
                 <dt className="text-ink-2">Fixed charge</dt>
-                <dd className="font-mono-tabular font-bold text-ink">
+                <dd className="font-mono-tabular font-semibold text-ink">
                   {estimate.fixedCharges > 0
                     ? formatPKR(estimate.fixedCharges)
                     : "Rs 0 — no fixed charge"}
@@ -302,7 +302,7 @@ export function BillCalculatorTool() {
               {estimate.fpaAmount > 0 && (
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">Fuel adjustment (FPA)</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {formatPKR(estimate.fpaAmount)}
                   </dd>
                 </div>
@@ -310,7 +310,7 @@ export function BillCalculatorTool() {
               {estimate.qtaAmount > 0 && (
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">Quarterly adjustment (QTA)</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {formatPKR(estimate.qtaAmount)}
                   </dd>
                 </div>
@@ -318,7 +318,7 @@ export function BillCalculatorTool() {
               {estimate.fcSurcharge > 0 && (
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">FC surcharge</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {formatPKR(estimate.fcSurcharge)}
                   </dd>
                 </div>
@@ -326,7 +326,7 @@ export function BillCalculatorTool() {
               {estimate.electricityDuty > 0 && (
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">Electricity duty</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {formatPKR(estimate.electricityDuty)}
                   </dd>
                 </div>
@@ -334,7 +334,7 @@ export function BillCalculatorTool() {
               {estimate.gstAmount > 0 && (
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">GST (18%)</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {formatPKR(estimate.gstAmount)}
                   </dd>
                 </div>
@@ -342,7 +342,7 @@ export function BillCalculatorTool() {
               {estimate.incomeTax > 0 && (
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">Income tax (7.5%, non-filer)</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {formatPKR(estimate.incomeTax)}
                   </dd>
                 </div>

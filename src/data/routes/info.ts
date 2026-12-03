@@ -51,7 +51,7 @@ function InfoPage(): ReactElement {
         "h1",
         {
           className:
-            "text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink",
+            "text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink",
         },
         h1,
       ),
@@ -72,7 +72,7 @@ function InfoPage(): ReactElement {
           { className: "space-y-4" },
           createElement(
             "h2",
-            { className: "text-2xl font-extrabold tracking-tight text-ink" },
+            { className: "text-2xl font-semibold tracking-[-0.01em] text-ink" },
             "Frequently asked questions",
           ),
           createElement(ContentBlocks, {

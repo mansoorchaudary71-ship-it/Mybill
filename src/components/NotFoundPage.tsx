@@ -8,8 +8,8 @@ export function NotFoundPage() {
   return (
     <div className="space-y-8">
       <section className="pt-2 space-y-3 text-center">
-        <p className="text-6xl font-extrabold tracking-tight text-oneui">404</p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">
+        <p className="text-5xl font-semibold tracking-[-0.01em] text-oneui">404</p>
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
           That page does not exist
         </h1>
         <p className="text-[15px] leading-relaxed text-ink-2 max-w-[60ch] mx-auto">
@@ -19,7 +19,7 @@ export function NotFoundPage() {
         <div className="pt-2">
           <a
             href={toHref("/")}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-oneui px-6 py-2.5 text-[15px] font-bold text-white shadow-oneui transition-colors hover:bg-oneui/90"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-oneui px-5 py-2 text-sm font-medium text-white shadow-oneui transition-colors hover:bg-oneui/90"
           >
             Go to the home page
           </a>
@@ -27,7 +27,7 @@ export function NotFoundPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-ink text-center">
+        <h2 className="text-lg font-semibold text-ink text-center">
           Check an electricity bill
         </h2>
         <div className="flex flex-wrap justify-center gap-2">
@@ -35,7 +35,7 @@ export function NotFoundPage() {
             <a
               key={p.id}
               href={toHref(`/${p.id}-bill/`)}
-              className="min-h-[40px] inline-flex items-center px-4 rounded-full bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+              className="min-h-[36px] inline-flex items-center px-3.5 rounded-full bg-surface border border-line text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
             >
               {p.name} Bill
             </a>

@@ -238,7 +238,7 @@ export function MeterTrackerTool() {
             {error && (
               <p
                 role="alert"
-                className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-bold text-sm px-[15px] py-[11px] rounded-[14px]"
+                className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
               >
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
@@ -247,7 +247,7 @@ export function MeterTrackerTool() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
-                className="btn-gradient min-h-[52px] px-6 rounded-full text-sm font-bold inline-flex items-center gap-2"
+                className="btn-gradient min-h-[42px] px-5 rounded-full text-sm font-medium inline-flex items-center gap-2"
               >
                 <Gauge className="w-4 h-4" aria-hidden="true" />
                 <span>Forecast my bill</span>
@@ -255,7 +255,7 @@ export function MeterTrackerTool() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="min-h-[52px] px-5 rounded-full bg-surface-2 border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
+                className="min-h-[42px] px-5 rounded-full bg-surface-2 border border-line text-sm font-medium text-ink-2 hover:text-ink transition-colors"
               >
                 Reset
               </button>
@@ -272,7 +272,7 @@ export function MeterTrackerTool() {
           >
             {!result ? (
               <>
-                <div className="text-base font-bold text-ink">
+                <div className="text-base font-medium text-ink">
                   Your forecast will appear here
                 </div>
                 <p className="text-sm text-ink-2 leading-relaxed">
@@ -288,38 +288,38 @@ export function MeterTrackerTool() {
               </>
             ) : (
               <>
-                <div className="text-base font-bold text-ink">
+                <div className="text-base font-medium text-ink">
                   Your month-end forecast
                 </div>
                 <dl className="divide-y divide-line text-sm">
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Units used so far</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {result.used} units
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Daily average</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {result.dailyAvg.toFixed(1)} units / day
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Month-end forecast</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {Math.round(result.forecastUnits)} units
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Estimated bill</dt>
-                    <dd className="font-mono-tabular font-bold text-oneui text-base">
+                    <dd className="font-mono-tabular font-semibold text-oneui text-base">
                       about {formatPKR(result.estimatedBill)}
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Standing</dt>
                     <dd
-                      className={`font-bold ${
+                      className={`font-semibold ${
                         result.protectedPace
                           ? "text-oneui-green"
                           : "text-oneui-amber"

@@ -256,10 +256,10 @@ function SectionHead({
 }) {
   return (
     <div className="space-y-3 text-center max-w-2xl mx-auto">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui">
         {eyebrow}
       </p>
-      <h2 className="text-2xl sm:text-[32px] leading-tight font-bold tracking-[-0.02em] text-ink">
+      <h2 className="text-2xl sm:text-[28px] leading-[1.45] font-semibold tracking-[-0.01em] text-ink">
         {title}
       </h2>
       {intro && <p className="text-[15px] text-ink-2 leading-relaxed">{intro}</p>}
@@ -575,7 +575,7 @@ export function HomeView({
           className="checker-bar bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4 text-left"
         >
           <div>
-            <h2 className="text-xl font-extrabold tracking-[-0.02em] text-ink">
+            <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
               Check your bill
             </h2>
             <p className="text-sm text-ink-2 mt-1">
@@ -587,14 +587,14 @@ export function HomeView({
           <div>
             <span
               id="home-company-tabs-label"
-              className="block text-[13px] font-extrabold text-ink-2 mb-2 ml-0.5"
+              className="block text-[13px] font-semibold text-ink-2 mb-2 ml-0.5"
             >
               Company
             </span>
             <div
               role="tablist"
               aria-labelledby="home-company-tabs-label"
-              className="flex gap-2 overflow-x-auto py-1 px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex gap-1 overflow-x-auto rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {PROVIDERS.map((p) => {
                 const active = p.id === lookupProviderId;
@@ -608,10 +608,10 @@ export function HomeView({
                       setLookupProviderId(p.id);
                       setLookupError(null);
                     }}
-                    className={`flex-none inline-flex items-center gap-2 min-h-[44px] pl-2 pr-4 rounded-full border text-sm font-bold whitespace-nowrap transition-colors ${
+                    className={`disco-card flex-none inline-flex items-center gap-2 h-9 pl-2 pr-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
                       active
-                        ? "bg-oneui text-white border-oneui"
-                        : "bg-surface-2 border-line text-ink shadow-oneui"
+                        ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
+                        : "text-ink-2 hover:text-ink"
                     }`}
                   >
                     <ProviderLogo provider={p} size={24} />
@@ -636,7 +636,7 @@ export function HomeView({
             />
             <button
               type="submit"
-              className="btn-gradient min-h-[56px] px-[26px] rounded-full text-base font-extrabold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97] whitespace-nowrap"
+              className="btn-gradient min-h-[42px] px-6 rounded-full text-sm font-medium self-center inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97] whitespace-nowrap"
             >
               <span>Check bill</span>
               <Search className="w-4 h-4" />
@@ -645,13 +645,13 @@ export function HomeView({
           {lookupError ? (
             <p
               role="alert"
-              className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-bold text-sm px-[15px] py-[11px] rounded-[14px]"
+              className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
             >
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{lookupError}</span>
             </p>
           ) : (
-            <p className="text-[13px] font-semibold text-ink-3">{spec.hint}</p>
+            <p className="text-[13px] font-normal text-ink-3">{spec.hint}</p>
           )}
         </form>
 
@@ -679,7 +679,7 @@ export function HomeView({
                 }`}
               >
                 <h1
-                  className={`text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white ${
+                  className={`text-[clamp(28px,5.5vw,40px)] leading-[1.45] tracking-[-0.01em] font-semibold text-white ${
                     i === 0 ? "" : "sr-only"
                   }`}
                 >
@@ -690,7 +690,7 @@ export function HomeView({
                 {i !== 0 && (
                   <p
                     aria-hidden="true"
-                    className="text-[clamp(30px,6vw,48px)] leading-[1.12] tracking-[-0.03em] font-extrabold text-white"
+                    className="text-[clamp(28px,5.5vw,40px)] leading-[1.45] tracking-[-0.01em] font-semibold text-white"
                   >
                     {slide.title}
                     <br />
@@ -729,14 +729,14 @@ export function HomeView({
       <section aria-label="Electricity companies">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
-            <h2 className="text-[22px] font-extrabold tracking-[-0.02em] text-ink">
+            <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
               Electricity companies
             </h2>
-            <p className="text-[13.5px] font-semibold text-ink-3 mt-0.5">
+            <p className="text-[13.5px] font-normal text-ink-3 mt-0.5">
               Tap a company to check its bill
             </p>
           </div>
-          <span className="text-[13px] font-bold text-ink-3 whitespace-nowrap">
+          <span className="text-[13px] font-medium text-ink-3 whitespace-nowrap">
             {categoryProviders.length} companies
           </span>
         </div>
@@ -756,10 +756,10 @@ export function HomeView({
       <section aria-label="Explore MyBill">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
-            <h2 className="text-[22px] font-extrabold tracking-[-0.02em] text-ink">
+            <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
               Explore MyBill
             </h2>
-            <p className="text-[13.5px] font-semibold text-ink-3 mt-0.5">
+            <p className="text-[13.5px] font-normal text-ink-3 mt-0.5">
               Bill hubs, tools, top utilities and guides
             </p>
           </div>
@@ -839,7 +839,7 @@ export function HomeView({
             },
           ].map((group) => (
             <div key={group.label} className="space-y-2">
-              <h3 className="text-sm font-bold text-ink-2 mx-1">
+              <h3 className="text-sm font-medium text-ink-2 mx-1">
                 {group.label}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -847,7 +847,7 @@ export function HomeView({
                   <a
                     key={link.href}
                     href={toHref(link.href)}
-                    className="min-h-[40px] inline-flex items-center px-4 rounded-full border border-line bg-surface text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+                    className="min-h-[36px] inline-flex items-center px-3.5 rounded-full border border-line bg-surface text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
                   >
                     {link.label}
                   </a>
@@ -866,7 +866,7 @@ export function HomeView({
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold tracking-tight">
+              <h2 className="text-lg font-semibold tracking-[-0.01em]">
                 Auto-Saved References
               </h2>
               <p className="text-xs sm:text-sm text-ink-2">
@@ -877,7 +877,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onNavigateTab("status")}
-              className="min-h-[40px] px-4 rounded-full bg-oneui-soft text-oneui text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
+              className="min-h-[36px] px-3.5 rounded-full bg-oneui-soft text-oneui text-xs font-medium inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
             >
               <span>Manage All ({visibleTrackedBills.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -902,15 +902,15 @@ export function HomeView({
                         size={24}
                       />
                     )}
-                    <span className="text-xs font-bold text-oneui truncate">
+                    <span className="text-xs font-medium text-oneui truncate">
                       {bill.providerName}
                     </span>
                   </span>
-                  <span className="text-xs font-mono-tabular font-bold text-ink shrink-0">
+                  <span className="text-xs font-mono-tabular font-semibold text-ink shrink-0">
                     {formatPKR(bill.amount)}
                   </span>
                 </div>
-                <div className="text-sm font-bold truncate text-ink">
+                <div className="text-sm font-medium truncate text-ink">
                   {bill.nickname}
                 </div>
                 <div className="flex items-center justify-between text-xs text-ink-3">
@@ -945,7 +945,7 @@ export function HomeView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="tracker-start-reading"
-                  className="block text-sm font-semibold"
+                  className="block text-sm font-medium"
                 >
                   Start reading{" "}
                   <span className="font-medium text-ink-3">
@@ -966,7 +966,7 @@ export function HomeView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="tracker-today-reading"
-                  className="block text-sm font-semibold"
+                  className="block text-sm font-medium"
                 >
                   Today&apos;s meter reading
                 </label>
@@ -984,7 +984,7 @@ export function HomeView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="tracker-days"
-                  className="block text-sm font-semibold"
+                  className="block text-sm font-medium"
                 >
                   Days since the start reading
                 </label>
@@ -1003,7 +1003,7 @@ export function HomeView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="tracker-target"
-                  className="block text-sm font-semibold"
+                  className="block text-sm font-medium"
                 >
                   Stay-under target (units)
                 </label>
@@ -1026,7 +1026,7 @@ export function HomeView({
               {trackerError && (
                 <p
                   role="alert"
-                  className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-bold text-sm px-[15px] py-[11px] rounded-[14px]"
+                  className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
                 >
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>{trackerError}</span>
@@ -1035,7 +1035,7 @@ export function HomeView({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="submit"
-                  className="btn-gradient min-h-[52px] px-6 rounded-full text-sm font-bold inline-flex items-center gap-2"
+                  className="btn-gradient min-h-[42px] px-5 rounded-full text-sm font-medium inline-flex items-center gap-2"
                 >
                   <Gauge className="w-4 h-4" aria-hidden="true" />
                   <span>Forecast my bill</span>
@@ -1043,7 +1043,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={handleTrackerReset}
-                  className="min-h-[52px] px-5 rounded-full bg-surface-2 border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
+                  className="min-h-[42px] px-5 rounded-full bg-surface-2 border border-line text-sm font-medium text-ink-2 hover:text-ink transition-colors"
                 >
                   Reset
                 </button>
@@ -1057,7 +1057,7 @@ export function HomeView({
             <div aria-live="polite" className="bg-surface-2 rounded-2xl border border-line p-6 space-y-4">
               {!trackerResult ? (
                 <>
-                  <div className="text-base font-bold text-ink">
+                  <div className="text-base font-medium text-ink">
                     Your forecast will appear here
                   </div>
                   <p className="text-sm text-ink-2 leading-relaxed">
@@ -1074,38 +1074,38 @@ export function HomeView({
                 </>
               ) : (
                 <>
-                  <div className="text-base font-bold text-ink">
+                  <div className="text-base font-medium text-ink">
                     Your month-end forecast
                   </div>
                   <dl className="divide-y divide-line text-sm">
                     <div className="py-2.5 flex items-center justify-between gap-4">
                       <dt className="text-ink-2">Units used so far</dt>
-                      <dd className="font-mono-tabular font-bold text-ink">
+                      <dd className="font-mono-tabular font-semibold text-ink">
                         {trackerResult.used} units
                       </dd>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-4">
                       <dt className="text-ink-2">Daily average</dt>
-                      <dd className="font-mono-tabular font-bold text-ink">
+                      <dd className="font-mono-tabular font-semibold text-ink">
                         {trackerResult.dailyAvg.toFixed(1)} units / day
                       </dd>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-4">
                       <dt className="text-ink-2">Month-end forecast</dt>
-                      <dd className="font-mono-tabular font-bold text-ink">
+                      <dd className="font-mono-tabular font-semibold text-ink">
                         {Math.round(trackerResult.forecastUnits)} units
                       </dd>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-4">
                       <dt className="text-ink-2">Estimated bill</dt>
-                      <dd className="font-mono-tabular font-bold text-oneui text-base">
+                      <dd className="font-mono-tabular font-semibold text-oneui text-base">
                         about {formatPKR(trackerResult.estimatedBill)}
                       </dd>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-4">
                       <dt className="text-ink-2">Standing</dt>
                       <dd
-                        className={`font-bold ${
+                        className={`font-semibold ${
                           trackerResult.protectedPace
                             ? "text-oneui-green"
                             : "text-oneui-amber"
@@ -1192,7 +1192,7 @@ export function HomeView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="estimator-units"
-                  className="block text-sm font-semibold"
+                  className="block text-sm font-medium"
                 >
                   Units consumed (kWh)
                 </label>
@@ -1210,13 +1210,13 @@ export function HomeView({
               </div>
 
               <div className="space-y-1.5">
-                <span className="block text-sm font-semibold" id="estimator-type-label">
+                <span className="block text-sm font-medium" id="estimator-type-label">
                   Consumer type
                 </span>
                 <div
                   role="group"
                   aria-labelledby="estimator-type-label"
-                  className="flex flex-wrap gap-2"
+                  className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
                 >
                   {(
                     [
@@ -1230,10 +1230,10 @@ export function HomeView({
                       type="button"
                       aria-pressed={estType === opt.id}
                       onClick={() => setEstType(opt.id)}
-                      className={`min-h-[44px] px-4 rounded-full text-xs font-semibold transition-colors ${
+                      className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
                         estType === opt.id
-                          ? "bg-oneui text-white"
-                          : "bg-surface-2 border border-line text-ink-2 hover:text-ink"
+                          ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
+                          : "text-ink-2 hover:text-ink"
                       }`}
                     >
                       {opt.label}
@@ -1253,7 +1253,7 @@ export function HomeView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="estimator-load"
-                  className="block text-sm font-semibold"
+                  className="block text-sm font-medium"
                 >
                   Sanctioned load (kW){" "}
                   <span className="font-medium text-ink-3">
@@ -1281,12 +1281,12 @@ export function HomeView({
               </div>
 
               <div className="space-y-3 rounded-2xl border border-line bg-surface-2 p-4">
-                <div className="text-sm font-bold text-ink">Adjustments</div>
+                <div className="text-sm font-medium text-ink">Adjustments</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="estimator-fpa"
-                      className="block text-xs font-semibold"
+                      className="block text-xs font-medium"
                     >
                       FPA (Rs/unit)
                     </label>
@@ -1304,7 +1304,7 @@ export function HomeView({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="estimator-qta"
-                      className="block text-xs font-semibold"
+                      className="block text-xs font-medium"
                     >
                       QTA (Rs/unit)
                     </label>
@@ -1322,7 +1322,7 @@ export function HomeView({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="estimator-duty"
-                      className="block text-xs font-semibold"
+                      className="block text-xs font-medium"
                     >
                       Duty (%)
                     </label>
@@ -1362,7 +1362,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={handleEstimatorReset}
-                className="min-h-[48px] px-5 rounded-full bg-surface-2 border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
+                className="min-h-[40px] px-5 rounded-full bg-surface-2 border border-line text-sm font-medium text-ink-2 hover:text-ink transition-colors"
               >
                 Reset to November 2026 defaults
               </button>
@@ -1373,19 +1373,19 @@ export function HomeView({
               className="bg-surface-2 rounded-2xl border border-line p-6 space-y-4"
             >
               <div>
-                <div className="text-base font-bold text-ink">
+                <div className="text-base font-medium text-ink">
                   Your estimated bill
                 </div>
                 <div className="text-xs text-ink-3 mt-0.5">
                   {estimate.slabLabel}
                 </div>
               </div>
-              <div className="text-3xl font-bold font-mono-tabular text-oneui">
+              <div className="text-3xl font-semibold font-mono-tabular text-oneui">
                 {formatPKR(estimate.totalEstimatedBill)}
               </div>
               <div className="text-sm text-ink-2">
                 About{" "}
-                <span className="font-mono-tabular font-bold text-ink">
+                <span className="font-mono-tabular font-semibold text-ink">
                   Rs {estimate.effectiveRatePerUnit}
                 </span>{" "}
                 per unit
@@ -1393,13 +1393,13 @@ export function HomeView({
               <dl className="divide-y divide-line text-sm">
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">Energy cost</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {formatPKR(estimate.energyCost)}
                   </dd>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <dt className="text-ink-2">Fixed charge</dt>
-                  <dd className="font-mono-tabular font-bold text-ink">
+                  <dd className="font-mono-tabular font-semibold text-ink">
                     {estimate.fixedCharges > 0
                       ? formatPKR(estimate.fixedCharges)
                       : "Rs 0 — no fixed charge"}
@@ -1408,7 +1408,7 @@ export function HomeView({
                 {estimate.fpaAmount > 0 && (
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Fuel adjustment (FPA)</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(estimate.fpaAmount)}
                     </dd>
                   </div>
@@ -1416,7 +1416,7 @@ export function HomeView({
                 {estimate.qtaAmount > 0 && (
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Quarterly adjustment (QTA)</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(estimate.qtaAmount)}
                     </dd>
                   </div>
@@ -1424,7 +1424,7 @@ export function HomeView({
                 {estimate.fcSurcharge > 0 && (
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">FC surcharge</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(estimate.fcSurcharge)}
                     </dd>
                   </div>
@@ -1432,7 +1432,7 @@ export function HomeView({
                 {estimate.electricityDuty > 0 && (
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Electricity duty</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(estimate.electricityDuty)}
                     </dd>
                   </div>
@@ -1440,7 +1440,7 @@ export function HomeView({
                 {estimate.gstAmount > 0 && (
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">GST (18%)</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(estimate.gstAmount)}
                     </dd>
                   </div>
@@ -1448,7 +1448,7 @@ export function HomeView({
                 {estimate.incomeTax > 0 && (
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Income tax (7.5%, non-filer)</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(estimate.incomeTax)}
                     </dd>
                   </div>
@@ -1498,7 +1498,7 @@ export function HomeView({
               }`}
             />
             <div className="min-w-0">
-              <div className="text-sm font-bold text-ink">
+              <div className="text-sm font-medium text-ink">
                 {inPeak
                   ? "Peak hours are on right now — electricity costs more per unit."
                   : "Off-peak right now — the cheaper window is open."}
@@ -1519,14 +1519,14 @@ export function HomeView({
                 <span className="w-11 h-11 rounded-[12px] bg-oneui-amber-soft text-oneui-amber inline-flex items-center justify-center">
                   <Sun className="w-5 h-5" aria-hidden="true" />
                 </span>
-                <span className="text-base font-bold text-ink">Summer</span>
+                <span className="text-base font-medium text-ink">Summer</span>
                 {isSummer && (
-                  <span className="ml-auto text-xs font-bold text-oneui bg-oneui-soft rounded-full px-3 py-1">
+                  <span className="ml-auto text-xs font-medium text-oneui bg-oneui-soft rounded-full px-3 py-1">
                     Current season
                   </span>
                 )}
               </div>
-              <div className="text-xl font-bold font-mono-tabular text-ink">
+              <div className="text-xl font-semibold font-mono-tabular text-ink">
                 7:00 PM – 11:00 PM
               </div>
               <p className="text-xs text-ink-3">April – October</p>
@@ -1540,14 +1540,14 @@ export function HomeView({
                 <span className="w-11 h-11 rounded-[12px] bg-oneui-sky-soft text-oneui-sky inline-flex items-center justify-center">
                   <Moon className="w-5 h-5" aria-hidden="true" />
                 </span>
-                <span className="text-base font-bold text-ink">Winter</span>
+                <span className="text-base font-medium text-ink">Winter</span>
                 {!isSummer && (
-                  <span className="ml-auto text-xs font-bold text-oneui bg-oneui-soft rounded-full px-3 py-1">
+                  <span className="ml-auto text-xs font-medium text-oneui bg-oneui-soft rounded-full px-3 py-1">
                     Current season
                   </span>
                 )}
               </div>
-              <div className="text-xl font-bold font-mono-tabular text-ink">
+              <div className="text-xl font-semibold font-mono-tabular text-ink">
                 5:00 PM – 9:00 PM
               </div>
               <p className="text-xs text-ink-3">November – March</p>
@@ -1559,7 +1559,7 @@ export function HomeView({
           </div>
 
           <div>
-            <h3 className="text-base font-bold text-ink mb-3">
+            <h3 className="text-base font-medium text-ink mb-3">
               Ways to pay less during peak hours
             </h3>
             <ul className="space-y-3 text-sm text-ink-2">
@@ -1610,10 +1610,10 @@ export function HomeView({
       >
         <div className="bg-oneui-green-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-oneui">
+            <div className="text-xs font-semibold uppercase tracking-wider text-oneui">
               Payment Verification
             </div>
-            <h2 className="text-2xl font-extrabold tracking-[-0.02em]">
+            <h2 className="text-2xl font-semibold tracking-[-0.01em]">
               Check Your Bill Payment Status
             </h2>
             <p className="text-sm text-ink-2">
@@ -1624,7 +1624,7 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onNavigateTab("status")}
-            className="btn-gradient w-full min-h-[56px] px-5 py-3 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[42px] px-5 py-2 rounded-full border border-oneui/40 bg-transparent text-oneui hover:bg-oneui-soft font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             <span>Check If Bill Paid or Not</span>
@@ -1633,10 +1633,10 @@ export function HomeView({
 
         <div className="bg-oneui-teal-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-oneui-teal">
+            <div className="text-xs font-semibold uppercase tracking-wider text-oneui-teal">
               Electricity Help
             </div>
-            <h2 className="text-2xl font-extrabold tracking-[-0.02em]">
+            <h2 className="text-2xl font-semibold tracking-[-0.01em]">
               Helplines &amp; Reference Guides
             </h2>
             <p className="text-sm text-ink-2">
@@ -1647,7 +1647,7 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onNavigateTab("help")}
-            className="w-full min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[42px] px-5 py-2 rounded-full border border-oneui-teal/40 bg-transparent text-oneui-teal hover:bg-oneui-teal-soft font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Headphones className="w-4 h-4" aria-hidden="true" />
             <span>View Help Center &amp; Helplines</span>
@@ -1658,13 +1658,13 @@ export function HomeView({
       {/* 10. FAQs — questions + bill guides & tips (merged, old One UI design) */}
       <section aria-label="Frequently asked questions" className="space-y-6">
         <div className="mx-1 space-y-1">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-oneui">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui">
             Questions
           </p>
-          <h2 className="text-[22px] leading-tight font-extrabold tracking-[-0.02em] text-ink">
+          <h2 className="text-xl leading-[1.45] font-semibold tracking-[-0.01em] text-ink">
             Frequently asked questions
           </h2>
-          <p className="text-[13.5px] font-semibold text-ink-3">
+          <p className="text-[13.5px] font-normal text-ink-3">
             Understand your bill, lower your bill.
           </p>
         </div>
@@ -1680,7 +1680,7 @@ export function HomeView({
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setOpenItem(expanded ? null : idx)}
-                  className="w-full min-h-[56px] flex items-center justify-between gap-3 text-left px-5 py-[18px] font-extrabold text-[15.5px] text-ink"
+                  className="w-full min-h-[48px] flex items-center justify-between gap-3 text-left px-5 py-3 font-medium text-[15px] text-ink"
                 >
                   <span>{item.q}</span>
                   <span

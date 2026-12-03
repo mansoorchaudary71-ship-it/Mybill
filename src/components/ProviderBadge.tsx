@@ -125,7 +125,7 @@ export function ProviderBadge({
 
       {/* Lightning / Signal Micro-mark + Crisp Code */}
       <span
-        className={`font-bold tracking-tight ${textSize} leading-none relative z-10`}
+        className={`font-semibold tracking-[-0.01em] ${textSize} leading-none relative z-10`}
       >
         {palette.code}
       </span>

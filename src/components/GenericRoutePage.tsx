@@ -18,7 +18,7 @@ export function GenericRoutePage({ route }: { route: RouteRecord }) {
   return (
     <div className="space-y-8">
       <section className="pt-2 space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
           {heading}
         </h1>
         <p className="text-[15px] leading-relaxed text-ink-2 max-w-[68ch]">

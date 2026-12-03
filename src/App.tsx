@@ -298,9 +298,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                     type="button"
                     onClick={() => handleNavigateTab(item.id)}
                     aria-current={active ? "page" : undefined}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-full text-[17px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                       active
-                        ? "bg-oneui-soft text-oneui font-semibold"
+                        ? "bg-oneui-soft text-oneui font-medium"
                         : "text-ink-2 hover:bg-surface hover:text-ink"
                     }`}
                   >
@@ -320,7 +320,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                     : "Switch to dark mode"
                 }
                 title={theme === "dark" ? "Light mode" : "Dark mode"}
-                className="min-h-[40px] min-w-[40px] px-2.5 py-2 rounded-full bg-surface border border-line text-ink-2 hover:text-ink hover:border-surface-3 inline-flex items-center justify-center transition-colors shrink-0"
+                className="min-h-[36px] min-w-[36px] px-2 py-1.5 rounded-full bg-surface border border-line text-ink-2 hover:text-ink hover:border-surface-3 inline-flex items-center justify-center transition-colors shrink-0"
               >
                 {theme === "dark" ? (
                   <Sun className="w-5 h-5" />
@@ -415,7 +415,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
 
               {/* Contact + quick links */}
               <div className="space-y-3">
-                <h3 className="text-sm font-bold text-ink">
+                <h3 className="text-sm font-medium text-ink">
                   Contact &amp; Links
                 </h3>
                 <p>
@@ -424,14 +424,14 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                     href="https://bill.pitc.com.pk"
                     target="_blank"
                     rel="noreferrer"
-                    className="font-bold text-oneui"
+                    className="font-medium text-oneui"
                   >
                     bill.pitc.com.pk
                   </a>
                 </p>
                 <p>
                   Electricity complaints:{" "}
-                  <a href="tel:118" className="font-bold text-oneui">
+                  <a href="tel:118" className="font-medium text-oneui">
                     118
                   </a>
                 </p>
@@ -444,7 +444,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                       key={item.id}
                       type="button"
                       onClick={() => handleNavigateTab(item.id)}
-                      className="font-semibold text-ink-2 hover:text-oneui transition-colors"
+                      className="font-medium text-ink-2 hover:text-oneui transition-colors"
                     >
                       {item.label}
                     </button>
@@ -454,14 +454,14 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
 
               {/* Popular bills */}
               <div className="space-y-3">
-                <h3 className="text-sm font-bold text-ink">Popular Bills</h3>
+                <h3 className="text-sm font-medium text-ink">Popular Bills</h3>
                 <div className="flex flex-wrap gap-2">
                   {POPULAR_BILLS.map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => handleOpenProvider(item.id)}
-                      className="min-h-[40px] px-4 rounded-full bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+                      className="min-h-[36px] px-3.5 rounded-full bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
                     >
                       {item.label}
                     </button>
@@ -497,7 +497,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                 type="button"
                 onClick={() => handleNavigateTab(item.id)}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center justify-center gap-px min-h-[52px] px-[13px] rounded-full text-[10.5px] font-extrabold transition-colors ${
+                className={`flex flex-col items-center justify-center gap-px min-h-[44px] px-3 rounded-full text-[10.5px] font-semibold transition-colors ${
                   active ? "bg-oneui-soft text-oneui" : "text-ink-3"
                 }`}
               >

@@ -133,14 +133,14 @@ export function TrackedBillsView({
           <p className="text-sm font-medium text-ink-2">
             Electricity Bill Tracker · Saved Locally on Device
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
             My Tracked Bills
           </h1>
         </div>
         <button
           type="button"
           onClick={() => setShowAddForm((prev) => !prev)}
-          className="min-h-[56px] px-5 py-3 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+          className="min-h-[42px] px-5 py-2 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
         >
           {showAddForm ? (
             <X className="w-4 h-4" />
@@ -158,7 +158,7 @@ export function TrackedBillsView({
       >
         <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Total Unpaid Due</div>
-          <div className="text-2xl font-bold font-mono-tabular text-ink">
+          <div className="text-2xl font-semibold font-mono-tabular text-ink">
             {formatPKR(summary.totalUnpaidAmount)}
           </div>
           <div className="text-xs text-oneui-amber font-medium tabular-nums">
@@ -169,7 +169,7 @@ export function TrackedBillsView({
 
         <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Paid This Cycle</div>
-          <div className="text-2xl font-bold font-mono-tabular text-oneui-green">
+          <div className="text-2xl font-semibold font-mono-tabular text-oneui-green">
             {formatPKR(summary.totalPaidAmount)}
           </div>
           <div className="text-xs text-ink-2 font-medium tabular-nums">
@@ -180,7 +180,7 @@ export function TrackedBillsView({
 
         <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Overdue Bills</div>
-          <div className="text-2xl font-bold font-mono-tabular text-oneui-red">
+          <div className="text-2xl font-semibold font-mono-tabular text-oneui-red">
             {summary.overdueCount}
           </div>
           <div className="text-xs text-ink-2 font-medium">
@@ -190,7 +190,7 @@ export function TrackedBillsView({
 
         <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Tracked Accounts</div>
-          <div className="text-2xl font-bold font-mono-tabular text-oneui">
+          <div className="text-2xl font-semibold font-mono-tabular text-oneui">
             {summary.totalTracked}
           </div>
           <div className="text-xs text-ink-2 font-medium">
@@ -206,7 +206,7 @@ export function TrackedBillsView({
           className="bg-surface rounded-3xl border border-oneui/40 shadow-oneui p-6 space-y-5"
         >
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-lg font-bold tracking-tight">
+            <h2 className="text-lg font-semibold tracking-[-0.01em]">
               Add Electricity Account
             </h2>
           </div>
@@ -219,7 +219,7 @@ export function TrackedBillsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="add-bill-nickname"
-                className="block text-sm font-semibold"
+                className="block text-sm font-medium"
               >
                 Account Label
               </label>
@@ -236,7 +236,7 @@ export function TrackedBillsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="add-bill-provider"
-                className="block text-sm font-semibold"
+                className="block text-sm font-medium"
               >
                 Provider
               </label>
@@ -260,7 +260,7 @@ export function TrackedBillsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="add-bill-ref"
-                className="block text-sm font-semibold"
+                className="block text-sm font-medium"
               >
                 {selectedProvider.idLabel}
               </label>
@@ -285,7 +285,7 @@ export function TrackedBillsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="add-bill-amount"
-                className="block text-sm font-semibold"
+                className="block text-sm font-medium"
               >
                 Amount (Rs)
               </label>
@@ -306,7 +306,7 @@ export function TrackedBillsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="add-bill-due-date"
-                className="block text-sm font-semibold"
+                className="block text-sm font-medium"
               >
                 Due Date
               </label>
@@ -336,13 +336,13 @@ export function TrackedBillsView({
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className="min-h-[44px] px-5 rounded-full bg-surface-2 text-sm font-semibold"
+                className="min-h-[40px] px-5 rounded-full bg-surface-2 text-sm font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="min-h-[44px] px-6 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-semibold"
+                className="min-h-[42px] px-5 rounded-full bg-oneui hover:bg-oneui-dark text-white text-sm font-medium"
               >
                 Save Account
               </button>
@@ -369,7 +369,7 @@ export function TrackedBillsView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setStatusFilter(tab.id)}
-                  className={`min-h-[40px] px-4 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[36px] px-3.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-surface text-oneui shadow-oneui"
                       : "text-ink-2 hover:text-ink "
@@ -418,7 +418,7 @@ export function TrackedBillsView({
                 setStatusFilter("all");
                 setSearchQuery("");
               }}
-              className="min-h-[44px] px-5 rounded-full bg-surface-2 text-sm font-semibold text-oneui"
+              className="min-h-[40px] px-5 rounded-full bg-surface-2 text-sm font-semibold text-oneui"
             >
               Show All Bills
             </button>
@@ -437,7 +437,7 @@ export function TrackedBillsView({
                   <CategoryIcon category={bill.category} />
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="text-base font-bold text-ink truncate">
+                      <span className="text-base font-medium text-ink truncate">
                         {bill.nickname}
                       </span>
                       <span className="text-xs font-medium text-ink-3">
@@ -485,7 +485,7 @@ export function TrackedBillsView({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between md:justify-end gap-3 shrink-0">
-                  <div className="text-lg font-bold font-mono-tabular text-ink mr-2">
+                  <div className="text-lg font-semibold font-mono-tabular text-ink mr-2">
                     {formatPKR(bill.amount)}
                   </div>
 
@@ -497,7 +497,7 @@ export function TrackedBillsView({
                         ? `Mark ${bill.nickname} as unpaid`
                         : `Mark ${bill.nickname} as paid`
                     }
-                    className={`min-h-[44px] px-4 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`min-h-[38px] px-3.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       bill.status === "paid"
                         ? "bg-surface-2 text-ink-2 hover:bg-surface-3"
                         : "bg-oneui text-white hover:bg-oneui-dark"
@@ -512,7 +512,7 @@ export function TrackedBillsView({
                       onOpenInChecker(bill.providerId, bill.referenceNumber)
                     }
                     aria-label={`View duplicate bill for ${bill.nickname}`}
-                    className="min-h-[44px] px-3.5 rounded-full bg-surface-2 hover:bg-surface-3 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                    className="min-h-[36px] px-3.5 rounded-full bg-surface-2 hover:bg-surface-3 text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>View Bill</span>
@@ -522,7 +522,7 @@ export function TrackedBillsView({
                     type="button"
                     onClick={() => onDeleteBill(bill.id)}
                     aria-label={`Remove ${bill.nickname}`}
-                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full bg-surface-2 text-ink-2 hover:text-oneui-red hover:bg-oneui-red-soft transition-colors"
+                    className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full bg-surface-2 text-ink-2 hover:text-oneui-red hover:bg-oneui-red-soft transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

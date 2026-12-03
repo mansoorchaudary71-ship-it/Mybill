@@ -186,6 +186,42 @@
   filter: brightness(1.06);
 }
 
+/* Airy type: headings render Semibold with a relaxed line box and a
+ * hair of negative tracking. Unlayered, so this wins over the
+ * font-weight / leading / tracking utilities on h1-h3. */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+/* DISCO card / tab hover: a gentle pop-out with a -1deg tilt, an
+ * emerald-tinted border and a soft ambient shadow. Hover-capable
+ * pointers only — no effect on touch, no layout shift at rest. */
+@media (hover: hover) {
+  .disco-card {
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease,
+      border-color 0.22s ease;
+    will-change: transform;
+  }
+  .disco-card:hover {
+    transform: translateY(-4px) scale(1.02) rotate(-1deg);
+    border-color: rgba(47, 180, 87, 0.55);
+    box-shadow:
+      0 14px 30px -14px rgba(47, 180, 87, 0.35),
+      0 4px 12px -6px rgba(15, 23, 42, 0.12);
+  }
+  .dark .disco-card:hover {
+    box-shadow:
+      0 14px 30px -14px rgba(47, 180, 87, 0.3),
+      0 4px 12px -6px rgba(0, 0, 0, 0.55);
+  }
+}
+
 /* Gradient text accent (used sparingly, e.g. hero slide words). */
 .text-gradient {
   background-image: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);

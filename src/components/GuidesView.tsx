@@ -52,7 +52,7 @@ export function GuidesView() {
         <p className="text-sm font-medium text-ink-2">
           Help Center · Reference Locator · Official Helplines &amp; FAQs
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
           Electricity Help Center
         </h1>
       </section>
@@ -67,7 +67,7 @@ export function GuidesView() {
             <FileText className="w-4 h-4" aria-hidden="true" />
             <span>Reference Number Guide</span>
           </div>
-          <h2 className="text-2xl font-bold tracking-tight">
+          <h2 className="text-2xl font-semibold tracking-[-0.01em]">
             Where to find your Reference or Consumer Number
           </h2>
           <ul className="space-y-3 text-sm text-ink-2">
@@ -88,16 +88,16 @@ export function GuidesView() {
           >
             <div className="flex items-center justify-between border-b border-line pb-3">
               <div>
-                <div className="text-xs font-bold tracking-wide text-ink-3">
+                <div className="text-xs font-medium tracking-wide text-ink-3">
                   UTILITY BILL HEADER
                 </div>
-                <div className="text-sm font-bold">
+                <div className="text-sm font-medium">
                   IESCO / LESCO / MEPCO
                 </div>
               </div>
               <div className="text-right">
                 <div className="text-[11px] text-ink-3">DUE DATE</div>
-                <div className="text-xs font-mono-tabular font-bold">
+                <div className="text-xs font-mono-tabular font-semibold">
                   18 DEC 2026
                 </div>
               </div>
@@ -105,10 +105,10 @@ export function GuidesView() {
 
             <div className="grid grid-cols-1 gap-3">
               <div className="p-3 rounded-xl border-2 border-oneui bg-oneui-soft">
-                <div className="text-[11px] font-bold text-oneui">
+                <div className="text-[11px] font-medium text-oneui">
                   1. REFERENCE NO (14 DIGITS)
                 </div>
-                <div className="text-sm font-mono-tabular font-bold mt-1">
+                <div className="text-sm font-mono-tabular font-semibold mt-1">
                   04 14111 2345678
                 </div>
               </div>
@@ -116,7 +116,7 @@ export function GuidesView() {
 
             <div className="flex items-center justify-between pt-2 text-xs text-ink-2">
               <span>Payable Within Due Date</span>
-              <span className="font-mono-tabular font-bold text-sm text-ink">
+              <span className="font-mono-tabular font-semibold text-sm text-ink">
                 Rs. 11,420
               </span>
             </div>
@@ -129,7 +129,7 @@ export function GuidesView() {
         aria-label="Frequently asked questions"
         className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4"
       >
-        <h2 className="text-xl font-extrabold tracking-[-0.02em]">
+        <h2 className="text-xl font-semibold tracking-[-0.01em]">
           Frequently Asked Questions
         </h2>
         <div className="divide-y divide-line">
@@ -141,7 +141,7 @@ export function GuidesView() {
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setOpenFaq(expanded ? null : idx)}
-                  className="w-full min-h-[48px] flex items-center justify-between gap-4 text-left py-2 font-semibold text-sm sm:text-base text-ink"
+                  className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-2 font-medium text-sm sm:text-base text-ink"
                 >
                   <span>{item.q}</span>
                   <span
@@ -168,7 +168,7 @@ export function GuidesView() {
 
       {/* Official Helplines & SMS Codes Directory */}
       <section className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-5">
-        <h2 className="text-xl font-bold tracking-tight">
+        <h2 className="text-xl font-semibold tracking-[-0.01em]">
           Official Helplines &amp; SMS Codes
         </h2>
 
@@ -181,7 +181,7 @@ export function GuidesView() {
               <div className="flex items-start gap-3 min-w-0">
                 <CategoryIcon category={provider.category} size="sm" />
                 <div className="min-w-0 space-y-1">
-                  <div className="text-sm font-bold text-ink">
+                  <div className="text-sm font-medium text-ink">
                     {provider.name} · {provider.fullName}
                   </div>
                   <div className="text-xs text-ink-2">{provider.region}</div>
@@ -210,7 +210,7 @@ export function GuidesView() {
                 type="button"
                 onClick={() => handleCopy(provider.id, provider.helpline)}
                 aria-label={`Copy ${provider.name} helpline`}
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full bg-surface border border-line text-ink-2 hover:text-oneui shrink-0"
+                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full bg-surface border border-line text-ink-2 hover:text-oneui shrink-0"
               >
                 {copiedId === provider.id ? (
                   <Check className="w-4 h-4 text-oneui-green" />

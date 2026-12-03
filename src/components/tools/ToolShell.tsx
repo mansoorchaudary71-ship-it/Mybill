@@ -25,10 +25,10 @@ export function ToolHead({
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-xs font-bold uppercase tracking-widest text-oneui">
+      <p className="text-xs font-semibold uppercase tracking-widest text-oneui">
         {eyebrow}
       </p>
-      <h1 className="text-2xl sm:text-3xl font-extrabold text-ink leading-tight">
+      <h1 className="text-2xl sm:text-3xl font-semibold text-ink leading-[1.45]">
         {title}
       </h1>
       <p className="text-sm sm:text-base text-ink-2 leading-relaxed max-w-2xl">
@@ -42,7 +42,7 @@ export function ToolFaq({ items }: { items: Array<{ q: string; a: string }> }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section aria-label="Frequently asked questions" className="space-y-4">
-      <h2 className="text-lg font-bold text-ink">Frequently asked questions</h2>
+      <h2 className="text-lg font-semibold text-ink">Frequently asked questions</h2>
       <div className="divide-y divide-line rounded-3xl border border-line bg-surface overflow-hidden">
         {items.map((item, i) => {
           const isOpen = open === i;
@@ -52,7 +52,7 @@ export function ToolFaq({ items }: { items: Array<{ q: string; a: string }> }) {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-ink hover:text-oneui transition-colors"
+                className="w-full flex items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium text-ink hover:text-oneui transition-colors"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -89,7 +89,7 @@ export function GuideLink({
     >
       <BookOpen className="w-5 h-5 shrink-0 mt-0.5 text-oneui" aria-hidden="true" />
       <span>
-        <span className="block text-sm font-bold text-ink">{title}</span>
+        <span className="block text-sm font-medium text-ink">{title}</span>
         <span className="block text-sm text-ink-2 leading-relaxed mt-0.5">
           {text}
         </span>
@@ -133,4 +133,4 @@ export const inputClass =
   "w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-semibold focus:outline-none focus:border-oneui";
 
 /** Shared label styling for tool forms. */
-export const labelClass = "block text-sm font-semibold";
+export const labelClass = "block text-sm font-medium";

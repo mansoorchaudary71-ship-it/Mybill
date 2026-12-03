@@ -17,7 +17,7 @@ function CtaLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={internal ? toHref(href) : href}
-      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-oneui px-6 py-2.5 text-[15px] font-bold text-white shadow-oneui transition-colors hover:bg-oneui/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-oneui px-5 py-2 text-sm font-medium text-white shadow-oneui transition-colors hover:bg-oneui/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
       {label}
     </a>
@@ -39,7 +39,7 @@ function FaqAccordion({ items }: { items: Array<{ q: string; a: string }> }) {
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-bold text-ink"
+              className="flex w-full items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium text-ink"
             >
               <span>{item.q}</span>
               <span
@@ -70,12 +70,12 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
             return block.level === 2 ? (
               <h2
                 key={i}
-                className="text-2xl font-extrabold tracking-tight text-ink pt-2"
+                className="text-2xl font-semibold tracking-[-0.01em] text-ink pt-2"
               >
                 {block.text}
               </h2>
             ) : (
-              <h3 key={i} className="text-xl font-bold tracking-tight text-ink pt-2">
+              <h3 key={i} className="text-xl font-semibold tracking-[-0.01em] text-ink pt-2">
                 {block.text}
               </h3>
             );
@@ -114,7 +114,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                       {block.headers.map((h, j) => (
                         <th
                           key={j}
-                          className="px-4 py-3 font-bold text-ink whitespace-nowrap"
+                          className="px-4 py-3 font-semibold text-ink whitespace-nowrap"
                         >
                           {h}
                         </th>
@@ -170,7 +170,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                 key={i}
                 className="rounded-3xl border border-line bg-surface p-6 text-center space-y-2"
               >
-                <h3 className="text-lg font-bold text-ink">{block.title}</h3>
+                <h3 className="text-lg font-semibold text-ink">{block.title}</h3>
                 <p className="text-sm text-ink-2">{block.text}</p>
                 <div className="pt-2">
                   <CtaLink href={block.href} label={block.label} />

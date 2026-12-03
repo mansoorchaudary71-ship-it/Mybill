@@ -137,13 +137,13 @@ export function NetMeteringTool() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <span className="block text-sm font-semibold" id="net-mode-label">
+              <span className="block text-sm font-medium" id="net-mode-label">
                 Which rules apply to you?
               </span>
               <div
                 role="group"
                 aria-labelledby="net-mode-label"
-                className="flex flex-wrap gap-2"
+                className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
               >
                 {(
                   [
@@ -156,10 +156,10 @@ export function NetMeteringTool() {
                     type="button"
                     aria-pressed={mode === opt.id}
                     onClick={() => setMode(opt.id)}
-                    className={`min-h-[44px] px-4 rounded-full text-xs font-semibold transition-colors ${
+                    className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
                       mode === opt.id
-                        ? "bg-oneui text-white"
-                        : "bg-surface-2 border border-line text-ink-2 hover:text-ink"
+                        ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
+                        : "text-ink-2 hover:text-ink"
                     }`}
                   >
                     {opt.label}
@@ -213,13 +213,13 @@ export function NetMeteringTool() {
             </div>
 
             <div className="space-y-1.5">
-              <span className="block text-sm font-semibold" id="net-type-label">
+              <span className="block text-sm font-medium" id="net-type-label">
                 Consumer type (for the import bill)
               </span>
               <div
                 role="group"
                 aria-labelledby="net-type-label"
-                className="flex flex-wrap gap-2"
+                className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5F9] dark:bg-white/5 border border-line p-1"
               >
                 {(
                   [
@@ -232,10 +232,10 @@ export function NetMeteringTool() {
                     type="button"
                     aria-pressed={consumerType === opt.id}
                     onClick={() => setConsumerType(opt.id)}
-                    className={`min-h-[44px] px-4 rounded-full text-xs font-semibold transition-colors ${
+                    className={`h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
                       consumerType === opt.id
-                        ? "bg-oneui text-white"
-                        : "bg-surface-2 border border-line text-ink-2 hover:text-ink"
+                        ? "bg-white dark:bg-surface-2 text-ink shadow-sm ring-1 ring-line"
+                        : "text-ink-2 hover:text-ink"
                     }`}
                   >
                     {opt.label}
@@ -304,7 +304,7 @@ export function NetMeteringTool() {
             <button
               type="button"
               onClick={handleReset}
-              className="min-h-[48px] px-5 rounded-full bg-surface-2 border border-line text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
+              className="min-h-[40px] px-5 rounded-full bg-surface-2 border border-line text-sm font-medium text-ink-2 hover:text-ink transition-colors"
             >
               Reset to defaults
             </button>
@@ -317,7 +317,7 @@ export function NetMeteringTool() {
             {mode === "new" ? (
               <>
                 <div>
-                  <div className="text-base font-bold text-ink">
+                  <div className="text-base font-medium text-ink">
                     Your net billing balance
                   </div>
                   <div className="text-xs text-ink-3 mt-0.5">
@@ -328,26 +328,26 @@ export function NetMeteringTool() {
                 <dl className="divide-y divide-line text-sm">
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Import bill (grid units)</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {formatPKR(netBilling.importBill)}
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Export credit</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       − {formatPKR(netBilling.exportCredit)}
                     </dd>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Payable this month</dt>
-                    <dd className="font-mono-tabular font-bold text-oneui text-base">
+                    <dd className="font-mono-tabular font-semibold text-oneui text-base">
                       {formatPKR(netBilling.netPayable)}
                     </dd>
                   </div>
                   {netBilling.surplusCredit > 0 && (
                     <div className="py-2.5 flex items-center justify-between gap-4">
                       <dt className="text-ink-2">Surplus credit carried forward</dt>
-                      <dd className="font-mono-tabular font-bold text-oneui-green">
+                      <dd className="font-mono-tabular font-semibold text-oneui-green">
                         {formatPKR(netBilling.surplusCredit)}
                       </dd>
                     </div>
@@ -362,7 +362,7 @@ export function NetMeteringTool() {
             ) : (
               <>
                 <div>
-                  <div className="text-base font-bold text-ink">
+                  <div className="text-base font-medium text-ink">
                     Your net metering balance
                   </div>
                   <div className="text-xs text-ink-3 mt-0.5">
@@ -372,7 +372,7 @@ export function NetMeteringTool() {
                 <dl className="divide-y divide-line text-sm">
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Net units to pay for</dt>
-                    <dd className="font-mono-tabular font-bold text-ink">
+                    <dd className="font-mono-tabular font-semibold text-ink">
                       {legacy.netUnits > 0
                         ? `${legacy.netUnits} units`
                         : "0 — surplus month"}
@@ -380,7 +380,7 @@ export function NetMeteringTool() {
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Estimated bill</dt>
-                    <dd className="font-mono-tabular font-bold text-oneui text-base">
+                    <dd className="font-mono-tabular font-semibold text-oneui text-base">
                       {formatPKR(legacy.bill)}
                     </dd>
                   </div>
@@ -388,7 +388,7 @@ export function NetMeteringTool() {
                     <>
                       <div className="py-2.5 flex items-center justify-between gap-4">
                         <dt className="text-ink-2">Surplus units</dt>
-                        <dd className="font-mono-tabular font-bold text-ink">
+                        <dd className="font-mono-tabular font-semibold text-ink">
                           {legacy.surplusUnits} units
                         </dd>
                       </div>
@@ -396,7 +396,7 @@ export function NetMeteringTool() {
                         <dt className="text-ink-2">
                           Surplus credit (Rs {exportRate}/unit)
                         </dt>
-                        <dd className="font-mono-tabular font-bold text-oneui-green">
+                        <dd className="font-mono-tabular font-semibold text-oneui-green">
                           {formatPKR(legacy.surplusCredit)}
                         </dd>
                       </div>
