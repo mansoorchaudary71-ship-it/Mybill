@@ -10,8 +10,9 @@ back to PITC — nothing else.
 
 | Endpoint | Request | Response |
 |---|---|---|
-| `POST /bill` | `{ company, ref }` (company = `iesco`, `lesco`, … — the 11 PITC DISCOs; ref = 14 digits) | `{ ok: true, sessionId, captchaImage }` — `captchaImage` is a base64 PNG data URL of PITC's own captcha. Errors: `invalid_company`, `invalid_ref`, `upstream_form` (portal unreachable), `upstream_parse` (portal answered but its form was unusable), `upstream_captcha` (captcha image failed). |
-| `POST /bill/check` | `{ sessionId, captcha }` (6 characters the visitor read from the image) | `{ ok: true, bill, fullBillHtml }` — `bill` is the parsed bill (see `src/utils/parseBill.ts`), `fullBillHtml` is PITC's bill page, sanitised (with a `<base>` back to the official portal so its stylesheets load). Errors: `captcha` (wrong code — start again), `invalid_ref`, `expired` (session older than 10 min or spent), `upstream_post` (bill POST unreachable), `upstream_parse` (portal answered with an unusable page). |
+| `POST /challenge` | `{ company }` (company = `iesco`, `lesco`, … — the 11 PITC DISCOs; no ref yet) | `{ ok: true, session, captchaImage, expiresAt }` — `session` is a sealed token (AES-GCM, 8-minute TTL) carrying the PITC form tokens + cookies; `captchaImage` is a base64 PNG data URL of PITC's own captcha; `expiresAt` is the session expiry in epoch ms. Errors: `invalid_company`, `upstream_form` (portal unreachable), `upstream_parse` (portal answered but its form was unusable), `upstream_captcha` (captcha image failed), `upstream` (SESSION_SECRET not set on the Worker). |
+| `POST /bill` | `{ company, ref? }` — alias of `/challenge`, kept so the old client keeps working during deploy (the ref, if sent, is ignored) | Same as `/challenge`, plus `sessionId` — the same sealed token under the old field name. |
+| `POST /bill/check` | `{ session, ref, captcha }` (ref = 14 digits, validated here; captcha = 6 characters the visitor read from the image; `sessionId` is still accepted as the old field name for `session`) | `{ ok: true, bill, fullBillHtml }` — `bill` is the parsed bill (see `src/utils/parseBill.ts`), `fullBillHtml` is PITC's bill page, sanitised (with a `<base>` back to the official portal so its stylesheets load). Errors: `captcha` (wrong code — start again), `invalid_ref`, `expired` (session older than 8 min, tampered, or for a different secret), `upstream_post` (bill POST unreachable), `upstream_parse` (portal answered with an unusable page). |
 | `GET /health` | — | `{ ok: true, service: "mybill-bill-api" }` |
 
 ## What it never does
@@ -22,8 +23,10 @@ back to PITC — nothing else.
 - Never calls billhelp.pk or any third-party checker. The only upstream is
   `https://bill.pitc.com.pk` (the official portal).
 - Never stores a bill, a reference number or a captcha answer. Sessions
-  live in an in-memory `Map` (10-minute TTL) and are deleted after one
-  `/bill/check`, success or failure.
+  are stateless AES-GCM sealed tokens (see `worker/src/session.ts`, 8-minute
+  TTL) carried by the visitor; the Worker stores nothing, and a replayed
+  token simply fails at PITC because the captcha/form tokens are spent
+  server-side there.
 
 ## Deploy (100% free — no card, no paid plan)
 
@@ -36,10 +39,14 @@ tier is the design.
 # 1. From the repo root (one time): log in to Cloudflare (free account).
 npx wrangler login
 
-# 2. Deploy the Worker from the repo root.
+# 2. Set the session secret FIRST (one time; any long random string).
+#    The Worker returns `upstream` on /challenge and /bill/check without it.
+npx wrangler secret put SESSION_SECRET --config worker/wrangler.toml
+
+# 3. Deploy the Worker from the repo root.
 npx wrangler deploy --config worker/wrangler.toml
 
-# 3. Copy the workers.dev URL wrangler prints, e.g.
+# 4. Copy the workers.dev URL wrangler prints, e.g.
 #    https://mybill-bill-api.<your-subdomain>.workers.dev
 #    and paste it as WORKER_URL in src/config/billApi.ts (one line).
 #    Then push the site to GitHub as usual.
@@ -54,27 +61,26 @@ curl https://mybill-bill-api.<your-subdomain>.workers.dev/health
 
 ## Known limits
 
-- **Sessions are per-isolate.** The in-memory `Map` is not shared across
-  Cloudflare's isolates, so a `/bill/check` that lands on a different
-  isolate than its `/bill` start sees `expired` and the visitor simply
-  starts the lookup again. At this site's traffic that is rare. If it ever
-  becomes a real problem, the production follow-up is KV or a Durable
-  Object (both have free tiers) — never a paid plan without the owner's
-  explicit word.
+- **Sessions are stateless, so the old per-isolate limit NO LONGER
+  APPLIES.** The PITC form tokens + cookies travel inside the sealed
+  `session` token, so a `/bill/check` landing on a different Cloudflare
+  isolate than its `/challenge` start still works. No KV or Durable Object
+  follow-up is needed for sessions.
 - **Phase 1 covers the 11 PITC DISCOs only** (IESCO, LESCO, MEPCO, FESCO,
   GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO, TESCO — the same ASP.NET
   form). KE, SNGPL, SSGC and the WASA companies keep the official-portal
   link in the site; their own forms differ and need a separate probe each.
 - **PITC can change its form.** If PITC renames its fields or its captcha
-  handler, `/bill` starts returning `upstream_parse` and the site shows
+  handler, `/challenge` starts returning `upstream_parse` and the site shows
   "the official portal did not respond". The fix is to re-read the form
   page and update `worker/src/pitc.ts` (`parsePitcForm`).
 - **PITC flaps.** The portal goes quiet for minutes at a time (verified
   2026-12-02: unreachable from two separate networks while `/health`
-  stayed fine). Every PITC fetch retries briefly inside one wall-clock
-  budget per lookup (`fetchUpstream` in `worker/src/pitc.ts`: form/captcha
-  2 attempts at 8 s, POST 2 attempts at 10 s, `/bill` budget 18 s,
-  `/bill/check` budget 22 s) and reports the failing stage
+  stayed fine). Every PITC fetch is hedged or retried briefly inside one
+  wall-clock budget per lookup (form GET hedged at 2.5 s, 7 s per attempt;
+  captcha one attempt at 5 s + one retry after 250 ms; POST 12 s, retried
+  once only if the first attempt threw; `/challenge` budget 12 s,
+  `/bill/check` budget 20 s) and reports the failing stage
   (`upstream_form`, `upstream_captcha`, `upstream_post`,
   `upstream_parse`). No retry can fetch a bill while PITC itself is down.
 
@@ -85,4 +91,6 @@ curl https://mybill-bill-api.<your-subdomain>.workers.dev/health
 npx tsc --noEmit
 # Parser tests (the Worker reuses src/utils/parseBill.ts):
 npx tsx --test src/utils/parseBill.test.ts
+# Sealed-session tests (round-trip, tampered, expired, wrong secret):
+npx tsx --test worker/src/session.test.ts
 ```

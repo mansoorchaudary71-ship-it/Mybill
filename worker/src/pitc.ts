@@ -111,36 +111,82 @@ const BROWSER_UA =
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Fetch with a per-attempt timeout and bounded retries. PITC flaps — the
- * portal goes quiet for minutes at a time, and a single slow or dropped
- * request is not a failure. Retries run only while `deadlineMs` (the
- * wall-clock budget for the whole lookup) allows, so the visitor gets a
- * clean error instead of a ~20 s hang. A retryable failure is a thrown
- * fetch or a 502/503/504 from PITC; any other non-OK status is returned
- * as-is so the caller can fail fast on it.
+ * Hedged GET: start attempt 1; if no response after `hedgeAfterMs`, start
+ * attempt 2 WITHOUT cancelling attempt 1. The first OK response wins and
+ * only the loser is aborted — the winner's body is never aborted. Safe
+ * here because each PITC form GET is an independent session (its own
+ * cookies and tokens); the loser's cookies are simply never used.
  */
-async function fetchUpstream(
+async function hedgedGet(
   url: string,
   init: RequestInit,
-  attempts: number,
+  hedgeAfterMs: number,
   timeoutMs: number,
   deadlineMs: number,
 ): Promise<Response | null> {
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    const remaining = deadlineMs - Date.now();
-    if (remaining <= 500) return null;
-    try {
-      const res = await fetch(url, {
-        ...init,
-        signal: AbortSignal.timeout(Math.min(timeoutMs, remaining)),
-      });
-      if (res.ok || ![502, 503, 504].includes(res.status)) return res;
-    } catch {
-      // Timed out or the connection failed — retry while the budget lasts.
-    }
-    if (attempt < attempts) await sleep(1000);
+  const attempts: { ctrl: AbortController; p: Promise<Response> }[] = [];
+  const launch = () => {
+    const budget = Math.min(timeoutMs, deadlineMs - Date.now());
+    if (budget <= 300) return;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), budget);
+    const p = fetch(url, { ...init, signal: ctrl.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r;
+      })
+      .finally(() => clearTimeout(timer));
+    attempts.push({ ctrl, p });
+  };
+  launch();
+  const hedgeTimer = setTimeout(launch, hedgeAfterMs);
+  try {
+    const winner = await Promise.any(
+      [0, 1].map(
+        (i) =>
+          new Promise<{ r: Response; i: number }>((resolve, reject) => {
+            const wait = () => {
+              const a = attempts[i];
+              if (a) a.p.then((r) => resolve({ r, i }), reject);
+              else if (Date.now() < deadlineMs) setTimeout(wait, 50);
+              else reject(new Error('deadline'));
+            };
+            wait();
+          }),
+      ),
+    );
+    attempts.forEach((a, i) => {
+      if (i !== winner.i) a.ctrl.abort();
+    });
+    return winner.r;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(hedgeTimer);
   }
-  return null;
+}
+
+/**
+ * One fetch attempt with a per-attempt timeout. Returns the response on
+ * any HTTP status (callers decide what is retryable), or null when the
+ * request threw (timeout / connection failure) or the deadline is spent.
+ */
+async function fetchOnce(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+  deadlineMs: number,
+): Promise<Response | null> {
+  const remaining = deadlineMs - Date.now();
+  if (remaining <= 300) return null;
+  try {
+    return await fetch(url, {
+      ...init,
+      signal: AbortSignal.timeout(Math.min(timeoutMs, remaining)),
+    });
+  } catch {
+    return null;
+  }
 }
 
 /** GET the PITC form page for a DISCO; returns its HTML + session cookies. */
@@ -149,11 +195,13 @@ export async function fetchPitcForm(
   pitcId: string,
   deadlineMs: number,
 ): Promise<{ html: string; cookies: string } | null> {
-  const res = await fetchUpstream(
+  // Hedged: a second attempt starts at 2.5 s if the first is still quiet;
+  // first OK response wins. Per-attempt timeout 7 s.
+  const res = await hedgedGet(
     `${origin}/${pitcId}`,
     { headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html' } },
-    2,
-    8000,
+    2500,
+    7000,
     deadlineMs,
   );
   if (!res || !res.ok) return null;
@@ -168,28 +216,34 @@ export async function fetchPitcCaptcha(
   cookies: string,
   deadlineMs: number,
 ): Promise<ArrayBuffer | null> {
-  const res = await fetchUpstream(
-    `${origin}/CaptchaImageHandler.ashx?t=${encodeURIComponent(captchaToken)}`,
-    {
-      headers: {
-        'User-Agent': BROWSER_UA,
-        Accept: 'image/*',
-        Cookie: cookies,
-        Referer: `${origin}/${pitcId}`,
-      },
+  // Deliberately NOT hedged and never two at once: PITC may regenerate the
+  // captcha text per request, so a parallel second request could desync the
+  // image from this session. One attempt, 5 s timeout, one sequential
+  // retry after a short 250 ms pause.
+  const init: RequestInit = {
+    headers: {
+      'User-Agent': BROWSER_UA,
+      Accept: 'image/*',
+      Cookie: cookies,
+      Referer: `${origin}/${pitcId}`,
     },
-    2,
-    8000,
-    deadlineMs,
-  );
+  };
+  const url = `${origin}/CaptchaImageHandler.ashx?t=${encodeURIComponent(captchaToken)}`;
+  let res = await fetchOnce(url, init, 5000, deadlineMs);
+  if (!res || !res.ok) {
+    await sleep(250);
+    res = await fetchOnce(url, init, 5000, deadlineMs);
+  }
   if (!res || !res.ok) return null;
   return res.arrayBuffer();
 }
 
 /**
  * POST ref + captcha to PITC. Returns the final bill-page HTML on success,
- * or null when PITC could not be reached at all. The POST is a lookup, so
- * retrying the same form submission is safe.
+ * or null when PITC could not be reached at all. No hedging: the POST is a
+ * single submission. Retried once, and only if the first attempt threw
+ * before any response arrived; a non-OK response is a failure, not a
+ * retry trigger.
  */
 export async function postPitcBill(
   origin: string,
@@ -210,24 +264,25 @@ export async function postPitcBill(
     captchaInput: captcha,
     btnSearch: 'Search',
   });
-  const res = await fetchUpstream(
-    `${origin}/${pitcId}`,
-    {
-      method: 'POST',
-      headers: {
-        'User-Agent': BROWSER_UA,
-        Accept: 'text/html',
-        'Content-Type': 'application/x-www-form-urlencoded',
-        Cookie: cookies,
-        Referer: `${origin}/${pitcId}`,
-      },
-      body: body.toString(),
+  const init: RequestInit = {
+    method: 'POST',
+    headers: {
+      'User-Agent': BROWSER_UA,
+      Accept: 'text/html',
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Cookie: cookies,
+      Referer: `${origin}/${pitcId}`,
     },
-    2,
-    10000,
-    deadlineMs,
-  );
-  if (!res) return null;
+    body: body.toString(),
+  };
+  // fetchOnce returns null only when the request threw (timeout / dropped
+  // connection) — that is the one case worth a single retry. A non-OK
+  // response means PITC answered, so it is a failure, not a retry.
+  let res = await fetchOnce(`${origin}/${pitcId}`, init, 12000, deadlineMs);
+  if (res === null) {
+    res = await fetchOnce(`${origin}/${pitcId}`, init, 12000, deadlineMs);
+  }
+  if (!res || !res.ok) return null;
   return { html: await res.text(), finalUrl: res.url };
 }
 

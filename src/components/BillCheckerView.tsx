@@ -28,11 +28,13 @@ import type { RealBill } from "../utils/parseBill";
 import {
   downloadOriginalBillPdf,
   billPdfFileName,
+  warmPdfLibs,
 } from "../utils/billPdf";
 import {
   BILL_API_CONFIGURED,
-  startBillLookup,
-  checkBillCaptcha,
+  warmChallenge,
+  takeChallenge,
+  checkBill,
   billApiErrorMessage,
 } from "../config/billApi";
 import { TrackedBill } from "../utils/billStorage";
@@ -74,11 +76,19 @@ export function BillCheckerView({
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [stage, setStage] = useState<LookupStage>("idle");
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  // The sealed session token from the Worker (single-use with its
+  // captcha). The visitor types the code; nothing is solved or bypassed.
+  const [session, setSession] = useState<string | null>(null);
   const [captchaImage, setCaptchaImage] = useState<string | null>(null);
   const [captchaInput, setCaptchaInput] = useState("");
   const [captchaError, setCaptchaError] = useState<string | null>(null);
   const captchaInputRef = useRef<HTMLInputElement | null>(null);
+  // Guards the auto-submit effect + manual submit against firing twice
+  // for the same captcha input (set synchronously, so no race window).
+  const captchaSubmittingRef = useRef(false);
+  // Last captcha input already auto-submitted — the effect must not fire
+  // twice for the same 6 characters. Reset when the input is cleared.
+  const autoSubmittedRef = useRef("");
   const [activeBill, setActiveBill] = useState<RealBill | null>(null);
   const [billProvider, setBillProvider] = useState<ProviderInfo | null>(null);
   const [fullBillHtml, setFullBillHtml] = useState<string | null>(null);
@@ -95,10 +105,10 @@ export function BillCheckerView({
   const showCaptcha = stage === "captcha" || stage === "checking";
   const primaryLabel = busy
     ? stage === "checking"
-      ? "Loading your bill…"
+      ? "Fetching your bill…"
       : stage === "captcha"
-        ? "Loading new code…"
-        : "Connecting…"
+        ? "Loading security code…"
+        : "Connecting to the official portal…"
     : showCaptcha
       ? "Show My Bill"
       : "Check Bill";
@@ -140,7 +150,7 @@ export function BillCheckerView({
 
   const resetLookup = () => {
     setStage("idle");
-    setSessionId(null);
+    setSession(null);
     setCaptchaImage(null);
     setCaptchaInput("");
     setCaptchaError(null);
@@ -153,9 +163,13 @@ export function BillCheckerView({
   };
 
   /**
-   * Start a real-bill lookup for a PITC DISCO (captcha step). Returns
-   * true when a fresh challenge arrived, false when the portal could
-   * not be reached (the caller then decides what stays on screen).
+   * Start a real-bill lookup for a PITC DISCO (captcha step). Takes a
+   * challenge — one pre-fetched in the background while the visitor typed
+   * the reference number, if it is ready — so the captcha usually shows
+   * immediately; otherwise this just waits on the in-flight request
+   * instead of starting a second one. Returns true when a fresh
+   * challenge arrived, false when the portal could not be reached (the
+   * caller then decides what stays on screen).
    */
   const startLookup = async (
     provider: ProviderInfo,
@@ -168,8 +182,8 @@ export function BillCheckerView({
     setBusy(true);
     setErrorMsg(null);
     try {
-      const started = await startBillLookup(provider.id, cleanedRef);
-      setSessionId(started.sessionId);
+      const started = await takeChallenge(provider.id);
+      setSession(started.session);
       setCaptchaImage(started.captchaImage);
       setCaptchaInput("");
       setStage("captcha");
@@ -225,6 +239,26 @@ export function BillCheckerView({
     return () => window.clearTimeout(t);
   }, [showCaptcha]);
 
+  // Auto-submit the captcha the moment the 6th valid character is typed
+  // — one less tap for the visitor. The busy flag plus the
+  // captchaSubmittingRef guard inside handleCaptchaSubmit, plus
+  // autoSubmittedRef here, keep one input from ever submitting twice.
+  useEffect(() => {
+    if (captchaInput.length === 0) {
+      autoSubmittedRef.current = "";
+      return;
+    }
+    if (stage !== "captcha" || busy) return;
+    if (!/^[A-Z0-9]{6}$/.test(captchaInput)) return;
+    if (autoSubmittedRef.current === captchaInput) return;
+    autoSubmittedRef.current = captchaInput;
+    void handleCaptchaSubmit();
+    // handleCaptchaSubmit is intentionally not a dep: the effect fires on
+    // the captcha input itself, and the captured handler reads the
+    // current input, session and reference.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [captchaInput, stage, busy]);
+
   const handleSelectProvider = (provider: ProviderInfo) => {
     resetLookup();
     setSelectedProviderId(provider.id);
@@ -259,17 +293,22 @@ export function BillCheckerView({
   };
 
   const handleCaptchaSubmit = async () => {
-    if (!sessionId) return;
+    if (!session || captchaSubmittingRef.current) return;
     const code = captchaInput.trim().toUpperCase();
     if (!/^[A-Z0-9]{6}$/.test(code)) {
       setCaptchaError("Please type the 6 characters shown in the security code image.");
       return;
     }
+    captchaSubmittingRef.current = true;
     setBusy(true);
     setCaptchaError(null);
     setStage("checking");
     try {
-      const result = await checkBillCaptcha(sessionId, code);
+      const result = await checkBill(
+        session,
+        referenceInput.replace(/\D/g, ""),
+        code,
+      );
       setActiveBill(result.bill);
       setBillProvider(selectedProvider);
       setFullBillHtml(result.fullBillHtml || null);
@@ -288,29 +327,33 @@ export function BillCheckerView({
         setStage("captcha");
         setCaptchaError(billApiErrorMessage("captcha"));
         setCaptchaInput("");
-        setSessionId(null);
+        setSession(null);
         setCaptchaImage(null);
         const refreshed = await startLookup(
           selectedProvider,
           referenceInput.replace(/\D/g, ""),
         );
+        // Warm a spare for the attempt after this one, so the next code
+        // is already loaded if this fresh one is typed wrong too.
+        warmChallenge(selectedProvider.id);
         if (!refreshed) {
           // The fresh challenge never arrived: drop the stale error and
           // collapse the block — the portal error under the reference
           // field explains it, and Check Bill starts over.
           setCaptchaError(null);
           setStage("idle");
-          setSessionId(null);
+          setSession(null);
           setCaptchaImage(null);
         }
       } else {
         setErrorMsg(billApiErrorMessage(code));
         setStage("idle");
-        setSessionId(null);
+        setSession(null);
         setCaptchaImage(null);
         setCaptchaError(null);
       }
     } finally {
+      captchaSubmittingRef.current = false;
       setBusy(false);
     }
   };
@@ -722,16 +765,33 @@ export function BillCheckerView({
                   type="text"
                   inputMode="numeric"
                   value={referenceInput}
+                  onFocus={() => {
+                    // Start fetching the captcha challenge while the
+                    // visitor is still typing — it is usually ready by
+                    // the time Check Bill is pressed.
+                    warmChallenge(selectedProvider.id);
+                  }}
                   onChange={(e) => {
                     setReferenceInput(e.target.value);
                     if (errorMsg) setErrorMsg(null);
+                    // Once the reference is a valid length, warm the
+                    // challenge: typing 14 digits takes longer than the
+                    // fetch, so the captcha is ready at button-press
+                    // time. warmChallenge is a no-op while one is ready
+                    // or in flight, so this is cheap on every keystroke.
+                    if (
+                      validateReferenceNumber(selectedProvider, e.target.value)
+                        .valid
+                    ) {
+                      warmChallenge(selectedProvider.id);
+                    }
                     // Editing the reference after the captcha appeared
                     // invalidates the Worker's captcha session (it is tied
                     // to the submitted ref): drop back to Step 1 so the
                     // next Check Bill starts a fresh session.
                     if (stage === "captcha") {
                       setStage("idle");
-                      setSessionId(null);
+                      setSession(null);
                       setCaptchaImage(null);
                       setCaptchaInput("");
                       setCaptchaError(null);
@@ -1119,6 +1179,8 @@ export function BillCheckerView({
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
+                  onMouseEnter={warmPdfLibs}
+                  onFocus={warmPdfLibs}
                   disabled={pdfBusy}
                   title={`Download the original bill as ${activeBill ? billPdfFileName(activeBill.referenceDigits) : "a PDF"}`}
                   className="min-h-[40px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"

@@ -33,9 +33,40 @@
  * Pure browser code — needs a live iframe with the bill document. The
  * file name is a pure function and is unit-tested; the download itself is
  * verified end to end in the headless probe (node:test has no DOM).
+ *
+ * jspdf + html2canvas are loaded ON DEMAND (dynamic import), not at
+ * module load: they are ~700 KB of the bundle and only needed when the
+ * visitor actually downloads a PDF. The import is cached by the module
+ * system, so the first download pays the load and later ones do not.
+ * `warmPdfLibs()` starts that load early (e.g. on hover/focus of the
+ * Download PDF button) so it is warm by click time.
  */
-import { jsPDF } from 'jspdf';
-import html2canvas from 'html2canvas';
+type PdfLibs = {
+  jsPDF: typeof import('jspdf').jsPDF;
+  html2canvas: typeof import('html2canvas').default;
+};
+
+let pdfLibsPromise: Promise<PdfLibs> | null = null;
+
+function loadPdfLibs(): Promise<PdfLibs> {
+  if (!pdfLibsPromise) {
+    pdfLibsPromise = Promise.all([import('jspdf'), import('html2canvas')]).then(
+      ([{ jsPDF }, { default: html2canvas }]) => ({ jsPDF, html2canvas }),
+    );
+  }
+  return pdfLibsPromise;
+}
+
+/**
+ * Start loading jspdf + html2canvas in the background (fire-and-forget).
+ * A failed warm-up is swallowed and the cached promise cleared, so the
+ * real download retries the import instead of failing on a stale error.
+ */
+export function warmPdfLibs(): void {
+  void loadPdfLibs().catch(() => {
+    pdfLibsPromise = null;
+  });
+}
 
 const A4_WIDTH_PT = 595.28; // A4 width, points
 const A4_HEIGHT_PT = 841.89; // A4 height, points
@@ -82,6 +113,10 @@ export async function downloadOriginalBillPdf(
   if (contentWidth <= 0 || contentHeight <= 0) {
     throw new BillPdfNotReadyError('The original bill has no readable size yet.');
   }
+
+  // Load the PDF libs only now that the bill is known ready — a caller
+  // with no bill (e.g. the null-iframe test) never pays for them.
+  const { jsPDF, html2canvas } = await loadPdfLibs();
 
   // Keep the render canvas inside the browser's canvas limits.
   const scale = Math.max(
