@@ -125,6 +125,181 @@ export function forecastMeterUsage(
   };
 }
 
+export interface MeterReading {
+  /** ISO date (YYYY-MM-DD) the reading was taken. */
+  date: string;
+  /** Whole meter units. */
+  reading: number;
+}
+
+export interface LogForecastResult {
+  startDate: string;
+  endDate: string;
+  startReading: number;
+  endReading: number;
+  /** Units used between the two readings. */
+  used: number;
+  /** Whole days between the two readings. */
+  daysElapsed: number;
+  dailyAvg: number;
+  /** Central forecast: daily pace × a 30-day cycle. */
+  forecastUnits: number;
+  /** Low end of the range: daily pace × 29 days. */
+  forecastLowUnits: number;
+  /** High end of the range: daily pace × 31 days. */
+  forecastHighUnits: number;
+  estimatedBill: number;
+  billLow: number;
+  billHigh: number;
+  protectedPace: boolean;
+  overTarget: boolean;
+  dailyBudget: number | null;
+  remainingDays: number;
+  cliffProtected200: number | null;
+  crossDay: number | null;
+}
+
+export type LogForecastOutcome =
+  | { ok: true; result: LogForecastResult }
+  | {
+      ok: false;
+      error: string;
+      code: "empty" | "single" | "same-day";
+    };
+
+/** Price a month of `units` on the predictor's stated assumptions:
+ * 1 kW sanctioned load, protected at or under 200 units, unprotected
+ * above it, current FPA/QTA, no duty, non-filer. */
+function priceForecastUnits(units: number): number {
+  return calculateElectricityEstimate({
+    units: Math.round(units),
+    consumerType: units <= 200 ? "protected" : "unprotected",
+    sanctionedLoadKw: 1,
+    fpaRatePerUnit: CURRENT_FPA_RATE,
+    qtaRatePerUnit: CURRENT_QTA_RATE,
+    electricityDutyRate: 0,
+    isFiler: false,
+  }).totalEstimatedBill;
+}
+
+/**
+ * Live Bill Predictor, fed by a readings log.
+ *
+ * Takes the two most recent readings with at least one whole day
+ * between them (if the latest two share a date, it walks back to the
+ * next earlier reading that is at least a day older). dailyRate =
+ * Δreading / Δdays; central forecast = dailyRate × 30 days, with the
+ * range covering the 29–31 days real billing cycles run. Each of the
+ * three unit figures is priced through the verified tariff, never
+ * hardcoded. Nothing is invented: with fewer than two readings on
+ * different days the outcome is an error naming what is missing.
+ */
+export function forecastFromReadings(
+  readings: MeterReading[],
+  targetUnits = 200,
+): LogForecastOutcome {
+  const valid = readings
+    .filter(
+      (r) =>
+        typeof r?.reading === "number" &&
+        Number.isFinite(r.reading) &&
+        r.reading >= 0 &&
+        Number.isInteger(r.reading) &&
+        typeof r?.date === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+        !Number.isNaN(new Date(`${r.date}T00:00:00`).getTime()),
+    )
+    .slice()
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  if (valid.length === 0) {
+    return {
+      ok: false,
+      code: "empty",
+      error: "No readings saved yet.",
+    };
+  }
+  if (valid.length === 1) {
+    return {
+      ok: false,
+      code: "single",
+      error: "Only one reading saved — a second reading on another day is needed for a forecast.",
+    };
+  }
+  const end = valid[valid.length - 1];
+  const endDate = new Date(`${end.date}T00:00:00`);
+  let start: MeterReading | null = null;
+  for (let i = valid.length - 2; i >= 0; i -= 1) {
+    if (daysBetweenDates(new Date(`${valid[i].date}T00:00:00`), endDate) >= 1) {
+      start = valid[i];
+      break;
+    }
+  }
+  if (!start) {
+    return {
+      ok: false,
+      code: "same-day",
+      error: "Your readings are all from the same day — add a reading from another day for a forecast.",
+    };
+  }
+  const startDate = new Date(`${start.date}T00:00:00`);
+  const daysElapsed = daysBetweenDates(startDate, endDate);
+  const used = end.reading - start.reading;
+  if (used <= 0) {
+    return {
+      ok: false,
+      code: "single",
+      error: "The latest reading must be higher than the earlier reading.",
+    };
+  }
+  const dailyAvg = used / daysElapsed;
+  const forecastUnits = dailyAvg * 30;
+  const forecastLowUnits = dailyAvg * 29;
+  const forecastHighUnits = dailyAvg * 31;
+  const protectedPace = forecastUnits <= 200;
+  const estimatedBill = priceForecastUnits(forecastUnits);
+  const billLow = priceForecastUnits(forecastLowUnits);
+  const billHigh = priceForecastUnits(forecastHighUnits);
+  const remainingDays = Math.max(0, 30 - daysElapsed);
+  const overTarget = forecastUnits > targetUnits;
+  const dailyBudget = overTarget
+    ? Math.max(0, (targetUnits - used) / Math.max(1, remainingDays))
+    : null;
+  const cliffProtected200 = !protectedPace
+    ? priceForecastUnits(200)
+    : null;
+  const crossDay =
+    !protectedPace && used < 200 && dailyAvg > 0
+      ? (() => {
+          const day = daysElapsed + Math.ceil((200 - used) / dailyAvg);
+          return day <= 30 ? day : null;
+        })()
+      : null;
+  return {
+    ok: true,
+    result: {
+      startDate: start.date,
+      endDate: end.date,
+      startReading: start.reading,
+      endReading: end.reading,
+      used,
+      daysElapsed,
+      dailyAvg,
+      forecastUnits,
+      forecastLowUnits,
+      forecastHighUnits,
+      estimatedBill,
+      billLow,
+      billHigh,
+      protectedPace,
+      overTarget,
+      dailyBudget,
+      remainingDays,
+      cliffProtected200,
+      crossDay,
+    },
+  };
+}
+
 /** Whole calendar days between two dates (date-only, time ignored). */
 export function daysBetweenDates(from: Date, to: Date): number {
   const start = new Date(from.getFullYear(), from.getMonth(), from.getDate());

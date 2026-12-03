@@ -1,13 +1,19 @@
 /**
  * Meter Reading Tracker — standalone tool version of the home page's
  * tracker. Same projection logic (src/utils/meterForecast.ts), but
- * date-driven as specified for this tool: previous reading date,
- * previous reading, current reading and current date. The days between
- * the two dates are worked out from the dates themselves, and the
- * month-end forecast assumes a 30-day billing cycle.
+ * date-driven: previous reading date, previous reading, current
+ * reading and current date. The days between the two dates are worked
+ * out from the dates themselves, and the month-end forecast assumes a
+ * 30-day billing cycle.
+ *
+ * Below the pair form, the shared readings log + live Bill Predictor
+ * (MeterLogPredictor) shows the same log the home page tracker uses:
+ * add a reading here and it appears on the home page, and vice versa.
+ * The predictor is driven by the log, live, with no submit.
  *
  * Readings are stored only in this browser (localStorage) so the
- * forecast is ready when you come back. Reset clears them.
+ * forecast is ready when you come back. Reset clears the pair form;
+ * the log has its own clear control.
  */
 
 import { useState, type FormEvent } from "react";
@@ -27,6 +33,8 @@ import {
   inputClass,
   labelClass,
 } from "./ToolShell";
+import { MeterLogPredictor } from "./MeterLogPredictor";
+import { useMeterReadings } from "./useMeterReadings";
 
 export const METER_TRACKER_FAQS = [
   {
@@ -52,6 +60,14 @@ export const METER_TRACKER_FAQS = [
   {
     q: "My meter reading has a decimal — should I include it?",
     a: "No, enter whole units only. The decimal is the fraction of a unit and is ignored for billing; entering it would throw the forecast out.",
+  },
+  {
+    q: "How does the live predictor below the form work?",
+    a: "Every reading you add goes into one log, shared with the tracker on the home page. The predictor reads the two most recent readings at least a day apart, works out your daily pace, and forecasts the month live — centre figure for a 30-day cycle, with a range covering 29–31 days. No submit needed, and no reading is ever invented.",
+  },
+  {
+    q: "Do readings I add on the home page show up here?",
+    a: "Yes — the home tracker and this page share the same readings log on this device. Add a reading in either place and the other shows it, with the same live forecast.",
   },
 ];
 
@@ -93,6 +109,7 @@ export function MeterTrackerTool() {
   const [targetUnits, setTargetUnits] = useState<number>(200);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MeterForecastResult | null>(null);
+  const log = useMeterReadings();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -117,6 +134,14 @@ export function MeterTrackerTool() {
     }
     setError(null);
     setResult(outcome.result);
+    // The pair also joins the shared readings log, so the live
+    // predictor below (and the home tracker) forecast from it.
+    const prev = Number(prevReading);
+    const curr = Number(currReading);
+    if (Number.isInteger(prev) && Number.isInteger(curr)) {
+      log.addReading(prevDate, prev);
+      log.addReading(currDate, curr);
+    }
     try {
       localStorage.setItem(
         STORAGE_KEY,
@@ -262,7 +287,8 @@ export function MeterTrackerTool() {
             </div>
             <p className="text-xs text-ink-3">
               Your readings are stored only in this browser, so the forecast
-              is ready when you come back. Reset clears them.
+              is ready when you come back. Reset clears the form above — the
+              readings log below has its own clear control.
             </p>
           </form>
 
@@ -375,6 +401,11 @@ export function MeterTrackerTool() {
               </>
             )}
           </div>
+        </div>
+
+        {/* Shared readings log + live predictor (same log as home). */}
+        <div className="mt-8 pt-8 border-t border-line">
+          <MeterLogPredictor idPrefix="tracker-log" log={log} />
         </div>
         <p className="text-xs text-ink-3 mt-6">
           <strong>Estimate only; actual bill may differ.</strong> The forecast
