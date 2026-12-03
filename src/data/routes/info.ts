@@ -233,7 +233,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official AJK portal",
-        text: "These bills are checked there, not on MYBIILS — PITC's AJK page is the system AJKED prints its bills from.",
+        text: "These bills are checked there, not on MYBILL.PK — PITC's AJK page is the system AJKED prints its bills from.",
         label: "Open the official AJK bill portal",
         href: "https://bill.pitc.com.pk/ajkbill",
       },
@@ -333,7 +333,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official K-Electric portal",
-        text: "These bills are checked there, not on MYBIILS — ke.com.pk is K-Electric's own site.",
+        text: "These bills are checked there, not on MYBILL.PK — ke.com.pk is K-Electric's own site.",
         label: "Open the official K-Electric portal",
         href: "https://www.ke.com.pk",
       },
@@ -441,7 +441,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official SNGPL portal",
-        text: "These bills are checked there, not on MYBIILS — sngpl.com.pk is SNGPL's own site.",
+        text: "These bills are checked there, not on MYBILL.PK — sngpl.com.pk is SNGPL's own site.",
         label: "Open the official SNGPL portal",
         href: "https://www.sngpl.com.pk",
       },
@@ -545,7 +545,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official SSGC portal",
-        text: "These bills are checked there, not on MYBIILS — viewbill.ssgc.com.pk is SSGC's own billing portal.",
+        text: "These bills are checked there, not on MYBILL.PK — viewbill.ssgc.com.pk is SSGC's own billing portal.",
         label: "Open the official SSGC bill portal",
         href: "https://viewbill.ssgc.com.pk",
       },
@@ -654,7 +654,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Lahore portal",
-        text: "These bills are checked there, not on MYBIILS — wasa.punjab.gov.pk is WASA Lahore's own site.",
+        text: "These bills are checked there, not on MYBILL.PK — wasa.punjab.gov.pk is WASA Lahore's own site.",
         label: "Open the official WASA Lahore portal",
         href: "https://wasa.punjab.gov.pk",
       },
@@ -752,7 +752,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Rawalpindi portal",
-        text: "These bills are checked there, not on MYBIILS — wasarwp.gop.pk is WASA Rawalpindi's own site.",
+        text: "These bills are checked there, not on MYBILL.PK — wasarwp.gop.pk is WASA Rawalpindi's own site.",
         label: "Open the official WASA Rawalpindi portal",
         href: "https://wasarwp.gop.pk",
       },
@@ -851,7 +851,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Faisalabad portal",
-        text: "These bills are checked there, not on MYBIILS — wasafaisalabad.gop.pk is WASA Faisalabad's own site.",
+        text: "These bills are checked there, not on MYBILL.PK — wasafaisalabad.gop.pk is WASA Faisalabad's own site.",
         label: "Open the official WASA Faisalabad portal",
         href: "https://wasafaisalabad.gop.pk",
       },
@@ -950,7 +950,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Multan portal",
-        text: "These bills are checked there, not on MYBIILS — cms.wasamultan.gop.pk is WASA Multan's own billing system.",
+        text: "These bills are checked there, not on MYBILL.PK — cms.wasamultan.gop.pk is WASA Multan's own billing system.",
         label: "Open the official WASA Multan bill page",
         href: "https://cms.wasamultan.gop.pk/online_bill",
       },
@@ -1049,7 +1049,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Gujranwala portal",
-        text: "These bills are checked there, not on MYBIILS — onlinebill.wasagujranwala.gop.pk is WASA Gujranwala's own bill site.",
+        text: "These bills are checked there, not on MYBILL.PK — onlinebill.wasagujranwala.gop.pk is WASA Gujranwala's own bill site.",
         label: "Open the official WASA Gujranwala bill site",
         href: "https://onlinebill.wasagujranwala.gop.pk",
       },
@@ -1148,7 +1148,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official KWSC portal",
-        text: "These bills are checked there, not on MYBIILS — kwsc.gos.pk is KWSC's own website.",
+        text: "These bills are checked there, not on MYBILL.PK — kwsc.gos.pk is KWSC's own website.",
         label: "Open the official KWSC portal",
         href: "https://kwsc.gos.pk",
       },
@@ -1247,7 +1247,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official Suthra Punjab portal",
-        text: "These bills are checked there, not on MYBIILS — suthra.punjab.gov.pk is the programme's own government site.",
+        text: "These bills are checked there, not on MYBILL.PK — suthra.punjab.gov.pk is the programme's own government site.",
         label: "Open the official Suthra Punjab bill check",
         href: "https://suthra.punjab.gov.pk/bill-check.php",
       },
@@ -1362,7 +1362,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official PTCL portal",
-        text: "These bills are checked there, not on MYBIILS — dbill.ptcl.net.pk is PTCL's own duplicate-bill service.",
+        text: "These bills are checked there, not on MYBILL.PK — dbill.ptcl.net.pk is PTCL's own duplicate-bill service.",
         label: "Open the official PTCL DBill portal",
         href: "https://dbill.ptcl.net.pk",
       },
@@ -1462,7 +1462,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official Nayatel portal",
-        text: "These bills are checked there, not on MYBIILS — customer.nayatel.com is Nayatel's own Customer Portal.",
+        text: "These bills are checked there, not on MYBILL.PK — customer.nayatel.com is Nayatel's own Customer Portal.",
         label: "Open the official Nayatel Customer Portal",
         href: "https://customer.nayatel.com",
       },

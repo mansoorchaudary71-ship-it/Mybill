@@ -86,7 +86,7 @@ const HERO_SLIDES: Array<{
  * billhelp.pk. Cover art is a flat SVG illustration per guide
  * (public/guides/*.svg, no external images, no fake numbers or logos).
  * Date is the day the guide pages were published (3 Dec 2026,
- * commit 481bcf6c); attribution is MYBIILS only.
+ * commit 481bcf6c); attribution is MYBILL.PK only.
  */
 const GUIDE_CARDS: Array<{
   path: string;
@@ -1910,7 +1910,7 @@ export function HomeView({
                     className="w-3.5 h-3.5"
                     aria-hidden="true"
                   />
-                  3 Dec 2026 · MYBIILS
+                  3 Dec 2026 · MYBILL.PK
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui">
                   Read the guide
