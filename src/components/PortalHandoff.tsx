@@ -37,14 +37,17 @@ async function copyText(text: string): Promise<boolean> {
     return true;
   } catch {
     // Clipboard API unavailable (old browser, insecure context): fall back
-    // to the legacy execCommand path.
+    // to the legacy execCommand path. Mobile browsers need the field
+    // focused and its text selected before execCommand will copy.
     try {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
+      ta.setSelectionRange(0, text.length);
       const ok = document.execCommand("copy");
       document.body.removeChild(ta);
       return ok;
@@ -134,7 +137,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
     saveSavedRefs([...mine, ...others]);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validation = validateProviderId(provider, value, secondValue);
     if (!validation.valid) {
@@ -154,17 +157,20 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
 
     if (saveChecked) persistSave(cleaned, nickname);
 
-    // Open the portal synchronously inside the gesture so popup
-    // blockers stay out of the way; the copy + log follow async.
+    // Copy FIRST, while the page still has focus: opening the portal
+    // tab first makes the document lose focus/activation, and then the
+    // clipboard write (and the execCommand fallback) fails. The await
+    // is short, so the transient user activation still covers the
+    // window.open below and popup blockers stay out of the way.
+    const copied = await copyText(cleaned);
     window.open(provider.portalUrl!, "_blank", "noopener,noreferrer");
     logRedirect(provider.id);
-    void copyText(cleaned).then((ok) => {
-      setToast(
-        ok
-          ? "Account ID copied! Paste it directly on the official portal."
-          : "The portal is open — the copy didn't work, so type the ID on the portal page.",
-      );
-    });
+    // Only ever show the success toast. If the copy failed, say
+    // nothing — the portal is open and the ID stays visible in the
+    // input for manual typing.
+    if (copied) {
+      setToast("Account ID copied! Paste it directly on the official portal.");
+    }
   };
 
   const inputMode =
