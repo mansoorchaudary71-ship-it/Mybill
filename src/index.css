@@ -305,6 +305,39 @@ h3 {
   animation: oneui-pulse 2s infinite;
 }
 
+/* Urdu headline under "Check your bill": fades + rises in on load, then a
+ * slow brand-gradient shimmer flows across the text. Reduced-motion users
+ * get the static line — the global prefers-reduced-motion rule kills the
+ * animations and the gradient still paints. */
+@keyframes urdu-headline-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes urdu-headline-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+.urdu-headline {
+  background: linear-gradient(90deg, #2fb457, #00a99d, #0096d6, #2fb457);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    urdu-headline-in 0.7s ease-out both,
+    urdu-headline-shimmer 6s ease-in-out infinite alternate;
+}
+
 /* Hero carousel title: the ONE explicit 700 exception to the airy-type
  * 600 base rule (owner brief). Unlayered class, so it beats the unlayered
  * h1-h3 base rule on specificity. */
