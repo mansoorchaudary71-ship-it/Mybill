@@ -28,6 +28,10 @@ const CATEGORY_STYLES: Record<ProviderCategory, { bg: string; text: string }> =
       bg: "bg-oneui-green-soft",
       text: "text-oneui-green",
     },
+    sanitation: {
+      bg: "bg-oneui-teal-soft",
+      text: "text-oneui-teal",
+    },
     other: {
       bg: "bg-oneui-teal-soft",
       text: "text-oneui-teal",
@@ -50,6 +54,7 @@ export function CategoryIcon({ category, size = "md" }: CategoryIconProps) {
       {category === "water" && <Droplets className={iconClass} />}
       {category === "internet" && <Wifi className={iconClass} />}
       {category === "cellular" && <Smartphone className={iconClass} />}
+      {category === "sanitation" && <Trash2 className={iconClass} />}
       {category === "other" && <Trash2 className={iconClass} />}
     </span>
   );

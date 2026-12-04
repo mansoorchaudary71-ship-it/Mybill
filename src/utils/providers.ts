@@ -1,4 +1,74 @@
-export type ProviderCategory = 'electricity' | 'gas' | 'water' | 'internet' | 'cellular' | 'other';
+/**
+ * Central provider registry for MyBillPak.
+ *
+ * Two modes live here side by side:
+ * - mode 'fetch' — the 11 PITC DISCOs. Their bills are fetched live
+ *   in-site through the Cloudflare Worker (bill.pitc.com.pk + captcha).
+ *   These are the ONLY providers with a live lookup on this site.
+ * - mode 'handoff' — every other provider (K-Electric, gas, WASA,
+ *   KWSC, Suthra Punjab, PTCL, Nayatel, ISPs, cellular). Their portals
+ *   each have their own captcha/login, which we never bypass, so the
+ *   site hands the visitor off to the verified official portal with
+ *   their ID copied to the clipboard (Mode B). No bill is ever fetched
+ *   or faked for these providers.
+ *
+ * The registry is the single source of truth: the home grid, the
+ * lookup bar, the saved-refs bar, the DISCO pages, the info pages and
+ * the Mode B handoff component all read from it. Never invent an ID
+ * format or a portal URL — every value here was verified against the
+ * provider's own portal or published help pages.
+ */
+
+export type ProviderCategory = 'electricity' | 'gas' | 'water' | 'internet' | 'cellular' | 'sanitation' | 'other';
+
+/**
+ * 'fetch' = the Worker fetches the real bill in-site (DISCOs only).
+ * 'handoff' = the site validates the ID, copies it, and opens the
+ * provider's own verified portal in a new tab. Never a fake viewer.
+ */
+export type ProviderMode = 'fetch' | 'handoff';
+
+/**
+ * How the provider's account ID is shaped. Only formats verified
+ * against the provider's own portal/help pages are listed here.
+ * - 'digits': fixed-length digits (DISCO ref, KE account, SNGPL/SSGC
+ *   consumer, WASA consumer numbers, Suthra PSID).
+ * - 'ccode': WASA Rawalpindi C-Code — one letter + digits, ≤10 chars.
+ * - 'multan': WASA Multan — 3 digits + '/' + 6 digits.
+ * - 'alphanumeric': KWSC — 12 chars starting with a letter.
+ * - 'mobile': Pakistani mobile — 11 digits starting with 03.
+ * - 'phone': PTCL landline — 7–8 digits (area code stripped).
+ * - 'freetext': no fixed format (Nayatel IDs, Transworld/WorldCall
+ *   customer IDs, Wi-Tribe customer ID) — non-empty only, never guessed.
+ */
+export type ProviderInputKind =
+  | 'digits'
+  | 'ccode'
+  | 'multan'
+  | 'alphanumeric'
+  | 'mobile'
+  | 'phone'
+  | 'freetext';
+
+export interface ProviderInputField {
+  kind: ProviderInputKind;
+  /** Field label, e.g. '13-digit Account Number'. */
+  label: string;
+  /** Input placeholder (X-patterns only — never a real-looking number). */
+  placeholder: string;
+  /** Format example, X-pattern only. */
+  example: string;
+  /** Exact digit count for kind 'digits'. */
+  length?: number;
+  /** Short "where to find it" hint shown under the input. */
+  hint: string;
+}
+
+export interface ProviderInputSpec {
+  primary: ProviderInputField;
+  /** Optional second field: PTCL phone, Nayatel NTL number. */
+  secondary?: ProviderInputField;
+}
 
 /**
  * Visual identity for a company. Data-driven: adding a company means adding
@@ -26,15 +96,42 @@ export interface ProviderInfo {
   idHint: string;
   expectedDigits: number[];
   helpline: string;
+  /** SMS short code for bill alerts; '' when the provider has none. */
   smsCode: string;
   officialUrl: string;
   identity?: ProviderIdentity;
+  /** 'fetch' (DISCOs) or 'handoff' (everything else). */
+  mode: ProviderMode;
+  /**
+   * Verified official bill-check URL. `null` only when no portal could
+   * be verified (Wi-Tribe: the ISP's licence was revoked in 2021 and
+   * its customer portal no longer resolves) — the page then shows no
+   * portal button at all instead of a guessed link.
+   */
+  portalUrl: string | null;
+  /** Input spec for the ID the handoff (and DISCO lookup) validates. */
+  input: ProviderInputSpec;
+  /** Bill page route, always `/${id}-bill/`. */
+  route: string;
 }
 
 export const PROVIDERS: ProviderInfo[] = [
-  // Electricity — the 11 PITC DISCOs (the whole site)
+  // Electricity — the 11 PITC DISCOs (mode 'fetch': live in-site lookup)
   {
     id: 'iesco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/iesco-bill/',
     name: 'IESCO',
     fullName: 'Islamabad Electric Supply Company',
     category: 'electricity',
@@ -53,6 +150,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'lesco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/lesco-bill/',
     name: 'LESCO',
     fullName: 'Lahore Electric Supply Company',
     category: 'electricity',
@@ -71,6 +181,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'mepco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/mepco-bill/',
     name: 'MEPCO',
     fullName: 'Multan Electric Power Company',
     category: 'electricity',
@@ -89,6 +212,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'fesco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/fesco-bill/',
     name: 'FESCO',
     fullName: 'Faisalabad Electric Supply Company',
     category: 'electricity',
@@ -107,6 +243,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'gepco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/gepco-bill/',
     name: 'GEPCO',
     fullName: 'Gujranwala Electric Power Company',
     category: 'electricity',
@@ -125,6 +274,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'pesco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/pesco-bill/',
     name: 'PESCO',
     fullName: 'Peshawar Electric Supply Company',
     category: 'electricity',
@@ -143,6 +305,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'hesco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/hesco-bill/',
     name: 'HESCO',
     fullName: 'Hyderabad Electric Supply Company',
     category: 'electricity',
@@ -161,6 +336,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'hazeco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/hazeco-bill/',
     name: 'HAZECO',
     fullName: 'Hazara Electric Supply Company',
     category: 'electricity',
@@ -179,6 +367,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'sepco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/sepco-bill/',
     name: 'SEPCO',
     fullName: 'Sukkur Electric Power Company',
     category: 'electricity',
@@ -197,6 +398,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'qesco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/qesco-bill/',
     name: 'QESCO',
     fullName: 'Quetta Electric Supply Company',
     category: 'electricity',
@@ -215,6 +429,19 @@ export const PROVIDERS: ProviderInfo[] = [
   },
   {
     id: 'tesco',
+    mode: 'fetch',
+    portalUrl: 'https://bill.pitc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '14-digit Reference Number',
+        placeholder: '14-digit reference number',
+        example: 'XXXXXXXXXXXXXX',
+        length: 14,
+        hint: 'Printed at the top of your bill, top-left.',
+      },
+    },
+    route: '/tesco-bill/',
     name: 'TESCO',
     fullName: 'Tribal Areas Electric Supply Company',
     category: 'electricity',
@@ -231,6 +458,624 @@ export const PROVIDERS: ProviderInfo[] = [
     },
   },
 
+  // Electricity (non-PITC) — K-Electric, mode 'handoff'
+  {
+    id: 'ke',
+    mode: 'handoff',
+    portalUrl: 'https://www.ke.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '13-digit Account Number',
+        placeholder: '0400XXXXXXXXX',
+        example: '0400XXXXXXXXX',
+        length: 13,
+        hint: 'Printed on your K-Electric bill, usually starting with 0400.',
+      },
+    },
+    route: '/ke-bill/',
+    name: 'K-Electric',
+    fullName: 'K-Electric Limited',
+    category: 'electricity',
+    region: 'Karachi',
+    idLabel: '13-digit Account Number',
+    idHint: '13-digit account number, usually starting with 0400',
+    expectedDigits: [13],
+    helpline: '118 / 99000',
+    smsCode: '',
+    officialUrl: 'https://www.ke.com.pk',
+    identity: {
+      scopeLabel: 'Karachi',
+      brandColor: '#B45309',
+    },
+  },
+
+  // Gas — SNGPL + SSGC, mode 'handoff'
+  {
+    id: 'sngpl',
+    mode: 'handoff',
+    portalUrl: 'https://www.sngpl.com.pk/login.jsp?mdids=85',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '11-digit Consumer Number',
+        placeholder: 'XXXXXXXXXXX',
+        example: 'XXXXXXXXXXX',
+        length: 11,
+        hint: 'Printed on your SNGPL bill, next to your name and address.',
+      },
+    },
+    route: '/sngpl-bill/',
+    name: 'SNGPL',
+    fullName: 'Sui Northern Gas Pipelines Limited',
+    category: 'gas',
+    region: 'Punjab, Khyber Pakhtunkhwa, Islamabad',
+    idLabel: '11-digit Consumer Number',
+    idHint: '11-digit consumer number on your SNGPL bill',
+    expectedDigits: [11],
+    helpline: '1199',
+    smsCode: '',
+    officialUrl: 'https://www.sngpl.com.pk',
+    identity: {
+      scopeLabel: 'Punjab & KP',
+      brandColor: '#1D4ED8',
+    },
+  },
+  {
+    id: 'ssgc',
+    mode: 'handoff',
+    portalUrl: 'https://viewbill.ssgc.com.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '10-digit Customer Number',
+        placeholder: 'XXXXXXXXXX',
+        example: 'XXXXXXXXXX',
+        length: 10,
+        hint: 'Printed on your SSGC bill.',
+      },
+    },
+    route: '/ssgc-bill/',
+    name: 'SSGC',
+    fullName: 'Sui Southern Gas Company',
+    category: 'gas',
+    region: 'Sindh, Balochistan',
+    idLabel: '10-digit Customer Number',
+    idHint: '10-digit customer number on your SSGC bill',
+    expectedDigits: [10],
+    helpline: '1199',
+    smsCode: '',
+    officialUrl: 'https://www.ssgc.com.pk',
+    identity: {
+      scopeLabel: 'Sindh & Balochistan',
+      brandColor: '#0E7490',
+    },
+  },
+
+  // Water — the five WASAs + KWSC, mode 'handoff'
+  {
+    id: 'wasa-lahore',
+    mode: 'handoff',
+    portalUrl: 'https://wasa.punjab.gov.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '8-digit Consumer Number',
+        placeholder: 'XXXXXXXX',
+        example: 'XXXXXXXX',
+        length: 8,
+        hint: 'Printed on your WASA Lahore bill.',
+      },
+    },
+    route: '/wasa-lahore-bill/',
+    name: 'WASA Lahore',
+    fullName: 'Water and Sanitation Agency Lahore',
+    category: 'water',
+    region: 'Lahore',
+    idLabel: '8-digit Consumer Number',
+    idHint: '8-digit consumer number on your WASA Lahore bill',
+    expectedDigits: [8],
+    helpline: '1334',
+    smsCode: '',
+    officialUrl: 'https://wasa.punjab.gov.pk',
+    identity: {
+      scopeLabel: 'Lahore',
+      brandColor: '#0369A1',
+    },
+  },
+  {
+    id: 'wasa-fsd',
+    mode: 'handoff',
+    portalUrl: 'https://wasafaisalabad.gop.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '10-digit Consumer Number',
+        placeholder: 'XXXXXXXXXX',
+        example: 'XXXXXXXXXX',
+        length: 10,
+        hint: 'Printed on your WASA Faisalabad bill.',
+      },
+    },
+    route: '/wasa-fsd-bill/',
+    name: 'WASA Faisalabad',
+    fullName: 'Water and Sanitation Agency Faisalabad',
+    category: 'water',
+    region: 'Faisalabad',
+    idLabel: '10-digit Consumer Number',
+    idHint: '10-digit consumer number on your WASA Faisalabad bill',
+    expectedDigits: [10],
+    helpline: '1334',
+    smsCode: '',
+    officialUrl: 'https://wasafaisalabad.gop.pk',
+    identity: {
+      scopeLabel: 'Faisalabad',
+      brandColor: '#0284C7',
+    },
+  },
+  {
+    id: 'wasa-rwp',
+    mode: 'handoff',
+    portalUrl: 'https://wasarwp.gop.pk',
+    input: {
+      primary: {
+        kind: 'ccode',
+        label: 'C-Code',
+        placeholder: 'A123456789',
+        example: 'A123456789',
+        hint: 'Printed on your WASA Rawalpindi bill — one letter followed by digits.',
+      },
+    },
+    route: '/wasa-rwp-bill/',
+    name: 'WASA Rawalpindi',
+    fullName: 'Water and Sanitation Agency Rawalpindi',
+    category: 'water',
+    region: 'Rawalpindi',
+    idLabel: 'C-Code',
+    idHint: 'C-Code: one letter followed by digits, up to 10 characters',
+    expectedDigits: [],
+    helpline: '1334',
+    smsCode: '',
+    officialUrl: 'https://wasarwp.gop.pk',
+    identity: {
+      scopeLabel: 'Rawalpindi',
+      brandColor: '#155E75',
+    },
+  },
+  {
+    id: 'wasa-multan',
+    mode: 'handoff',
+    portalUrl: 'https://cms.wasamultan.gop.pk/online_bill',
+    input: {
+      primary: {
+        kind: 'multan',
+        label: 'Consumer Number (3 digits / 6 digits)',
+        placeholder: '001/000006',
+        example: '001/000006',
+        hint: 'Printed on your WASA Multan bill as 3 digits, a slash, then 6 digits.',
+      },
+    },
+    route: '/wasa-multan-bill/',
+    name: 'WASA Multan',
+    fullName: 'Water and Sanitation Agency Multan',
+    category: 'water',
+    region: 'Multan',
+    idLabel: 'Consumer Number',
+    idHint: 'Consumer number: 3 digits, a slash, then 6 digits',
+    expectedDigits: [],
+    helpline: '1334',
+    smsCode: '',
+    officialUrl: 'https://wasamultan.gop.pk',
+    identity: {
+      scopeLabel: 'Multan',
+      brandColor: '#4338CA',
+    },
+  },
+  {
+    id: 'wasa-gujranwala',
+    mode: 'handoff',
+    portalUrl: 'https://onlinebill.wasagujranwala.gop.pk',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '6-digit Consumer Number',
+        placeholder: 'XXXXXX',
+        example: 'XXXXXX',
+        length: 6,
+        hint: 'Printed on your WASA Gujranwala bill.',
+      },
+    },
+    route: '/wasa-gujranwala-bill/',
+    name: 'WASA Gujranwala',
+    fullName: 'Water and Sanitation Agency Gujranwala',
+    category: 'water',
+    region: 'Gujranwala',
+    idLabel: '6-digit Consumer Number',
+    idHint: '6-digit consumer number on your WASA Gujranwala bill',
+    expectedDigits: [6],
+    helpline: '1334',
+    smsCode: '',
+    officialUrl: 'https://wasagujranwala.gop.pk',
+    identity: {
+      scopeLabel: 'Gujranwala',
+      brandColor: '#6D28D9',
+    },
+  },
+  {
+    id: 'kwsc',
+    mode: 'handoff',
+    portalUrl: 'https://www.kwsc.gos.pk/online-duplicate-bill',
+    input: {
+      primary: {
+        kind: 'alphanumeric',
+        label: '12-character Consumer Number',
+        placeholder: 'H0020635000A',
+        example: 'H0020635000A',
+        hint: 'Printed on your KWSC bill — 12 characters starting with a letter.',
+      },
+    },
+    route: '/kwsc-bill/',
+    name: 'KWSC',
+    fullName: 'Karachi Water and Sewerage Corporation',
+    category: 'water',
+    region: 'Karachi',
+    idLabel: '12-character Consumer Number',
+    idHint: '12-character consumer number starting with a letter',
+    expectedDigits: [],
+    helpline: '1339',
+    smsCode: '',
+    officialUrl: 'https://www.kwsc.gos.pk',
+    identity: {
+      scopeLabel: 'Karachi',
+      brandColor: '#0891B2',
+    },
+  },
+
+  // Sanitation — Suthra Punjab, mode 'handoff'
+  {
+    id: 'suthra-punjab',
+    mode: 'handoff',
+    portalUrl: 'https://suthra.punjab.gov.pk/bill-check.php',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '20-digit PSID',
+        placeholder: 'XXXXXXXXXXXXXXXXXXXX',
+        example: 'XXXXXXXXXXXXXXXXXXXX',
+        length: 20,
+        hint: 'Printed on your Suthra Punjab bill.',
+      },
+    },
+    route: '/suthra-punjab-bill/',
+    name: 'Suthra Punjab',
+    fullName: 'Suthra Punjab (Clean Punjab)',
+    category: 'sanitation',
+    region: 'Punjab',
+    idLabel: '20-digit PSID',
+    idHint: '20-digit PSID on your Suthra Punjab bill',
+    expectedDigits: [20],
+    helpline: '1139',
+    smsCode: '',
+    officialUrl: 'https://suthra.punjab.gov.pk',
+    identity: {
+      scopeLabel: 'Punjab',
+      brandColor: '#15803D',
+    },
+  },
+
+  // Internet — PTCL + Nayatel + the four new ISPs, mode 'handoff'
+  {
+    id: 'ptcl',
+    mode: 'handoff',
+    portalUrl: 'https://dbill.ptcl.net.pk/PTCLSearchInvoice.aspx',
+    input: {
+      primary: {
+        kind: 'digits',
+        label: '10-digit Account ID',
+        placeholder: 'XXXXXXXXXX',
+        example: 'XXXXXXXXXX',
+        length: 10,
+        hint: 'Printed on your PTCL bill.',
+      },
+      secondary: {
+        kind: 'phone',
+        label: 'Phone Number (without area code)',
+        placeholder: 'XXXXXXX',
+        example: 'XXXXXXX',
+        hint: 'Your PTCL landline number without the area code.',
+      },
+    },
+    route: '/ptcl-bill/',
+    name: 'PTCL',
+    fullName: 'Pakistan Telecommunication Company Limited',
+    category: 'internet',
+    region: 'Pakistan',
+    idLabel: '10-digit Account ID',
+    idHint: '10-digit account ID on your PTCL bill',
+    expectedDigits: [10],
+    helpline: '1218',
+    smsCode: '',
+    officialUrl: 'https://www.ptcl.com.pk',
+    identity: {
+      scopeLabel: 'Nationwide service',
+      brandColor: '#1E40AF',
+    },
+  },
+  {
+    id: 'nayatel',
+    mode: 'handoff',
+    portalUrl: 'https://customer.nayatel.com',
+    input: {
+      primary: {
+        kind: 'freetext',
+        label: 'User ID',
+        placeholder: 'Your Nayatel User ID',
+        example: 'Your Nayatel User ID',
+        hint: 'Printed on your Nayatel bill.',
+      },
+      secondary: {
+        kind: 'freetext',
+        label: 'NTL Number',
+        placeholder: 'Your NTL number',
+        example: 'Your NTL number',
+        hint: 'Printed on your Nayatel bill, next to your User ID.',
+      },
+    },
+    route: '/nayatel-bill/',
+    name: 'Nayatel',
+    fullName: 'Nayatel (Pvt) Ltd',
+    category: 'internet',
+    region: 'Islamabad, Rawalpindi, Lahore, Karachi, Faisalabad, Peshawar',
+    idLabel: 'User ID',
+    idHint: 'Your Nayatel User ID',
+    expectedDigits: [],
+    helpline: '1441',
+    smsCode: '',
+    officialUrl: 'https://nayatel.com',
+    identity: {
+      scopeLabel: 'Nationwide service',
+      brandColor: '#7C2D12',
+    },
+  },
+  {
+    id: 'stormfiber',
+    mode: 'handoff',
+    portalUrl: 'https://my.stormfiber.com',
+    input: {
+      primary: {
+        kind: 'mobile',
+        label: 'Registered Mobile Number',
+        placeholder: '0300XXXXXXX',
+        example: '0300XXXXXXX',
+        hint: 'The mobile number you registered with StormFiber — it is your portal username.',
+      },
+    },
+    route: '/stormfiber-bill/',
+    name: 'StormFiber',
+    fullName: 'StormFiber',
+    category: 'internet',
+    region: 'Karachi, Lahore, Islamabad, Rawalpindi and other cities',
+    idLabel: 'Registered Mobile Number',
+    idHint: 'The mobile number registered with StormFiber',
+    expectedDigits: [],
+    helpline: '(city code) 111-1-78676',
+    smsCode: '',
+    officialUrl: 'https://stormfiber.com',
+    identity: {
+      scopeLabel: 'Karachi · Lahore · Islamabad',
+      brandColor: '#1E3A8A',
+    },
+  },
+  {
+    id: 'transworld',
+    mode: 'handoff',
+    portalUrl: 'https://customer.transworld-home.com/login.php',
+    input: {
+      primary: {
+        kind: 'freetext',
+        label: 'Customer ID',
+        placeholder: 'Your Customer ID',
+        example: 'Your Customer ID',
+        hint: 'Printed on your Transworld bill.',
+      },
+    },
+    route: '/transworld-bill/',
+    name: 'Transworld',
+    fullName: 'Transworld Home',
+    category: 'internet',
+    region: 'Karachi, Lahore, Islamabad',
+    idLabel: 'Customer ID',
+    idHint: 'Your Transworld Customer ID',
+    expectedDigits: [],
+    helpline: '1837',
+    smsCode: '',
+    officialUrl: 'https://www.transworld-home.com',
+    identity: {
+      scopeLabel: 'Karachi · Lahore · Islamabad',
+      brandColor: '#0F766E',
+    },
+  },
+  {
+    id: 'worldcall',
+    mode: 'handoff',
+    portalUrl: 'https://www.worldcall.net.pk/login.php',
+    input: {
+      primary: {
+        kind: 'freetext',
+        label: 'Customer ID',
+        placeholder: 'Your customer username or account ID',
+        example: 'Your customer username or account ID',
+        hint: 'Printed on your WorldCall bill.',
+      },
+    },
+    route: '/worldcall-bill/',
+    name: 'WorldCall',
+    fullName: 'WorldCall Telecom Limited',
+    category: 'internet',
+    region: 'Lahore, Karachi, Islamabad and other cities',
+    idLabel: 'Customer ID',
+    idHint: 'Your WorldCall customer username or account ID',
+    expectedDigits: [],
+    helpline: '111-111-965',
+    smsCode: '',
+    officialUrl: 'https://www.worldcall.net.pk',
+    identity: {
+      scopeLabel: 'Lahore · Karachi · Islamabad',
+      brandColor: '#991B1B',
+    },
+  },
+  {
+    id: 'wi-tribe',
+    mode: 'handoff',
+    // No verified customer portal: portal.wi-tribe.pk does not resolve
+    // and the ISP's PTA licence was revoked in 2021 — the brand is now
+    // a web-hosting/ISP-information site, not an operating ISP portal.
+    // The page shows no portal button instead of a guessed link.
+    portalUrl: null,
+    input: {
+      primary: {
+        kind: 'freetext',
+        label: 'Customer ID',
+        placeholder: 'Your Customer ID',
+        example: 'Your Customer ID',
+        hint: 'Printed on your Wi-Tribe bill.',
+      },
+    },
+    route: '/wi-tribe-bill/',
+    name: 'Wi-Tribe',
+    fullName: 'Wi-Tribe Pakistan',
+    category: 'internet',
+    region: 'Karachi, Lahore, Islamabad',
+    idLabel: 'Customer ID',
+    idHint: 'Your Wi-Tribe Customer ID',
+    expectedDigits: [],
+    helpline: '111-187-423',
+    smsCode: '',
+    officialUrl: 'https://wi-tribe.pk',
+    identity: {
+      scopeLabel: 'Karachi · Lahore · Islamabad',
+      brandColor: '#6D28D9',
+    },
+  },
+
+  // Cellular — the four mobile operators, mode 'handoff'
+  {
+    id: 'jazz',
+    mode: 'handoff',
+    portalUrl: 'https://jazz.com.pk/bill-payments',
+    input: {
+      primary: {
+        kind: 'mobile',
+        label: 'Mobile Number',
+        placeholder: '0300XXXXXXX',
+        example: '0300XXXXXXX',
+        hint: 'Your Jazz postpaid mobile number.',
+      },
+    },
+    route: '/jazz-bill/',
+    name: 'Jazz',
+    fullName: 'Jazz (PMCL)',
+    category: 'cellular',
+    region: 'Pakistan',
+    idLabel: 'Mobile Number',
+    idHint: 'Your Jazz mobile number (11 digits starting with 03)',
+    expectedDigits: [],
+    helpline: '111',
+    smsCode: '',
+    officialUrl: 'https://jazz.com.pk',
+    identity: {
+      scopeLabel: 'Nationwide service',
+      brandColor: '#DC2626',
+    },
+  },
+  {
+    id: 'zong',
+    mode: 'handoff',
+    portalUrl: 'https://www.zong.com.pk/postpaid',
+    input: {
+      primary: {
+        kind: 'mobile',
+        label: 'Mobile Number',
+        placeholder: '0300XXXXXXX',
+        example: '0300XXXXXXX',
+        hint: 'Your Zong postpaid mobile number.',
+      },
+    },
+    route: '/zong-bill/',
+    name: 'Zong',
+    fullName: 'Zong (CMPak)',
+    category: 'cellular',
+    region: 'Pakistan',
+    idLabel: 'Mobile Number',
+    idHint: 'Your Zong mobile number (11 digits starting with 03)',
+    expectedDigits: [],
+    helpline: '310',
+    smsCode: '',
+    officialUrl: 'https://www.zong.com.pk',
+    identity: {
+      scopeLabel: 'Nationwide service',
+      brandColor: '#059669',
+    },
+  },
+  {
+    id: 'telenor',
+    mode: 'handoff',
+    portalUrl: 'https://www.telenor.com.pk/postpaid/',
+    input: {
+      primary: {
+        kind: 'mobile',
+        label: 'Mobile Number',
+        placeholder: '0300XXXXXXX',
+        example: '0300XXXXXXX',
+        hint: 'Your Telenor postpaid mobile number.',
+      },
+    },
+    route: '/telenor-bill/',
+    name: 'Telenor',
+    fullName: 'Telenor Pakistan',
+    category: 'cellular',
+    region: 'Pakistan',
+    idLabel: 'Mobile Number',
+    idHint: 'Your Telenor mobile number (11 digits starting with 03)',
+    expectedDigits: [],
+    helpline: '345',
+    smsCode: '',
+    officialUrl: 'https://www.telenor.com.pk',
+    identity: {
+      scopeLabel: 'Nationwide service',
+      brandColor: '#2563EB',
+    },
+  },
+  {
+    id: 'ufone',
+    mode: 'handoff',
+    portalUrl: 'https://www.ufone.com/postpaid/',
+    input: {
+      primary: {
+        kind: 'mobile',
+        label: 'Mobile Number',
+        placeholder: '0300XXXXXXX',
+        example: '0300XXXXXXX',
+        hint: 'Your Ufone postpaid mobile number.',
+      },
+    },
+    route: '/ufone-bill/',
+    name: 'Ufone',
+    fullName: 'Ufone (PTML)',
+    category: 'cellular',
+    region: 'Pakistan',
+    idLabel: 'Mobile Number',
+    idHint: 'Your Ufone mobile number (11 digits starting with 03)',
+    expectedDigits: [],
+    helpline: '333',
+    smsCode: '',
+    officialUrl: 'https://www.ufone.com',
+    identity: {
+      scopeLabel: 'Nationwide service',
+      brandColor: '#EA580C',
+    },
+  },
+
 
 
 
@@ -244,8 +1089,23 @@ export const CATEGORY_LABELS: Record<ProviderCategory | 'all', string> = {
   water: 'Water',
   internet: 'Internet',
   cellular: 'Cellular',
+  sanitation: 'Sanitation',
   other: 'Other Services',
 };
+
+/** The 11 PITC DISCOs — the only providers with a live in-site lookup. */
+export const FETCH_PROVIDERS: ProviderInfo[] = PROVIDERS.filter(
+  (p) => p.mode === 'fetch',
+);
+
+/** Every provider that hands off to its own verified portal. */
+export const HANDOFF_PROVIDERS: ProviderInfo[] = PROVIDERS.filter(
+  (p) => p.mode === 'handoff',
+);
+
+export function getProviderById(id: string): ProviderInfo | undefined {
+  return PROVIDERS.find((p) => p.id === id);
+}
 
 /** Fallback identity for any provider without seeded identity data. */
 export function getProviderIdentity(provider: ProviderInfo): ProviderIdentity {
@@ -347,38 +1207,164 @@ export function normalizeReferenceInput(raw: string): string {
   return raw.replace(/\D/g, '');
 }
 
+export interface ProviderIdValidation {
+  valid: boolean;
+  /** Normalised primary ID (digits stripped of spaces/dashes; Multan with slash; C-Code/KWSC upper-cased). */
+  cleaned: string;
+  /** Normalised second field (PTCL phone, Nayatel NTL number), when present. */
+  cleanedSecondary?: string;
+  error?: string;
+}
+
+/** Validate one input field against its kind. Never invents a format — every kind is a verified provider format. */
+function validateIdField(
+  field: ProviderInputField,
+  raw: string,
+): ProviderIdValidation {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return {
+      valid: false,
+      cleaned: '',
+      error: `Please enter your ${field.label.toLowerCase()}.`,
+    };
+  }
+  switch (field.kind) {
+    case 'digits': {
+      const cleaned = normalizeReferenceInput(trimmed);
+      const len = field.length ?? 0;
+      if (!cleaned) {
+        return {
+          valid: false,
+          cleaned,
+          error: `Please enter your ${field.label.toLowerCase()}.`,
+        };
+      }
+      if (len > 0 && cleaned.length !== len) {
+        return {
+          valid: false,
+          cleaned,
+          error: `${field.label} must be ${len} digits (you entered ${cleaned.length}).`,
+        };
+      }
+      return { valid: true, cleaned };
+    }
+    case 'ccode': {
+      const cleaned = trimmed.replace(/[\s-]/g, '').toUpperCase();
+      if (!/^[A-Z][0-9]{1,9}$/.test(cleaned)) {
+        return {
+          valid: false,
+          cleaned,
+          error: `${field.label} starts with a letter followed by digits, up to 10 characters (e.g. ${field.example}).`,
+        };
+      }
+      return { valid: true, cleaned };
+    }
+    case 'multan': {
+      const digits = normalizeReferenceInput(trimmed);
+      if (digits.length !== 9) {
+        return {
+          valid: false,
+          cleaned: digits,
+          error: `${field.label} is 3 digits, a slash, then 6 digits (e.g. ${field.example}).`,
+        };
+      }
+      return { valid: true, cleaned: `${digits.slice(0, 3)}/${digits.slice(3)}` };
+    }
+    case 'alphanumeric': {
+      const cleaned = trimmed.replace(/[\s-]/g, '').toUpperCase();
+      if (!/^[A-Z][A-Z0-9]{11}$/.test(cleaned)) {
+        return {
+          valid: false,
+          cleaned,
+          error: `${field.label} is 12 characters starting with a letter (e.g. ${field.example}).`,
+        };
+      }
+      return { valid: true, cleaned };
+    }
+    case 'mobile': {
+      const cleaned = normalizeReferenceInput(trimmed);
+      if (!/^03\d{9}$/.test(cleaned)) {
+        return {
+          valid: false,
+          cleaned,
+          error: 'Enter your 11-digit mobile number starting with 03.',
+        };
+      }
+      return { valid: true, cleaned };
+    }
+    case 'phone': {
+      const cleaned = normalizeReferenceInput(trimmed);
+      if (cleaned.length < 7 || cleaned.length > 8) {
+        return {
+          valid: false,
+          cleaned,
+          error: `${field.label} is 7–8 digits (without the area code).`,
+        };
+      }
+      return { valid: true, cleaned };
+    }
+    case 'freetext': {
+      if (trimmed.length > 64) {
+        return {
+          valid: false,
+          cleaned: trimmed,
+          error: `${field.label} is too long — check it and try again.`,
+        };
+      }
+      return { valid: true, cleaned: trimmed };
+    }
+  }
+}
+
+/**
+ * Validate a provider ID (primary field, plus the optional second field)
+ * against the provider's registry input spec. The cleaned value is what
+ * gets copied to the clipboard, saved, and carried in ?ref=.
+ */
+export function validateProviderId(
+  provider: ProviderInfo,
+  rawInput: string,
+  rawSecondary?: string,
+): ProviderIdValidation {
+  const primary = validateIdField(provider.input.primary, rawInput);
+  if (!primary.valid) return primary;
+  if (provider.input.secondary) {
+    const secondary = validateIdField(
+      provider.input.secondary,
+      rawSecondary ?? '',
+    );
+    if (!secondary.valid) {
+      return { valid: false, cleaned: primary.cleaned, error: secondary.error };
+    }
+    return {
+      valid: true,
+      cleaned: primary.cleaned,
+      cleanedSecondary: secondary.cleaned,
+    };
+  }
+  return primary;
+}
+
+/**
+ * Backwards-compatible single-field validation for the DISCO lookup,
+ * saved-refs bar and tracker: same { valid, cleaned, error } shape as
+ * before, now driven by the registry input spec.
+ */
 export function validateReferenceNumber(
   provider: ProviderInfo,
   rawInput: string
 ): { valid: boolean; cleaned: string; error?: string } {
-  const cleaned = normalizeReferenceInput(rawInput);
-  if (!cleaned) {
-    return {
-      valid: false,
-      cleaned,
-      error: `Please enter your ${provider.name} ${provider.idLabel.toLowerCase()}.`,
-    };
-  }
-
-  if (!provider.expectedDigits.includes(cleaned.length)) {
-    const expectedText =
-      provider.expectedDigits.length === 1
-        ? `${provider.expectedDigits[0]} digits`
-        : `${provider.expectedDigits[0]} to ${provider.expectedDigits[provider.expectedDigits.length - 1]} digits`;
-    return {
-      valid: false,
-      cleaned,
-      error: `${provider.name} requires ${expectedText} (you entered ${cleaned.length}).`,
-    };
-  }
-
-  return { valid: true, cleaned };
+  const result = validateProviderId(provider, rawInput);
+  return { valid: result.valid, cleaned: result.cleaned, error: result.error };
 }
 
-/** The 11 PITC DISCOs — the only companies on the site. All eleven serve
- * the same official PITC form, so the Worker talks to PITC the same way
- * for each of them. There is no portal fallback: every company here has
- * an in-site real-bill check. */
+/** The 11 PITC DISCOs — the only providers with a live in-site lookup
+ * (mode 'fetch'). All eleven serve the same official PITC form, so the
+ * Worker talks to PITC the same way for each of them. There is no
+ * portal fallback for these: every company here has an in-site
+ * real-bill check. Handoff providers live in the same registry but
+ * are NOT in this list. */
 export const PITC_DISCO_IDS = [
   'iesco',
   'lesco',

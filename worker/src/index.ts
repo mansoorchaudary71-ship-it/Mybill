@@ -12,6 +12,8 @@
  *                                              during deploy; also returns
  *                                              sessionId, the same token)
  *   POST /bill/check  { session, ref, captcha } -> { ok, bill, fullBillHtml }
+ *   POST /redirect-log { providerId, at }     -> 204 (Mode B handoff signal:
+ *                                              stores nothing, logs no IDs)
  *   GET  /health      -> { ok: true }
  *
  * Upstream failures are reported by stage so a flap can be told apart from
@@ -46,7 +48,7 @@
  * checks) are allowed.
  *
  * Rate limit (best-effort, in-memory): 120 POST requests per IP per
- * 10 minutes across /challenge, /bill and /bill/check, then 429
+ * 10 minutes across /challenge, /bill, /bill/check and /redirect-log, then 429
  * `rate_limited`. Workers isolates rotate, so the limit is per-isolate
  * and soft — it stops a casual hammering, not a distributed one. The
  * Cloudflare free plan has no built-in rate limiting; a stricter rule
@@ -345,6 +347,37 @@ async function handleBillCheck(request: Request, env: Env): Promise<Response> {
   );
 }
 
+/**
+ * POST /redirect-log { providerId, at } -> 204.
+ *
+ * Mode B handoff signal: the site fires it (fire-and-forget, never
+ * awaited) when a visitor is handed off to a provider's own portal.
+ * The body carries only the provider id and a timestamp — never an
+ * account or reference number. Nothing is stored (the free tier has
+ * no KV) and nothing is logged: the handler reads the shape only to
+ * make sure a malformed body cannot crash it, then answers 204.
+ * A bad body is still 204 — the endpoint is a best-effort signal,
+ * not a validation gate.
+ */
+async function handleRedirectLog(request: Request): Promise<Response> {
+  try {
+    const body = (await request.json()) as {
+      providerId?: unknown;
+      at?: unknown;
+    };
+    if (
+      typeof body.providerId !== 'string' ||
+      body.providerId.length === 0 ||
+      body.providerId.length > 64
+    ) {
+      return new Response(null, { status: 204 });
+    }
+  } catch {
+    // Unparseable body — still 204, nothing to do.
+  }
+  return new Response(null, { status: 204 });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -352,7 +385,8 @@ export default {
       request.method === 'POST' &&
       (url.pathname === '/challenge' ||
         url.pathname === '/bill' ||
-        url.pathname === '/bill/check');
+        url.pathname === '/bill/check' ||
+        url.pathname === '/redirect-log');
 
     // Preflight: answer allowed origins, refuse the rest.
     if (request.method === 'OPTIONS') {
@@ -387,6 +421,8 @@ export default {
       response = await handleChallenge(request, env, true);
     } else if (request.method === 'POST' && url.pathname === '/bill/check') {
       response = await handleBillCheck(request, env);
+    } else if (request.method === 'POST' && url.pathname === '/redirect-log') {
+      response = await handleRedirectLog(request);
     } else {
       response = json({ ok: false, error: 'not_found' }, 404);
     }

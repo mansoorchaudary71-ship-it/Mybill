@@ -55,6 +55,7 @@ const CATEGORY_FALLBACK: Record<
   water: { from: "#0891B2", to: "#155E75" },
   internet: { from: "#4F46E5", to: "#312E81" },
   cellular: { from: "#059669", to: "#065F46" },
+  sanitation: { from: "#65A30D", to: "#3F6212" },
   other: { from: "#65A30D", to: "#3F6212" },
 };
 

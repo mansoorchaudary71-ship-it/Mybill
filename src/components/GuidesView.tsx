@@ -195,13 +195,15 @@ export function GuidesView() {
                         {provider.helpline}
                       </span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-ink-2">
-                      <MessageSquare
-                        className="w-3.5 h-3.5 text-oneui"
-                        aria-hidden="true"
-                      />
-                      <span>{provider.smsCode}</span>
-                    </span>
+                    {provider.smsCode ? (
+                      <span className="inline-flex items-center gap-1.5 text-ink-2">
+                        <MessageSquare
+                          className="w-3.5 h-3.5 text-oneui"
+                          aria-hidden="true"
+                        />
+                        <span>{provider.smsCode}</span>
+                      </span>
+                    ) : null}
                   </div>
                 </div>
               </div>

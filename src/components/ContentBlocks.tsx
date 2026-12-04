@@ -9,6 +9,7 @@ import { useState, type ReactNode } from "react";
 import { AlertTriangle, Info } from "lucide-react";
 import type { ContentBlock } from "../router/routes";
 import { toHref } from "../router/router";
+import { PortalHandoff } from "./PortalHandoff";
 
 function CtaLink({ href, label }: { href: string; label: string }) {
   // Internal route paths go through the router (client-side nav);
@@ -291,6 +292,10 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                 </div>
               </div>
             );
+          case "handoff":
+            // Mode B: validated ID input + save toggle + official-portal
+            // button, driven by the registry (src/utils/providers.ts).
+            return <PortalHandoff key={i} providerId={block.provider} />;
           default:
             return null;
         }

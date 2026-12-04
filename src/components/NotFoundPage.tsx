@@ -3,7 +3,7 @@
 
 import { useEffect } from "react";
 import { toHref } from "../router/router";
-import { PROVIDERS } from "../utils/providers";
+import { FETCH_PROVIDERS } from "../utils/providers";
 import { stripLegacyMybillPrefix } from "../utils/legacyPath";
 
 export function NotFoundPage() {
@@ -45,7 +45,7 @@ export function NotFoundPage() {
           Check an electricity bill
         </h2>
         <div className="flex flex-wrap justify-center gap-2">
-          {PROVIDERS.map((p) => (
+          {FETCH_PROVIDERS.map((p) => (
             <a
               key={p.id}
               href={toHref(`/${p.id}-bill/`)}

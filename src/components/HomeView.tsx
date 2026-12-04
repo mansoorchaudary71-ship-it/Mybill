@@ -19,7 +19,9 @@ import {
   CalendarDays,
 } from "lucide-react";
 import {
+  FETCH_PROVIDERS,
   PROVIDERS,
+  ProviderCategory,
   ProviderInfo,
   formatPKR,
   validateReferenceNumber,
@@ -31,7 +33,12 @@ import {
   peakHoursLabel,
   peakPeriodForMonth,
 } from "../utils/peakHours";
-import { TrackedBill } from "../utils/billStorage";
+import {
+  TrackedBill,
+  loadSavedRefs,
+  saveSavedRefs,
+  type SavedRef,
+} from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { FAQS } from "./GuidesView";
 import { FaqAccordion } from "./ContentBlocks";
@@ -349,8 +356,10 @@ function SectionHead({
 
 // Checker copy follows the reference design's per-company spec: the input
 // label, the "(N digits)" suffix and the hint change with the selected
-// company. Every company on the site is a DISCO with a 14-digit
-// reference number, so the spec is the same for all of them.
+// company. The home lookup bar is the in-site fetch entry, so it lists
+// only the 11 DISCOs — every one of them takes a 14-digit reference
+// number. Handoff providers are reached from the provider grid below,
+// where their own page validates the ID and opens the official portal.
 function lookupSpec(provider: ProviderInfo): {
   label: string;
   len: number;
@@ -382,34 +391,11 @@ function lookupSpec(provider: ProviderInfo): {
  *  - tracked bills (App-owned, localStorage key
  *    billcheck_pk_tracked_bills_v1) — shown with their nickname as the
  *    label, read-only here;
- *  - manually saved numbers (this bar's own key below) — a provider,
- *    a 14-digit reference and a custom label (Home / Shop / Office).
+ *  - manually saved numbers (shared key mybill_saved_refs_v1, see
+ *    billStorage.ts) — a provider, a validated ID and a custom label
+ *    (Home / Shop / Office).
  * Saving here never touches the tracker: it only adds a chip that
  * opens the company page with the number, like a bookmark. */
-const SAVED_REFS_KEY = "mybill_saved_refs_v1";
-
-interface SavedRef {
-  providerId: string;
-  referenceNumber: string;
-  label: string;
-}
-
-function loadSavedRefs(): SavedRef[] {
-  try {
-    const raw = localStorage.getItem(SAVED_REFS_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (r): r is SavedRef =>
-        r &&
-        typeof r.providerId === "string" &&
-        typeof r.referenceNumber === "string" &&
-        typeof r.label === "string",
-    );
-  } catch {
-    return [];
-  }
-}
 
 const REF_LABELS = ["Home", "Shop", "Office"] as const;
 
@@ -430,11 +416,7 @@ function SavedRefsBar({
 
   const persist = (next: SavedRef[]) => {
     setSavedRefs(next);
-    try {
-      localStorage.setItem(SAVED_REFS_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage errors.
-    }
+    saveSavedRefs(next);
   };
 
   const handleSave = (e: FormEvent) => {
@@ -664,8 +646,28 @@ export function HomeView({
   trackedBills,
   recentRefs,
 }: HomeViewProps) {
-  // Every company on the site is an electricity DISCO.
-  const categoryProviders: ProviderInfo[] = PROVIDERS;
+  // Provider grid: every company in the registry, filtered by the
+  // category tabs below. DISCOs fetch the bill in-site; every other
+  // provider hands off to its own verified portal from its page.
+  const [providerTab, setProviderTab] = useState<"all" | ProviderCategory>(
+    "all",
+  );
+  const PROVIDER_TABS: Array<{
+    key: "all" | ProviderCategory;
+    label: string;
+  }> = [
+    { key: "all", label: "All" },
+    { key: "electricity", label: "Electricity" },
+    { key: "gas", label: "Gas" },
+    { key: "water", label: "Water & WASA" },
+    { key: "internet", label: "Telecom & Internet" },
+    { key: "cellular", label: "Cellular" },
+    { key: "sanitation", label: "Sanitation" },
+  ];
+  const categoryProviders: ProviderInfo[] =
+    providerTab === "all"
+      ? PROVIDERS
+      : PROVIDERS.filter((p) => p.category === providerTab);
 
   const providerById = (id: string) => PROVIDERS.find((p) => p.id === id);
 
@@ -680,7 +682,7 @@ export function HomeView({
   const [lookupRef, setLookupRef] = useState<string>("");
   const [lookupError, setLookupError] = useState<string | null>(null);
   const lookupProvider =
-    PROVIDERS.find((p) => p.id === lookupProviderId) || PROVIDERS[0];
+    FETCH_PROVIDERS.find((p) => p.id === lookupProviderId) || FETCH_PROVIDERS[0];
   const spec = lookupSpec(lookupProvider);
 
   const handleLookupSubmit = (e: FormEvent) => {
@@ -875,7 +877,7 @@ export function HomeView({
               aria-labelledby="home-company-tabs-label"
               className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {PROVIDERS.map((p) => {
+              {FETCH_PROVIDERS.map((p) => {
                 const active = p.id === lookupProviderId;
                 return (
                   <button
@@ -1057,20 +1059,46 @@ export function HomeView({
       {/* Saved reference numbers — label a number once, one-tap lookup after */}
       <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
 
-      {/* 3. Electricity companies */}
-      <section aria-label="Electricity companies">
+      {/* 3. All providers — category filter tabs above the grid */}
+      <section aria-label="All providers">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
-              Electricity companies
+              All providers
             </h2>
             <p className="text-[13.5px] font-normal text-ink-3 mt-0.5">
-              Tap a company to check its bill
+              Tap a provider to check its bill
             </p>
           </div>
           <span className="text-[13px] font-medium text-ink-3 whitespace-nowrap">
-            {categoryProviders.length} companies
+            {categoryProviders.length} providers
           </span>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Filter providers by category"
+          className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 mb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {PROVIDER_TABS.map((tab) => {
+            const active = tab.key === providerTab;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setProviderTab(tab.key)}
+                className={`flex-none inline-flex items-center h-9 px-3.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  active
+                    ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
+                    : "text-ink-2 hover:text-ink"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(158px,1fr))]">

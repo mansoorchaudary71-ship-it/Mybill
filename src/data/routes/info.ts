@@ -1,11 +1,14 @@
 /**
  * Informational utility pages (Wave 2C).
  *
- * 13 pages, all kind 'info', lookup 'informational'. None of these pages
+ * 21 pages, all kind 'info', lookup 'informational'. None of these pages
  * fetches a bill: MyBillPak's live lookup covers the 11 PITC electricity
  * companies only. Each page explains what ID the provider asks for, links
  * to that provider's OFFICIAL portal (where the bill is actually checked),
- * lists verified helplines, and answers page-specific FAQs.
+ * lists verified helplines, and answers page-specific FAQs. The 20
+ * registry providers (everything except AJK) carry a Mode B handoff
+ * block: a validated ID input, a save toggle, and a button that copies
+ * the ID and opens the verified official portal.
  *
  * Verification rule applied throughout: every ID format, portal URL,
  * helpline and tariff figure below was checked against a citable source
@@ -131,6 +134,15 @@ function infoRoute(spec: InfoSpec): RouteRecord {
       },
       {
         "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: `${spec.label} — MyBillPak`,
+        url: `${SITE_URL}${spec.path}`,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Web",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+      },
+      {
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         mainEntity: spec.faq.map((f) => ({
           "@type": "Question",
@@ -182,6 +194,17 @@ const WATER_SIBLINGS = [
 const INTERNET_SIBLINGS = [
   { label: "PTCL Bill", href: "/ptcl-bill/" },
   { label: "Nayatel Bill", href: "/nayatel-bill/" },
+  { label: "StormFiber Bill", href: "/stormfiber-bill/" },
+  { label: "Transworld Bill", href: "/transworld-bill/" },
+  { label: "WorldCall Bill", href: "/worldcall-bill/" },
+  { label: "Wi-Tribe Bill", href: "/wi-tribe-bill/" },
+];
+
+const CELLULAR_SIBLINGS = [
+  { label: "Jazz Bill", href: "/jazz-bill/" },
+  { label: "Zong Bill", href: "/zong-bill/" },
+  { label: "Telenor Bill", href: "/telenor-bill/" },
+  { label: "Ufone Bill", href: "/ufone-bill/" },
 ];
 
 export const routes: RouteRecord[] = [
@@ -379,11 +402,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official K-Electric portal",
-        text: "These bills are checked there, not on MyBillPakPak — ke.com.pk is K-Electric's own site.",
-        label: "Open the official K-Electric portal",
-        href: "https://www.ke.com.pk",
+        type: "handoff",
+        provider: "ke",
       },
       { type: "heading", level: 2, text: "Other official ways to get your KE bill" },
       {
@@ -531,11 +551,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official SNGPL portal",
-        text: "These bills are checked there, not on MyBillPakPak — sngpl.com.pk is SNGPL's own site.",
-        label: "Open the official SNGPL portal",
-        href: "https://www.sngpl.com.pk",
+        type: "handoff",
+        provider: "sngpl",
       },
       {
         type: "callout",
@@ -677,11 +694,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official SSGC portal",
-        text: "These bills are checked there, not on MyBillPakPak — viewbill.ssgc.com.pk is SSGC's own billing portal.",
-        label: "Open the official SSGC bill portal",
-        href: "https://viewbill.ssgc.com.pk",
+        type: "handoff",
+        provider: "ssgc",
       },
       {
         type: "callout",
@@ -828,11 +842,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official WASA Lahore portal",
-        text: "These bills are checked there, not on MyBillPakPak — wasa.punjab.gov.pk is WASA Lahore's own site.",
-        label: "Open the official WASA Lahore portal",
-        href: "https://wasa.punjab.gov.pk",
+        type: "handoff",
+        provider: "wasa-lahore",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -969,11 +980,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official WASA Rawalpindi portal",
-        text: "These bills are checked there, not on MyBillPakPak — wasarwp.gop.pk is WASA Rawalpindi's own site.",
-        label: "Open the official WASA Rawalpindi portal",
-        href: "https://wasarwp.gop.pk",
+        type: "handoff",
+        provider: "wasa-rwp",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -1111,11 +1119,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official WASA Faisalabad portal",
-        text: "These bills are checked there, not on MyBillPakPak — wasafaisalabad.gop.pk is WASA Faisalabad's own site.",
-        label: "Open the official WASA Faisalabad portal",
-        href: "https://wasafaisalabad.gop.pk",
+        type: "handoff",
+        provider: "wasa-fsd",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -1254,11 +1259,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official WASA Multan portal",
-        text: "These bills are checked there, not on MyBillPakPak — cms.wasamultan.gop.pk is WASA Multan's own billing system.",
-        label: "Open the official WASA Multan bill page",
-        href: "https://cms.wasamultan.gop.pk/online_bill",
+        type: "handoff",
+        provider: "wasa-multan",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -1396,11 +1398,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official WASA Gujranwala portal",
-        text: "These bills are checked there, not on MyBillPakPak — onlinebill.wasagujranwala.gop.pk is WASA Gujranwala's own bill site.",
-        label: "Open the official WASA Gujranwala bill site",
-        href: "https://onlinebill.wasagujranwala.gop.pk",
+        type: "handoff",
+        provider: "wasa-gujranwala",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -1538,11 +1537,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official KWSC portal",
-        text: "These bills are checked there, not on MyBillPakPak — kwsc.gos.pk is KWSC's own website.",
-        label: "Open the official KWSC portal",
-        href: "https://kwsc.gos.pk",
+        type: "handoff",
+        provider: "kwsc",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -1680,11 +1676,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official Suthra Punjab portal",
-        text: "These bills are checked there, not on MyBillPakPak — suthra.punjab.gov.pk is the programme's own government site.",
-        label: "Open the official Suthra Punjab bill check",
-        href: "https://suthra.punjab.gov.pk/bill-check.php",
+        type: "handoff",
+        provider: "suthra-punjab",
       },
       { type: "heading", level: 2, text: "Monthly sanitation fee (urban residential)" },
       {
@@ -1838,11 +1831,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official PTCL portal",
-        text: "These bills are checked there, not on MyBillPakPak — dbill.ptcl.net.pk is PTCL's own duplicate-bill service.",
-        label: "Open the official PTCL DBill portal",
-        href: "https://dbill.ptcl.net.pk",
+        type: "handoff",
+        provider: "ptcl",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -1981,11 +1971,8 @@ export const routes: RouteRecord[] = [
         ],
       },
       {
-        type: "cta",
-        title: "Check your bill on the official Nayatel portal",
-        text: "These bills are checked there, not on MyBillPakPak — customer.nayatel.com is Nayatel's own Customer Portal.",
-        label: "Open the official Nayatel Customer Portal",
-        href: "https://customer.nayatel.com",
+        type: "handoff",
+        provider: "nayatel",
       },
             { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
       {
@@ -2068,6 +2055,1127 @@ export const routes: RouteRecord[] = [
       {
         q: "How do I pay my Nayatel bill?",
         a: "By card in the Customer Portal or the My Nayatel app, or through your bank's mobile app, Easypaisa or JazzCash using your NTL number.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* StormFiber bill                                                   */
+  /* ID: registered mobile number (portal username) + password.        */
+  /* Portal: my.stormfiber.com. Bills on the 1st, due by the 10th.     */
+  /* Helpline: (city code) 111-1-78676, 24/7.                         */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/stormfiber-bill/",
+    label: "StormFiber Bill",
+    title: "StormFiber Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your StormFiber bill online in 2026: sign in at my.stormfiber.com with your registered mobile number, view invoices, download tax certificates.",
+    hubLabel: "Internet Bills",
+    hubHref: "/internet-bills/",
+    siblings: INTERNET_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a StormFiber bill online at my.stormfiber.com, the self-care portal, with your registered mobile number and password. StormFiber runs paperless billing, so the portal is the official copy of every bill. MyBillPak does not fetch StormFiber bills — a bill lives behind your own account login.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch StormFiber bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A StormFiber bill lives behind your own account login — never type your password into any website except StormFiber's own portal, linked below.",
+      },
+      { type: "heading", level: 2, text: "What you need: your registered mobile number" },
+      {
+        type: "paragraph",
+        text: "StormFiber is a fibre internet provider in Karachi, Lahore, Islamabad, Rawalpindi and other cities. Your registered mobile number is your portal username — StormFiber does not issue a separate account ID for bill checks. Bills are generated on the 1st of every month and are due on or before the 10th of the same month. Your invoice lists the monthly package charges, and the portal also stores your advance tax certificates.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Registered mobile number", "Your portal username — the number you registered with StormFiber"],
+          ["Password", "Needed for the portal login — only ever on my.stormfiber.com"],
+          ["Billing cycle", "Bills on the 1st, due by the 10th of the same month"],
+          ["Sign-up or fee", "None for checking — the bill is in your own account"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your StormFiber bill on the official portal" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Check your email first — StormFiber emails a copy of your bill to your registered address every month automatically.",
+          "Open my.stormfiber.com in a browser.",
+          "Enter your registered mobile number (or username) and your password.",
+          "If you forgot the password, click “Forgot your password?” and verify your mobile number with the code StormFiber sends.",
+          "Open your invoice to see the amount under “Total Amount Due” and the due date. You can download the invoice and your tax certificates from the same portal.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "stormfiber",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنا StormFiber بل چیک کرنے کے لیے my.stormfiber.com کھولیں۔",
+          "اپنا رجسٹرڈ موبائل نمبر اور پاس ورڈ لکھ کر لاگ ان کریں — موبائل نمبر ہی آپ کا یوزر نیم ہے۔",
+          "Invoice کھولیں — Total Amount Due اور آخری تاریخ دیکھیں۔",
+          "بل کی کاپی ای میل پر بھی آتی ہے، اس لیے پہلے اپنا ای میل ان باکس چیک کر لیں۔",
+          "پاس ورڈ بھول گئے ہوں تو Forgot your password? پر کلک کریں اور موبائل پر آنے والا کوڈ لکھیں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official self-care portal", "my.stormfiber.com"],
+          ["Helpline", "(your city code) 111-1-78676 — 24/7"],
+          ["Billing email", "billing@stormfiber.com"],
+          ["Support email", "helpdesk@stormfiber.com"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call the StormFiber helpline on 111-1-78676 with your city's area code in front — 021 in Karachi, 042 in Lahore, 051 in Islamabad and Rawalpindi. The line runs 24 hours a day. For billing, suspension or termination requests, email billing@stormfiber.com; for technical support, helpdesk@stormfiber.com. A bill dispute must reach StormFiber in writing within 5 days of the billing statement date, or the bill is treated as final.",
+      },
+      { type: "heading", level: 2, text: "How to pay a StormFiber bill" },
+      {
+        type: "paragraph",
+        text: "Pay by debit or credit card in the portal (MasterCard and Visa through the HBL gateway), through the NayaPay app — StormFiber's official wallet partner — or at MCB branches with the MF-71 slip. In JazzCash, use Pay Bills > Internet > StormFiber; in Easypaisa, use Bill Payment > Internet > StormFiber, entering your registered number to fetch the amount.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "PTCL Bill", href: "/ptcl-bill/" },
+          { label: "Nayatel Bill", href: "/nayatel-bill/" },
+          { label: "Transworld Bill", href: "/transworld-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More internet bills",
+        text: "StormFiber is the fibre provider in several cities; PTCL is the national landline and broadband operator. See both internet bill guides.",
+        label: "See all internet bills",
+        href: "/internet-bills/",
+      },
+    ],
+    faq: [
+      {
+        q: "What is my StormFiber username?",
+        a: "Your registered mobile number. StormFiber does not issue a separate account ID for bill checks — the mobile number you registered with StormFiber is your portal username at my.stormfiber.com.",
+      },
+      {
+        q: "Can I check my StormFiber bill without logging in?",
+        a: "No. Every StormFiber bill lives behind your own account login at my.stormfiber.com. Check your email first, though — StormFiber emails a copy of every bill to your registered address automatically.",
+      },
+      {
+        q: "When is my StormFiber bill due?",
+        a: "Bills are generated on the 1st of every month and are due on or before the 10th of the same month. A late payment surcharge applies after the due date, and continued non-payment can get the connection switched off.",
+      },
+      {
+        q: "How do I pay my StormFiber bill?",
+        a: "By debit or credit card in the portal, through the NayaPay app, or at MCB branches with the MF-71 slip. In JazzCash use Pay Bills > Internet > StormFiber; in Easypaisa use Bill Payment > Internet > StormFiber.",
+      },
+      {
+        q: "I forgot my StormFiber password. What now?",
+        a: "On the my.stormfiber.com login page, click “Forgot your password?” and verify your mobile number with the code StormFiber sends. If that fails, call the helpline on 111-1-78676 with your city code in front.",
+      },
+      {
+        q: "Can I check a StormFiber bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a StormFiber bill lives behind your own account login. MyBillPak never asks for your password — use my.stormfiber.com directly.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* Transworld bill                                                   */
+  /* ID: Customer ID + password. Portal: customer.transworld-home.com.  */
+  /* Billing is PREPAID. Helpline 1837.                                */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/transworld-bill/",
+    label: "Transworld Bill",
+    title: "Transworld Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your Transworld Home bill online in 2026: sign in to the Self-Care portal with your Customer ID, view invoices, and pay — plus helpline 1837.",
+    hubLabel: "Internet Bills",
+    hubHref: "/internet-bills/",
+    siblings: INTERNET_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Transworld Home bill online in the Self-Care portal at customer.transworld-home.com with your Customer ID and password. Transworld is a fibre internet provider in Karachi, Lahore and Islamabad. MyBillPak does not fetch Transworld bills — a bill lives behind your own account login.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch Transworld bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A Transworld bill lives behind your own account login — never type your password into any website except Transworld's own portal, linked below.",
+      },
+      { type: "heading", level: 2, text: "What you need: your Customer ID" },
+      {
+        type: "paragraph",
+        text: "Transworld Home runs on prepaid billing: you pay in advance, then use the service. Your Customer ID is printed on your Transworld bill and in the welcome email from when the connection was installed. The Self-Care portal holds your invoices — download the last 3 months, check your remaining balance, and pay by card.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Customer ID", "Printed on your Transworld bill and in the welcome email"],
+          ["Password", "Needed for the portal login — only ever on transworld-home.com"],
+          ["Billing", "Prepaid — pay in advance, then use the service"],
+          ["Sign-up or fee", "None for checking — the bill is in your own account"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your Transworld bill on the official portal" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the Self-Care portal at customer.transworld-home.com/login.php.",
+          "Enter your Customer ID and password, then sign in.",
+          "Open the Billing or Invoices section to see your invoices — download the last 3 months, check your remaining balance, and pay by card.",
+          "If you forgot your password, use the forgot-password link on the login page and follow the reset email.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "transworld",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "customer.transworld-home.com/login.php کھولیں۔",
+          "اپنا Customer ID اور پاس ورڈ لکھ کر سائن ان کریں۔",
+          "Billing یا Invoices سیکشن کھولیں — پچھلے 3 مہینوں کے بل اور بقیہ بیلنس وہیں ملے گا۔",
+          "پاس ورڈ بھول گئے ہوں تو لاگ ان صفحے پر forgot-password لنک استعمال کریں۔",
+          "بل سے متعلق مدد کے لیے 1837 پر کال کریں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official Self-Care portal", "customer.transworld-home.com"],
+          ["Helpline", "1837"],
+          ["Website", "transworld-home.com"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call Transworld on 1837 for billing, complaints and support. Because billing is prepaid, a missed payment usually means the service stops until the next payment — check your remaining balance in the portal before raising a complaint.",
+      },
+      { type: "heading", level: 2, text: "How to pay a Transworld bill" },
+      {
+        type: "paragraph",
+        text: "Pay by card in the Self-Care portal, or through the payment options Transworld lists in the portal. Keep your Customer ID and password on transworld-home.com only — never type them into a random bill-check website.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "PTCL Bill", href: "/ptcl-bill/" },
+          { label: "Nayatel Bill", href: "/nayatel-bill/" },
+          { label: "StormFiber Bill", href: "/stormfiber-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More internet bills",
+        text: "Transworld is the fibre provider in Karachi, Lahore and Islamabad; PTCL is the national landline and broadband operator. See both internet bill guides.",
+        label: "See all internet bills",
+        href: "/internet-bills/",
+      },
+    ],
+    faq: [
+      {
+        q: "What is my Transworld Customer ID?",
+        a: "The ID Transworld gave your connection when it was installed. It is printed on your Transworld bill and in the welcome email Transworld sent. If you cannot find it, call the helpline on 1837 with your registered mobile number ready.",
+      },
+      {
+        q: "Is Transworld prepaid or postpaid?",
+        a: "Prepaid. You pay in advance, then use the service. If the service stops, the usual cause is a missed payment — check your remaining balance in the Self-Care portal first.",
+      },
+      {
+        q: "Can I check my Transworld bill without logging in?",
+        a: "No. Every Transworld bill lives behind your own account login in the Self-Care portal at customer.transworld-home.com. The portal holds the last 3 months of invoices.",
+      },
+      {
+        q: "I forgot my Transworld password. What now?",
+        a: "Use the forgot-password link on the Self-Care login page and follow the reset email. If the reset does not arrive, call the helpline on 1837.",
+      },
+      {
+        q: "Can I check a Transworld bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a Transworld bill lives behind your own account login. MyBillPak never asks for your password — use customer.transworld-home.com directly.",
+      },
+      {
+        q: "How do I pay my Transworld bill?",
+        a: "By card in the Self-Care portal, or through the payment options Transworld lists in the portal.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* WorldCall bill                                                    */
+  /* ID: customer username / account ID + password. Portal:            */
+  /* worldcall.net.pk/login.php. Helpline 111-111-965.                  */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/worldcall-bill/",
+    label: "WorldCall Bill",
+    title: "WorldCall Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your WorldCall bill online in 2026: sign in to My Portal with your customer username, view your current bill, and pay — plus helpline 111-111-965.",
+    hubLabel: "Internet Bills",
+    hubHref: "/internet-bills/",
+    siblings: INTERNET_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a WorldCall bill online in My Portal at worldcall.net.pk with your customer username or account ID and password. WorldCall is a broadband, cable TV and phone provider in Lahore, Karachi, Islamabad and other cities. MyBillPak does not fetch WorldCall bills — a bill lives behind your own account login.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch WorldCall bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A WorldCall bill lives behind your own account login — never type your password into any website except WorldCall's own portal, linked below.",
+      },
+      { type: "heading", level: 2, text: "What you need: your customer username or account ID" },
+      {
+        type: "paragraph",
+        text: "WorldCall's My Portal asks for your city, your customer username or account ID, and your password. All three are printed on your WorldCall bill or in the welcome message from when the connection was installed. The portal holds your bills, package details and payment history, and the WorldCall app offers the same.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Customer username / account ID", "Printed on your WorldCall bill"],
+          ["City", "Select your city on the login page"],
+          ["Password", "Needed for the portal login — only ever on worldcall.net.pk"],
+          ["Sign-up or fee", "None for checking — the bill is in your own account"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your WorldCall bill on the official portal" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open My Portal at worldcall.net.pk/login.php.",
+          "Select your city, enter your customer username or account ID and your password, then log in.",
+          "Open the billing section to see your current bill, the amount and the due date.",
+          "The WorldCall app shows the same bill if you prefer a phone.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "worldcall",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "worldcall.net.pk/login.php کھولیں۔",
+          "اپنا شہر منتخب کریں، پھر customer username یا account ID اور پاس ورڈ لکھیں۔",
+          "لاگ ان کے بعد billing سیکشن میں موجودہ بل، رقم اور آخری تاریخ دیکھیں۔",
+          "WorldCall ایپ میں بھی وہی بل دیکھا جا سکتا ہے۔",
+          "مدد کے لیے 111-111-965 پر کال کریں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens on the official portal, save a copy for your records. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer. On a phone in Chrome, tap the three-dot menu, then Share, then Print, and choose Save as PDF. In Safari, tap Share, then Print, then share the preview to save it as a PDF.",
+      },
+      { type: "heading", level: 2, text: "Official portal and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Official My Portal", "worldcall.net.pk/login.php"],
+          ["Helpline", "111-111-965"],
+          ["Website", "worldcall.net.pk"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call WorldCall on 111-111-965 for billing and support. If you forgot your username or password, use the forgot-password link on the login page or call the helpline with an old bill in hand.",
+      },
+      { type: "heading", level: 2, text: "How to pay a WorldCall bill" },
+      {
+        type: "paragraph",
+        text: "Pay by card in My Portal or the WorldCall app, or through the payment options WorldCall lists in the portal. Keep your login details on worldcall.net.pk only — never type them into a random bill-check website.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "PTCL Bill", href: "/ptcl-bill/" },
+          { label: "Nayatel Bill", href: "/nayatel-bill/" },
+          { label: "StormFiber Bill", href: "/stormfiber-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More internet bills",
+        text: "WorldCall is the broadband and cable provider in several cities; PTCL is the national landline and broadband operator. See both internet bill guides.",
+        label: "See all internet bills",
+        href: "/internet-bills/",
+      },
+    ],
+    faq: [
+      {
+        q: "What is my WorldCall customer ID?",
+        a: "Your customer username or account ID, given when the connection was installed. It is printed on your WorldCall bill and in the welcome message WorldCall sent. If you cannot find it, call the helpline on 111-111-965 with an old bill in hand.",
+      },
+      {
+        q: "Can I check my WorldCall bill without logging in?",
+        a: "No. Every WorldCall bill lives behind your own account login in My Portal at worldcall.net.pk. The portal and the WorldCall app show the same bill.",
+      },
+      {
+        q: "I forgot my WorldCall password. What now?",
+        a: "Use the forgot-password link on the My Portal login page, or call the helpline on 111-111-965 with your customer username or account ID ready.",
+      },
+      {
+        q: "Can I check a WorldCall bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a WorldCall bill lives behind your own account login. MyBillPak never asks for your password — use worldcall.net.pk directly.",
+      },
+      {
+        q: "How do I pay my WorldCall bill?",
+        a: "By card in My Portal or the WorldCall app, or through the payment options WorldCall lists in the portal.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* Wi-Tribe bill                                                     */
+  /* NO PORTAL: portal.wi-tribe.pk does not resolve; PTA licence       */
+  /* revoked Oct 2021; brand now a hosting/ISP-info site. Helpline     */
+  /* 111-187-423. SMS bill check: Customer ID to 9143.                 */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/wi-tribe-bill/",
+    label: "Wi-Tribe Bill",
+    title: "Wi-Tribe Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your Wi-Tribe bill in 2026: the customer portal no longer exists, so this guide explains the helpline, email and SMS routes that still work.",
+    hubLabel: "Internet Bills",
+    hubHref: "/internet-bills/",
+    siblings: INTERNET_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Wi-Tribe bill in 2026. Wi-Tribe's customer portal no longer exists — the company's PTA licence was revoked in October 2021 and the brand was later acquired and repositioned as a web-hosting and ISP-information site. There is no working online bill-check page to link to, so this guide covers the routes that still work: the helpline, email and SMS.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "There is no working Wi-Tribe bill portal. Any website that claims to check your Wi-Tribe bill online is not Wi-Tribe's own service — do not type your Customer ID or password into it. MyBillPak lists no portal link on this page for that reason.",
+      },
+      { type: "heading", level: 2, text: "What you need: your Customer ID" },
+      {
+        type: "paragraph",
+        text: "Wi-Tribe bills were checked with your Customer ID — printed on your Wi-Tribe bill — and by SMS. When Wi-Tribe was operating, you could text your Customer ID to 9143 to get your bill by SMS, and check data usage by texting USE to 9143. Those SMS routes were the company's own; if they no longer answer, the helpline is the next step.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Customer ID", "Printed on your Wi-Tribe bill"],
+          ["SMS bill check", "Text your Customer ID to 9143 (the company's own short code — may no longer answer)"],
+          ["Helpline", "111-187-423"],
+          ["Online portal", "None — the portal no longer exists"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your Wi-Tribe bill" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find your Customer ID on any old Wi-Tribe bill.",
+          "Try the SMS route first: text your Customer ID to 9143 and wait for the reply with your bill.",
+          "If there is no reply, call the helpline on 111-187-423 with your Customer ID ready.",
+          "Check your registered email — Wi-Tribe emailed monthly bills to the address on the account.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "wi-tribe",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنے پرانے Wi-Tribe بل سے Customer ID دیکھیں۔",
+          "پہلے SMS آزمائیں: اپنا Customer ID لکھ کر 9143 پر بھیجیں۔",
+          "جواب نہ آئے تو 111-187-423 پر کال کریں اور Customer ID تیار رکھیں۔",
+          "اپنا رجسٹرڈ ای میل بھی چیک کریں — Wi-Tribe ماہانہ بل ای میل پر بھیجتا تھا۔",
+          "Wi-Tribe کا کوئی آن لائن بل پورٹل نہیں رہا، اس لیے کسی اور سائٹ پر پاس ورڈ نہ لکھیں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save a bill you receive by email or SMS" },
+      {
+        type: "paragraph",
+        text: "If a bill reaches you by email, save the message and download any attached PDF for your records. If it arrives by SMS, screenshot the message before it is deleted. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer to keep a copy of anything that opens in the browser.",
+      },
+      { type: "heading", level: 2, text: "Official contacts" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Helpline", "111-187-423"],
+          ["SMS", "9143 — text your Customer ID for the bill, USE for usage"],
+          ["Website", "wi-tribe.pk — now a hosting/ISP-information site, not a bill portal"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call 111-187-423 with your Customer ID ready. If the line does not resolve a billing question, ask for the complaint number and keep it — and check whether your connection was moved to another provider when the brand changed hands.",
+      },
+      { type: "heading", level: 2, text: "How to pay a Wi-Tribe bill" },
+      {
+        type: "paragraph",
+        text: "Wi-Tribe bills were paid through the banks and wallets listed on the bill itself. If you still receive a Wi-Tribe bill, pay only through the channels printed on that bill, and never through a third-party site that asks for your password.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "PTCL Bill", href: "/ptcl-bill/" },
+          { label: "Nayatel Bill", href: "/nayatel-bill/" },
+          { label: "StormFiber Bill", href: "/stormfiber-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More internet bills",
+        text: "Wi-Tribe no longer runs a bill portal; PTCL is the national landline and broadband operator. See the internet bill guides that still work.",
+        label: "See all internet bills",
+        href: "/internet-bills/",
+      },
+    ],
+    faq: [
+      {
+        q: "Is there a Wi-Tribe bill portal?",
+        a: "No. Wi-Tribe's customer portal no longer exists — portal.wi-tribe.pk does not resolve, and the brand is now a web-hosting and ISP-information site. There is no working online bill-check page to link to.",
+      },
+      {
+        q: "What happened to Wi-Tribe?",
+        a: "The company's PTA licence was revoked in October 2021, and the brand was later acquired and repositioned as a web-hosting and ISP-information site. It no longer operates as a customer ISP with a bill portal.",
+      },
+      {
+        q: "How can I check my Wi-Tribe bill now?",
+        a: "Text your Customer ID to 9143 — Wi-Tribe's own SMS short code — and wait for the reply. If there is no reply, call the helpline on 111-187-423 with your Customer ID ready, or check your registered email for the monthly bill.",
+      },
+      {
+        q: "What is my Wi-Tribe Customer ID?",
+        a: "The ID Wi-Tribe gave your connection when it was installed. It is printed on your Wi-Tribe bill. If you cannot find it, call the helpline on 111-187-423.",
+      },
+      {
+        q: "Can I check a Wi-Tribe bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and Wi-Tribe has no working bill portal at all. This page lists no portal link — a guessed link would be worse than none.",
+      },
+      {
+        q: "Who do I call about a Wi-Tribe bill?",
+        a: "The helpline on 111-187-423. Have your Customer ID ready, ask for a complaint number if the question is not resolved, and keep it.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* Jazz postpaid bill                                                */
+  /* ID: 11-digit mobile number. No public web bill-check page: bill   */
+  /* by free SMS *1111#, WhatsApp 0300-3008000, Jazz World app.        */
+  /* Pay: jazz.com.pk/bill-payments. Helpline 111.                     */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/jazz-bill/",
+    label: "Jazz Bill",
+    title: "Jazz Postpaid Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your Jazz postpaid bill in 2026: dial *1111# for a free SMS, message WhatsApp 0300-3008000, or the Jazz World app — plus how to pay online.",
+    hubLabel: "Help Center",
+    hubHref: "/help-center/",
+    siblings: CELLULAR_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Jazz postpaid bill in 2026. Jazz does not publish a public web page where you type a number and see your bill — postpaid bills are checked by free SMS, on WhatsApp, or in the Jazz World app. MyBillPak does not fetch Jazz bills.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch Jazz bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A Jazz postpaid bill is checked on Jazz's own channels below — never type your Jazz password or OTP into any other website.",
+      },
+      { type: "heading", level: 2, text: "What you need: your Jazz mobile number" },
+      {
+        type: "paragraph",
+        text: "Your postpaid bill is tied to your 11-digit Jazz mobile number (starting with 03). The same number is your Jazz World app login. Jazz sends a bill SMS every month to the registered number, so check your messages first — the amount and due date are usually already there.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Mobile number", "Your 11-digit Jazz postpaid number, starting with 03"],
+          ["Bill SMS", "Dial *1111# for a free bill SMS"],
+          ["WhatsApp", "0300-3008000 — message Jazz for your bill"],
+          ["App", "Jazz World (SIMOSA) app"],
+          ["Sign-up or fee", "None — the SMS is free"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your Jazz postpaid bill" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Dial *1111# from your Jazz number — Jazz texts your postpaid bill free.",
+          "Or message Jazz on WhatsApp at 0300-3008000 and ask for your bill.",
+          "Or open the Jazz World app, sign in with your number, and open the bill section.",
+          "To pay online, open jazz.com.pk/bill-payments and follow the payment steps for your postpaid number.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "jazz",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنے Jazz نمبر سے *1111# ڈائل کریں — بل کی SMS مفت آئے گی۔",
+          "یا WhatsApp پر 0300-3008000 پر میسج کر کے بل مانگیں۔",
+          "یا Jazz World ایپ کھولیں اور بل سیکشن میں موجودہ بل دیکھیں۔",
+          "آن لائن ادائیگی کے لیے jazz.com.pk/bill-payments کھولیں۔",
+          "مدد کے لیے 111 پر کال کریں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens in the app or arrives by SMS, save a copy for your records — screenshot the SMS, or use the app's share or download option for the bill. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer to keep a copy of anything that opens in the browser.",
+      },
+      { type: "heading", level: 2, text: "Official channels and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["Free bill SMS", "*1111#"],
+          ["WhatsApp", "0300-3008000"],
+          ["Bill payments online", "jazz.com.pk/bill-payments"],
+          ["Helpline", "111"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call Jazz on 111 for billing and support. If the *1111# SMS does not arrive, check that you are dialling from the Jazz number itself, then try the WhatsApp number or the app.",
+      },
+      { type: "heading", level: 2, text: "How to pay a Jazz postpaid bill" },
+      {
+        type: "paragraph",
+        text: "Pay at jazz.com.pk/bill-payments or jazz.com.pk/postpay/payment-option, in the Jazz World app, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number. Keep your OTPs private — Jazz never asks for them by call or message.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "Zong Bill", href: "/zong-bill/" },
+          { label: "Telenor Bill", href: "/telenor-bill/" },
+          { label: "Ufone Bill", href: "/ufone-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More bill help",
+        text: "Jazz is one of Pakistan's four mobile operators. See the bill guides for the other three, and the help center.",
+        label: "See the Help Center",
+        href: "/help-center/",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I check my Jazz postpaid bill by SMS?",
+        a: "Dial *1111# from your Jazz number — Jazz texts your postpaid bill free. The SMS carries the amount and due date.",
+      },
+      {
+        q: "Can I check my Jazz bill online?",
+        a: "There is no public Jazz web page where you type a number and see your bill. Postpaid bills are checked by the *1111# SMS, on WhatsApp at 0300-3008000, or in the Jazz World app. Online payment is at jazz.com.pk/bill-payments.",
+      },
+      {
+        q: "What is the Jazz WhatsApp number for bills?",
+        a: "0300-3008000. Message Jazz on WhatsApp from your registered number and ask for your bill.",
+      },
+      {
+        q: "I did not get my Jazz bill SMS. What now?",
+        a: "Check that you are dialling *1111# from the Jazz number itself, then try WhatsApp on 0300-3008000 or the Jazz World app. If none of them show the bill, call the helpline on 111.",
+      },
+      {
+        q: "Can I check a Jazz bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a Jazz bill is checked on Jazz's own channels. MyBillPak never asks for your password or OTP.",
+      },
+      {
+        q: "How do I pay my Jazz postpaid bill?",
+        a: "At jazz.com.pk/bill-payments or jazz.com.pk/postpay/payment-option, in the Jazz World app, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* Zong postpaid bill                                                */
+  /* ID: 11-digit mobile number. My Zong app, *222# balance,           */
+  /* zong.com.pk/postpaid. Helpline 310.                               */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/zong-bill/",
+    label: "Zong Bill",
+    title: "Zong Postpaid Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your Zong postpaid bill in 2026: use the My Zong app, dial *222# for your balance, or the postpaid page — plus helpline 310 and payment options.",
+    hubLabel: "Help Center",
+    hubHref: "/help-center/",
+    siblings: CELLULAR_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Zong postpaid bill in 2026: the My Zong app, the *222# balance check, or the postpaid page at zong.com.pk/postpaid. MyBillPak does not fetch Zong bills.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch Zong bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A Zong postpaid bill is checked on Zong's own channels below — never type your Zong password or OTP into any other website.",
+      },
+      { type: "heading", level: 2, text: "What you need: your Zong mobile number" },
+      {
+        type: "paragraph",
+        text: "Your postpaid bill is tied to your 11-digit Zong mobile number (starting with 03). The My Zong app shows the current bill, the due date and your usage; the same number signs you in. Zong also sends a bill SMS every month to the registered number.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Mobile number", "Your 11-digit Zong postpaid number, starting with 03"],
+          ["Balance check", "*222#"],
+          ["App", "My Zong app"],
+          ["Postpaid page", "zong.com.pk/postpaid"],
+          ["Sign-up or fee", "None for checking"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your Zong postpaid bill" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the My Zong app and sign in with your number — the current bill, due date and usage are on the home screen.",
+          "Or dial *222# to check your balance.",
+          "Or open zong.com.pk/postpaid in a browser and follow the postpaid bill link.",
+          "Zong also sends a bill SMS every month to the registered number — check your messages first.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "zong",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "My Zong ایپ کھولیں اور اپنے نمبر سے سائن ان کریں۔",
+          "یا *222# ڈائل کر کے بیلنس چیک کریں۔",
+          "یا zong.com.pk/postpaid کھولیں اور postpaid بل کا لنک استعمال کریں۔",
+          "بل کی SMS ہر مہینے رجسٹرڈ نمبر پر آتی ہے۔",
+          "مدد کے لیے 310 پر کال کریں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens in the app or arrives by SMS, save a copy for your records — screenshot the SMS, or use the app's share or download option for the bill. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer to keep a copy of anything that opens in the browser.",
+      },
+      { type: "heading", level: 2, text: "Official channels and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["My Zong app", "The bill, usage and due date"],
+          ["Balance USSD", "*222#"],
+          ["Postpaid page", "zong.com.pk/postpaid"],
+          ["Helpline", "310"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call Zong on 310 for billing and support. If the app does not show your bill, check that you are signed in with the postpaid number itself, then try *222#.",
+      },
+      { type: "heading", level: 2, text: "How to pay a Zong postpaid bill" },
+      {
+        type: "paragraph",
+        text: "Pay in the My Zong app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number. Keep your OTPs private — Zong never asks for them by call or message.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "Jazz Bill", href: "/jazz-bill/" },
+          { label: "Telenor Bill", href: "/telenor-bill/" },
+          { label: "Ufone Bill", href: "/ufone-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More bill help",
+        text: "Zong is one of Pakistan's four mobile operators. See the bill guides for the other three, and the help center.",
+        label: "See the Help Center",
+        href: "/help-center/",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I check my Zong postpaid bill?",
+        a: "Open the My Zong app and sign in with your number — the current bill, due date and usage are on the home screen. Or dial *222# for your balance, or open zong.com.pk/postpaid in a browser.",
+      },
+      {
+        q: "What is the Zong balance check code?",
+        a: "*222#. Dial it from your Zong number to check your balance.",
+      },
+      {
+        q: "Can I check my Zong bill online?",
+        a: "Yes, in the My Zong app or on the postpaid page at zong.com.pk/postpaid. Zong also sends a bill SMS every month to the registered number.",
+      },
+      {
+        q: "I did not get my Zong bill SMS. What now?",
+        a: "Open the My Zong app — the bill is on the home screen. If the app does not show it, dial *222# or call the helpline on 310.",
+      },
+      {
+        q: "Can I check a Zong bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a Zong bill is checked on Zong's own channels. MyBillPak never asks for your password or OTP.",
+      },
+      {
+        q: "How do I pay my Zong postpaid bill?",
+        a: "In the My Zong app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* Telenor postpaid bill                                             */
+  /* ID: 11-digit mobile number. My Telenor app, *444# balance,        */
+  /* telenor.com.pk/postpaid. Helpline 345.                            */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/telenor-bill/",
+    label: "Telenor Bill",
+    title: "Telenor Postpaid Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your Telenor postpaid bill in 2026: use the My Telenor app, dial *444# for your free balance, or visit the postpaid page — plus helpline 345.",
+    hubLabel: "Help Center",
+    hubHref: "/help-center/",
+    siblings: CELLULAR_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Telenor postpaid bill in 2026: the My Telenor app, the *444# balance check, or the postpaid page at telenor.com.pk/postpaid. MyBillPak does not fetch Telenor bills.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch Telenor bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A Telenor postpaid bill is checked on Telenor's own channels below — never type your Telenor password or OTP into any other website.",
+      },
+      { type: "heading", level: 2, text: "What you need: your Telenor mobile number" },
+      {
+        type: "paragraph",
+        text: "Your postpaid bill is tied to your 11-digit Telenor mobile number (starting with 03). The My Telenor app shows the current bill, the due date and your usage; the same number signs you in. Telenor also sends a bill SMS every month to the registered number.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Mobile number", "Your 11-digit Telenor postpaid number, starting with 03"],
+          ["Balance check", "*444#"],
+          ["App", "My Telenor app"],
+          ["Postpaid page", "telenor.com.pk/postpaid"],
+          ["Sign-up or fee", "None for checking"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your Telenor postpaid bill" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the My Telenor app and sign in with your number — the current bill, due date and usage are on the home screen.",
+          "Or dial *444# to check your balance.",
+          "Or open telenor.com.pk/postpaid in a browser and follow the postpaid bill link.",
+          "Telenor also sends a bill SMS every month to the registered number — check your messages first.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "telenor",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "My Telenor ایپ کھولیں اور اپنے نمبر سے سائن ان کریں۔",
+          "یا *444# ڈائل کر کے بیلنس چیک کریں۔",
+          "یا telenor.com.pk/postpaid کھولیں۔",
+          "بل کی SMS ہر مہینے رجسٹرڈ نمبر پر آتی ہے۔",
+          "مدد کے لیے 345 پر کال کریں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens in the app or arrives by SMS, save a copy for your records — screenshot the SMS, or use the app's share or download option for the bill. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer to keep a copy of anything that opens in the browser.",
+      },
+      { type: "heading", level: 2, text: "Official channels and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["My Telenor app", "The bill, usage and due date"],
+          ["Balance USSD", "*444#"],
+          ["Postpaid page", "telenor.com.pk/postpaid"],
+          ["Helpline", "345"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call Telenor on 345 for billing and support. If the app does not show your bill, check that you are signed in with the postpaid number itself, then try *444#.",
+      },
+      { type: "heading", level: 2, text: "How to pay a Telenor postpaid bill" },
+      {
+        type: "paragraph",
+        text: "Pay in the My Telenor app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number. Keep your OTPs private — Telenor never asks for them by call or message.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "Jazz Bill", href: "/jazz-bill/" },
+          { label: "Zong Bill", href: "/zong-bill/" },
+          { label: "Ufone Bill", href: "/ufone-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More bill help",
+        text: "Telenor is one of Pakistan's four mobile operators. See the bill guides for the other three, and the help center.",
+        label: "See the Help Center",
+        href: "/help-center/",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I check my Telenor postpaid bill?",
+        a: "Open the My Telenor app and sign in with your number — the current bill, due date and usage are on the home screen. Or dial *444# for your balance, or open telenor.com.pk/postpaid in a browser.",
+      },
+      {
+        q: "What is the Telenor balance check code?",
+        a: "*444#. Dial it from your Telenor number to check your balance.",
+      },
+      {
+        q: "Can I check my Telenor bill online?",
+        a: "Yes, in the My Telenor app or on the postpaid page at telenor.com.pk/postpaid. Telenor also sends a bill SMS every month to the registered number.",
+      },
+      {
+        q: "I did not get my Telenor bill SMS. What now?",
+        a: "Open the My Telenor app — the bill is on the home screen. If the app does not show it, dial *444# or call the helpline on 345.",
+      },
+      {
+        q: "Can I check a Telenor bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a Telenor bill is checked on Telenor's own channels. MyBillPak never asks for your password or OTP.",
+      },
+      {
+        q: "How do I pay my Telenor postpaid bill?",
+        a: "In the My Telenor app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number.",
+      },
+    ],
+  }),
+
+  /* ---------------------------------------------------------------- */
+  /* Ufone postpaid bill                                               */
+  /* ID: 11-digit mobile number. My Ufone app, *124# balance,          */
+  /* ufone.com/postpaid. Helpline 333.                                 */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/ufone-bill/",
+    label: "Ufone Bill",
+    title: "Ufone Postpaid Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your Ufone postpaid bill in 2026: use the My Ufone app, dial *124# for balance, or visit the postpaid page — plus helpline 333 and payment options.",
+    hubLabel: "Help Center",
+    hubHref: "/help-center/",
+    siblings: CELLULAR_SIBLINGS,
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains how to check a Ufone postpaid bill in 2026: the My Ufone app, the *124# balance check, or the postpaid page at ufone.com/postpaid. MyBillPak does not fetch Ufone bills.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch Ufone bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A Ufone postpaid bill is checked on Ufone's own channels below — never type your Ufone password or OTP into any other website.",
+      },
+      { type: "heading", level: 2, text: "What you need: your Ufone mobile number" },
+      {
+        type: "paragraph",
+        text: "Your postpaid bill is tied to your 11-digit Ufone mobile number (starting with 03). The My Ufone app shows the current bill, the due date and your usage; the same number signs you in. Ufone also sends a bill SMS every month to the registered number.",
+      },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Mobile number", "Your 11-digit Ufone postpaid number, starting with 03"],
+          ["Balance check", "*124#"],
+          ["App", "My Ufone app"],
+          ["Postpaid page", "ufone.com/postpaid"],
+          ["Sign-up or fee", "None for checking"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your Ufone postpaid bill" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the My Ufone app and sign in with your number — the current bill, due date and usage are on the home screen.",
+          "Or dial *124# to check your balance.",
+          "Or open ufone.com/postpaid in a browser and follow the postpaid bill link.",
+          "Ufone also sends a bill SMS every month to the registered number — check your messages first.",
+        ],
+      },
+      {
+        type: "handoff",
+        provider: "ufone",
+      },
+            { type: "heading", level: 2, text: "بل چیک کرنے کا طریقہ", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "My Ufone ایپ کھولیں اور اپنے نمبر سے سائن ان کریں۔",
+          "یا *124# ڈائل کر کے بیلنس چیک کریں۔",
+          "یا ufone.com/postpaid کھولیں۔",
+          "بل کی SMS ہر مہینے رجسٹرڈ نمبر پر آتی ہے۔",
+          "مدد کے لیے 333 پر کال کریں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "Save or print your bill" },
+      {
+        type: "paragraph",
+        text: "Once the bill opens in the app or arrives by SMS, save a copy for your records — screenshot the SMS, or use the app's share or download option for the bill. On a computer, press Ctrl+P (Windows) or Cmd+P (Mac) and choose Save as PDF as the printer to keep a copy of anything that opens in the browser.",
+      },
+      { type: "heading", level: 2, text: "Official channels and helpline" },
+      {
+        type: "table",
+        headers: ["Where to go", "Details"],
+        rows: [
+          ["My Ufone app", "The bill, usage and due date"],
+          ["Balance USSD", "*124#"],
+          ["Postpaid page", "ufone.com/postpaid"],
+          ["Helpline", "333"],
+        ],
+      },
+{ type: "heading", level: 2, text: "Helpline and help" },
+      {
+        type: "paragraph",
+        text: "Call Ufone on 333 for billing and support. If the app does not show your bill, check that you are signed in with the postpaid number itself, then try *124#.",
+      },
+      { type: "heading", level: 2, text: "How to pay a Ufone postpaid bill" },
+      {
+        type: "paragraph",
+        text: "Pay in the My Ufone app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number. Keep your OTPs private — Ufone never asks for them by call or message.",
+      },
+            { type: "heading", level: 2, text: "Related bill checks and tools" },
+      {
+        type: "links",
+        items: [
+          { label: "Jazz Bill", href: "/jazz-bill/" },
+          { label: "Zong Bill", href: "/zong-bill/" },
+          { label: "Telenor Bill", href: "/telenor-bill/" },
+          { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
+        ],
+      },
+{
+        type: "cta",
+        title: "More bill help",
+        text: "Ufone is one of Pakistan's four mobile operators. See the bill guides for the other three, and the help center.",
+        label: "See the Help Center",
+        href: "/help-center/",
+      },
+    ],
+    faq: [
+      {
+        q: "How do I check my Ufone postpaid bill?",
+        a: "Open the My Ufone app and sign in with your number — the current bill, due date and usage are on the home screen. Or dial *124# for your balance, or open ufone.com/postpaid in a browser.",
+      },
+      {
+        q: "What is the Ufone balance check code?",
+        a: "*124#. Dial it from your Ufone number to check your balance.",
+      },
+      {
+        q: "Can I check my Ufone bill online?",
+        a: "Yes, in the My Ufone app or on the postpaid page at ufone.com/postpaid. Ufone also sends a bill SMS every month to the registered number.",
+      },
+      {
+        q: "I did not get my Ufone bill SMS. What now?",
+        a: "Open the My Ufone app — the bill is on the home screen. If the app does not show it, dial *124# or call the helpline on 333.",
+      },
+      {
+        q: "Can I check a Ufone bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a Ufone bill is checked on Ufone's own channels. MyBillPak never asks for your password or OTP.",
+      },
+      {
+        q: "How do I pay my Ufone postpaid bill?",
+        a: "In the My Ufone app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number.",
       },
     ],
   }),

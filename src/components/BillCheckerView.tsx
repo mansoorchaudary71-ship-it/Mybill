@@ -134,6 +134,7 @@ export function BillCheckerView({
     () =>
       PROVIDERS.filter(
         (p) =>
+          p.mode === 'fetch' &&
           p.category === selectedProvider.category &&
           p.id !== selectedProvider.id,
       ),

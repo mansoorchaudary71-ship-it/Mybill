@@ -4,11 +4,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   PROVIDERS,
+  FETCH_PROVIDERS,
+  HANDOFF_PROVIDERS,
   PITC_DISCO_IDS,
   companySpotlightGradient,
   getProviderIdentity,
   hexToRgb,
   spotlightGradientStops,
+  validateProviderId,
   validateReferenceNumber,
   normalizeReferenceInput,
 } from './providers';
@@ -33,29 +36,100 @@ test('validateReferenceNumber validates 14-digit DISCO reference numbers', () =>
   assert.equal(validateReferenceNumber(lesco, '1211214567890').valid, false);
 });
 
-test('the site is electricity-only: exactly the 11 PITC DISCOs, nothing else', () => {
-  assert.equal(PROVIDERS.length, 11);
+test('fetch mode is exactly the 11 PITC DISCOs — the only live in-site lookup', () => {
+  assert.equal(FETCH_PROVIDERS.length, 11);
   assert.deepEqual(
-    PROVIDERS.map((p) => p.id).sort(),
+    FETCH_PROVIDERS.map((p) => p.id).sort(),
     [...PITC_DISCO_IDS].sort(),
   );
-  for (const provider of PROVIDERS) {
+  for (const provider of FETCH_PROVIDERS) {
     assert.equal(provider.category, 'electricity', `${provider.id}: must be electricity`);
+    assert.equal(provider.mode, 'fetch', `${provider.id}: must be fetch`);
     assert.deepEqual(provider.expectedDigits, [14], `${provider.id}: must be 14 digits`);
+    assert.equal(provider.route, `/${provider.id}-bill/`, `${provider.id}: route must match id`);
   }
-  // Removed companies must not come back (KE, AJK, gas, water, internet,
-  // cellular, Suthra Punjab).
-  for (const id of [
-    'ke', 'ajk', 'sngpl', 'ssgc', 'wasa-lahore', 'wasa-rwp', 'wasa-fsd',
-    'kwsb', 'ptcl', 'nayatel', 'stormfiber', 'jazz', 'zong', 'telenor',
-    'ufone', 'scom', 'suthra-punjab',
-  ]) {
+});
+
+test('the registry also carries the 20 handoff providers (verified portal, no fake lookup)', () => {
+  assert.equal(PROVIDERS.length, 31);
+  assert.equal(HANDOFF_PROVIDERS.length, 20);
+  const handoffIds = HANDOFF_PROVIDERS.map((p) => p.id).sort();
+  assert.deepEqual(handoffIds, [
+    'jazz', 'ke', 'kwsc', 'nayatel', 'ptcl', 'sngpl', 'ssgc',
+    'stormfiber', 'suthra-punjab', 'telenor', 'transworld', 'ufone',
+    'wasa-fsd', 'wasa-gujranwala', 'wasa-lahore', 'wasa-multan',
+    'wasa-rwp', 'wi-tribe', 'worldcall', 'zong',
+  ]);
+  for (const provider of HANDOFF_PROVIDERS) {
+    assert.equal(provider.mode, 'handoff', `${provider.id}: must be handoff`);
+    assert.equal(provider.route, `/${provider.id}-bill/`, `${provider.id}: route must match id`);
+    // Every handoff provider has a verified portal URL — except Wi-Tribe,
+    // whose customer portal no longer resolves (licence revoked 2021):
+    // a missing link is honest, a guessed one is not.
+    if (provider.id === 'wi-tribe') {
+      assert.equal(provider.portalUrl, null, 'wi-tribe: no verified portal');
+    } else {
+      assert.ok(
+        provider.portalUrl?.startsWith('https://'),
+        `${provider.id}: must have a verified https portal URL`,
+      );
+    }
+    // No handoff provider may be mistaken for a DISCO.
+    assert.ok(!PITC_DISCO_IDS.includes(provider.id as never), `${provider.id}: not a DISCO`);
+  }
+  // Companies that genuinely are not on the site must not come back.
+  for (const id of ['ajk', 'kwsb', 'scom']) {
     assert.equal(
       PROVIDERS.find((p) => p.id === id),
       undefined,
       `${id}: must not be on the site`,
     );
   }
+});
+
+test('validateProviderId handles every verified ID format', () => {
+  const byId = (id: string) => PROVIDERS.find((p) => p.id === id)!;
+  // Fixed-length digits: KE 13, SNGPL 11, SSGC 10, WASA Lahore 8, Suthra 20.
+  assert.equal(validateProviderId(byId('ke'), '0400123456789').valid, true);
+  assert.equal(validateProviderId(byId('ke'), '040012345678').valid, false);
+  assert.equal(validateProviderId(byId('sngpl'), '12345678901').valid, true);
+  assert.equal(validateProviderId(byId('sngpl'), '1234567890').valid, false);
+  assert.equal(validateProviderId(byId('ssgc'), '1234567890').valid, true);
+  assert.equal(validateProviderId(byId('wasa-lahore'), '12345678').valid, true);
+  assert.equal(validateProviderId(byId('suthra-punjab'), '12345678901234567890').valid, true);
+  assert.equal(validateProviderId(byId('suthra-punjab'), '1234567890123456789').valid, false);
+  // WASA Rawalpindi C-Code: one letter + digits, up to 10 chars.
+  assert.equal(validateProviderId(byId('wasa-rwp'), 'A123456789').valid, true);
+  assert.equal(validateProviderId(byId('wasa-rwp'), 'a123456789').cleaned, 'A123456789');
+  assert.equal(validateProviderId(byId('wasa-rwp'), '1234567890').valid, false);
+  assert.equal(validateProviderId(byId('wasa-rwp'), 'AB12345678').valid, false);
+  // WASA Multan: 3 digits + slash + 6 digits (slash optional on input).
+  const multan = validateProviderId(byId('wasa-multan'), '001000006');
+  assert.equal(multan.valid, true);
+  assert.equal(multan.cleaned, '001/000006');
+  assert.equal(validateProviderId(byId('wasa-multan'), '001/000006').valid, true);
+  assert.equal(validateProviderId(byId('wasa-multan'), '001/00006').valid, false);
+  // KWSC: 12 chars starting with a letter.
+  assert.equal(validateProviderId(byId('kwsc'), 'H0020635000A').valid, true);
+  assert.equal(validateProviderId(byId('kwsc'), '10020635000A').valid, false);
+  assert.equal(validateProviderId(byId('kwsc'), 'H0020635000').valid, false);
+  // Cellular + StormFiber: 11-digit mobile starting with 03.
+  assert.equal(validateProviderId(byId('jazz'), '03001234567').valid, true);
+  assert.equal(validateProviderId(byId('jazz'), '0300123456').valid, false);
+  assert.equal(validateProviderId(byId('jazz'), '02001234567').valid, false);
+  assert.equal(validateProviderId(byId('stormfiber'), '03001234567').valid, true);
+  // PTCL: 10-digit Account ID + 7–8 digit phone.
+  const ptcl = validateProviderId(byId('ptcl'), '1234567890', '1234567');
+  assert.equal(ptcl.valid, true);
+  assert.equal(ptcl.cleanedSecondary, '1234567');
+  assert.equal(validateProviderId(byId('ptcl'), '1234567890').valid, false);
+  assert.equal(validateProviderId(byId('ptcl'), '123456789').valid, false);
+  // Nayatel: freetext User ID + NTL number.
+  assert.equal(validateProviderId(byId('nayatel'), 'NTL-12345', 'NTL-67890').valid, true);
+  assert.equal(validateProviderId(byId('nayatel'), '').valid, false);
+  // Freetext IDs: non-empty only, never a guessed format.
+  assert.equal(validateProviderId(byId('transworld'), 'CUST-001').valid, true);
+  assert.equal(validateProviderId(byId('worldcall'), '   ').valid, false);
 });
 
 test('no demo-bill generation exists in providers (real bills only)', () => {
@@ -107,9 +181,18 @@ test('every provider that declares a logoImage has the file on disk', () => {
     );
   }
   // Providers without a clean logo use the initials monogram by design:
-  // TESCO only (its emblem is unusable).
+  // TESCO (its emblem is unusable) plus all 20 handoff providers, which
+  // have no logo file seeded — the monogram renders on their brand color.
   const withoutLogo = PROVIDERS.filter((p) => !getProviderIdentity(p).logoImage).map((p) => p.id);
-  assert.deepEqual(withoutLogo.sort(), ['tesco']);
+  assert.deepEqual(
+    withoutLogo.sort(),
+    [
+      'jazz', 'ke', 'kwsc', 'nayatel', 'ptcl', 'sngpl', 'ssgc',
+      'stormfiber', 'suthra-punjab', 'telenor', 'tesco', 'transworld',
+      'ufone', 'wasa-fsd', 'wasa-gujranwala', 'wasa-lahore',
+      'wasa-multan', 'wasa-rwp', 'wi-tribe', 'worldcall', 'zong',
+    ],
+  );
 });
 
 test('no provider carries a portal live-check URL (no portal fallback left)', () => {

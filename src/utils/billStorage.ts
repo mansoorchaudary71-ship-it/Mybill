@@ -101,3 +101,43 @@ export function upsertTrackedBill(bills: TrackedBill[], incoming: TrackedBill): 
   }
   return [incoming, ...bills];
 }
+
+/**
+ * Saved account IDs (mybill_saved_refs_v1) — the one-click chips shared
+ * by the home SavedRefsBar and the Mode B handoff on provider pages.
+ * One entry per (provider, ID): a custom nickname label (Home / Shop /
+ * Office or free text) plus the validated ID. The ID itself is the
+ * visitor's own account number, stored only in their browser.
+ */
+export interface SavedRef {
+  providerId: string;
+  referenceNumber: string;
+  label: string;
+}
+
+export const SAVED_REFS_KEY = "mybill_saved_refs_v1";
+
+export function loadSavedRefs(): SavedRef[] {
+  try {
+    const raw = localStorage.getItem(SAVED_REFS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (r): r is SavedRef =>
+        r &&
+        typeof r.providerId === "string" &&
+        typeof r.referenceNumber === "string" &&
+        typeof r.label === "string",
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function saveSavedRefs(refs: SavedRef[]): void {
+  try {
+    localStorage.setItem(SAVED_REFS_KEY, JSON.stringify(refs));
+  } catch {
+    // Ignore storage errors (private mode, quota).
+  }
+}

@@ -108,3 +108,57 @@ test("rate limit: 121st POST from one IP gets 429", async () => {
   }
   assert.equal(lastStatus, 429);
 });
+
+test("POST /redirect-log from an allowed origin returns 204, empty body", async () => {
+  const res = await worker.fetch(
+    req("/redirect-log", {
+      method: "POST",
+      headers: { Origin: ALLOWED, "Content-Type": "application/json" },
+      body: JSON.stringify({ providerId: "sngpl", at: Date.now() }),
+    }),
+    ENV,
+  );
+  assert.equal(res.status, 204);
+  assert.equal(await res.text(), "");
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), ALLOWED);
+});
+
+test("POST /redirect-log from a disallowed origin gets 403", async () => {
+  const res = await worker.fetch(
+    req("/redirect-log", {
+      method: "POST",
+      headers: { Origin: EVIL, "Content-Type": "application/json" },
+      body: JSON.stringify({ providerId: "sngpl", at: Date.now() }),
+    }),
+    ENV,
+  );
+  assert.equal(res.status, 403);
+  assert.equal((await res.json() as { error: string }).error, "forbidden_origin");
+});
+
+test("POST /redirect-log with a malformed body is still 204 (best-effort signal)", async () => {
+  for (const body of ["{}", JSON.stringify({ providerId: 123 }), "not json"]) {
+    const res = await worker.fetch(
+      req("/redirect-log", {
+        method: "POST",
+        headers: { Origin: ALLOWED, "Content-Type": "application/json" },
+        body,
+      }),
+      ENV,
+    );
+    assert.equal(res.status, 204, `body ${body} should still be 204`);
+    await res.text();
+  }
+});
+
+test("POST /redirect-log with no Origin (curl) returns 204", async () => {
+  const res = await worker.fetch(
+    req("/redirect-log", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ providerId: "jazz", at: Date.now() }),
+    }),
+    ENV,
+  );
+  assert.equal(res.status, 204);
+});

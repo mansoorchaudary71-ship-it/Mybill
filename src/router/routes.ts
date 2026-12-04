@@ -93,6 +93,13 @@ export type ContentBlock =
       href: string;
     }
   | {
+      type: "handoff";
+      /** Registry provider id, e.g. 'sngpl'. Renders the Mode B
+          handoff (validated ID input, save toggle, official-portal
+          button) for that provider from src/utils/providers.ts. */
+      provider: string;
+    }
+  | {
       type: "links";
       /** Link list, e.g. related pages on this site. Internal paths
           (starting with "/") navigate through the router; absolute URLs

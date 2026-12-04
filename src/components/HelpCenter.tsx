@@ -163,7 +163,7 @@ export function HelpCenter() {
 
   const rows = useMemo<HelplineRow[]>(() => {
     const discoRows: HelplineRow[] = PROVIDERS.filter(
-      (p) => p.category === "electricity",
+      (p) => p.mode === 'fetch' && p.category === "electricity",
     ).map((p) => ({
       utility: `${p.name} — ${p.fullName}`,
       category: "Electricity" as Category,
