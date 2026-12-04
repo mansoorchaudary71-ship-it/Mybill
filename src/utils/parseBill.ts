@@ -91,11 +91,22 @@ export interface RealBill {
   charges: RealBillCharges;
   history: RealBillHistoryRow[];
   /**
-   * Paid/unpaid is derived, not printed by PITC: the current bill month is
-   * "paid" only when the history table already records a payment for it
-   * covering the bill; otherwise the bill is still open ("unpaid").
+   * Paid/unpaid is derived, not printed by PITC — and PITC's bill page
+   * cannot confirm the current month either way:
+   *  - "paid": the history table already has a row for the bill month
+   *    with a payment covering the bill.
+   *  - "unpaid": the history table has a row for the bill month but the
+   *    payment recorded for it is short of the bill.
+   *  - "unknown": the history table has no row for the bill month at all
+   *    (the normal case — PITC lists the 12 months BEFORE the bill
+   *    month, and a payment for the current month only appears once the
+   *    next bill is issued). No payment record yet is not proof the bill
+   *    is unpaid, so the site must not call this "unpaid".
+   * The history status pill ("EX" or blank) is not a paid marker — it
+   * appears on rows whose payment covers the bill and on rows whose
+   * payment does not — so it is ignored here.
    */
-  status: 'unpaid' | 'paid';
+  status: 'paid' | 'unpaid' | 'unknown';
 }
 
 const CHARGE_LABELS: Array<[string, keyof RealBillCharges]> = [
@@ -225,6 +236,16 @@ function parseHistory(html: string): RealBillHistoryRow[] {
 }
 
 /**
+ * Bill-month spellings differ between PITC's own fields: the right panel
+ * prints "NOV 26" while the history table prints "NOV26". Compare on
+ * uppercase alphanumerics only, so spacing, case and dashes never break
+ * the match.
+ */
+function normalizeBillMonth(value: string): string {
+  return value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+}
+
+/**
  * Parse a PITC bill page into structured fields. Returns null when the HTML
  * is not a bill page (captcha form, "bill not found", empty, or a redirect
  * to the form) — the caller must surface that as an error, never a bill.
@@ -261,10 +282,21 @@ export function parsePitcBillHtml(html: string): RealBill | null {
   }
 
   const grandTotal = charges.grandTotal ?? payableWithinDueDate;
+  // The history table is the only payment record on the page, and it
+  // covers the 12 months BEFORE the bill month. A row for the bill month
+  // itself proves payment (or a short payment); no row proves nothing —
+  // the payment may have been made and simply not posted to this bill
+  // yet, so the status is "unknown", never an asserted "unpaid".
+  const normalizedBillMonth = billMonth ? normalizeBillMonth(billMonth) : undefined;
+  const currentRow = normalizedBillMonth
+    ? history.find((row) => normalizeBillMonth(row.month) === normalizedBillMonth)
+    : undefined;
   const status: RealBill['status'] =
-    billMonth && history.some((row) => row.month === billMonth.replace(' ', '') && row.payment >= row.bill)
-      ? 'paid'
-      : 'unpaid';
+    currentRow === undefined
+      ? 'unknown'
+      : currentRow.payment >= currentRow.bill
+        ? 'paid'
+        : 'unpaid';
 
   return {
     referenceNo,

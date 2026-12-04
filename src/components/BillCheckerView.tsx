@@ -995,6 +995,16 @@ export function BillCheckerView({
                       </span>
                     </span>
                   )}
+                  {activeBill.status === "unknown" && (
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-2">
+                      <Info className="w-4 h-4" />
+                      <span>
+                        Payment not confirmed
+                        {activeBill.dueDate ? ` · Due ${activeBill.dueDate}` : ""}
+                        {dueLabel ? ` · ${dueLabel}` : ""}
+                      </span>
+                    </span>
+                  )}
                   {fullBillHtml && (
                     <button
                       type="button"
@@ -1013,6 +1023,16 @@ export function BillCheckerView({
                   )}
                 </div>
               </div>
+
+              {activeBill.status === "unknown" && (
+                <p className="text-xs leading-relaxed text-ink-2">
+                  The official bill page only records a payment once the next
+                  bill is issued, so it can&apos;t confirm this month yet. If
+                  you paid, your bank or JazzCash / Easypaisa receipt
+                  (Transaction ID) is the proof — and the payment will show
+                  as Paid here on next month&apos;s bill.
+                </p>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-6 border-b border-line">
                 <div>
