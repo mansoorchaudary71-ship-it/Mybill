@@ -98,7 +98,7 @@ function GuidePageView({ def }: { def: GuideDef }) {
       "section",
       {
         className:
-          "bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8",
+          "bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8",
       },
       createElement(ContentBlocks, { blocks: def.content }),
     ),

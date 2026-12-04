@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import {
   ProviderInfo,
-  companySpotlightGradient,
   getProviderIdentity,
   providerInitials,
 } from "../utils/providers";
@@ -114,13 +114,15 @@ export function CompanyIdentityCard({
     <button
       type="button"
       onClick={() => onOpen(provider.id)}
-      className="group disco-card aspect-square sm:aspect-auto min-h-[150px] sm:min-h-[180px] flex flex-col overflow-hidden rounded-[12px] bg-surface border border-slate-200/80 shadow-oneui hover:border-oneui hover:-translate-y-1 transition-all duration-200 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="group disco-card aspect-square sm:aspect-auto min-h-[150px] sm:min-h-[180px] flex flex-col overflow-hidden rounded-[12px] bg-surface border border-slate-200/80 shadow-oneui hover:border-oneui text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
       <div
         className="relative flex h-[52%] sm:h-auto sm:aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden"
         style={{
-          background: companySpotlightGradient(identity.brandColor),
-          // Faint inner top highlight for crisp spatial depth.
+          // Understated radial wash in the brand tint — the logo pops
+          // without the zone shouting. Faint inner top highlight for
+          // crisp spatial depth.
+          background: `radial-gradient(circle at 50% 38%, ${withAlpha(identity.brandColor, "16")}, ${withAlpha(identity.brandColor, "07")} 55%, transparent 78%)`,
           boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.6)",
         }}
       >
@@ -133,7 +135,7 @@ export function CompanyIdentityCard({
         />
       </div>
       <div className="flex-1 px-2 py-2 sm:px-3 sm:py-3">
-        <div className="truncate text-sm font-bold text-[#111827] dark:text-ink group-hover:text-oneui transition-colors sm:font-medium sm:text-ink">
+        <div className="truncate font-display text-sm font-bold text-[#111827] dark:text-ink group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors sm:font-bold sm:text-ink">
           {provider.name}
         </div>
         {caption && (
@@ -141,8 +143,12 @@ export function CompanyIdentityCard({
             {caption}
           </div>
         )}
-        <div className="mt-1 text-xs font-semibold text-[#16A34A] dark:text-oneui sm:text-[12.5px] sm:text-oneui">
-          Check bill →
+        <div className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-teal-600 dark:text-teal-400 sm:text-[12.5px]">
+          Check bill
+          <ArrowRight
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </button>

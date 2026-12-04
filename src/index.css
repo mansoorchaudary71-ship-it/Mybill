@@ -7,19 +7,23 @@
  * reference these vars, so dark mode follows automatically wherever a
  * token is used.
  *
- * Typography: Inter for UI, JetBrains Mono for reference numbers,
- * amounts and data tables, Noto Nastaliq Urdu (Jameel Noori Nastaleeq
- * fallback) for Urdu.
+ * Typography: Plus Jakarta Sans for headings and UI labels (bold,
+ * tight tracking), Inter for body and UI, JetBrains Mono for
+ * reference numbers, amounts and data tables, Noto Nastaliq Urdu
+ * (Jameel Noori Nastaleeq fallback) for Urdu.
  *
- * Page background is WHITE; cards use the pale lavender-grey surface
- * and inner fields/inputs are white with a light-grey border. The
- * primary accent is ePay green (#2FB457); the signature gradient runs
- * green -> teal -> blue and is used for primary CTA buttons.
+ * Page background is the subtle #F8FAFC canvas; cards are pure white
+ * with a crisp slate border, so every provider logo pops. The accent
+ * system follows the HeroShowcase banner: white -> sky (#E0F2FE) ->
+ * teal (#0D9488) on a 135deg diagonal. Primary CTAs, active pills and
+ * key highlights use that sky -> teal gradient; ePay green (#2FB457)
+ * stays as the secondary brand accent for small functional marks
+ * (focus rings, links, saved badges).
  */
 @layer base {
   :root {
-    --bg: #ffffff;
-    --surface: #f5f5fa;
+    --bg: #f8fafc;
+    --surface: #ffffff;
     --surface-2: #ffffff;
     --surface-3: #ececf3;
     --ink: #0f172a;
@@ -48,7 +52,7 @@
     --violet-soft: #efebff;
     --pink: #e93d82;
     --pink-soft: #fdebf2;
-    --gradient: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
+    --gradient: linear-gradient(135deg, #0284c7, #0d9488);
     --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     --shadow-lg: 0 16px 40px -16px rgba(15, 23, 42, 0.16);
   }
@@ -121,6 +125,7 @@
  * inputs 12px, cards 12px, buttons fully rounded. */
 @theme inline {
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
   --color-bg: var(--bg);
@@ -223,60 +228,105 @@
   unicode-bidi: isolate;
 }
 
-/* Signature ePay gradient, used for primary CTA buttons. */
+/* Signature banner gradient (HeroShowcase): sky -> teal on the same
+ * 135deg diagonal as the pile-of-bills banner. Used for primary CTA
+ * buttons and for active pill/tab fills — the banner's teal-blue is
+ * the dominant accent; green stays the secondary brand accent. */
 .btn-gradient {
-  background-image: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
+  background-image: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
   color: #fff;
 }
 .btn-gradient:hover {
   filter: brightness(1.06);
 }
 
-/* Airy type: headings render Semibold with a relaxed line box and a
- * hair of negative tracking. Unlayered, so this wins over the
- * font-weight / leading / tracking utilities on h1-h3. */
+/* Shared banner-gradient fill for active pills and tabs (category
+ * filter, CompanyTabs). Same sky -> teal diagonal as .btn-gradient. */
+.banner-gradient {
+  background-image: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+}
+
+/* Banner pill badge (HeroShowcase): frosted white pill, slate text.
+ * The hairline ring keeps it legible on the plain #F8FAFC canvas,
+ * where the banner's own gradient backdrop is absent. */
+.banner-eyebrow {
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow:
+    inset 0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.05);
+  color: #334155;
+}
+.dark .banner-eyebrow {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #b9bdc6;
+}
+
+/* Headings and UI labels: Plus Jakarta Sans, bold, tight tracking.
+ * Unlayered, so this wins over the font-weight / leading / tracking
+ * utilities on h1-h3. Urdu headings are unaffected: .urdu-heading
+ * (a class) sets its own Nastaliq face and line box. */
 h1,
 h2,
 h3 {
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
 }
 
-/* DISCO card / tab hover: a gentle pop-out with a -1deg tilt, an
- * emerald-tinted border and a soft ambient shadow. Hover-capable
- * pointers only — no effect on touch, no layout shift at rest. */
+/* Provider / hub / guide card hover: a precise 200ms lift with a
+ * -4px rise, an emerald-tinted border and a soft ambient shadow —
+ * no tilt, no scale, so the card feels architectural, not playful.
+ * Hover-capable pointers only for the lift; the press state is
+ * tactile on touch too (a shallow dip while held). No layout shift
+ * at rest. */
 @media (hover: hover) {
   .disco-card {
     transition:
-      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.22s ease,
-      border-color 0.22s ease;
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
     will-change: transform;
   }
   .disco-card:hover {
-    transform: translateY(-4px) scale(1.02) rotate(-1deg);
-    border-color: rgba(47, 180, 87, 0.55);
+    transform: translateY(-4px);
+    border-color: rgba(13, 148, 136, 0.55);
     box-shadow:
-      0 14px 30px -14px rgba(47, 180, 87, 0.35),
-      0 4px 12px -6px rgba(15, 23, 42, 0.12);
+      0 16px 32px -16px rgba(15, 23, 42, 0.18),
+      0 4px 12px -6px rgba(15, 23, 42, 0.1);
   }
   .dark .disco-card:hover {
     box-shadow:
-      0 14px 30px -14px rgba(47, 180, 87, 0.3),
+      0 16px 32px -16px rgba(13, 148, 136, 0.3),
       0 4px 12px -6px rgba(0, 0, 0, 0.55);
   }
 }
+.disco-card:active {
+  transform: translateY(-1px) scale(0.98);
+  transition-duration: 0.08s;
+}
 
-/* Gradient text accent (used sparingly, e.g. hero slide words). */
+/* Ambient radial glow behind the hero focal area: the banner's sky
+ * and teal washes fading to transparent — depth without clutter. */
+.hero-glow {
+  background:
+    radial-gradient(640px 320px at 18% 0%, rgba(2, 132, 199, 0.15), transparent 65%),
+    radial-gradient(560px 300px at 85% 10%, rgba(13, 148, 136, 0.16), transparent 65%);
+}
+
+/* Gradient text accent (used sparingly, e.g. hero slide words):
+ * the banner's sky -> teal diagonal. */
 .text-gradient {
-  background-image: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
+  background-image: linear-gradient(135deg, #0284c7, #0d9488);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Checker card top accent bar: green -> teal -> blue. */
+/* Checker card top accent bar: the banner's sky -> teal. */
 .checker-bar {
   position: relative;
   overflow: hidden;
@@ -286,7 +336,7 @@ h3 {
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
-  background: linear-gradient(90deg, #7ac142, #00a99d, #0096d6);
+  background: linear-gradient(90deg, #0284c7, #0d9488);
 }
 
 /* Live-chip pulsing dot. */

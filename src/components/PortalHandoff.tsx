@@ -179,7 +179,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
       : "text";
 
   return (
-    <div className="rounded-3xl border border-line bg-surface p-6 space-y-4 text-left">
+    <div className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 space-y-4 text-left">
       <div className="space-y-1.5">
         <h2 className="text-lg font-semibold text-ink">
           {hasPortal
@@ -192,6 +192,29 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
             : `${provider.name} no longer runs a customer bill portal you can open from here, so there is no portal button below. Save your ${primary.label.toLowerCase()} here and it is one tap next month — or check your bill through the email or SMS ${provider.name} sent, or call the helpline ${provider.helpline}.`}
         </p>
       </div>
+
+      {/* How this works: Enter ID → copy → paste on the portal (or save). */}
+      <ol
+        aria-label="How this works"
+        className="flex flex-wrap items-center gap-x-3 gap-y-2"
+      >
+        {(hasPortal
+          ? ["Enter your ID", "We copy it", "Paste on the portal"]
+          : ["Enter your ID", "Save it", "One tap next month"]
+        ).map((label, i, arr) => (
+          <li key={label} className="flex items-center gap-1.5">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300 text-[11px] font-bold">
+              {i + 1}
+            </span>
+            <span className="text-xs font-medium text-ink-2">{label}</span>
+            {i < arr.length - 1 && (
+              <span aria-hidden="true" className="text-ink-3">
+                →
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
 
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="space-y-1.5">
@@ -219,7 +242,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
             }}
             placeholder={primary.placeholder}
             aria-label={primary.label}
-            className="w-full min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border border-line text-lg font-semibold font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
+            className="w-full min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border border-slate-300 dark:border-line text-lg font-semibold font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
           />
           <p className="text-[13px] font-normal text-ink-3">{primary.hint}</p>
         </div>
@@ -245,7 +268,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
               }}
               placeholder={secondary.placeholder}
               aria-label={secondary.label}
-              className="w-full min-h-[48px] px-[18px] rounded-2xl bg-surface-2 border border-line text-base font-semibold font-mono-tabular text-ink placeholder:text-[14px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
+              className="w-full min-h-[48px] px-[18px] rounded-2xl bg-surface-2 border border-slate-300 dark:border-line text-base font-semibold font-mono-tabular text-ink placeholder:text-[14px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
             />
             <p className="text-[13px] font-normal text-ink-3">
               {secondary.hint}
@@ -333,7 +356,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
               placeholder="e.g. Home"
-              className="w-full min-h-[48px] px-[18px] rounded-2xl bg-surface-2 border border-line text-base font-medium text-ink placeholder:text-ink-3 focus:outline-none focus:border-oneui"
+              className="w-full min-h-[48px] px-[18px] rounded-2xl bg-surface-2 border border-slate-300 dark:border-line text-base font-medium text-ink placeholder:text-ink-3 focus:outline-none focus:border-oneui"
             />
           </div>
         ) : null}

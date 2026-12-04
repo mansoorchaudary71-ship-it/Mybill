@@ -50,7 +50,7 @@ export function ToolFaq({
   return (
     <section aria-label="Frequently asked questions" className="space-y-4">
       <h2 className="text-lg font-semibold text-ink">{heading}</h2>
-      <div className="divide-y divide-line rounded-3xl border border-line bg-surface overflow-hidden">
+      <div className="divide-y divide-line rounded-2xl border border-slate-200/80 dark:border-line bg-surface overflow-hidden">
         {items.map((item, i) => {
           const isOpen = open === i;
           return (
@@ -92,7 +92,7 @@ export function GuideLink({
   return (
     <a
       href={toHref(href)}
-      className="flex items-start gap-3 rounded-3xl border border-line bg-surface p-5 hover:border-oneui transition-colors"
+      className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 hover:border-oneui transition-colors"
     >
       <BookOpen className="w-5 h-5 shrink-0 mt-0.5 text-oneui" aria-hidden="true" />
       <span>

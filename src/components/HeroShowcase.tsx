@@ -190,9 +190,9 @@ export function HeroShowcase() {
           <p className="mt-3 text-lg font-medium text-slate-600 sm:text-xl">
             Instant Duplicate Bills
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold leading-none tracking-tight text-slate-900 sm:text-5xl">
+          <p className="mt-1 text-3xl font-extrabold leading-none tracking-tight text-slate-900 sm:text-5xl">
             MYBILLPAK
-          </h1>
+          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {[
               "25+ Utility Companies",

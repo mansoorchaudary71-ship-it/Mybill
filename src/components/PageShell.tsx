@@ -103,7 +103,7 @@ export function PageShell({
                   key={s.href}
                   href={toHref(s.href)}
                   aria-current={active ? "page" : undefined}
-                  className={`${route.kind === "disco" ? "disco-card " : ""}min-h-[36px] inline-flex items-center px-3.5 rounded-lg border text-xs font-medium transition-colors ${
+                  className={`${route.kind === "disco" ? "disco-card " : ""}min-h-[36px] inline-flex items-center px-3.5 rounded-full border text-xs font-medium transition-colors ${
                     active
                       ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
                       : "bg-surface border-line text-ink-2 hover:border-oneui hover:text-oneui"

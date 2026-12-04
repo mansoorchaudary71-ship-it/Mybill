@@ -311,7 +311,8 @@ const FAQ_ITEMS: Array<{ q: string; body: ReactNode }> = [
   ...GUIDES,
 ];
 
-/** Centred section heading: small green eyebrow, H2 with a green accent word, short intro. */
+/** Centred section heading: banner pill eyebrow (HeroShowcase), H2 with a
+ * teal accent word, short intro. */
 function SectionHead({
   eyebrow,
   title,
@@ -323,10 +324,10 @@ function SectionHead({
 }) {
   return (
     <div className="space-y-3 text-center max-w-2xl mx-auto">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui">
+      <p className="banner-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.14em]">
         {eyebrow}
       </p>
-      <h2 className="text-2xl sm:text-[28px] leading-[1.45] font-semibold tracking-[-0.01em] text-ink">
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
         {title}
       </h2>
       {intro && <p className="text-[15px] text-ink-2 leading-relaxed">{intro}</p>}
@@ -452,7 +453,7 @@ function SavedRefsBar({
   return (
     <section
       aria-label="Saved reference numbers"
-      className="bg-surface rounded-3xl border border-line shadow-oneui p-5 sm:p-6 space-y-4"
+      className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 sm:p-6 space-y-4"
     >
       <div>
         <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
@@ -710,13 +711,17 @@ export function HomeView({
   return (
     <div className="space-y-20 sm:space-y-24">
       {/* 1. Bill lookup — the hero: Ronin-style search card, visible on open */}
-      <section id="bill-checker">
+      <section id="bill-checker" className="relative">
+        <div
+          aria-hidden="true"
+          className="hero-glow pointer-events-none absolute -inset-x-4 -top-12 bottom-0"
+        />
         <form
           onSubmit={handleLookupSubmit}
-          className="checker-bar bg-surface rounded-[28px] border border-line shadow-oneui p-5 sm:p-7 space-y-5 text-left"
+          className="checker-bar relative bg-surface rounded-[28px] border border-line shadow-oneui p-5 sm:p-7 space-y-5 text-left"
         >
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-ink">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
               Check your bill
             </h1>
             <p className="text-sm text-ink-2 mt-1">
@@ -872,7 +877,7 @@ export function HomeView({
                 onClick={() => setProviderTab(tab.key)}
                 className={`flex-none inline-flex items-center h-9 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-slate-900 text-white shadow-sm dark:bg-emerald-600 dark:text-white"
+                    ? "banner-gradient text-white shadow-sm"
                     : "text-ink-2 hover:text-ink hover:bg-white dark:hover:bg-surface-2"
                 }`}
               >
@@ -896,8 +901,8 @@ export function HomeView({
       {/* Trust strip — what the site does, in three lines */}
       <section aria-label="Why MyBillPak">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-3xl border border-line bg-surface p-5 space-y-2">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-oneui-soft text-oneui">
+          <div className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 space-y-2 shadow-sm transition-shadow duration-200 hover:shadow-oneui-lg">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300">
               <Zap className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-semibold text-ink">
@@ -914,14 +919,14 @@ export function HomeView({
                   .getElementById("bill-checker")
                   ?.scrollIntoView({ behavior: "smooth" })
               }
-              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-oneui"
+              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-teal-600 dark:text-teal-400"
             >
               Check your bill
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
-          <div className="rounded-3xl border border-line bg-surface p-5 space-y-2">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-oneui-soft text-oneui">
+          <div className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 space-y-2 shadow-sm transition-shadow duration-200 hover:shadow-oneui-lg">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300">
               <Bookmark className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-semibold text-ink">
@@ -934,14 +939,14 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onNavigateTab("status")}
-              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-oneui"
+              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-teal-600 dark:text-teal-400"
             >
               View saved bills
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
-          <div className="rounded-3xl border border-line bg-surface p-5 space-y-2">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-oneui-soft text-oneui">
+          <div className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 space-y-2 shadow-sm transition-shadow duration-200 hover:shadow-oneui-lg">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300">
               <Calculator className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="text-base font-semibold text-ink">
@@ -953,7 +958,7 @@ export function HomeView({
             </p>
             <a
               href={toHref("/tools/electricity-bill-calculator/")}
-              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-oneui"
+              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-teal-600 dark:text-teal-400"
             >
               Open the calculator
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -968,7 +973,7 @@ export function HomeView({
           eyebrow="All Your Bills"
           title={
             <>
-              Every Bill, <span className="text-oneui">One Place</span>
+              Every Bill, <span className="text-teal-600 dark:text-teal-400">One Place</span>
             </>
           }
           intro="Electricity, gas, water, internet and civic services — each hub explains who supplies it, what it costs and where to check it."
@@ -978,7 +983,7 @@ export function HomeView({
             <a
               key={hub.href}
               href={toHref(hub.href)}
-              className="disco-card group bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2 text-left"
+              className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
             >
               <h3 className="text-base font-semibold text-ink group-hover:text-oneui transition-colors">
                 {hub.title}
@@ -992,7 +997,7 @@ export function HomeView({
           ))}
           <a
             href={toHref("/help-center/")}
-            className="disco-card group bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-2 text-left"
+            className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
           >
             <h3 className="text-base font-semibold text-ink group-hover:text-oneui transition-colors">
               Help Center
@@ -1014,7 +1019,7 @@ export function HomeView({
       {(recentRefs.length > 0 || visibleTrackedBills.length > 0) && (
         <section
           aria-label="Auto-saved bill references"
-          className="bg-surface rounded-3xl border border-line shadow-oneui p-5 sm:p-6 space-y-4"
+          className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -1086,12 +1091,12 @@ export function HomeView({
           eyebrow="Smart Tool"
           title={
             <>
-              Meter Reading Tracker &amp; <span className="text-oneui">Bill Predictor</span>
+              Meter Reading Tracker &amp; <span className="text-teal-600 dark:text-teal-400">Bill Predictor</span>
             </>
           }
           intro="Read your meter today and know where the month is heading: your pace so far, the units you are on track to finish with, and roughly what the bill will say — while there is still time to change it."
         />
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
           <MeterLogPredictor idPrefix="home-log" />
           <p className="text-xs text-ink-3 mt-6">
             <strong>Estimate only; actual bill may differ.</strong> The
@@ -1115,12 +1120,12 @@ export function HomeView({
           eyebrow="Estimate"
           title={
             <>
-              Electricity Bill &amp; <span className="text-oneui">Slab Estimator</span>
+              Electricity Bill &amp; <span className="text-teal-600 dark:text-teal-400">Slab Estimator</span>
             </>
           }
           intro="Type your units — or two meter readings — and see what the month should cost: energy, fixed charge, adjustments and taxes, line by line, on the current NEPRA tariff. The total updates as you type."
         />
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
           <EstimatorPanel idPrefix="estimator" />
         </div>
       </section>
@@ -1136,7 +1141,7 @@ export function HomeView({
           }
           intro="On time-of-use meters, units consumed during peak hours are billed at a higher rate. This block checks the clock for you — Pakistan time, updated live."
         />
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8 space-y-6">
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8 space-y-6">
           <div
             role="status"
             className="flex items-center gap-3 bg-surface-2 rounded-2xl border border-line px-4 py-3"
@@ -1310,7 +1315,7 @@ export function HomeView({
             <a
               key={card.path}
               href={toHref(card.path)}
-              className="disco-card group bg-surface rounded-3xl border border-line shadow-oneui overflow-hidden flex flex-col text-left"
+              className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm overflow-hidden flex flex-col text-left"
             >
               <img
                 src={publicAsset(card.cover)}

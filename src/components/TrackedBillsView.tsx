@@ -156,7 +156,7 @@ export function TrackedBillsView({
         aria-label="Monthly billing summary"
         className="grid grid-cols-2 lg:grid-cols-4 gap-4"
       >
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Total Unpaid Due</div>
           <div className="text-2xl font-semibold font-mono-tabular text-ink">
             {formatPKR(summary.totalUnpaidAmount)}
@@ -167,7 +167,7 @@ export function TrackedBillsView({
           </div>
         </div>
 
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Paid This Cycle</div>
           <div className="text-2xl font-semibold font-mono-tabular text-oneui-green">
             {formatPKR(summary.totalPaidAmount)}
@@ -178,7 +178,7 @@ export function TrackedBillsView({
           </div>
         </div>
 
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Overdue Bills</div>
           <div className="text-2xl font-semibold font-mono-tabular text-oneui-red">
             {summary.overdueCount}
@@ -188,7 +188,7 @@ export function TrackedBillsView({
           </div>
         </div>
 
-        <div className="bg-surface rounded-3xl border border-line shadow-oneui p-5 space-y-1">
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Tracked Accounts</div>
           <div className="text-2xl font-semibold font-mono-tabular text-oneui">
             {summary.totalTracked}
@@ -352,7 +352,7 @@ export function TrackedBillsView({
       )}
 
       {/* Filter & Search Toolbar + Bill List */}
-      <section className="bg-surface rounded-3xl border border-line shadow-oneui p-5 sm:p-6 space-y-5">
+      <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 sm:p-6 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Status Filter Tabs */}
           <div

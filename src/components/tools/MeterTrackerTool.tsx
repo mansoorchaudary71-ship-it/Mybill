@@ -179,7 +179,7 @@ export function MeterTrackerTool() {
         intro="Read your meter today and know where the month is heading: your pace so far, the units you are on track to finish with, and roughly what the bill will say — while there is still time to change it."
       />
 
-      <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+      <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

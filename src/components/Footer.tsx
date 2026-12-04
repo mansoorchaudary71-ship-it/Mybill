@@ -56,7 +56,7 @@ function FooterColumn({
 }) {
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-semibold text-ink">{title}</h3>
+      <h3 className="font-display text-sm font-bold text-white">{title}</h3>
       <div className="flex flex-col items-start gap-1.5">{children}</div>
     </div>
   );
@@ -66,7 +66,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={toHref(href)}
-      className="text-sm font-medium text-ink-2 transition-colors hover:text-oneui"
+      className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
     >
       {label}
     </a>
@@ -79,10 +79,14 @@ export function SiteFooter({
   onNavigateTab: (tab: ActiveTab) => void;
 }) {
   return (
-    <footer className="no-print mt-16 border-t border-line bg-white py-10 text-sm text-ink-2 dark:bg-surface">
+    <>
+      {/* Banner-gradient hairline above the dark footer — the banner's
+          sky -> teal, closing the page the way the banner opens it. */}
+      <div aria-hidden="true" className="banner-gradient mt-16 h-1 w-full no-print" />
+      <footer className="no-print bg-[#0F172A] py-10 text-sm text-slate-300 dark:bg-[#0F172A]">
       <div className="mx-auto max-w-[1060px] px-[18px]">
-        <div className="mb-10 rounded-[14px] border border-line bg-surface px-[18px] py-4">
-          <b className="text-ink">MyBillPak is an independent helper site.</b>{" "}
+        <div className="mb-10 rounded-[14px] border border-white/10 bg-white/5 px-[18px] py-4 text-slate-200">
+          <b className="text-white">MyBillPak is an independent helper site.</b>{" "}
           It is not affiliated with, authorised or endorsed by any
           electricity company, PITC, NEPRA or any government body. All bills
           are issued by your electricity company and checked here from its
@@ -92,7 +96,9 @@ export function SiteFooter({
         <div className="grid grid-cols-2 gap-10 md:grid-cols-3 lg:grid-cols-6">
           {/* Brand + contact */}
           <div className="col-span-2 space-y-3 md:col-span-3 lg:col-span-1">
-            <LogoLockup iconClassName="h-12 w-12" />
+            <span className="inline-flex rounded-2xl bg-white px-3 py-2 shadow-sm">
+              <LogoLockup iconClassName="h-12 w-12" />
+            </span>
             <p className="leading-relaxed">
               Check duplicate bills for every Pakistani utility. Free, no
               sign-up — your real bill, from the official portal, right here.
@@ -156,7 +162,7 @@ export function SiteFooter({
             <button
               type="button"
               onClick={() => onNavigateTab("status")}
-              className="text-sm font-medium text-ink-2 transition-colors hover:text-oneui"
+              className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
             >
               Saved Bills
             </button>
@@ -164,14 +170,14 @@ export function SiteFooter({
               href="https://bill.pitc.com.pk"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-ink-2 transition-colors hover:text-oneui"
+              className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
             >
               Official PITC Portal
             </a>
           </FooterColumn>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-line pt-5 text-[13px] text-ink-3 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-5 text-[13px] text-slate-400 sm:flex-row">
           <p>
             &copy; 2026 MyBillPak — Made for everyone who has ever waited for
             a paper bill that never came.
@@ -183,5 +189,6 @@ export function SiteFooter({
         </div>
       </div>
     </footer>
+    </>
   );
 }

@@ -60,7 +60,7 @@ export function GuidesView() {
       {/* Reference Number Visual Locator Guide */}
       <section
         aria-label="How to find your reference number"
-        className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
       >
         <div className="lg:col-span-6 space-y-4">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-oneui">
@@ -127,7 +127,7 @@ export function GuidesView() {
       {/* Interactive FAQs */}
       <section
         aria-label="Frequently asked questions"
-        className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4"
+        className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-4"
       >
         <h2 className="text-xl font-semibold tracking-[-0.01em]">
           Frequently Asked Questions
@@ -155,11 +155,21 @@ export function GuidesView() {
                     />
                   </span>
                 </button>
-                {expanded && (
-                  <p className="pb-3 text-sm text-ink-2 leading-relaxed">
-                    {item.a}
-                  </p>
-                )}
+                {/* Smooth expansion: the grid-rows transition animates
+                    the height; the answer stays in the DOM. */}
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    expanded
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <p className="pb-3 text-sm text-ink-2 leading-relaxed">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}
@@ -167,7 +177,7 @@ export function GuidesView() {
       </section>
 
       {/* Official Helplines & SMS Codes Directory */}
-      <section className="bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-5">
+      <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-5">
         <h2 className="text-xl font-semibold tracking-[-0.01em]">
           Official Helplines &amp; SMS Codes
         </h2>

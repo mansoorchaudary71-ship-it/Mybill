@@ -315,7 +315,7 @@ function HubPage(): ReactElement {
                   ? { target: "_blank", rel: "noreferrer" }
                   : {}),
                 className:
-                  "block rounded-3xl border border-line bg-surface shadow-oneui p-5 transition-colors hover:border-oneui",
+                  "block rounded-2xl border border-slate-200/80 dark:border-line bg-surface shadow-oneui p-5 transition-colors hover:border-oneui",
               },
               createElement(
                 "span",
@@ -336,7 +336,7 @@ function HubPage(): ReactElement {
         "section",
         {
           className:
-            "bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8",
+            "bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8",
         },
         createElement(ContentBlocks, { blocks: content }),
       ),

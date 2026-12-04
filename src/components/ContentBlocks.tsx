@@ -18,7 +18,7 @@ function CtaLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={internal ? toHref(href) : href}
-      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-oneui px-5 py-2 text-sm font-medium text-white shadow-oneui transition-colors hover:bg-oneui/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="btn-gradient inline-flex min-h-[40px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium text-white shadow-oneui transition-all hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
       {label}
     </a>
@@ -28,7 +28,7 @@ function CtaLink({ href, label }: { href: string; label: string }) {
 /**
  * Shared FAQ accordion — used by every DISCO page (plain-text answers) and
  * by the home page FAQ section (rich ReactNode answers). One component, one
- * look: white rounded-2xl cards, green "+" that rotates into an "×".
+ * look: white rounded-2xl cards, teal "+" that rotates into an "×".
  * Answers render in a div (not a <p>) so multi-block bodies — paragraphs,
  * lists — are valid HTML; plain-text answers render identically.
  */
@@ -56,16 +56,29 @@ export function FaqAccordion({
               <span>{item.q}</span>
               <span
                 aria-hidden="true"
-                className={`shrink-0 text-xl leading-none text-oneui transition-transform ${isOpen ? "rotate-45" : ""}`}
+                className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xl leading-none text-teal-600 dark:text-teal-400 transition-all duration-300 ${
+                  isOpen
+                    ? "rotate-45 border-teal-600 bg-[#E0F2FE] dark:bg-white/10"
+                    : "border-line bg-surface"
+                }`}
               >
                 +
               </span>
             </button>
-            {isOpen && (
-              <div className="px-5 pb-5 text-sm leading-relaxed text-ink-2 space-y-2.5">
-                {item.a}
+            {/* Smooth expansion: the grid-rows transition animates the
+                height; the answer stays in the DOM so the prerendered
+                HTML still carries the FAQ text. */}
+            <div
+              className={`grid transition-all duration-300 ease-out ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <div className="px-5 pb-5 text-sm leading-relaxed text-ink-2 space-y-2.5">
+                  {item.a}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}
@@ -199,7 +212,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
               <div key={i} className="overflow-x-auto rounded-2xl border border-line">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="bg-surface-2">
+                    <tr className="bg-slate-50 dark:bg-surface-2">
                       {block.headers.map((h, j) => (
                         <th
                           key={j}
@@ -283,7 +296,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
             return (
               <div
                 key={i}
-                className="rounded-3xl border border-line bg-surface p-6 text-center space-y-2"
+                className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 text-center space-y-2"
               >
                 <h3 className="text-lg font-semibold text-ink">{block.title}</h3>
                 <p className="text-sm text-ink-2">{block.text}</p>

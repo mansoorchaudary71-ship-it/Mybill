@@ -66,7 +66,7 @@ export function InfoPage(): ReactElement {
         <h1 className={H1_CLASS}>{h1}</h1>
       </section>
       {content.length > 0 ? (
-        <section className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+        <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
           <ContentBlocks blocks={content} />
         </section>
       ) : null}

@@ -148,7 +148,7 @@ export function PaymentStatusTool() {
         intro="Work out where a bill stands from the details printed on it: how many days are left before the due date, and exactly what late surcharge applies if the date passes. This is a manual calculator — it does not fetch your bill."
       />
 
-      <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+      <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="space-y-1.5">

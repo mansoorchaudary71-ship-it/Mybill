@@ -59,8 +59,8 @@ export function CompanyTabs({
               onClick={() => setActive(tab.id)}
               className={`min-h-[40px] px-4 rounded-full text-sm font-medium transition-colors ${
                 selected
-                  ? "bg-oneui text-white shadow-oneui"
-                  : "bg-surface border border-line text-ink-2 hover:border-oneui hover:text-oneui"
+                  ? "banner-gradient text-white shadow-oneui"
+                  : "bg-white dark:bg-surface border border-slate-200/80 dark:border-line text-ink-2 hover:border-oneui hover:text-oneui"
               }`}
             >
               {tab.label}
@@ -74,7 +74,7 @@ export function CompanyTabs({
       </div>
 
       <div role="tabpanel" hidden={active !== "find"}>
-        <section className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+        <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
           <ContentBlocks blocks={findId} />
         </section>
       </div>

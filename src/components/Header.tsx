@@ -49,7 +49,7 @@ function DropdownItem({ provider }: { provider: ProviderInfo }) {
   return (
     <a
       href={toHref(provider.route)}
-      className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-surface-2"
+      className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-surface-2"
     >
       <ProviderLogo provider={provider} size={28} />
       <span className="min-w-0">
@@ -78,7 +78,7 @@ function NavDropdown({
       <button
         type="button"
         aria-haspopup="true"
-        className="inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+        className="relative inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:text-ink after:absolute after:bottom-0.5 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-teal-600 after:origin-left after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100"
       >
         {label}
         <ChevronDown
@@ -99,7 +99,7 @@ function NavLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={toHref(href)}
-      className="inline-flex min-h-[36px] items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+      className="relative inline-flex min-h-[36px] items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:text-ink after:absolute after:bottom-0.5 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-teal-600 after:origin-left after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100"
     >
       {label}
     </a>
@@ -202,7 +202,7 @@ export function SiteHeader({
                 closeAll();
                 onOpenProvider(p.id);
               }}
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-surface-2"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-surface-2"
             >
               <ProviderLogo provider={p} size={32} />
               <span className="min-w-0">
@@ -264,7 +264,7 @@ export function SiteHeader({
                 <a
                   key={link.href}
                   href={toHref(link.href)}
-                  className="block truncate rounded-xl px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                  className="block truncate rounded-xl px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-slate-50 dark:hover:bg-surface-2 hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -279,7 +279,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search provider or city"
-              className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-line bg-white px-2 md:min-h-[36px] md:px-2.5 text-sm text-ink-3 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface sm:px-3"
+              className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-slate-200/80 bg-white px-2 md:min-h-[36px] md:px-2.5 text-sm text-ink-3 shadow-sm transition-colors hover:border-slate-300 hover:text-ink dark:bg-surface sm:px-3"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               <span className="hidden text-[13px] xl:inline">
@@ -295,7 +295,7 @@ export function SiteHeader({
             >
               <Bookmark className="h-5 w-5" aria-hidden="true" />
               {savedCount > 0 && (
-                <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-oneui px-1 text-[11px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-teal-600 px-1 text-[11px] font-bold text-white">
                   {savedCount}
                 </span>
               )}
@@ -399,9 +399,19 @@ export function SiteHeader({
               type="button"
               onClick={() => {
                 closeAll();
+                onNavigateTab("home");
+              }}
+              className="btn-gradient mt-1 flex w-full min-h-[44px] items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-all active:scale-[0.97]"
+            >
+              Check your bill
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                closeAll();
                 setSearchOpen(true);
               }}
-              className="flex w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.5 text-sm text-ink-3"
+              className="mt-3 flex w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.5 text-sm text-ink-3"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               Search provider or city...
@@ -419,14 +429,14 @@ export function SiteHeader({
                 Saved Bills
               </span>
               {savedCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-oneui px-1.5 text-[11px] font-bold text-white">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-teal-600 px-1.5 text-[11px] font-bold text-white">
                   {savedCount}
                 </span>
               )}
             </button>
             <nav aria-label="Mobile navigation" className="mt-5 space-y-5">
               <div>
-                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
                   Electricity
                 </p>
                 {FETCH_PROVIDERS.map((p) => (
@@ -441,7 +451,7 @@ export function SiteHeader({
                 ))}
               </div>
               <div>
-                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
                   Water &amp; WASA
                 </p>
                 {WATER_PROVIDERS.map((p) => (
@@ -456,7 +466,7 @@ export function SiteHeader({
                 ))}
               </div>
               <div>
-                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
                   Cellular
                 </p>
                 {CELLULAR_PROVIDERS.map((p) => (
@@ -471,7 +481,7 @@ export function SiteHeader({
                 ))}
               </div>
               <div>
-                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
                   More
                 </p>
                 {[

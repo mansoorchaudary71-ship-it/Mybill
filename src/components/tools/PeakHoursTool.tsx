@@ -126,7 +126,7 @@ export function PeakHoursTool() {
         intro="On a time-of-use meter, a unit used in the evening peak costs more than the same unit at noon — but only during the four peak hours, and the window moves with the seasons. This tool shows the current window live, the full seasonal timetable, and how to shift load out of the expensive hours."
       />
 
-      <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8 space-y-6">
+      <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8 space-y-6">
         <div
           role="status"
           className="flex items-center gap-3 bg-surface-2 rounded-2xl border border-line px-4 py-3"

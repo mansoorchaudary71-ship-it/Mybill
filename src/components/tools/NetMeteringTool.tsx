@@ -133,7 +133,7 @@ export function NetMeteringTool() {
         intro="Work out what a month of rooftop solar is worth: units imported from the grid, units exported to it, and the monthly credit or payable balance — under the net billing rules for new connections, or the old net metering terms for existing agreements."
       />
 
-      <div className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+      <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <div className="space-y-4">
             <div className="space-y-1.5">
