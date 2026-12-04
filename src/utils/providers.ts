@@ -423,7 +423,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://qesco.com.pk',
     identity: {
       scopeLabel: 'Quetta',
-      logoImage: '/logos/qesco-logo.png',
+      logoImage: '/logos/qesco-logo.svg',
       brandColor: '#047857',
     },
   },
@@ -454,7 +454,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://tesco.gov.pk',
     identity: {
       scopeLabel: 'Multi-district service',
-      logoImage: '/logos/tesco-logo.png',
+      logoImage: '/logos/tesco-logo.svg',
       brandColor: '#0F766E',
     },
   },
@@ -487,7 +487,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.ke.com.pk',
     identity: {
       scopeLabel: 'Karachi',
-      logoImage: '/logos/ke-logo.webp',
+      logoImage: '/logos/ke-logo.svg',
       brandColor: '#B45309',
     },
   },
@@ -520,7 +520,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.sngpl.com.pk',
     identity: {
       scopeLabel: 'Punjab & KP',
-      logoImage: '/logos/sngpl-logo.png',
+      logoImage: '/logos/sngpl-logo.svg',
       brandColor: '#1D4ED8',
     },
   },
@@ -551,7 +551,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.ssgc.com.pk',
     identity: {
       scopeLabel: 'Sindh & Balochistan',
-      logoImage: '/logos/ssgc-logo.png',
+      logoImage: '/logos/ssgc-logo.svg',
       brandColor: '#0E7490',
     },
   },
@@ -584,7 +584,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasa.punjab.gov.pk',
     identity: {
       scopeLabel: 'Lahore',
-      logoImage: '/logos/wasa-lahore-logo.png',
+      logoImage: '/logos/wasa-lahore-logo.svg',
       brandColor: '#0369A1',
     },
   },
@@ -615,7 +615,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasafaisalabad.gop.pk',
     identity: {
       scopeLabel: 'Faisalabad',
-      logoImage: '/logos/wasa-fsd-logo.webp',
+      logoImage: '/logos/wasa-fsd-logo.svg',
       brandColor: '#0284C7',
     },
   },
@@ -645,7 +645,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasarwp.gop.pk',
     identity: {
       scopeLabel: 'Rawalpindi',
-      logoImage: '/logos/wasa-rwp-logo.png',
+      logoImage: '/logos/wasa-rwp-logo.svg',
       brandColor: '#155E75',
     },
   },
@@ -675,7 +675,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasamultan.gop.pk',
     identity: {
       scopeLabel: 'Multan',
-      logoImage: '/logos/wasa-multan-logo.png',
+      logoImage: '/logos/wasa-multan-logo.svg',
       brandColor: '#4338CA',
     },
   },
@@ -706,7 +706,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasagujranwala.gop.pk',
     identity: {
       scopeLabel: 'Gujranwala',
-      logoImage: '/logos/wasa-gujranwala-logo.png',
+      logoImage: '/logos/wasa-gujranwala-logo.svg',
       brandColor: '#6D28D9',
     },
   },
@@ -736,7 +736,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.kwsc.gos.pk',
     identity: {
       scopeLabel: 'Karachi',
-      logoImage: '/logos/kwsc-logo.png',
+      logoImage: '/logos/kwsc-logo.svg',
       brandColor: '#0891B2',
     },
   },
@@ -769,7 +769,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://suthra.punjab.gov.pk',
     identity: {
       scopeLabel: 'Punjab',
-      logoImage: '/logos/suthra-punjab-logo.png',
+      logoImage: '/logos/suthra-punjab-logo.svg',
       brandColor: '#15803D',
     },
   },
@@ -809,7 +809,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.ptcl.com.pk',
     identity: {
       scopeLabel: 'Nationwide service',
-      logoImage: '/logos/ptcl-logo.png',
+      logoImage: '/logos/ptcl-logo.svg',
       brandColor: '#1E40AF',
     },
   },
@@ -936,7 +936,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.worldcall.net.pk',
     identity: {
       scopeLabel: 'Lahore · Karachi · Islamabad',
-      logoImage: '/logos/worldcall-logo.png',
+      logoImage: '/logos/worldcall-logo.svg',
       brandColor: '#991B1B',
     },
   },
@@ -970,7 +970,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wi-tribe.pk',
     identity: {
       scopeLabel: 'Karachi · Lahore · Islamabad',
-      logoImage: '/logos/wi-tribe-logo.png',
+      logoImage: '/logos/wi-tribe-logo.svg',
       brandColor: '#6D28D9',
     },
   },
@@ -1092,7 +1092,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.ufone.com',
     identity: {
       scopeLabel: 'Nationwide service',
-      logoImage: '/logos/ufone-logo.png',
+      logoImage: '/logos/ufone-logo.svg',
       brandColor: '#EA580C',
     },
   },
