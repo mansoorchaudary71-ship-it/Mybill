@@ -1032,9 +1032,6 @@ export function HomeView({
         </div>
       </section>
 
-      <p className="urdu text-[15px] text-ink-3 text-center" dir="rtl" lang="ur">
-        اپنا بجلی کا بل گھر بیٹھے چیک کریں
-      </p>
       </div>
 
       {/* Saved reference numbers — label a number once, one-tap lookup after */}
@@ -1044,8 +1041,12 @@ export function HomeView({
       <section aria-label="All providers">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
-            <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
-              All providers
+            <h2
+              className="urdu text-3xl sm:text-4xl leading-[1.8] font-semibold text-ink"
+              dir="rtl"
+              lang="ur"
+            >
+              اپنا بجلی کا بل گھر بیٹھے چیک کریں
             </h2>
             <p className="text-[13.5px] font-normal text-ink-3 mt-0.5">
               Tap a provider to check its bill
