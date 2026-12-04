@@ -52,9 +52,18 @@ let pdfLibsPromise: Promise<PdfLibs> | null = null;
 
 function loadPdfLibs(): Promise<PdfLibs> {
   if (!pdfLibsPromise) {
-    pdfLibsPromise = Promise.all([import('jspdf'), import('html2canvas')]).then(
-      ([{ jsPDF }, { default: html2canvas }]) => ({ jsPDF, html2canvas }),
-    );
+    pdfLibsPromise = Promise.all([import('jspdf'), import('html2canvas')])
+      .then(([ { jsPDF }, { default: html2canvas } ]) => ({
+        jsPDF,
+        html2canvas,
+      }))
+      .catch((err) => {
+        // A failed import (e.g. a stale hashed chunk after a deploy) must
+        // not poison the cache: clear it so a later retry re-attempts the
+        // import instead of failing instantly on the stale error.
+        pdfLibsPromise = null;
+        throw err;
+      });
   }
   return pdfLibsPromise;
 }
@@ -92,8 +101,9 @@ export class BillPdfNotReadyError extends Error {
  * Render the bill document inside `iframe` into an A4 PDF and trigger a
  * direct download named `MyBillPakPak-[ReferenceNumber].pdf`. The iframe must
  * be mounted and visible (expanded) so its document has layout; the
- * caller expands it first. Throws on failure — the caller shows an inline
- * error and must never fall back to a rebuilt summary.
+ * caller expands it first. Throws on failure — the caller falls back to
+ * the Print flow (same original bill, never a rebuilt summary) and shows
+ * a friendly message, never the raw error.
  */
 export async function downloadOriginalBillPdf(
   iframe: HTMLIFrameElement | null,

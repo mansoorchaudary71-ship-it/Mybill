@@ -31,6 +31,7 @@ import {
   warmPdfLibs,
 } from "../utils/billPdf";
 import { measureBillDocument, waitForBillAssets } from "../utils/billLayout";
+import { setChunkReloadSuppressed } from "../utils/chunkReload";
 import {
   BILL_API_CONFIGURED,
   warmChallenge,
@@ -453,13 +454,18 @@ export function BillCheckerView({
    * Download PDF: capture the EXACT original bill displayed on screen
    * (the iframe's rendered bill document) into a high-resolution A4 PDF
    * and trigger a DIRECT download — no new tab, no rebuilt summary.
-   * On failure show an inline error and never fall back to a
-   * reconstruction; the Print button prints the same original bill.
+   * On failure, never show a raw technical error (e.g. a stale hashed
+   * chunk after a deploy): the bill is already on screen, so fall back
+   * to the Print flow, which prints the same original bill — the user
+   * saves it as a PDF from the print dialog. The global stale-chunk
+   * reload is suppressed while the PDF libs load, so a failed import
+   * cannot reload the page and lose the loaded bill.
    */
   const handleDownloadPdf = async () => {
     if (!activeBill || !fullBillHtml || pdfBusy) return;
     setPdfBusy(true);
     setPdfError(null);
+    setChunkReloadSuppressed(true);
     try {
       const ready = await ensureFullBillVisible();
       if (!ready || !fullBillRef.current) {
@@ -469,13 +475,19 @@ export function BillCheckerView({
         fullBillRef.current,
         activeBill.referenceDigits,
       );
-    } catch (err) {
-      setPdfError(
-        err instanceof Error && err.message
-          ? `The PDF could not be created from the original bill (${err.message}). Please try the Print button instead — it prints the same original bill.`
-          : "The PDF could not be created from the original bill. Please try the Print button instead — it prints the same original bill.",
-      );
+    } catch {
+      try {
+        await handlePrint();
+        setPdfError(
+          "The PDF download didn’t work, so the print view opened instead — choose “Save as PDF” in the print dialog to save your bill.",
+        );
+      } catch {
+        setPdfError(
+          "The PDF download didn’t work. Please try the PRINT BILL button — it prints the same original bill.",
+        );
+      }
     } finally {
+      setChunkReloadSuppressed(false);
       setPdfBusy(false);
     }
   };

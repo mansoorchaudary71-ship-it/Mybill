@@ -132,6 +132,46 @@
     class="bg-bg text-ink antialiased selection:bg-oneui/20 selection:text-oneui"
   >
     <div id="root"></div>
+    <script>
+      /* Stale-chunk guard (mirrors src/utils/chunkReload.ts, runs before
+         the bundle): after a deploy, a cached tab can reference a hashed
+         chunk that no longer exists. Reload once, guarded by a timestamp
+         in sessionStorage (one reload per 5 minutes), instead of a blank
+         page or a raw chunk error. The Download PDF flow sets
+         window.__mbpSuppressChunkReload while it loads its libs, so a
+         failed PDF import falls back to Print instead of reloading. */
+      (function () {
+        var KEY = "mbp-chunk-reload-at";
+        var WINDOW_MS = 5 * 60 * 1000;
+        function tryReload() {
+          try {
+            if (window.__mbpSuppressChunkReload) return;
+            var last = Number(sessionStorage.getItem(KEY) || 0);
+            var now = Date.now();
+            if (last && now - last < WINDOW_MS) return;
+            sessionStorage.setItem(KEY, String(now));
+            window.location.reload();
+          } catch (e) {}
+        }
+        window.addEventListener("vite:preloadError", tryReload);
+        /* The entry chunk itself failing does not fire vite:preloadError:
+           catch script load errors in the capture phase. */
+        window.addEventListener(
+          "error",
+          function (e) {
+            var t = e && e.target;
+            if (
+              t &&
+              t.tagName === "SCRIPT" &&
+              t.src &&
+              t.src.indexOf("/assets/") !== -1
+            )
+              tryReload();
+          },
+          true,
+        );
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

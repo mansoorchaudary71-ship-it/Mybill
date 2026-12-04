@@ -334,6 +334,13 @@ h3 {
   }
 }
 
+/* A4 print: the fallback print path (and a parent Ctrl+P) prints the
+   summary sheet on A4 with exact colours. */
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
 /* Clean print styles for duplicate bill sheet */
 @media print {
   header,
@@ -345,6 +352,8 @@ h3 {
   body {
     background: #ffffff !important;
     color: #000000 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
   .print-sheet {
     border: 1px solid #d1d5db !important;

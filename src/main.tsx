@@ -1,6 +1,13 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { installChunkReloadHandler } from "./utils/chunkReload";
+
+// Stale-chunk recovery: after a deploy, a cached tab can reference a
+// hashed chunk that no longer exists. The inline boot script in
+// index.html installs the same guard before the bundle loads; this is
+// the app-level install for chunks loaded after boot.
+installChunkReloadHandler();
 
 const container = document.getElementById("root")!;
 
