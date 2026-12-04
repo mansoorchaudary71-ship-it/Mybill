@@ -151,6 +151,11 @@ export interface RouteRecord {
   heading?: string;
   /** Page body as data blocks (rendered by ContentBlocks). */
   content?: ContentBlock[];
+  /**
+   * Condensed "where to find your ID" lines (info handoff pages only):
+   * shown in the Find your ID tab. Must stay short — location + format.
+   */
+  findId?: ContentBlock[];
   /** Page FAQs (also rendered as the FAQPage JSON-LD — keep in sync). */
   faq?: Array<{ q: string; a: string }>;
   /**

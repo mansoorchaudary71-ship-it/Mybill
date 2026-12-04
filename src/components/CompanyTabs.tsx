@@ -1,0 +1,89 @@
+/**
+ * CompanyTabs — the shared tab bar for the 20 Mode B handoff company
+ * pages (src/data/routes/info.ts). The page opens on "Check Bill" so
+ * the checker is visible immediately with no scrolling past text.
+ *
+ * Tabs: Check Bill (the PortalHandoff form), Find your ID (the record's
+ * condensed findId lines — location + format only), FAQs (the record's
+ * FAQ accordion, so the FAQPage JSON-LD still matches visible content).
+ *
+ * All three panels stay in the DOM — inactive panels get the `hidden`
+ * attribute instead of being unmounted — so the prerendered HTML
+ * contains the FAQ and find-ID text and the client never re-fetches it.
+ * Only the active panel is shown; switching tabs is instant.
+ */
+
+import { useState, type ReactNode } from "react";
+import { ContentBlocks } from "./ContentBlocks";
+import type { ContentBlock } from "../router/routes";
+
+type TabId = "check" | "find" | "faq";
+
+const TABS: Array<{ id: TabId; label: string }> = [
+  { id: "check", label: "Check Bill" },
+  { id: "find", label: "Find your ID" },
+  { id: "faq", label: "FAQs" },
+];
+
+export function CompanyTabs({
+  checkBill,
+  findId,
+  faq,
+}: {
+  /** The checker: PortalHandoff for handoff pages. */
+  checkBill: ReactNode;
+  /** Condensed "where to find your ID" blocks from the route record. */
+  findId: ContentBlock[];
+  /** The record's FAQs (also the FAQPage JSON-LD — keep in sync). */
+  faq: Array<{ q: string; a: string }>;
+}) {
+  const [active, setActive] = useState<TabId>("check");
+  return (
+    <div className="space-y-6">
+      <div
+        role="tablist"
+        aria-label="Bill options"
+        className="flex flex-wrap gap-2"
+      >
+        {TABS.map((tab) => {
+          const selected = active === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActive(tab.id)}
+              className={`min-h-[40px] px-4 rounded-full text-sm font-medium transition-colors ${
+                selected
+                  ? "bg-oneui text-white shadow-oneui"
+                  : "bg-surface border border-line text-ink-2 hover:border-oneui hover:text-oneui"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div role="tabpanel" hidden={active !== "check"}>
+        {checkBill}
+      </div>
+
+      <div role="tabpanel" hidden={active !== "find"}>
+        <section className="bg-surface rounded-3xl border border-line shadow-oneui p-6 sm:p-8">
+          <ContentBlocks blocks={findId} />
+        </section>
+      </div>
+
+      <div role="tabpanel" hidden={active !== "faq"}>
+        <section className="space-y-4">
+          <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+            Frequently asked questions
+          </h2>
+          <ContentBlocks blocks={[{ type: "faq", items: faq }]} />
+        </section>
+      </div>
+    </div>
+  );
+}

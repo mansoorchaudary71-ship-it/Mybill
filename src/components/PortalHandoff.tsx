@@ -335,7 +335,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
         <div className="pt-1">
           <button
             type="submit"
-            className="btn-gradient min-h-[48px] px-6 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97] whitespace-nowrap"
+            className="btn-gradient min-h-[48px] w-full px-6 rounded-full text-sm font-medium text-center inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97]"
           >
             {hasPortal ? (
               <>
