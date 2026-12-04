@@ -1,7 +1,8 @@
 /**
- * Site pages (Wave 2D): About, Contact, Privacy Policy, Terms of Use.
+ * Site pages (Wave 2D): About, Contact, Privacy Policy, Terms of Use,
+ * Disclaimer.
  *
- * 4 pages, all kind 'info', lookup 'informational'. Plain, honest
+ * 5 pages, all kind 'info', lookup 'informational'. Plain, honest
  * content: who runs MyBillPak, that it is independent and not affiliated
  * with PITC or any DISCO, how bills are fetched from the official
  * portal, that the security code is typed by the visitor (never solved
@@ -92,6 +93,7 @@ const PAGE_SIBLINGS = [
   { label: "Contact", href: "/contact/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
   { label: "Terms of Use", href: "/terms/" },
+  { label: "Disclaimer", href: "/disclaimer/" },
   { label: "Help Center", href: "/help-center/" },
 ];
 
@@ -387,6 +389,70 @@ export const routes: RouteRecord[] = [
         type: "callout",
         tone: "info",
         text: "These terms were last updated on 3 Dec 2026.",
+      },
+    ],
+  }),
+  pageRoute({
+    path: "/disclaimer/",
+    label: "Disclaimer",
+    heading: "Disclaimer",
+    title: "Disclaimer 2026 | MyBillPak",
+    description:
+      "MyBillPak is an independent tool, not an official portal. Bills come from bill.pitc.com.pk; figures are not guaranteed and estimates are estimates only.",
+    pageType: "WebPage",
+    content: [
+      { type: "heading", level: 2, text: "Not an official portal" },
+      {
+        type: "paragraph",
+        text: "MyBillPak is an independent, free tool. It is not run by, affiliated with, or endorsed by PITC, WAPDA, NEPRA, OGRA, or any electricity, gas, water or telecom company. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and gas, water and telecom bills are checked on those utilities' own official portals — MyBillPak does not issue any bill itself.",
+      },
+      { type: "heading", level: 2, text: "Bill figures are not guaranteed" },
+      {
+        type: "paragraph",
+        text: "MyBillPak shows the bill exactly as the official portal returns it, and does not create, alter, or guarantee any figure on it — the amount, due date, units, or surcharge. If a figure on your bill looks wrong, confirm it with your distribution company or on the official portal before paying, and use the complaint numbers in the helplines guide.",
+      },
+      { type: "heading", level: 2, text: "Estimates are estimates only" },
+      {
+        type: "paragraph",
+        text: "The bill calculator, the estimator and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own meter readings. An estimate is not your bill: fuel and quarterly adjustments, surcharges, taxes and your meter's actual reading can move the real total. Tariffs change by government notification, so a figure on this site can go out of date — your bill is always the final word.",
+      },
+      { type: "heading", level: 2, text: "No professional advice" },
+      {
+        type: "paragraph",
+        text: "Nothing on this site is legal, financial, or engineering advice. The guides explain bills in plain words; for a dispute, a connection, or a safety problem, contact your utility or the regulator (NEPRA on 051-2013200 for electricity, OGRA for gas). For a gas leak or an electrical emergency, call 1199 or Rescue 1122 at once — do not rely on a website.",
+      },
+      { type: "heading", level: 2, text: "Availability and accuracy" },
+      {
+        type: "paragraph",
+        text: "MyBillPak is provided as-is. The official portal can be down, slow, or slow to update, and this site cannot fix that. External links go to the utilities' own sites, whose content MyBillPak does not control. Saved bills and reference numbers live only in your own browser — MyBillPak keeps no copy.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "This disclaimer was last updated on 4 Dec 2026.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "About MyBillPak", href: "/about/" },
+          { label: "Terms of Use", href: "/terms/" },
+          { label: "Privacy Policy", href: "/privacy-policy/" },
+          { label: "Contact MyBillPak", href: "/contact/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is MyBillPak an official government website?",
+        a: "No. MyBillPak is an independent tool run by Muhammad Mansoor Haidar. Bills are fetched live from the official PITC portal at bill.pitc.com.pk — MyBillPak itself issues no bill and is not affiliated with PITC, WAPDA, or any DISCO.",
+      },
+      {
+        q: "Can I rely on the bill amount shown here to pay?",
+        a: "The amount shown is the bill exactly as the official portal returns it, but MyBillPak does not guarantee any figure. If a figure looks wrong, confirm it with your distribution company or on the official portal before paying.",
+      },
+      {
+        q: "Are the calculator and estimator results my real bill?",
+        a: "No — they are estimates from the published NEPRA tariff and your own readings. Fuel and quarterly adjustments, surcharges, taxes and the actual meter reading can move the real total. Your bill is always the final word.",
       },
     ],
   }),

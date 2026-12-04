@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Gas flame over a meter gauge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2FAF4"/>
+      <stop offset="0.55" stop-color="#E7F6EC"/>
+      <stop offset="1" stop-color="#DFF5F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="705" cy="62" r="72" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="88" cy="388" r="56" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="660" cy="392" r="10" fill="#2FB457" opacity="0.18"/>
+  <circle cx="120" cy="80" r="8" fill="#00A99D" opacity="0.2"/>
+  <ellipse cx="400" cy="392" rx="140" ry="14" fill="#1E8A46" opacity="0.08"/>
+  <rect x="296" y="72" width="208" height="312" rx="26" fill="#FFFFFF" stroke="#D9EBDE" stroke-width="2"/>
+  <rect x="326" y="98" width="148" height="38" rx="10" fill="#E7F6EC"/>
+  <circle cx="400" cy="262" r="82" fill="#F8FCF9" stroke="#D9EBDE" stroke-width="2"/>
+  <path d="M 330 262 A 70 70 0 0 1 470 262" fill="none" stroke="#DCEBE0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M400 196 C 372 226 362 248 362 268 A 38 38 0 0 0 438 268 C 438 248 428 226 400 196 Z" fill="#F59E0B"/>
+  <path d="M400 232 C 388 246 384 256 384 266 A 16 16 0 0 0 416 266 C 416 256 412 246 400 232 Z" fill="#2FB457"/>
+  <rect x="326" y="352" width="148" height="12" rx="6" fill="#DCEBE0"/>
+</svg>

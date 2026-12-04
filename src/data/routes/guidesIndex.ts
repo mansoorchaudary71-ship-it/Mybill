@@ -49,6 +49,21 @@ const GUIDES: Array<{ href: string; title: string; text: string }> = [
     title: "Net Metering & Solar Export Units on DISCO Bills",
     text: "How to read import and export readings: net billing for new connections, one-for-one netting for old agreements.",
   },
+  {
+    href: "/guides/check-electricity-bill-online-pakistan/",
+    title: "How to Check Your Electricity Bill Online in Pakistan",
+    text: "The 14-digit reference number, the security code, and the real bill from the official portal — free, for all 11 DISCOs.",
+  },
+  {
+    href: "/guides/duplicate-electricity-bill-download/",
+    title: "Duplicate Electricity Bill Download",
+    text: "Download a duplicate bill for LESCO, MEPCO, IESCO and all 11 DISCOs — the real bill as a PDF, free.",
+  },
+  {
+    href: "/guides/sngpl-ssgc-duplicate-gas-bill/",
+    title: "SNGPL & SSGC Duplicate Gas Bill",
+    text: "The 11-digit SNGPL consumer number and the 10-digit SSGC customer number, and the official portals to check them on.",
+  },
 ];
 
 export const routes: RouteRecord[] = [

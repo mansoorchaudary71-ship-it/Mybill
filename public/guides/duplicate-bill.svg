@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Two stacked bill documents with a download arrow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2FAF4"/>
+      <stop offset="0.55" stop-color="#E7F6EC"/>
+      <stop offset="1" stop-color="#DFF5F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="705" cy="62" r="72" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="88" cy="388" r="56" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="660" cy="392" r="10" fill="#2FB457" opacity="0.18"/>
+  <circle cx="120" cy="80" r="8" fill="#00A99D" opacity="0.2"/>
+  <ellipse cx="400" cy="392" rx="140" ry="14" fill="#1E8A46" opacity="0.08"/>
+  <rect x="262" y="96" width="200" height="264" rx="24" fill="#FFFFFF" stroke="#D9EBDE" stroke-width="2" opacity="0.7"/>
+  <rect x="330" y="72" width="208" height="312" rx="26" fill="#FFFFFF" stroke="#D9EBDE" stroke-width="2"/>
+  <rect x="360" y="98" width="148" height="38" rx="10" fill="#E7F6EC"/>
+  <path d="M439 105 L425 119 L433 119 L428 129 L443 115 L435 115 Z" fill="#1E8A46"/>
+  <rect x="360" y="156" width="148" height="12" rx="6" fill="#DCEBE0"/>
+  <rect x="360" y="182" width="110" height="12" rx="6" fill="#DCEBE0"/>
+  <rect x="360" y="208" width="148" height="12" rx="6" fill="#DCEBE0"/>
+  <circle cx="434" cy="312" r="46" fill="#2563EB"/>
+  <path d="M434 288 L434 322 M418 306 L434 322 L450 306" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M414 330 L454 330" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+</svg>

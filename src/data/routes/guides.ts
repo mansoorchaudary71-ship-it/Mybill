@@ -1310,6 +1310,388 @@ const GUIDES: GuideDef[] = [
       },
     ],
   },
+  {
+    path: "/guides/check-electricity-bill-online-pakistan/",
+    cover: "/guides/check-bill-online.svg",
+    source: { label: "PITC official bill portal", href: "https://bill.pitc.com.pk" },
+    crumb: "Check Electricity Bill Online",
+    title: "Check Electricity Bill Online in Pakistan 2026 | MyBillPak",
+    description:
+      "Check a Pakistani electricity bill online in 2026 with the 14-digit reference number — the real bill from the official portal, free, for all 11 DISCOs.",
+    heading: "How to Check Your Electricity Bill Online in Pakistan",
+    intro:
+      "You can check any Pakistani electricity bill online in under a minute: take the 14-digit reference number from any old bill, type it into the checker for your distribution company, type the 6-character security code shown, and your real bill — amount, due date and units — appears straight from the official PITC portal. It is free, needs no account, and works for all 11 DISCOs.",
+    content: [
+      { type: "heading", level: 2, text: "The short answer" },
+      {
+        type: "paragraph",
+        text: "Open your DISCO's page on this site, enter the 14-digit reference number from the top-left box of any previous bill, type the security code shown, and the bill opens. The bill is fetched live from bill.pitc.com.pk — the same portal the DISCOs use — so the amount and due date are the real ones, not an estimate.",
+      },
+      { type: "heading", level: 2, text: "What you need" },
+      {
+        type: "table",
+        headers: ["What you need", "Details"],
+        rows: [
+          ["Reference number", "14 digits, from the top-left box of any old bill"],
+          ["Security code", "6 characters shown by the checker — you type it once"],
+          ["Your DISCO", "One of the 11 companies below"],
+          ["Sign-up or fee", "None — checking is free"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How to check your bill, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find your 14-digit reference number in the top-left box of any previous bill, labelled Reference No.",
+          "Open your DISCO's page and enter the 14 digits — no spaces, no dashes, and leave off the trailing R or U letter printed after the number.",
+          "Type the 6-character security code shown by the checker, exactly as it appears. A wrong code gives you a fresh one to try.",
+          "Your real bill appears on the page, with the payable amount, the due date, the units used and a Download PDF button.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "بل چیک کرنے کا طریقہ",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنا پرانا بجلی کا بل نکالیں اور اوپر بائیں جانب والے خانے میں Reference No. دیکھیں — یہ 14 ہندسوں کا نمبر ہے۔",
+          "اپنی کمپنی کا صفحہ کھولیں اور 14 ہندسے چیکر میں لکھیں، بغیر اسپیس یا ڈیش کے، اور آخر میں لکھا ہوا R یا U نہ لکھیں۔",
+          "چیکر پر نظر آنے والا 6 حرفوں کا سیکیورٹی کوڈ ویسا ہی ٹائپ کریں جیسا نظر آ رہا ہے۔",
+          "آپ کا اصل بل اسکرین پر آ جائے گا — رقم، آخری تاریخ اور یونٹ دیکھیں، اور Download PDF بٹن سے PDF محفوظ کریں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "All 11 DISCOs you can check" },
+      {
+        type: "paragraph",
+        text: "The checker covers every distribution company on the PITC system. Pick yours below — the steps are the same on every page.",
+      },
+      {
+        type: "table",
+        headers: ["Company", "Area"],
+        rows: [
+          ["IESCO", "Islamabad"],
+          ["LESCO", "Lahore"],
+          ["MEPCO", "Multan"],
+          ["FESCO", "Faisalabad"],
+          ["GEPCO", "Gujranwala"],
+          ["PESCO", "Peshawar"],
+          ["HESCO", "Hyderabad"],
+          ["HAZECO", "Abbottabad"],
+          ["SEPCO", "Sukkur"],
+          ["QESCO", "Quetta"],
+          ["TESCO", "Multi-district service"],
+        ],
+      },
+      { type: "heading", level: 2, text: "What the bill shows" },
+      {
+        type: "paragraph",
+        text: "The bill sheet shows the consumer name and address, the payable amount within the due date and after it, the due date with a countdown, the units used, and the surcharge for late payment. The full original bill appears below the summary, with a Print button and a Download PDF button.",
+      },
+      { type: "heading", level: 2, text: "Save, print or download your bill" },
+      {
+        type: "paragraph",
+        text: "Download PDF saves the original bill as a one-page PDF. PRINT BILL prints the original bill through your browser — choose Save as PDF in the print dialog and you get a copy with selectable text. You can also save the reference number on the home page with your own label, so the next check is one tap.",
+      },
+      { type: "heading", level: 2, text: "If the check does not work" },
+      {
+        type: "list",
+        items: [
+          "Wrong number: check the top-left box again — all 14 digits, no spaces, and no trailing R or U.",
+          "Faded or torn number: the same box prints a 10-digit consumer ID directly below the reference number, and the official portal accepts that instead.",
+          "No old bill at all: a past JazzCash, Easypaisa or bank payment receipt carries the reference number, or call 118, or visit your subdivision office with your CNIC and address.",
+          "Portal slow or down: the official portal itself can be slow or unavailable — try again in a little while.",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Check LESCO bill", href: "/lesco-bill/" },
+          { label: "Check IESCO bill", href: "/iesco-bill/" },
+          { label: "Check MEPCO bill", href: "/mepco-bill/" },
+          { label: "Check FESCO bill", href: "/fesco-bill/" },
+          { label: "Check GEPCO bill", href: "/gepco-bill/" },
+          { label: "Check PESCO bill", href: "/pesco-bill/" },
+          { label: "Find your reference number", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Duplicate bill download guide", href: "/guides/duplicate-electricity-bill-download/" },
+          { label: "Protected vs unprotected slabs", href: "/guides/protected-vs-unprotected-electricity-slabs/" },
+          { label: "Electricity bill calculator", href: "/tools/electricity-bill-calculator/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check my electricity bill online without a reference number?",
+        a: "No. You need the 14-digit reference number from an old bill, or the 10-digit consumer ID printed directly below it in the same box. If you have lost both, a past JazzCash, Easypaisa or bank payment receipt carries the reference number, or call 118, or visit your subdivision office with your CNIC and address.",
+      },
+      {
+        q: "Is checking my bill online free?",
+        a: "Yes. Checking is free, with no sign-up, no account and no fee — on this site and on the official portal.",
+      },
+      {
+        q: "Which electricity companies can I check?",
+        a: "All 11 distribution companies on the PITC system: IESCO, LESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO and TESCO. K-Electric bills are not on the PITC system — check those on K-Electric's own portal with the 13-digit account number.",
+      },
+      {
+        q: "What is the security code I have to type?",
+        a: "A 6-character code shown by the checker, from the official portal. You type it yourself — MyBillPak never solves or bypasses it. If you type it wrong, the checker shows a fresh code to try.",
+      },
+      {
+        q: "Can I check someone else's bill?",
+        a: "Only with their reference number. Use the site for your own bills — do not bulk-check other people's bills or automate checks against the official portal.",
+      },
+      {
+        q: "Does MyBillPak store my bill?",
+        a: "No. Saved bills and reference numbers live only in your own browser, and the server that talks to the portal keeps nothing after the check. There is no account and no database.",
+      },
+    ],
+  },
+  {
+    path: "/guides/duplicate-electricity-bill-download/",
+    cover: "/guides/duplicate-bill.svg",
+    source: { label: "PITC official bill portal", href: "https://bill.pitc.com.pk" },
+    crumb: "Duplicate Bill Download",
+    title: "Duplicate Electricity Bill Download 2026 | MyBillPak",
+    description:
+      "Download a duplicate electricity bill for LESCO, MEPCO, IESCO and all 11 DISCOs in 2026 — the real bill as a PDF, free, with the 14-digit reference number.",
+    heading: "Duplicate Electricity Bill Download",
+    intro:
+      "A duplicate bill is your real bill, fetched again from the official portal — the same figures, the same due date, accepted for payment like the original. You need only the 14-digit reference number and the security code, and the download is free for LESCO, MEPCO, IESCO and all 11 DISCOs.",
+    content: [
+      { type: "heading", level: 2, text: "What a duplicate bill is" },
+      {
+        type: "paragraph",
+        text: "A duplicate bill is not a copy you type out yourself — it is the bill re-issued by the official portal, with the same reference number, consumer ID, payable amounts within and after the due date, and units. It is usually accepted at banks, JazzCash and Easypaisa exactly like the original, because it carries the same reference number and totals. Confirm with your bank first if you are unsure.",
+      },
+      { type: "heading", level: 2, text: "Download a duplicate bill in 4 steps" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open your DISCO's page and enter the 14-digit reference number from the top-left box of any previous bill.",
+          "Type the 6-character security code shown by the checker.",
+          "Your real bill appears on the page — check that the name, address and amount are yours.",
+          "Tap Download PDF to save it, or PRINT BILL to print it. In the print dialog, choose Save as PDF for a copy with selectable text.",
+        ],
+      },
+      { type: "heading", level: 2, text: "LESCO, MEPCO and IESCO duplicate bills" },
+      {
+        type: "paragraph",
+        text: "LESCO (Lahore), MEPCO (Multan) and IESCO (Islamabad) are the most-searched duplicate bills, and the steps are identical on each page: the same 14-digit reference, the same security code, the same official portal. The only thing that changes is which company's page you open — the links are below.",
+      },
+      { type: "heading", level: 2, text: "All 11 DISCOs" },
+      {
+        type: "table",
+        headers: ["Company", "Area"],
+        rows: [
+          ["IESCO", "Islamabad"],
+          ["LESCO", "Lahore"],
+          ["MEPCO", "Multan"],
+          ["FESCO", "Faisalabad"],
+          ["GEPCO", "Gujranwala"],
+          ["PESCO", "Peshawar"],
+          ["HESCO", "Hyderabad"],
+          ["HAZECO", "Abbottabad"],
+          ["SEPCO", "Sukkur"],
+          ["QESCO", "Quetta"],
+          ["TESCO", "Multi-district service"],
+        ],
+      },
+      { type: "heading", level: 2, text: "Save it as a PDF" },
+      {
+        type: "paragraph",
+        text: "Download PDF saves the original bill as a one-page PDF — a capture of the bill exactly as the portal issued it. The human-readable payment reference printed on the bill is included; the barcode graphic itself is drawn by the portal's own scripts and may not appear. PRINT BILL prints the original through your browser, and choosing Save as PDF in that dialog gives you a copy with selectable text.",
+      },
+      { type: "heading", level: 2, text: "Paying with a duplicate bill" },
+      {
+        type: "paragraph",
+        text: "Pay at a bank counter with the printed duplicate, or through JazzCash, Easypaisa, or your bank's app using the reference number. MyBillPak cannot confirm whether a bill has been paid — check your bank or wallet receipt, or call the electricity helpline 118.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "ڈپلیکیٹ بل ڈاؤن لوڈ کرنے کا طریقہ",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنا پرانا بجلی کا بل نکالیں اور اوپر بائیں جانب والے خانے میں 14 ہندسوں کا ریفرنس نمبر دیکھیں۔",
+          "اپنی کمپنی کا صفحہ کھولیں اور 14 ہندسے چیکر میں لکھیں۔",
+          "6 حرفوں کا سیکیورٹی کوڈ ٹائپ کریں۔",
+          "بل کھلنے پر Download PDF بٹن دبائیں یا PRINT BILL سے پرنٹ کریں۔",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Download LESCO duplicate bill", href: "/lesco-bill/" },
+          { label: "Download MEPCO duplicate bill", href: "/mepco-bill/" },
+          { label: "Download IESCO duplicate bill", href: "/iesco-bill/" },
+          { label: "How to check your bill online", href: "/guides/check-electricity-bill-online-pakistan/" },
+          { label: "Find your reference number", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Bill payment status checker", href: "/tools/bill-payment-status/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is a duplicate bill accepted at banks?",
+        a: "Usually, yes — a duplicate bill is accepted if it shows your reference number, consumer ID, and the payable amounts within and after the due date. Confirm with your bank first if you are unsure.",
+      },
+      {
+        q: "Is the duplicate bill the same as the original?",
+        a: "Yes. It is the same bill, fetched live from the official portal — the same figures, the same due date, the same reference number. Nothing is retyped or rebuilt.",
+      },
+      {
+        q: "Which month's bill do I get?",
+        a: "The current bill, as the official portal returns it — the latest billing month for your reference number.",
+      },
+      {
+        q: "What do I need to download a duplicate bill?",
+        a: "The 14-digit reference number from any old bill and the 6-character security code shown by the checker. No account, no sign-up, no fee.",
+      },
+      {
+        q: "Can I download a bill without the reference number?",
+        a: "No. Find it on an old bill, on a past JazzCash, Easypaisa or bank payment receipt, or call 118, or visit your subdivision office with your CNIC and address.",
+      },
+    ],
+  },
+  {
+    path: "/guides/sngpl-ssgc-duplicate-gas-bill/",
+    cover: "/guides/gas-bill.svg",
+    source: { label: "SNGPL official site", href: "https://www.sngpl.com.pk" },
+    crumb: "SNGPL & SSGC Gas Bill",
+    title: "SNGPL & SSGC Duplicate Gas Bill 2026 | MyBillPak",
+    description:
+      "Download a duplicate SNGPL or SSGC gas bill in 2026: the 11-digit SNGPL consumer number, the 10-digit SSGC customer number, and the official portals.",
+    heading: "SNGPL & SSGC Duplicate Gas Bill",
+    intro:
+      "Gas bills are not on the electricity system, so they are checked on the gas companies' own official portals — SNGPL on sngpl.com.pk with your 11-digit consumer number, SSGC on viewbill.ssgc.com.pk with your 10-digit customer number. Both checks are free, with no sign-up. MyBillPak does not fetch gas bills; this guide shows you exactly where to get the duplicate.",
+    content: [
+      {
+        type: "callout",
+        tone: "info",
+        text: "MyBillPak does not fetch gas bills. The electricity lookup on this site covers the 11 PITC electricity companies only — gas bills are not on the PITC system at all. Check your gas bill on the official portal below.",
+      },
+      { type: "heading", level: 2, text: "The short answer" },
+      {
+        type: "paragraph",
+        text: "SNGPL supplies gas in Punjab, Khyber Pakhtunkhwa and Islamabad; SSGC supplies Sindh and Balochistan, including Karachi, Hyderabad, Sukkur, Larkana, Quetta and Gwadar. Take the number from the top of any old bill — 11 digits for SNGPL, 10 digits for SSGC — open the company's portal, type the number, and the duplicate bill opens to download or print.",
+      },
+      { type: "heading", level: 2, text: "SNGPL duplicate bill — step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find the 11-digit consumer number in the top part of any old SNGPL bill, near your name and address. Some bills label it Account ID or Consumer No.",
+          "Open sngpl.com.pk and choose Customer Services, then Get Your Gas Bill. The form is titled Consumer Bill.",
+          "Type the 11 digits, no spaces or dashes, then type the letters and numbers shown in the captcha image. If it is hard to read, press the refresh button beside it.",
+          "Press Submit. The bill opens in a new window — print it or save it as a PDF. If nothing happens, your browser has probably blocked the pop-up; allow pop-ups for sngpl.com.pk and try again.",
+        ],
+      },
+      { type: "heading", level: 2, text: "SSGC duplicate bill — step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find the 10-digit customer number in the top section of any old SSGC bill, above the billing period. Do not use the meter serial number — the portal rejects it.",
+          "Open viewbill.ssgc.com.pk — from SSGC's main site, the same page sits under Customer Management, then View Bill.",
+          "Type the 10-digit customer number in the box and submit.",
+          "Check that the name and address on the bill are yours, then download the bill or print it. A printed duplicate is valid for payment at any bank or franchise.",
+        ],
+      },
+      { type: "heading", level: 2, text: "SNGPL vs SSGC at a glance" },
+      {
+        type: "table",
+        headers: ["", "SNGPL", "SSGC"],
+        rows: [
+          ["Area", "Punjab, Khyber Pakhtunkhwa, Islamabad", "Sindh and Balochistan"],
+          ["Number you need", "11-digit consumer number", "10-digit customer number"],
+          ["Official portal", "sngpl.com.pk", "viewbill.ssgc.com.pk"],
+          ["Bill opens as", "New window — print or save as PDF", "PDF — download or print"],
+          ["Helpline", "1199, round the clock", "1199 or 021-99021000"],
+        ],
+      },
+      { type: "heading", level: 2, text: "Fixed charges on a gas bill" },
+      {
+        type: "paragraph",
+        text: "Under the OGRA notification effective 1 July 2025, the SSGC monthly fixed charge is Rs 600 for protected consumers, and Rs 1,500 for non-protected consumers using up to 1.5 hm3, or Rs 3,000 above that, plus Rs 40 meter rent. Per-unit slab rates change by OGRA notification, so confirm the current rates on your bill or on ssgc.com.pk. For SNGPL, the current slab and fixed charges are printed on your bill — check there rather than trusting a website's old figures.",
+      },
+      { type: "heading", level: 2, text: "Gas safety — read this first" },
+      {
+        type: "paragraph",
+        text: "If you smell gas: do not switch any light or appliance on or off, do not light a match, and do not use your phone inside the house. Turn the stove off, open the windows and doors, leave the house, and call 1199 from outside. Never try to fix a gas leak yourself. For a gas fire, call Rescue 1122.",
+      },
+      { type: "heading", level: 2, text: "Paying a gas bill" },
+      {
+        type: "paragraph",
+        text: "Pay an SNGPL bill through internet or mobile banking, the SNGPL ConnectOn app, Easypaisa, JazzCash or another wallet, at an ATM or NADRA kiosk, at any scheduled bank, or at a post office. Pay an SSGC bill through your bank's mobile app or a wallet such as Easypaisa or JazzCash using your customer number, or at a bank counter or franchise with the printed duplicate bill.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "گیس کا بل چیک کرنے کا طریقہ",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "SNGPL کے لیے پرانے بل کے اوپر والے حصے میں 11 ہندسوں کا کنزیومر نمبر دیکھیں؛ SSGC کے لیے 10 ہندسوں کا کسٹمر نمبر دیکھیں۔",
+          "SNGPL کے لیے sngpl.com.pk کھولیں، SSGC کے لیے viewbill.ssgc.com.pk کھولیں۔",
+          "نمبر لکھیں — SNGPL میں کیپچا بھی ٹائپ کریں — اور Submit دبائیں۔",
+          "بل کھلنے پر نام اور پتہ چیک کریں، پھر ڈاؤن لوڈ کریں یا پرنٹ کر لیں۔",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "SNGPL Bill", href: "/sngpl-bill/" },
+          { label: "SSGC Bill", href: "/ssgc-bill/" },
+          { label: "Gas Bills hub", href: "/gas-bills/" },
+          { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "Check electricity bill online", href: "/guides/check-electricity-bill-online-pakistan/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check a gas bill on MyBillPak?",
+        a: "No. Gas bills are not on the PITC electricity system that MyBillPak's checker uses. Check an SNGPL bill on sngpl.com.pk under Get Your Gas Bill, and an SSGC bill at viewbill.ssgc.com.pk.",
+      },
+      {
+        q: "What number does SNGPL ask for?",
+        a: "The 11-digit consumer number from the top of any old bill, near your name and address. Some bills label it Account ID or Consumer No. A 14-digit electricity reference number will not work here.",
+      },
+      {
+        q: "What number does SSGC ask for?",
+        a: "The 10-digit customer number from the top section of any old bill, above the billing period. Do not use the meter serial number — the portal rejects it.",
+      },
+      {
+        q: "What are the fixed charges on an SSGC bill?",
+        a: "Under the OGRA notification effective 1 July 2025: Rs 600 a month for protected consumers, Rs 1,500 for non-protected consumers up to 1.5 hm3 and Rs 3,000 above that, plus Rs 40 meter rent. Per-unit slab rates change by OGRA notification — confirm them on your bill.",
+      },
+      {
+        q: "I have lost all my old gas bills. How do I get my number?",
+        a: "For SNGPL, call 1199 or visit your nearest SNGPL office with your CNIC and address. For SSGC, call 1199 or 021-99021000 with your CNIC and the exact address of the connection, or visit a Customer Facilitation Centre with your original CNIC.",
+      },
+      {
+        q: "What do I do if I smell gas at home?",
+        a: "Do not switch any light or appliance on or off, do not light a match, and do not use your phone inside. Open the windows and doors, leave the house, and call 1199 from outside. For a gas fire, call Rescue 1122.",
+      },
+    ],
+  },
 ];
 
 export const routes: RouteRecord[] = GUIDES.map((def) => makeGuide(def, GUIDES));
