@@ -106,10 +106,10 @@ export function CompanyIdentityCard({
     <button
       type="button"
       onClick={() => onOpen(provider.id)}
-      className="group disco-card min-h-[150px] sm:min-h-[180px] overflow-hidden rounded-[12px] bg-surface border border-line shadow-oneui hover:border-oneui transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="group disco-card aspect-square sm:aspect-auto min-h-[150px] sm:min-h-[180px] flex flex-col overflow-hidden rounded-[12px] bg-surface border border-line shadow-oneui hover:border-oneui transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
       <div
-        className="relative flex aspect-[8/3] sm:aspect-[4/3] w-full items-center justify-center overflow-hidden"
+        className="relative flex h-[52%] sm:h-auto sm:aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden"
         style={{
           background: companySpotlightGradient(identity.brandColor),
           // Faint inner top highlight for crisp spatial depth.
@@ -121,17 +121,19 @@ export function CompanyIdentityCard({
           size={76}
           alt={`${provider.name} logo`}
           elevated
-          className="scale-[0.7] sm:scale-100"
+          className="scale-[0.58] sm:scale-100"
         />
       </div>
-      <div className="space-y-0.5 px-3 py-3">
-        <div className="text-sm font-medium text-ink group-hover:text-oneui transition-colors">
+      <div className="flex-1 px-2 py-2 sm:px-3 sm:py-3">
+        <div className="truncate text-sm font-bold text-[#111827] dark:text-ink group-hover:text-oneui transition-colors sm:font-medium sm:text-ink">
           {provider.name}
         </div>
         {caption && (
-          <div className="text-[11px] text-ink-3 line-clamp-1">{caption}</div>
+          <div className="mt-0.5 text-[11px] text-[#4B5563] dark:text-ink-3 line-clamp-1 sm:text-ink-3">
+            {caption}
+          </div>
         )}
-        <div className="text-[12.5px] font-semibold text-oneui">
+        <div className="mt-1 text-xs font-semibold text-[#16A34A] dark:text-oneui sm:text-[12.5px] sm:text-oneui">
           Check bill →
         </div>
       </div>
