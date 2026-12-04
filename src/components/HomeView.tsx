@@ -1,11 +1,13 @@
 import {
   useState,
   useEffect,
+  useRef,
   FormEvent,
   ReactNode,
 } from "react";
 import {
   CheckCircle2,
+  Check,
   Headphones,
   ArrowRight,
   Clock,
@@ -16,6 +18,7 @@ import {
   Zap,
   Bookmark,
   Calculator,
+  X,
 } from "lucide-react";
 import {
   FETCH_PROVIDERS,
@@ -23,6 +26,7 @@ import {
   ProviderCategory,
   ProviderInfo,
   formatPKR,
+  getProviderIdentity,
   validateReferenceNumber,
 } from "../utils/providers";
 import { EstimatorPanel } from "./tools/EstimatorPanel";
@@ -39,7 +43,6 @@ import {
   type SavedRef,
 } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
-import { HeroShowcase } from "./HeroShowcase";
 import { FAQS } from "./GuidesView";
 import { FaqAccordion } from "./ContentBlocks";
 import { toHref, publicAsset } from "../router/router";
@@ -658,6 +661,13 @@ export function HomeView({
     onOpenProvider(lookupProvider.id, validation.cleaned);
   };
 
+  const lookupInputRef = useRef<HTMLInputElement>(null);
+  const handleClearLookupRef = () => {
+    setLookupRef("");
+    setLookupError(null);
+    lookupInputRef.current?.focus();
+  };
+
   // Peak hours: live Pakistan time (Asia/Karachi), checked every 30 s.
   // The clock starts after mount so the server HTML and the first
   // client render match (no hydration mismatch from the live time).
@@ -698,16 +708,22 @@ export function HomeView({
 
   return (
     <div className="space-y-20 sm:space-y-24">
-      {/* Checker first — visible on open like the official portal — then hero + Urdu line */}
-      <div className="space-y-5">
-      {/* 1. Bill lookup — type a reference number, land on the company page with it */}
+      {/* 1. Bill lookup — the hero: Ronin-style search card, visible on open */}
       <section id="bill-checker">
         <form
           onSubmit={handleLookupSubmit}
-          className="checker-bar bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4 text-left"
+          className="checker-bar bg-surface rounded-[28px] border border-line shadow-oneui p-5 sm:p-7 space-y-5 text-left"
         >
+          {/* Live-checker pill badge — white pill, NEW ARRIVALS style */}
+          <span className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-surface-2 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-ink-2 shadow-sm ring-1 ring-slate-200 dark:ring-line">
+            <span
+              className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+              aria-hidden="true"
+            />
+            Live Bill Checker
+          </span>
           <div>
-            <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
+            <h2 className="text-2xl font-bold tracking-tight text-ink">
               Check your bill
             </h2>
             <p className="text-sm text-ink-2 mt-1">
@@ -733,10 +749,11 @@ export function HomeView({
             <div
               role="tablist"
               aria-labelledby="home-company-tabs-label"
-              className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {FETCH_PROVIDERS.map((p) => {
                 const active = p.id === lookupProviderId;
+                const identity = getProviderIdentity(p);
                 return (
                   <button
                     key={p.id}
@@ -747,23 +764,42 @@ export function HomeView({
                       setLookupProviderId(p.id);
                       setLookupError(null);
                     }}
-                    className={`disco-card flex-none inline-flex items-center gap-2 h-9 pl-2 pr-3.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
+                    className={`disco-card relative flex-none w-[132px] rounded-2xl border bg-white dark:bg-surface-2 p-3 text-left ${
                       active
-                        ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
-                        : "text-ink-2 hover:text-ink"
+                        ? "border-oneui ring-2 ring-oneui/25 shadow-sm"
+                        : "border-slate-200 dark:border-line"
                     }`}
                   >
-                    <ProviderLogo provider={p} size={24} />
-                    {p.name}
+                    {active && (
+                      <span
+                        className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-oneui text-white"
+                        aria-hidden="true"
+                      >
+                        <Check className="h-3 w-3" />
+                      </span>
+                    )}
+                    <ProviderLogo provider={p} size={40} />
+                    <span className="mt-2 block truncate text-sm font-bold text-slate-900 dark:text-ink">
+                      {p.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-ink-3">
+                      {identity.scopeLabel}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2.5">
+          {/* Ronin-style search bar — grey pill, magnifier, clear X */}
+          <div className="flex items-center gap-2.5 rounded-full bg-[#F3F4F6] dark:bg-white/5 px-4 py-1.5 transition-shadow focus-within:ring-2 focus-within:ring-oneui/40">
+            <Search
+              className="h-5 w-5 shrink-0 text-slate-400"
+              aria-hidden="true"
+            />
             <input
               type="text"
               inputMode="text"
+              ref={lookupInputRef}
               value={lookupRef}
               onChange={(e) => {
                 setLookupRef(e.target.value);
@@ -771,16 +807,26 @@ export function HomeView({
               }}
               placeholder={spec.label}
               aria-label={spec.label}
-              className="flex-1 min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border border-line text-lg font-semibold font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-lg font-semibold font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none"
             />
-            <button
-              type="submit"
-              className="btn-gradient min-h-[42px] px-6 rounded-full text-sm font-medium self-center inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97] whitespace-nowrap"
-            >
-              <span>Check bill</span>
-              <Search className="w-4 h-4" />
-            </button>
+            {lookupRef.length > 0 && (
+              <button
+                type="button"
+                onClick={handleClearLookupRef}
+                aria-label="Clear reference number"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white dark:bg-surface-2 text-slate-500 dark:text-ink-2 shadow-sm ring-1 ring-slate-200 dark:ring-line transition-colors hover:text-slate-700 dark:hover:text-ink"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
+          <button
+            type="submit"
+            className="btn-gradient min-h-[52px] w-full sm:w-auto px-8 rounded-full text-base font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97]"
+          >
+            <span>Check bill</span>
+            <Search className="w-4 h-4" />
+          </button>
           {lookupError ? (
             <p
               role="alert"
@@ -793,18 +839,12 @@ export function HomeView({
             <p className="text-[13px] font-normal text-ink-3">{spec.hint}</p>
           )}
         </form>
-
       </section>
-
-      {/* 2. Hero showcase — Ronin-style banner above the providers */}
-      <HeroShowcase />
-
-      </div>
 
       {/* Saved reference numbers — label a number once, one-tap lookup after */}
       <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
 
-      {/* 3. All providers — category filter tabs above the grid */}
+      {/* 2. All providers — category filter tabs above the grid */}
       <section id="providers" aria-label="All providers">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
