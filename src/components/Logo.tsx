@@ -9,8 +9,9 @@
  * ring so it separates crisply from the bill border.
  *
  * Wordmark: MYBILLPAK in Inter ExtraBold (800), tight tracking (-0.03em).
- * MY in the site ink token (#0F172A in light mode), BILLPAK in #2563EB with
- * the I picked out in amber #F59E0B as the energy accent.
+ * MY in the site ink token (#0F172A in light mode), B in #2563EB with
+ * the I picked out in amber #F59E0B as the energy accent, LL in #2563EB
+ * and PAK in the brand green #2FB457.
  *
  * The document stays white-filled in both themes (it is a paper bill);
  * the wordmark's MY uses text-ink so it stays legible in dark mode too.
@@ -86,7 +87,8 @@ export function LogoLockup({
           <span className="text-ink">MY</span>
           <span className="text-[#2563EB]">B</span>
           <span className="text-[#F59E0B]">I</span>
-          <span className="text-[#2563EB]">LLPAK</span>
+          <span className="text-[#2563EB]">LL</span>
+          <span className="text-[#2FB457]">PAK</span>
         </span>
       </span>
     </span>
