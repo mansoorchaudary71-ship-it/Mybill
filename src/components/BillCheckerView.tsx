@@ -845,16 +845,6 @@ export function BillCheckerView({
               >
                 <div className="min-h-0 overflow-hidden">
                   <div className="space-y-4 pt-4">
-                    <div className="space-y-1">
-                      <h2 className="text-base font-medium tracking-[-0.01em]">
-                        Security code from the official portal
-                      </h2>
-                      <p className="text-xs sm:text-sm text-ink-2">
-                        {selectedProvider.name}&apos;s portal shows this code to stop
-                        automated lookups. Read the 6 characters and type them in —
-                        your bill loads right after.
-                      </p>
-                    </div>
                     <div className="flex flex-wrap items-center gap-3">
                       {captchaImage ? (
                         <img
