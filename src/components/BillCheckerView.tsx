@@ -1005,7 +1005,7 @@ export function BillCheckerView({
                       ) : (
                         <Printer className="w-4 h-4" aria-hidden="true" />
                       )}
-                      <span>{printing ? "Preparing…" : "Print"}</span>
+                      <span>{printing ? "Preparing…" : "PRINT BILL"}</span>
                     </button>
                   )}
                 </div>
