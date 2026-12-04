@@ -6,8 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // Relative asset paths so the built site works from any subpath
-    // (e.g. GitHub Pages project URL /Mybill/) as well as a domain root.
+    // Relative asset paths so the built site works from a domain root
+    // (custom domain mybillpak.com) as well as any subpath.
     base: './',
     plugins: [
       react(),

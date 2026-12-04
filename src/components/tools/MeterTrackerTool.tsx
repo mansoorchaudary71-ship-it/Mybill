@@ -55,7 +55,7 @@ export const METER_TRACKER_FAQS = [
   },
   {
     q: "Do my readings leave my device?",
-    a: "No. The readings are stored only in this browser, on this device. Nothing is sent to MyBill or to any electricity company.",
+    a: "No. The readings are stored only in this browser, on this device. Nothing is sent to MyBillPak or to any electricity company.",
   },
   {
     q: "My meter reading has a decimal — should I include it?",

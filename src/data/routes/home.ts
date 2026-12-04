@@ -12,11 +12,11 @@ import { SITE_URL } from "../../router/router";
 export const routes: RouteRecord[] = [
   {
     path: "/",
-    title: "MyBill — Check Duplicate Electricity Bills 2026",
+    title: "MyBillPak — Check Duplicate Electricity Bills 2026",
     description:
       "Check duplicate electricity bills for all 11 DISCOs across Pakistan in 2026. Free, no sign-up — your real bill from the official portal, right here.",
     canonical: `${SITE_URL}/`,
-    ogTitle: "MyBill — Check Duplicate Electricity Bills 2026",
+    ogTitle: "MyBillPak — Check Duplicate Electricity Bills 2026",
     ogDescription:
       "Check duplicate electricity bills for all 11 DISCOs across Pakistan in 2026. Free, no sign-up — your real bill from the official portal, right here.",
     /** The home page is the only route that shows Urdu text (the tagline). */
@@ -25,21 +25,21 @@ export const routes: RouteRecord[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "MyBill",
+        name: "MyBillPak",
         url: `${SITE_URL}/`,
         inLanguage: "en-PK",
       },
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: "MyBill",
+        name: "MyBillPak",
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/favicon.svg`,
       },
       {
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        name: "About MyBill",
+        name: "About MyBillPak",
         url: `${SITE_URL}/about/`,
       },
       {

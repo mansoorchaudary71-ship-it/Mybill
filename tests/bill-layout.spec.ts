@@ -318,7 +318,7 @@ test('PDF is one A4 page with the LESCO logo painted in', async ({ page }) => {
     return window.__billTools.downloadOriginalBillPdf(iframe, '01123456789011');
   });
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('MYBILL.PK-01123456789011.pdf');
+  expect(download.suggestedFilename()).toBe('MyBillPakPak-01123456789011.pdf');
   const path = await download.path();
   const pdf = readFileSync(path!);
   expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');

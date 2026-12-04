@@ -80,7 +80,7 @@ function hubJsonLd(
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: `${name} — MyBill`,
+      name: `${name} — MyBillPak`,
       description,
     },
     {
@@ -366,7 +366,7 @@ function HubPage(): ReactElement {
 const electricityContent: ContentBlock[] = [
   {
     type: "paragraph",
-    text: "Electricity bills in Pakistan come from 11 distribution companies (DISCOs), one per region. MyBill checks all 11 live from the official PITC portal — free, no sign-up, with your 14-digit reference number. Pick your company above to check a bill, or read on for how the tariff works.",
+    text: "Electricity bills in Pakistan come from 11 distribution companies (DISCOs), one per region. MyBillPak checks all 11 live from the official PITC portal — free, no sign-up, with your 14-digit reference number. Pick your company above to check a bill, or read on for how the tariff works.",
   },
   { type: "heading", level: 2, text: "The 11 electricity companies" },
   {
@@ -432,7 +432,7 @@ const electricityContent: ContentBlock[] = [
   {
     type: "callout",
     tone: "info",
-    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by any electricity company, PITC, NEPRA or any government body. All bills are issued by your electricity company and checked here from its official portal.",
+    text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by any electricity company, PITC, NEPRA or any government body. All bills are issued by your electricity company and checked here from its official portal.",
   },
   {
     type: "cta",
@@ -449,7 +449,7 @@ const electricityFaqs = [
     a: "Look at the header of any previous bill — it names the company (IESCO, LESCO, MEPCO and so on). The table above maps each company to its districts, so your city tells you too.",
   },
   {
-    q: "Can I check any DISCO bill on MyBill?",
+    q: "Can I check any DISCO bill on MyBillPak?",
     a: "Yes. All 11 electricity companies are checked live from the official PITC portal, free and with no sign-up. Pick your company from the cards above and enter your 14-digit reference number.",
   },
   {
@@ -466,7 +466,7 @@ const electricityFaqs = [
   },
   {
     q: "How do I pay my electricity bill online?",
-    a: "At banks and through JazzCash and Easypaisa, using the reference number on the bill. The duplicate bill you download from MyBill shows the Reference Number, Consumer ID and both payable amounts, and is accepted at banks and through JazzCash and Easypaisa.",
+    a: "At banks and through JazzCash and Easypaisa, using the reference number on the bill. The duplicate bill you download from MyBillPak shows the Reference Number, Consumer ID and both payable amounts, and is accepted at banks and through JazzCash and Easypaisa.",
   },
 ];
 
@@ -477,7 +477,7 @@ const electricityFaqs = [
 const gasContent: ContentBlock[] = [
   {
     type: "paragraph",
-    text: "Gas bills in Pakistan come from two companies: SNGPL in the north and SSGC in the south. MyBill does not check gas bills live — this page is an overview of who serves you, the current OGRA tariff, and where to check and pay. Gas lookup may be added later; electricity lookup is the only live check on this site today.",
+    text: "Gas bills in Pakistan come from two companies: SNGPL in the north and SSGC in the south. MyBillPak does not check gas bills live — this page is an overview of who serves you, the current OGRA tariff, and where to check and pay. Gas lookup may be added later; electricity lookup is the only live check on this site today.",
   },
   { type: "heading", level: 2, text: "SNGPL and SSGC — who serves you" },
   {
@@ -530,7 +530,7 @@ const gasContent: ContentBlock[] = [
   {
     type: "callout",
     tone: "info",
-    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by SNGPL, SSGC, OGRA or any government body. Gas bills are issued by your gas company and checked on its own website.",
+    text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by SNGPL, SSGC, OGRA or any government body. Gas bills are issued by your gas company and checked on its own website.",
   },
   {
     type: "cta",
@@ -543,8 +543,8 @@ const gasContent: ContentBlock[] = [
 
 const gasFaqs = [
   {
-    q: "Can MyBill check my SNGPL or SSGC gas bill?",
-    a: "No — not yet. MyBill's live lookup covers the 11 electricity companies only. Check a gas bill on the SNGPL or SSGC website, or pay it from your bank app, JazzCash or Easypaisa using the consumer number on the bill.",
+    q: "Can MyBillPak check my SNGPL or SSGC gas bill?",
+    a: "No — not yet. MyBillPak's live lookup covers the 11 electricity companies only. Check a gas bill on the SNGPL or SSGC website, or pay it from your bank app, JazzCash or Easypaisa using the consumer number on the bill.",
   },
   {
     q: "What is the gas helpline number?",
@@ -575,7 +575,7 @@ const gasFaqs = [
 const waterContent: ContentBlock[] = [
   {
     type: "paragraph",
-    text: "Water bills in Pakistan come from city agencies, not one national company. MyBill does not check water bills live — this page is an overview of who supplies water in each city, the helplines, and where to check your bill. Electricity lookup is the only live check on this site today.",
+    text: "Water bills in Pakistan come from city agencies, not one national company. MyBillPak does not check water bills live — this page is an overview of who supplies water in each city, the helplines, and where to check your bill. Electricity lookup is the only live check on this site today.",
   },
   { type: "heading", level: 2, text: "Who supplies water in your city" },
   {
@@ -608,7 +608,7 @@ const waterContent: ContentBlock[] = [
   {
     type: "callout",
     tone: "info",
-    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by any WASA, KWSC, Suthra Punjab or any government body. Water bills are issued by your city's water agency and checked on its own portal.",
+    text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by any WASA, KWSC, Suthra Punjab or any government body. Water bills are issued by your city's water agency and checked on its own portal.",
   },
   {
     type: "cta",
@@ -621,8 +621,8 @@ const waterContent: ContentBlock[] = [
 
 const waterFaqs = [
   {
-    q: "Can MyBill check my WASA water bill?",
-    a: "No — not yet. MyBill's live lookup covers the 11 electricity companies only. Check a water bill on your city's official portal: wasa.punjab.gov.pk for the Punjab WASAs, or kwsc.gos.pk for Karachi.",
+    q: "Can MyBillPak check my WASA water bill?",
+    a: "No — not yet. MyBillPak's live lookup covers the 11 electricity companies only. Check a water bill on your city's official portal: wasa.punjab.gov.pk for the Punjab WASAs, or kwsc.gos.pk for Karachi.",
   },
   {
     q: "What is the WASA helpline number?",
@@ -653,7 +653,7 @@ const waterFaqs = [
 const internetContent: ContentBlock[] = [
   {
     type: "paragraph",
-    text: "Home internet in Pakistan comes mainly from PTCL (nationwide, including Flash Fiber) and fibre providers such as Nayatel. MyBill does not check internet bills live — this page is an overview of the main providers, their helplines, and what to do when your connection is down. Electricity lookup is the only live check on this site today.",
+    text: "Home internet in Pakistan comes mainly from PTCL (nationwide, including Flash Fiber) and fibre providers such as Nayatel. MyBillPak does not check internet bills live — this page is an overview of the main providers, their helplines, and what to do when your connection is down. Electricity lookup is the only live check on this site today.",
   },
   { type: "heading", level: 2, text: "PTCL and Nayatel" },
   {
@@ -684,7 +684,7 @@ const internetContent: ContentBlock[] = [
   {
     type: "callout",
     tone: "info",
-    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by PTCL, Nayatel, PTA or any government body. Internet bills are issued by your provider and checked on its own app or website.",
+    text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by PTCL, Nayatel, PTA or any government body. Internet bills are issued by your provider and checked on its own app or website.",
   },
   {
     type: "cta",
@@ -697,8 +697,8 @@ const internetContent: ContentBlock[] = [
 
 const internetFaqs = [
   {
-    q: "Can MyBill check my PTCL or Nayatel bill?",
-    a: "No — not yet. MyBill's live lookup covers the 11 electricity companies only. Check an internet bill on your provider's app or website, or pay it from your bank app, JazzCash or Easypaisa.",
+    q: "Can MyBillPak check my PTCL or Nayatel bill?",
+    a: "No — not yet. MyBillPak's live lookup covers the 11 electricity companies only. Check an internet bill on your provider's app or website, or pay it from your bank app, JazzCash or Easypaisa.",
   },
   {
     q: "What is the PTCL helpline?",
@@ -737,7 +737,7 @@ const internetFaqs = [
 const civicContent: ContentBlock[] = [
   {
     type: "paragraph",
-    text: "Suthra Punjab is the Punjab government's province-wide sanitation programme — door-to-door waste collection, street sweeping, drain cleaning and waste disposal. Since 1 July 2025, property owners in Punjab pay a monthly sanitation fee (also called the cleanliness fee) for this service. The fee is billed separately from electricity, gas and water: it is not added to any of those bills. MyBill does not fetch Suthra Punjab bills — check them on the official Suthra Punjab portal with the 20-digit PSID from your bill.",
+    text: "Suthra Punjab is the Punjab government's province-wide sanitation programme — door-to-door waste collection, street sweeping, drain cleaning and waste disposal. Since 1 July 2025, property owners in Punjab pay a monthly sanitation fee (also called the cleanliness fee) for this service. The fee is billed separately from electricity, gas and water: it is not added to any of those bills. MyBillPak does not fetch Suthra Punjab bills — check them on the official Suthra Punjab portal with the 20-digit PSID from your bill.",
   },
   { type: "heading", level: 2, text: "What Suthra Punjab covers" },
   {
@@ -796,12 +796,12 @@ const civicContent: ContentBlock[] = [
   {
     type: "callout",
     tone: "info",
-    text: "MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by Suthra Punjab, the Punjab government or any government body. Sanitation bills are issued by the Suthra Punjab programme and checked on its own portal.",
+    text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by Suthra Punjab, the Punjab government or any government body. Sanitation bills are issued by the Suthra Punjab programme and checked on its own portal.",
   },
   {
     type: "cta",
     title: "Check your Suthra Punjab bill",
-    text: "Use your 20-digit PSID on the official portal — these bills are checked there, not on MyBill.",
+    text: "Use your 20-digit PSID on the official portal — these bills are checked there, not on MyBillPak.",
     label: "Open the Suthra Punjab bill check",
     href: "/suthra-punjab-bill/",
   },
@@ -813,8 +813,8 @@ const civicFaqs = [
     a: "The Punjab government's province-wide sanitation programme — door-to-door waste collection, street sweeping, drain cleaning and waste disposal. Since 1 July 2025, property owners in Punjab pay a monthly sanitation fee for this service.",
   },
   {
-    q: "Can I check a Suthra Punjab bill on MyBill?",
-    a: "No. MyBill's live lookup covers the 11 PITC electricity companies only. Check your sanitation bill on suthra.punjab.gov.pk/bill-check.php with your 20-digit PSID.",
+    q: "Can I check a Suthra Punjab bill on MyBillPak?",
+    a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only. Check your sanitation bill on suthra.punjab.gov.pk/bill-check.php with your 20-digit PSID.",
   },
   {
     q: "What is the PSID on a Suthra Punjab bill?",
@@ -867,7 +867,7 @@ function buildHubRecord(
 export const routes: RouteRecord[] = [
   buildHubRecord(
     "/electricity-bills/",
-    "Electricity Bills in Pakistan 2026 | MyBill",
+    "Electricity Bills in Pakistan 2026 | MyBillPak",
     "Check electricity bills for all 11 DISCOs — IESCO, LESCO, MEPCO, FESCO, GEPCO and more — free, no sign-up. Plus the Feb 2026 NEPRA tariff and slab guide.",
     "Electricity Bills",
     electricityContent,
@@ -875,7 +875,7 @@ export const routes: RouteRecord[] = [
   ),
   buildHubRecord(
     "/gas-bills/",
-    "Gas Bills in Pakistan 2026 — SNGPL & SSGC | MyBill",
+    "Gas Bills in Pakistan 2026 — SNGPL & SSGC | MyBillPak",
     "SNGPL and SSGC gas bills explained for 2026: who serves your area, the OGRA domestic tariff for 2026–27, helpline 1199, and where to check and pay.",
     "Gas Bills",
     gasContent,
@@ -883,7 +883,7 @@ export const routes: RouteRecord[] = [
   ),
   buildHubRecord(
     "/water-bills/",
-    "Water Bills in Pakistan 2026 — WASA & KWSC | MyBill",
+    "Water Bills in Pakistan 2026 — WASA & KWSC | MyBillPak",
     "WASA and KWSC water bills explained for 2026: which agency serves your city, helpline 1334, how to check your bill on the official portal, and how to pay.",
     "Water Bills",
     waterContent,
@@ -891,7 +891,7 @@ export const routes: RouteRecord[] = [
   ),
   buildHubRecord(
     "/internet-bills/",
-    "Internet Bills in Pakistan 2026 — PTCL & Nayatel | MyBill",
+    "Internet Bills 2026 — PTCL & Nayatel | MyBillPak",
     "PTCL and Nayatel internet bills explained: coverage, helplines 1218 and 1441, what to check when your internet is down, and how to escalate to PTA.",
     "Internet Bills",
     internetContent,
@@ -899,7 +899,7 @@ export const routes: RouteRecord[] = [
   ),
   buildHubRecord(
     "/suthra-punjab/",
-    "Suthra Punjab Sanitation Fee 2026 | MyBill",
+    "Suthra Punjab Sanitation Fee 2026 | MyBillPak",
     "Suthra Punjab sanitation fee explained: the monthly fee by property size, how to check your bill with the 20-digit PSID, helpline 1139, and how to pay.",
     "Suthra Punjab",
     civicContent,

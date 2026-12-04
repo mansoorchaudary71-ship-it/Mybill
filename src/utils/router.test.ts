@@ -11,12 +11,7 @@ import {
 import { getRoute, getAllRoutes } from "../router/routes";
 
 describe("normalizePath", () => {
-  it("strips the /Mybill base prefix", () => {
-    assert.equal(normalizePath("/Mybill/lesco-bill/"), "/lesco-bill");
-    assert.equal(normalizePath("/Mybill"), "/");
-    assert.equal(normalizePath("/Mybill/"), "/");
-  });
-  it("strips trailing slashes and /index.html", () => {
+  it("strips trailing slashes and /index.html (site root, no base prefix)", () => {
     assert.equal(normalizePath("/lesco-bill/"), "/lesco-bill");
     assert.equal(normalizePath("/lesco-bill/index.html"), "/lesco-bill");
     assert.equal(normalizePath("/"), "/");
@@ -37,24 +32,25 @@ describe("splitLocation", () => {
 });
 
 describe("toHref", () => {
-  it("prefixes internal paths with the Pages base", () => {
-    assert.equal(toHref("/lesco-bill/"), `${SITE_BASE}/lesco-bill/`);
-    assert.equal(toHref("/"), `${SITE_BASE}/`);
+  it("builds root-relative internal paths (SITE_BASE is empty)", () => {
+    assert.equal(SITE_BASE, "");
+    assert.equal(toHref("/lesco-bill/"), "/lesco-bill/");
+    assert.equal(toHref("/"), "/");
   });
 });
 
 describe("publicAsset", () => {
-  it("normalizes logo paths to the absolute Pages URL", () => {
-    assert.equal(publicAsset("/logos/lesco-logo.png"), "/Mybill/logos/lesco-logo.png");
-    assert.equal(publicAsset("./logos/lesco-logo.png"), "/Mybill/logos/lesco-logo.png");
-    assert.equal(publicAsset("logos/lesco-logo.png"), "/Mybill/logos/lesco-logo.png");
+  it("normalizes logo paths to root-absolute URLs", () => {
+    assert.equal(publicAsset("/logos/lesco-logo.png"), "/logos/lesco-logo.png");
+    assert.equal(publicAsset("./logos/lesco-logo.png"), "/logos/lesco-logo.png");
+    assert.equal(publicAsset("logos/lesco-logo.png"), "/logos/lesco-logo.png");
   });
 });
 
 describe("isRouterLink", () => {
   it("accepts internal page links", () => {
-    assert.equal(isRouterLink("/Mybill/lesco-bill/"), true);
     assert.equal(isRouterLink("/lesco-bill/"), true);
+    assert.equal(isRouterLink("/"), true);
   });
   it("rejects assets, files, anchors and external links", () => {
     assert.equal(isRouterLink("/assets/index-abc.js"), false);
@@ -70,7 +66,6 @@ describe("route registry", () => {
   it("always has a home route", () => {
     assert.ok(getRoute("/"));
     assert.equal(getRoute("/")?.kind, "home");
-    assert.equal(getRoute("/Mybill/")?.kind, "home");
   });
   it("lists at least the home route", () => {
     assert.ok(getAllRoutes().length >= 1);

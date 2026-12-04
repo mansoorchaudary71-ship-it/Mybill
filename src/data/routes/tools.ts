@@ -41,7 +41,7 @@ function toolJsonLd(path: string, name: string, faqs: Array<{ q: string; a: stri
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: `${name} — MyBill`,
+      name: `${name} — MyBillPak`,
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
@@ -69,11 +69,11 @@ function toolBreadcrumbs(label: string) {
 export const routes: RouteRecord[] = [
   {
     path: "/tools/meter-reading-tracker/",
-    title: "Meter Reading Tracker & Bill Predictor 2026 | MyBill",
+    title: "Meter Reading Tracker & Bill Predictor 2026 | MyBillPak",
     description:
       "Track your meter readings and forecast your month-end units and bill before you cross the 200-unit protected limit. Free — readings stay on your device.",
     canonical: `${SITE_URL}/tools/meter-reading-tracker/`,
-    ogTitle: "Meter Reading Tracker & Bill Predictor 2026 | MyBill",
+    ogTitle: "Meter Reading Tracker & Bill Predictor 2026 | MyBillPak",
     ogDescription:
       "Track your meter readings and forecast your month-end units and bill before you cross the 200-unit protected limit. Free — readings stay on your device.",
     jsonLd: toolJsonLd(
@@ -90,11 +90,11 @@ export const routes: RouteRecord[] = [
   },
   {
     path: "/tools/electricity-bill-calculator/",
-    title: "Electricity Bill Calculator 2026 | MyBill",
+    title: "Electricity Bill Calculator 2026 | MyBillPak",
     description:
       "Estimate your Pakistani electricity bill from units, consumer type and sanctioned load — energy, fixed charge, FPA, QTA and taxes, line by line, for 2026.",
     canonical: `${SITE_URL}/tools/electricity-bill-calculator/`,
-    ogTitle: "Electricity Bill Calculator 2026 | MyBill",
+    ogTitle: "Electricity Bill Calculator 2026 | MyBillPak",
     ogDescription:
       "Estimate your Pakistani electricity bill from units, consumer type and sanctioned load — energy, fixed charge, FPA, QTA and taxes, line by line, for 2026.",
     jsonLd: toolJsonLd(
@@ -111,11 +111,11 @@ export const routes: RouteRecord[] = [
   },
   {
     path: "/tools/bill-payment-status/",
-    title: "Bill Payment Status 2026 — Due Date & Surcharge | MyBill",
+    title: "Bill Payment Status 2026 — Due Date | MyBillPak",
     description:
       "Work out a bill's payment status from its details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
     canonical: `${SITE_URL}/tools/bill-payment-status/`,
-    ogTitle: "Bill Payment Status 2026 — Due Date & Surcharge | MyBill",
+    ogTitle: "Bill Payment Status 2026 — Due Date | MyBillPak",
     ogDescription:
       "Work out a bill's payment status from its details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
     jsonLd: toolJsonLd(
@@ -132,11 +132,11 @@ export const routes: RouteRecord[] = [
   },
   {
     path: "/tools/net-metering-calculator/",
-    title: "Net Metering Calculator 2026 | MyBill",
+    title: "Net Metering Calculator 2026 | MyBillPak",
     description:
       "Work out a month of rooftop solar in 2026: import and export units, the export credit and the payable balance — under net billing or old net metering.",
     canonical: `${SITE_URL}/tools/net-metering-calculator/`,
-    ogTitle: "Net Metering Calculator 2026 | MyBill",
+    ogTitle: "Net Metering Calculator 2026 | MyBillPak",
     ogDescription:
       "Work out a month of rooftop solar in 2026: import and export units, the export credit and the payable balance — under net billing or old net metering.",
     jsonLd: toolJsonLd(
@@ -153,11 +153,11 @@ export const routes: RouteRecord[] = [
   },
   {
     path: "/tools/peak-hours/",
-    title: "Peak & Off-Peak Hours 2026 | MyBill",
+    title: "Peak & Off-Peak Hours 2026 | MyBillPak",
     description:
       "Live peak-hours status and the seasonal time-of-use timetable for all DISCOs and K-Electric in 2026, plus energy-saving tips for the expensive hours.",
     canonical: `${SITE_URL}/tools/peak-hours/`,
-    ogTitle: "Peak & Off-Peak Hours 2026 | MyBill",
+    ogTitle: "Peak & Off-Peak Hours 2026 | MyBillPak",
     ogDescription:
       "Live peak-hours status and the seasonal time-of-use timetable for all DISCOs and K-Electric in 2026, plus energy-saving tips for the expensive hours.",
     jsonLd: toolJsonLd(

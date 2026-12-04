@@ -54,11 +54,11 @@ const GUIDES: Array<{ href: string; title: string; text: string }> = [
 export const routes: RouteRecord[] = [
   {
     path: "/guides/",
-    title: "Bill Guides 2026 — Read, Pay & Understand | MyBill",
+    title: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     description:
       "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
     canonical: `${SITE_URL}/guides/`,
-    ogTitle: "Bill Guides 2026 — Read, Pay & Understand | MyBill",
+    ogTitle: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     ogDescription:
       "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
     jsonLd: [

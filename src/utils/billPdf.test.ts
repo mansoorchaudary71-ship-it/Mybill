@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { billPdfFileName, BillPdfNotReadyError } from './billPdf';
 
-test('billPdfFileName builds the MYBILL.PK reference file name', () => {
-  assert.equal(billPdfFileName('01123456789011'), 'MYBILL.PK-01123456789011.pdf');
+test('billPdfFileName builds the MyBillPakPak reference file name', () => {
+  assert.equal(billPdfFileName('01123456789011'), 'MyBillPakPak-01123456789011.pdf');
   // Spaces / dashes in the reference are stripped, never kept.
-  assert.equal(billPdfFileName('01 12345 6789011'), 'MYBILL.PK-01123456789011.pdf');
-  assert.equal(billPdfFileName('01-12345-6789011'), 'MYBILL.PK-01123456789011.pdf');
+  assert.equal(billPdfFileName('01 12345 6789011'), 'MyBillPakPak-01123456789011.pdf');
+  assert.equal(billPdfFileName('01-12345-6789011'), 'MyBillPakPak-01123456789011.pdf');
 });
 
 test('the reconstructed-summary PDF generator is gone', async () => {

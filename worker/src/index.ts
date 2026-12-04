@@ -77,8 +77,12 @@ interface Env {
 
 const SESSION_TTL_MS = 8 * 60 * 1000;
 
-// The live site origin, plus localhost for local development.
+// The live site origins (custom domain + www), the legacy GitHub Pages
+// origin (kept during the domain transition), plus localhost for local
+// development.
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://mybillpak.com',
+  'https://www.mybillpak.com',
   'https://mansoorchaudary71-ship-it.github.io',
   'http://localhost:3000',
   'http://localhost:5173',

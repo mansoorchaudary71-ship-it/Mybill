@@ -48,7 +48,7 @@ interface HomeViewProps {
   }>;
 }
 
-/** Hero carousel slides: MyBill's own copy. The gradient is uniform —
+/** Hero carousel slides: MyBillPak's own copy. The gradient is uniform —
  * emerald to ocean blue — on the carousel surface, not per slide. */
 const HERO_SLIDES: Array<{
   title: string;
@@ -81,7 +81,7 @@ const HERO_SLIDES: Array<{
  * billhelp.pk. Cover art is a flat SVG illustration per guide
  * (public/guides/*.svg, no external images, no fake numbers or logos).
  * Date is the day the guide pages were published (3 Dec 2026,
- * commit 481bcf6c); attribution is MYBILL.PK only.
+ * commit 481bcf6c); attribution is MyBillPakPak only.
  */
 const GUIDE_CARDS: Array<{
   path: string;
@@ -939,7 +939,7 @@ export function HomeView({
       {/* 2. Hero carousel — compact gradient slider, stepped auto-scroll, pill dots */}
       <section
         aria-roledescription="carousel"
-        aria-label="MyBill highlights"
+        aria-label="MyBillPak highlights"
         onMouseEnter={() => {
           heroHoveringRef.current = true;
           setHeroPaused(true);
@@ -1084,12 +1084,12 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 4. Explore MyBill — real links to hubs, tools, top utilities, guides (SEO internal linking) */}
-      <section aria-label="Explore MyBill">
+      {/* 4. Explore MyBillPak — real links to hubs, tools, top utilities, guides (SEO internal linking) */}
+      <section aria-label="Explore MyBillPak">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
-              Explore MyBill
+              Explore MyBillPak
             </h2>
             <p className="text-[13.5px] font-normal text-ink-3 mt-0.5">
               Bill hubs, tools, top utilities and guides
@@ -1607,7 +1607,7 @@ export function HomeView({
                     className="w-3.5 h-3.5"
                     aria-hidden="true"
                   />
-                  3 Dec 2026 · MYBILL.PK
+                  3 Dec 2026 · MyBillPakPak
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui">
                   Read the guide

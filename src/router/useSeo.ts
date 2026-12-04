@@ -58,9 +58,9 @@ function upsertJsonLd(jsonLd: Array<Record<string, unknown>>): void {
 }
 
 export const NOT_FOUND_SEO = {
-  title: "Page not found — MyBill",
+  title: "Page not found — MyBillPak",
   description:
-    "That page does not exist on MyBill. Check a duplicate electricity bill for any of the 11 DISCOs, free and without sign-up.",
+    "That page does not exist on MyBillPak. Check a duplicate electricity bill for any of the 11 DISCOs, free and without sign-up.",
 };
 
 const NASTALIQ_HREF =
@@ -85,7 +85,7 @@ export function useSeo(route: RouteRecord | undefined): void {
     );
     upsertMeta("og:url", { property: "og:url" }, canonical);
     upsertMeta("og:image", { property: "og:image" }, OG_IMAGE);
-    upsertMeta("og:site_name", { property: "og:site_name" }, "MyBill");
+    upsertMeta("og:site_name", { property: "og:site_name" }, "MyBillPak");
     upsertMeta("og:locale", { property: "og:locale" }, "en_PK");
     upsertMeta(
       "twitter:card",

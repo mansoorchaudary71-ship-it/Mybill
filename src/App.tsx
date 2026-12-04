@@ -253,12 +253,12 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         {/* Top bar: brand mark + live chip, nav links, theme toggle */}
         <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
           <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
-            {/* Brand: MYBILL.PK Concept A lockup */}
+            {/* Brand: MYBILLPAK Concept A lockup */}
             <button
               type="button"
               onClick={() => handleNavigateTab("home")}
               className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
-              aria-label="MYBILL.PK — home"
+              aria-label="MYBILLPAK — home"
             >
               <LogoLockup iconClassName="h-10 w-10 sm:h-12 sm:w-12" />
             </button>
@@ -372,7 +372,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <div className="max-w-[1060px] mx-auto px-[18px]">
             <div className="bg-surface border border-line rounded-[14px] px-[18px] py-4 mb-10">
               <b className="text-ink">
-                MyBill is an independent helper site.
+                MyBillPak is an independent helper site.
               </b>{" "}
               It is not affiliated with, authorised or endorsed by any
               electricity company, PITC, NEPRA or
@@ -413,6 +413,15 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                     118
                   </a>
                 </p>
+                <p>
+                  Email:{" "}
+                  <a
+                    href="mailto:support@mybillpak.com"
+                    className="font-medium text-oneui"
+                  >
+                    support@mybillpak.com
+                  </a>
+                </p>
                 <nav
                   aria-label="Footer navigation"
                   className="flex flex-col items-start gap-1.5 pt-1"
@@ -433,7 +442,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                   className="flex flex-col items-start gap-1.5 pt-1"
                 >
                   {[
-                    { label: "About MyBill", href: "/about/" },
+                    { label: "About MyBillPak", href: "/about/" },
                     { label: "Contact", href: "/contact/" },
                     { label: "Privacy Policy", href: "/privacy-policy/" },
                     { label: "Terms of Use", href: "/terms/" },
@@ -469,7 +478,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
 
             <div className="mt-10 pt-5 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-ink-3">
               <p>
-                &copy; 2026 MyBill — Made for everyone who has ever waited for
+                &copy; 2026 MyBillPak — Made for everyone who has ever waited for
                 a paper bill that never came.
               </p>
               <p>

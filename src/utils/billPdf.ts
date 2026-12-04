@@ -75,10 +75,10 @@ const A4_HEIGHT_PT = 841.89; // A4 height, points
 const A4_RATIO = A4_HEIGHT_PT / A4_WIDTH_PT; // 1.4142
 const MAX_CANVAS_DIMENSION = 16000; // below the browser canvas limit
 
-/** Direct-download file name, e.g. `MYBILL.PK-01123456789011.pdf`. */
+/** Direct-download file name, e.g. `MyBillPakPak-01123456789011.pdf`. */
 export function billPdfFileName(referenceDigits: string): string {
   const digits = (referenceDigits || '').replace(/\D/g, '');
-  return `MYBILL.PK-${digits}.pdf`;
+  return `MyBillPakPak-${digits}.pdf`;
 }
 
 export class BillPdfNotReadyError extends Error {
@@ -90,7 +90,7 @@ export class BillPdfNotReadyError extends Error {
 
 /**
  * Render the bill document inside `iframe` into an A4 PDF and trigger a
- * direct download named `MYBILL.PK-[ReferenceNumber].pdf`. The iframe must
+ * direct download named `MyBillPakPak-[ReferenceNumber].pdf`. The iframe must
  * be mounted and visible (expanded) so its document has layout; the
  * caller expands it first. Throws on failure — the caller shows an inline
  * error and must never fall back to a rebuilt summary.
@@ -151,7 +151,7 @@ export async function downloadOriginalBillPdf(
 
   const pdf = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
   pdf.setProperties({
-    title: `MYBILL.PK duplicate bill ${referenceDigits.replace(/\D/g, '')}`,
+    title: `MyBillPakPak duplicate bill ${referenceDigits.replace(/\D/g, '')}`,
   });
 
   const ratio = canvas.height / canvas.width;

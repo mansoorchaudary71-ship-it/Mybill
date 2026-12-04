@@ -13,10 +13,8 @@
  *
  * Asset paths: Vite emits relative asset refs (base './'). A nested
  * page (depth 1+) rebases them with '../' so they still resolve.
- * dist/404.html is served at ANY depth, so its refs use the absolute
- * /Mybill/ prefix instead. Plain `vite preview` / a static server
- * serving dist/ at a domain root will still render every page — only
- * 404.html's absolute refs assume the /Mybill/ Pages subpath.
+ * dist/404.html is served at ANY depth, so its refs use absolute root refs instead. Plain `vite preview` / a static server
+ * serving dist/ at a domain root will still render every page.
  *
  * CI-safe: no browser, no network, only node + the built bundles.
  */
@@ -30,7 +28,7 @@ const root = path.resolve(__dirname, "..");
 const distDir = path.join(root, "dist");
 const serverEntry = path.join(root, "dist-server", "entry-server.js");
 
-const SITE_URL = "https://mansoorchaudary71-ship-it.github.io/Mybill";
+const SITE_URL = "https://mybillpak.com";
 
 const { render, getAllRoutes } = await import(serverEntry);
 
@@ -66,9 +64,9 @@ function rebaseAssets(html, depth) {
   return html.replace(/(src|href)="\.\//g, `$1="${prefix}`);
 }
 
-/** 404.html can be served at any depth — use absolute /Mybill/ refs. */
+/** 404.html can be served at any depth — use absolute root refs. */
 function absolutizeAssets(html) {
-  return html.replace(/(src|href)="\.\//g, '$1="/Mybill/');
+  return html.replace(/(src|href)="\.\//g, '$1="/');
 }
 
 function routeDepth(routePath) {
@@ -102,8 +100,8 @@ for (const route of routes) {
 {
   const { html } = render("/__not-found__");
   const head = [
-    `<title>Page not found — MyBill</title>`,
-    `<meta name="description" content="That page does not exist on MyBill. Check a duplicate electricity bill for any of the 11 DISCOs, free and without sign-up." />`,
+    `<title>Page not found — MyBillPak</title>`,
+    `<meta name="description" content="That page does not exist on MyBillPak. Check a duplicate electricity bill for any of the 11 DISCOs, free and without sign-up." />`,
     `<meta name="robots" content="noindex" />`,
     `<link rel="canonical" href="${SITE_URL}/" />`,
   ].join("\n    ");

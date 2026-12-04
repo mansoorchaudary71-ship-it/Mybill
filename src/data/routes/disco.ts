@@ -57,7 +57,7 @@ function discoJsonLd(p: ProviderInfo, faqs: Array<{ q: string; a: string }>) {
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: `${p.name} Bill Checker — MyBill`,
+      name: `${p.name} Bill Checker — MyBillPak`,
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
@@ -170,7 +170,7 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
     },
     {
       type: "paragraph",
-      text: "Pay the bill at any bank counter with the printed duplicate, or through JazzCash, Easypaisa or your bank’s mobile app using the 14-digit reference number. A duplicate bill is usually accepted for payment if it shows your reference number — confirm with your bank first if you are unsure. Keep the payment receipt until the next bill shows the payment; MyBill cannot confirm whether a bill has been paid, so check your receipt or call the electricity helpline 118.",
+      text: "Pay the bill at any bank counter with the printed duplicate, or through JazzCash, Easypaisa or your bank’s mobile app using the 14-digit reference number. A duplicate bill is usually accepted for payment if it shows your reference number — confirm with your bank first if you are unsure. Keep the payment receipt until the next bill shows the payment; MyBillPak cannot confirm whether a bill has been paid, so check your receipt or call the electricity helpline 118.",
     },
     { type: "heading", level: 2, text: "Related bill checks and tools" },
     {
@@ -184,7 +184,7 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
     {
       type: "callout",
       tone: "info",
-      text: `MyBill is an independent helper site. It is not affiliated with, authorised or endorsed by ${p.name}, PITC, NEPRA or any government body. All bills are issued by ${p.name} and checked here from its official portal.`,
+      text: `MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by ${p.name}, PITC, NEPRA or any government body. All bills are issued by ${p.name} and checked here from its official portal.`,
     },
     {
       type: "cta",
@@ -208,7 +208,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "Why does the checker ask for a security code?",
-      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBillPak shows you the portal's own code and you type it once here — no other website opens.",
     },
     {
       q: "How do I pay my LESCO bill after checking it?",
@@ -216,11 +216,11 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How can I check whether my LESCO bill has been paid?",
-      a: "MyBill cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
     {
       q: "How do I get free SMS alerts before my LESCO due date?",
-      a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
     },
     {
       q: "Who do I call if my LESCO bill has a wrong reading or never arrived?",
@@ -246,7 +246,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get free SMS alerts before my IESCO due date?",
-      a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
     },
     {
       q: "Who do I call about a wrong meter reading on my IESCO bill?",
@@ -268,15 +268,15 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "What is the security code the checker asks for?",
-      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBillPak shows you the portal's own code and you type it once here — no other website opens.",
     },
     {
-      q: "Is the duplicate MEPCO bill from MyBill accepted for payment?",
+      q: "Is the duplicate MEPCO bill from MyBillPak accepted for payment?",
       a: "A duplicate bill is usually accepted if it shows your reference number. The bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals, and can be downloaded as a PDF with the Download PDF button. Confirm with your bank first if you are unsure.",
     },
     {
       q: "How do I get SMS alerts before my MEPCO due date?",
-      a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
     },
   ],
   fesco: [
@@ -302,7 +302,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I check whether my FESCO bill is paid?",
-      a: "MyBill cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
   ],
   gepco: [
@@ -320,7 +320,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get free SMS alerts for my GEPCO bill?",
-      a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
     },
     {
       q: "What happens if I pay my GEPCO bill after the due date?",
@@ -345,12 +345,12 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
       a: "Your reference number is printed on past JazzCash, Easypaisa or bank payment receipts. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.",
     },
     {
-      q: "Is the duplicate PESCO bill from MyBill accepted at banks?",
+      q: "Is the duplicate PESCO bill from MyBillPak accepted at banks?",
       a: "A duplicate bill is usually accepted if it shows your reference number. The bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals, and can be downloaded as a PDF with the Download PDF button. Confirm with your bank first if you are unsure.",
     },
     {
       q: "How do I check whether my PESCO bill has been paid?",
-      a: "MyBill cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
     {
       q: "Who do I call for a PESCO billing complaint?",
@@ -368,7 +368,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "Why does the checker ask for a security code?",
-      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBillPak shows you the portal's own code and you type it once here — no other website opens.",
     },
     {
       q: "How do I pay my HESCO bill after checking it?",
@@ -376,7 +376,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get SMS alerts before my HESCO due date?",
-      a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
     },
     {
       q: "What should I do if my HESCO bill shows arrears?",
@@ -398,7 +398,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get free SMS alerts for my HAZECO bill?",
-      a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
     },
     {
       q: "What happens if I pay my HAZECO bill late?",
@@ -424,11 +424,11 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "Why does the checker ask for a security code?",
-      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBillPak shows you the portal's own code and you type it once here — no other website opens.",
     },
     {
       q: "How do I check whether my SEPCO bill has been paid?",
-      a: "MyBill cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
     {
       q: "Who do I call if my SEPCO bill never arrived?",
@@ -450,11 +450,11 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get SMS alerts before my QESCO due date?",
-      a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
     },
     {
       q: "What is the security code the checker asks for?",
-      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBill shows you the portal's own code and you type it once here — no other website opens.",
+      a: "The official bill portal asks for the security code shown on its page before it releases a bill. MyBillPak shows you the portal's own code and you type it once here — no other website opens.",
     },
     {
       q: "Who do I call if my QESCO bill has a wrong reading?",
@@ -475,7 +475,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
       a: "Check a past JazzCash, Easypaisa or bank payment receipt — the reference number is on it. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.",
     },
     {
-      q: "Is the duplicate TESCO bill from MyBill accepted for payment?",
+      q: "Is the duplicate TESCO bill from MyBillPak accepted for payment?",
       a: "A duplicate bill is usually accepted if it shows your reference number. The bill sheet shows your Reference Number, Consumer ID, and the Payable Within Due Date and After Due Date totals, and can be downloaded as a PDF with the Download PDF button. Confirm with your bank first if you are unsure.",
     },
     {
@@ -498,10 +498,10 @@ function buildDiscoRecord(p: ProviderInfo): RouteRecord {
   }
   return {
     path: `/${p.id}-bill/`,
-    title: `${p.name} Bill Check Online 2026 | MyBill`,
+    title: `${p.name} Bill Check Online 2026 | MyBillPak`,
     description: `Check your ${p.name} duplicate bill online — 14-digit reference no. ${area} and nearby areas, free, no sign-up; your real bill from the official portal.`,
     canonical: `${SITE_URL}/${p.id}-bill/`,
-    ogTitle: `${p.name} Bill Check Online 2026 | MyBill`,
+    ogTitle: `${p.name} Bill Check Online 2026 | MyBillPak`,
     ogDescription: `Check your ${p.name} duplicate bill online — 14-digit reference no. ${area} and nearby areas, free, no sign-up; your real bill from the official portal.`,
     jsonLd: discoJsonLd(p, faqs),
     kind: "disco",

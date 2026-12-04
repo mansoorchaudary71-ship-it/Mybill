@@ -326,7 +326,7 @@ export function companySpotlightGradient(brandColor: string): string {
 /**
  * Resolve a public/ asset path (e.g. '/logos/x.png') against the Vite
  * base, so images load both from a domain root and from a subpath
- * (e.g. GitHub Pages project URL /Mybill/). In dev and plain builds the
+ * (e.g. a GitHub Pages project URL). In dev and plain builds the
  * base is '/', so the path is unchanged. Safe to import under Node (tests):
  * import.meta.env is undefined there and the base falls back to '/'.
  */

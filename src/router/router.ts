@@ -1,32 +1,32 @@
 /**
- * Tiny custom client-side router for MyBill.
+ * Tiny custom client-side router for MyBillPak.
  *
  * Why custom (no react-router):
  * - The site has ~39 mostly-static routes and a single-page tab UI; a
  *   100-line router is smaller than the dependency and keeps full control
- *   over the /Mybill/ GitHub Pages base prefix and the prerender contract.
+ *   over the site root (custom domain mybillpak.com) and the prerender contract.
  * - The router must work in three runtimes: the Vite client bundle, the
  *   Vite SSR bundle (prerender), and plain full-page loads of prerendered
  *   HTML. A dependency would not buy anything here.
  *
- * Base-prefix rule:
- * - The live site is served from GitHub Pages at /Mybill/. Every internal
+ * Base rule:
+ * - The live site is served from GitHub Pages at mybillpak.com (site root). Every internal
  *   link is built with `toHref()` = SITE_BASE + path, so prerendered HTML
  *   and the hydrated client agree on hrefs (no hydration mismatch).
- * - `normalizePath()` strips that prefix (when present), a trailing
+ * - `normalizePath()` strips a trailing
  *   `/index.html`, and a trailing slash, so the same code works when the
- *   build is served from a domain root, from /Mybill/, or from the Vite
+ *   build is served from a domain root or from the Vite
  *   dev server.
  */
 
 import { createContext, useContext } from "react";
 
-export const SITE_BASE = "/Mybill";
+export const SITE_BASE = "";
 
 /** Live base URL used for canonical + OG URLs and the sitemap. */
-export const SITE_URL = "https://mansoorchaudary71-ship-it.github.io/Mybill";
+export const SITE_URL = "https://mybillpak.com";
 
-/** Build an internal href, e.g. toHref('/lesco-bill/') -> '/Mybill/lesco-bill/'. */
+/** Build an internal href, e.g. toHref('/lesco-bill/') -> '/lesco-bill/'. */
 export function toHref(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${SITE_BASE}${p}`;
@@ -34,16 +34,16 @@ export function toHref(path: string): string {
 
 /**
  * Absolute URL for a file in public/ (logos, favicons), e.g.
- * publicAsset('/logos/lesco-logo.png') -> '/Mybill/logos/lesco-logo.png'.
+ * publicAsset('/logos/lesco-logo.png') -> '/logos/lesco-logo.png'.
  *
  * Why not assetUrl() from providers.ts: that helper builds from Vite's
  * import.meta.env.BASE_URL, which is './' in the client bundle (a
- * page-relative URL — resolves to /Mybill/lesco-bill/logos/... on nested
+ * page-relative URL — resolves to /lesco-bill/logos/... on nested
  * routes, 404) and '/' in the SSR bundle (root-absolute — 404s on the
- * /Mybill/ Pages subpath, and mismatches the client on hydration).
+ * a Pages subpath, and mismatches the client on hydration).
  * publicAsset() is identical in SSR and in the production client, so
  * prerendered <img> tags survive hydration. When the build is served
- * from a domain root instead of /Mybill/ (e.g. the Vite dev server),
+ * from a domain root (e.g. the Vite dev server),
  * it falls back to a root-absolute URL.
  */
 export function publicAsset(path: string | undefined): string | undefined {
@@ -60,8 +60,8 @@ export function publicAsset(path: string | undefined): string | undefined {
 
 /**
  * Normalize any pathname (or full URL string) to a route path:
- * '/Mybill/lesco-bill/' -> '/lesco-bill/', '/lesco-bill/index.html' ->
- * '/lesco-bill/', '/Mybill' -> '/', '/' -> '/'. The home route is '/';
+ * '/lesco-bill/' -> '/lesco-bill/', '/lesco-bill/index.html' -> '/lesco-bill/',
+ * '/' -> '/'. The home route is '/';
  * every other route keeps its trailing slash.
  */
 export function normalizePath(raw: string): string {

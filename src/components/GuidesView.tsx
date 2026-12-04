@@ -17,15 +17,15 @@ export const FAQS = [
   },
   {
     q: "How can I verify whether my bill has been paid or not?",
-    a: "MyBill cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device — it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+    a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device — it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
   },
   {
-    q: "Are duplicate bills printed from MyBill accepted at banks and JazzCash/Easypaisa?",
+    q: "Are duplicate bills printed from MyBillPak accepted at banks and JazzCash/Easypaisa?",
     a: "Usually, yes — a duplicate bill is accepted if it shows your reference number. Every duplicate bill sheet displays your Reference Number, Consumer ID, Payable Within Due Date, and After Due Date totals, and can be downloaded as a PDF via the Download PDF button. Confirm with your bank first if you are unsure.",
   },
   {
     q: "How do I get free SMS alerts before my due date?",
-    a: "MyBill does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+    a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
   },
 ];
 

@@ -2,15 +2,15 @@
  * Site pages (Wave 2D): About, Contact, Privacy Policy, Terms of Use.
  *
  * 4 pages, all kind 'info', lookup 'informational'. Plain, honest
- * content: who runs MyBill, that it is independent and not affiliated
+ * content: who runs MyBillPak, that it is independent and not affiliated
  * with PITC or any DISCO, how bills are fetched from the official
  * portal, that the security code is typed by the visitor (never solved
  * or bypassed), and that saved bills live only in the visitor's browser.
  *
- * Contact page note: MyBill has NO contact email yet. The placeholder
- * below is deliberately obvious — do not replace it with another
- * site's address (e.g. support@easygradetool.com, which belongs to a
- * different site). Fill it in once a MyBill address exists.
+ * Contact email: support@mybillpak.com (decided 2026-12-04; the mailbox
+ * itself is set up separately via free email forwarding). Never use
+ * another site's address here (e.g. support@easygradetool.com, which
+ * belongs to a different site).
  *
  * Rendering: each record points at the tiny generic `PageView` below
  * (same pattern as InfoPage in info.ts), which renders the record's
@@ -37,7 +37,7 @@ function PageView(): ReactElement {
   const route = getRoute(path);
   const content = route?.content ?? [];
   const h1 =
-    route?.heading ?? (route?.title ?? "MyBill").replace(/ \| MyBill$/, "");
+    route?.heading ?? (route?.title ?? "MyBillPak").replace(/ \| MyBillPak$/, "");
   return createElement(
     "div",
     { className: "space-y-8" },
@@ -88,7 +88,7 @@ interface PageSpec {
 }
 
 const PAGE_SIBLINGS = [
-  { label: "About MyBill", href: "/about/" },
+  { label: "About MyBillPak", href: "/about/" },
   { label: "Contact", href: "/contact/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
   { label: "Terms of Use", href: "/terms/" },
@@ -184,11 +184,11 @@ const HELP_CENTER_FAQS = [
 export const routes: RouteRecord[] = [
   {
     path: "/help-center/",
-    title: "Help Center 2026 — Utility Helplines & Complaints | MyBill",
+    title: "Help Center 2026 — Helplines & Complaints | MyBillPak",
     description:
       "Every Pakistani utility helpline in one searchable table: electricity 118, gas 1199, PTCL 1218, WASA 1334, Suthra Punjab 1139, plus SMS codes and more.",
     canonical: `${SITE_URL}/help-center/`,
-    ogTitle: "Help Center 2026 — Utility Helplines & Complaints | MyBill",
+    ogTitle: "Help Center 2026 — Helplines & Complaints | MyBillPak",
     ogDescription:
       "Every Pakistani utility helpline in one searchable table: electricity 118, gas 1199, PTCL 1218, WASA 1334, Suthra Punjab 1139, plus SMS codes and more.",
     jsonLd: [
@@ -225,44 +225,48 @@ export const routes: RouteRecord[] = [
   },
   pageRoute({
     path: "/about/",
-    label: "About MyBill",
-    heading: "About MyBill",
-    title: "About MyBill 2026 — Who Runs This Site | MyBill",
+    label: "About MyBillPak",
+    heading: "About MyBillPak",
+    title: "About MyBillPak 2026 — Who Runs This Site | MyBillPak",
     description:
-      "MyBill is a free, independent bill checker run by Muhammad Mansoor Haidar. It is not affiliated with PITC or any DISCO — learn who runs it and why.",
+      "MyBillPak is a free, independent bill checker run by Muhammad Mansoor Haidar. It is not affiliated with PITC or any DISCO — learn who runs it and why.",
     pageType: "AboutPage",
     content: [
-      { type: "heading", level: 2, text: "Who runs MyBill?" },
+      { type: "heading", level: 2, text: "Who runs MyBillPak?" },
       {
         type: "paragraph",
-        text: "MyBill is run by Muhammad Mansoor Haidar, a building inspector in Punjab, Pakistan. He built it because checking a duplicate electricity bill meant a trip to the office or a confusing portal — this site puts the real bill on one page, for free.",
+        text: "MyBillPak is run by Muhammad Mansoor Haidar, a building inspector in Punjab, Pakistan. He built it because checking a duplicate electricity bill meant a trip to the office or a confusing portal — this site puts the real bill on one page, for free.",
       },
       { type: "heading", level: 2, text: "Independent — not affiliated" },
       {
         type: "paragraph",
-        text: "MyBill is independent. It is not run by, affiliated with, or endorsed by PITC (whose portal serves the bills), WAPDA, or any of the 11 electricity distribution companies (DISCOs). The bill you see is fetched live from the official portal at bill.pitc.com.pk.",
+        text: "MyBillPak is independent. It is not run by, affiliated with, or endorsed by PITC (whose portal serves the bills), WAPDA, or any of the 11 electricity distribution companies (DISCOs). The bill you see is fetched live from the official portal at bill.pitc.com.pk.",
       },
       { type: "heading", level: 2, text: "How a bill is fetched" },
       {
         type: "list",
         items: [
           "You enter your 14-digit reference number and choose your DISCO.",
-          "MyBill asks the official PITC portal for that bill.",
-          "The portal shows a security code — you type the 6 characters yourself. MyBill never solves or bypasses it.",
+          "MyBillPak asks the official PITC portal for that bill.",
+          "The portal shows a security code — you type the 6 characters yourself. MyBillPak never solves or bypasses it.",
           "Your bill appears on this site, with a download-PDF and print option.",
         ],
       },
       { type: "heading", level: 2, text: "What is stored — and what is not" },
       {
         type: "paragraph",
-        text: "Saved bills and reference numbers are stored only in your own browser (localStorage on your device). MyBill has no accounts and no database. The server that talks to PITC processes your reference number and security code to fetch the bill and keeps nothing after the check.",
+        text: "Saved bills and reference numbers are stored only in your own browser (localStorage on your device). MyBillPak has no accounts and no database. The server that talks to PITC processes your reference number and security code to fetch the bill and keeps nothing after the check.",
+      },
+      {
+        type: "paragraph",
+        text: "Questions about the site itself can be emailed to support@mybillpak.com.",
       },
       {
         type: "links",
         items: [
           { label: "Check your electricity bill", href: "/" },
           { label: "Bill guides", href: "/guides/" },
-          { label: "Contact MyBill", href: "/contact/" },
+          { label: "Contact MyBillPak", href: "/contact/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },
           { label: "Terms of Use", href: "/terms/" },
         ],
@@ -272,20 +276,20 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/contact/",
     label: "Contact",
-    heading: "Contact MyBill",
-    title: "Contact MyBill 2026 — Get in Touch | MyBill",
+    heading: "Contact MyBillPak",
+    title: "Contact MyBillPak 2026 — Get in Touch | MyBillPak",
     description:
-      "How to reach the person behind MyBill. The contact email is being set up — until then, use the helpline numbers listed here for any bill problem.",
+      "How to reach the person behind MyBillPak — email support@mybillpak.com for site questions. For bill problems, use the helpline numbers listed here.",
     pageType: "ContactPage",
     content: [
       {
         type: "paragraph",
-        text: "MyBill is a one-person project run by Muhammad Mansoor Haidar. There is no support team and no call centre.",
+        text: "MyBillPak is a one-person project run by Muhammad Mansoor Haidar. There is no support team and no call centre.",
       },
       {
         type: "callout",
         tone: "warning",
-        text: "Contact email — to be added. MyBill does not have a contact email yet. The email address will be published here as soon as one is set up. Do not email any other address expecting a MyBill reply.",
+        text: "Contact email: support@mybillpak.com. Email here only about the site itself — for bill problems, call the electricity helpline 118 or your DISCO's complaint number.",
       },
       {
         type: "heading",
@@ -294,16 +298,17 @@ export const routes: RouteRecord[] = [
       },
       {
         type: "paragraph",
-        text: "MyBill cannot fix a bill, change a reading, or confirm a payment. For wrong readings, high bills, or payment questions, call the electricity helpline 118 or your DISCO's complaint number — see the helplines guide.",
+        text: "MyBillPak cannot fix a bill, change a reading, or confirm a payment. For wrong readings, high bills, or payment questions, call the electricity helpline 118 or your DISCO's complaint number — see the helplines guide.",
       },
       {
         type: "links",
         items: [
+          { label: "Email MyBillPak", href: "mailto:support@mybillpak.com" },
           {
             label: "Utility helplines & complaint numbers",
             href: "/guides/utility-helplines-complaint-numbers/",
           },
-          { label: "About MyBill", href: "/about/" },
+          { label: "About MyBillPak", href: "/about/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },
         ],
       },
@@ -313,29 +318,29 @@ export const routes: RouteRecord[] = [
     path: "/privacy-policy/",
     label: "Privacy Policy",
     heading: "Privacy Policy",
-    title: "Privacy Policy 2026 | MyBill",
+    title: "Privacy Policy 2026 | MyBillPak",
     description:
-      "MyBill stores your saved bills and reference numbers only in your browser. No accounts, no database, no tracking cookies. Read the full 2026 policy.",
+      "MyBillPak stores your saved bills and reference numbers only in your browser. No accounts, no database, no tracking cookies. Read the full 2026 policy.",
     pageType: "WebPage",
     content: [
-      { type: "heading", level: 2, text: "What MyBill stores" },
+      { type: "heading", level: 2, text: "What MyBillPak stores" },
       {
         type: "list",
         items: [
           "Saved bills and reference numbers — only in your browser (localStorage on your device). You can clear them any time from the Payment Status tab.",
-          "No accounts. MyBill has no sign-up, no login, and no user database.",
-          "No tracking cookies. MyBill does not set advertising or analytics cookies.",
+          "No accounts. MyBillPak has no sign-up, no login, and no user database.",
+          "No tracking cookies. MyBillPak does not set advertising or analytics cookies.",
         ],
       },
       { type: "heading", level: 2, text: "What the server sees" },
       {
         type: "paragraph",
-        text: "When you check a bill, the MyBill server (a Cloudflare Worker) sends your reference number to the official PITC portal at bill.pitc.com.pk and returns the bill to your browser. It keeps nothing after the check — no log of reference numbers, no stored bills, no database.",
+        text: "When you check a bill, the MyBillPak server (a Cloudflare Worker) sends your reference number to the official PITC portal at bill.pitc.com.pk and returns the bill to your browser. It keeps nothing after the check — no log of reference numbers, no stored bills, no database.",
       },
       { type: "heading", level: 2, text: "The security code" },
       {
         type: "paragraph",
-        text: "The portal shows a security code that you type yourself. MyBill never solves or bypasses it, and the code is never stored.",
+        text: "The portal shows a security code that you type yourself. MyBillPak never solves or bypasses it, and the code is never stored.",
       },
       { type: "heading", level: 2, text: "Third parties" },
       {
@@ -353,30 +358,30 @@ export const routes: RouteRecord[] = [
     path: "/terms/",
     label: "Terms of Use",
     heading: "Terms of Use",
-    title: "Terms of Use 2026 | MyBill",
+    title: "Terms of Use 2026 | MyBillPak",
     description:
-      "MyBill is a free, independent tool provided as-is. Bills come from the official PITC portal; estimates are estimates only. Read the full terms here.",
+      "MyBillPak is a free, independent tool provided as-is. Bills come from the official PITC portal; estimates are estimates only. Read the full terms here.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "The service" },
       {
         type: "paragraph",
-        text: "MyBill is a free, independent tool for checking duplicate electricity bills from the 11 PITC distribution companies. It is provided as-is, with no guarantee that the official portal is available at any given time.",
+        text: "MyBillPak is a free, independent tool for checking duplicate electricity bills from the 11 PITC distribution companies. It is provided as-is, with no guarantee that the official portal is available at any given time.",
       },
       { type: "heading", level: 2, text: "Bills and estimates" },
       {
         type: "paragraph",
-        text: "Bills shown are fetched live from bill.pitc.com.pk. MyBill does not create, alter, or guarantee bill figures. The bill calculator and meter tracker give estimates based on the published NEPRA tariff — an estimate is not your bill.",
+        text: "Bills shown are fetched live from bill.pitc.com.pk. MyBillPak does not create, alter, or guarantee bill figures. The bill calculator and meter tracker give estimates based on the published NEPRA tariff — an estimate is not your bill.",
       },
       { type: "heading", level: 2, text: "Fair use" },
       {
         type: "paragraph",
-        text: "Use MyBill for your own bills. Do not use it to bulk-check other people's bills, scrape the site, or automate checks against the official portal.",
+        text: "Use MyBillPak for your own bills. Do not use it to bulk-check other people's bills, scrape the site, or automate checks against the official portal.",
       },
       { type: "heading", level: 2, text: "Independence" },
       {
         type: "paragraph",
-        text: "MyBill is not affiliated with PITC, WAPDA, or any DISCO. The security code on the portal is typed by you, the visitor — it is never solved or bypassed by MyBill.",
+        text: "MyBillPak is not affiliated with PITC, WAPDA, or any DISCO. The security code on the portal is typed by you, the visitor — it is never solved or bypassed by MyBillPak.",
       },
       {
         type: "callout",

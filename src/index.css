@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * ePay-inspired design tokens for MyBill.
+ * ePay-inspired design tokens for MyBillPak.
  * Light values in :root, dark values under .dark. Utilities below
  * reference these vars, so dark mode follows automatically wherever a
  * token is used.
@@ -190,7 +190,7 @@
   font-weight: 400;
   font-display: swap;
   src: url('https://fonts.cdnfonts.com/s/149204/JameelNooriNastaleeqRegular.woff') format('woff'),
-    url('/Mybill/fonts/jameel-noori-nastaleeq.woff') format('woff');
+    url('/fonts/jameel-noori-nastaleeq.woff') format('woff');
 }
 
 /* Urdu (RTL) content blocks: Nastaliq face at weight 400 (the face

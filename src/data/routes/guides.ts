@@ -145,8 +145,8 @@ function guideJsonLd(def: GuideDef): Array<Record<string, unknown>> {
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
       datePublished: def.published ?? "2026-12-02",
       dateModified: def.modified ?? "2026-12-02",
-      author: { "@type": "Organization", name: "MyBill" },
-      publisher: { "@type": "Organization", name: "MyBill" },
+      author: { "@type": "Organization", name: "MyBillPak" },
+      publisher: { "@type": "Organization", name: "MyBillPak" },
     },
     {
       "@context": "https://schema.org",
@@ -191,7 +191,7 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/slabs.svg",
     source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Protected vs Unprotected Slabs",
-    title: "Protected vs Unprotected Electricity Slabs 2026 | MyBill",
+    title: "Protected vs Unprotected Electricity Slabs 2026 | MyBillPak",
     description:
       "Protected or unprotected? The 200-unit rule, the 6-month test and the 200-vs-201 unit bill jump in 2026 — worked out from the Feb 2026 NEPRA tariff.",
     heading: "Protected vs Unprotected Electricity Slabs",
@@ -358,7 +358,7 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/taxes-fca-qta.svg",
     source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Bill Taxes, FCA & QTA",
-    title: "Electricity Bill Taxes, FCA & QTA 2026 | MyBill",
+    title: "Electricity Bill Taxes, FCA & QTA 2026 | MyBillPak",
     description:
       "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST and income tax — plus the PTV fee, removed in July 2025.",
     heading: "Electricity Bill Taxes, FCA & QTA Explained",
@@ -512,7 +512,7 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/find-reference-number.svg",
     source: { label: "Official bill portal (PITC)", href: "https://bill.pitc.com.pk" },
     crumb: "Find Your Reference Number",
-    title: "Find Your Reference Number & Consumer ID 2026 | MyBill",
+    title: "Reference Number & Consumer ID 2026 | MyBillPak",
     description:
       "Where the 14-digit reference number, the 10-digit consumer ID and K-Electric's 13-digit account number sit on your bill — and what to do if it is lost.",
     heading: "Find Your Reference Number & Consumer ID",
@@ -524,7 +524,7 @@ const GUIDES: GuideDef[] = [
         type: "table",
         headers: ["Number", "Digits", "Where it sits", "What it is used for"],
         rows: [
-          ["Reference No.", "14 digits", "Top-left Consumer Detail box, labelled Reference No.", "Checking your bill on the official PITC portal and on MyBill"],
+          ["Reference No.", "14 digits", "Top-left Consumer Detail box, labelled Reference No.", "Checking your bill on the official PITC portal and on MyBillPak"],
           ["Consumer ID", "10 digits", "Directly below the reference number, in the same box", "Also opens your bill on the PITC portal, when the reference number is unreadable"],
           ["K-Electric Account No.", "13 digits", "On a KE bill, often starting with 0400", "KE bills on ke.com.pk, the KE Live app, SMS and WhatsApp"],
         ],
@@ -561,7 +561,7 @@ const GUIDES: GuideDef[] = [
       },
       {
         type: "paragraph",
-        text: "Without the website, KE customers can register once by sending REG followed by the 13-digit account number to 8119, and then text BILL to 8119 for the current bill. KE also gives duplicate bills on WhatsApp at 0348-0000118. MyBill's checker covers the 11 PITC companies only; for a KE bill, use KE's own channels above.",
+        text: "Without the website, KE customers can register once by sending REG followed by the 13-digit account number to 8119, and then text BILL to 8119 for the current bill. KE also gives duplicate bills on WhatsApp at 0348-0000118. MyBillPak's checker covers the 11 PITC companies only; for a KE bill, use KE's own channels above.",
       },
       { type: "heading", level: 2, text: "I lost every old bill" },
       {
@@ -577,7 +577,7 @@ const GUIDES: GuideDef[] = [
       {
         type: "callout",
         tone: "warning",
-        text: "Never share your reference number publicly or with strangers — anyone who has it can view your bill and its payment history. MyBill never asks for your CNIC, password or bank details to check a bill.",
+        text: "Never share your reference number publicly or with strangers — anyone who has it can view your bill and its payment history. MyBillPak never asks for your CNIC, password or bank details to check a bill.",
       },
       {
         type: "cta",
@@ -640,7 +640,7 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/peak-hours.svg",
     source: { label: "NEPRA schedule of tariff", href: "https://www.nepra.org.pk" },
     crumb: "Peak Hours Schedule",
-    title: "WAPDA Peak Hours Schedule 2026 | MyBill",
+    title: "WAPDA Peak Hours Schedule 2026 | MyBillPak",
     description:
       "Seasonal time-of-use peak hours for all DISCOs and K-Electric: Dec–Feb 5–9 PM, Mar–May and Sep–Nov 6–10 PM, Jun–Aug 7–11 PM, plus who actually pays them.",
     heading: "WAPDA Peak Hours Schedule",
@@ -784,7 +784,7 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/new-connection.svg",
     source: { label: "PITC ENC portal", href: "https://enc.com.pk" },
     crumb: "New Connection (ENC) Guide",
-    title: "New Electricity Connection (ENC) Guide 2026 | MyBill",
+    title: "New Electricity Connection (ENC) Guide 2026 | MyBillPak",
     description:
       "Apply for a new electricity connection online on PITC's ENC portal: which portal for your DISCO, the documents, the demand notice and the timelines.",
     heading: "New Electricity Connection (ENC) Guide",
@@ -926,7 +926,7 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/helplines.svg",
     source: { label: "PITC complaint system", href: "https://ccms.pitc.com.pk" },
     crumb: "Utility Helplines",
-    title: "Utility Helplines & Complaint Numbers 2026 | MyBill",
+    title: "Utility Helplines & Complaint Numbers 2026 | MyBillPak",
     description:
       "Every utility complaint number in one place for 2026: electricity 118, all 11 DISCO lines, gas 1199, PTCL 1218, WASA 1334, NEPRA and the Wafaqi Mohtasib.",
     heading: "Utility Helplines & Complaint Numbers",
@@ -1065,7 +1065,7 @@ const GUIDES: GuideDef[] = [
     modified: "2026-12-03",
     source: { label: "PITC complaint system (CCMS)", href: "https://ccms.pitc.com.pk" },
     crumb: "Correct a Wrong Meter Reading",
-    title: "Correct a Wrong Meter Reading 2026 | MyBill",
+    title: "Correct a Wrong Meter Reading 2026 | MyBillPak",
     description:
       "Your bill shows more units than your meter? How to prove a wrong reading in 2026, complain on 118, SMS 8118 or CCMS, and what to take to the SDO office.",
     heading: "How to Correct a Wrong Meter Reading or Overbilling Complaint",
@@ -1192,7 +1192,7 @@ const GUIDES: GuideDef[] = [
     modified: "2026-12-03",
     source: { label: "NEPRA (Prosumer) Regulations, 2026 — SRO 251(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Net Metering & Solar Export",
-    title: "Net Metering & Solar Export Units 2026 | MyBill",
+    title: "Net Metering & Solar Export Units 2026 | MyBillPak",
     description:
       "How to read import and export readings on a solar bill: net billing for new connections, one-for-one netting for old agreements, and the export rates.",
     heading: "Net Metering & Solar Export Units on DISCO Bills",

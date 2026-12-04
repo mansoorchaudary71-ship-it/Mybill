@@ -2,7 +2,7 @@
  * Informational utility pages (Wave 2C).
  *
  * 13 pages, all kind 'info', lookup 'informational'. None of these pages
- * fetches a bill: MyBill's live lookup covers the 11 PITC electricity
+ * fetches a bill: MyBillPak's live lookup covers the 11 PITC electricity
  * companies only. Each page explains what ID the provider asks for, links
  * to that provider's OFFICIAL portal (where the bill is actually checked),
  * lists verified helplines, and answers page-specific FAQs.
@@ -40,7 +40,7 @@ function InfoPage(): ReactElement {
   const route = getRoute(path);
   const content = route?.content ?? [];
   const faq = route?.faq ?? [];
-  const h1 = (route?.title ?? "MyBill").replace(/ \| MyBill$/, "");
+  const h1 = (route?.title ?? "MyBillPak").replace(/ \| MyBillPak$/, "");
   return createElement(
     "div",
     { className: "space-y-8" },
@@ -194,7 +194,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/ajk-electricity-bill/",
     label: "AJK Electricity Bill",
-    title: "AJK Electricity Bill Check Online 2026 | MyBill",
+    title: "AJK Electricity Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your AJK electricity bill online in 2026: the 18-digit reference number, the official PITC AJK portal, helpline 1912, and how to pay it.",
     hubLabel: "Electricity Bills",
@@ -203,12 +203,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check an AJK electricity bill online on the official PITC AJK portal. You need the 18-digit reference number, or the 10-digit Customer ID, from any old bill, plus the security code shown on the portal. MyBill does not fetch AJK bills — the check happens on PITC’s own page, linked below, free and without sign-up.",
+        text: "This page explains how to check an AJK electricity bill online on the official PITC AJK portal. You need the 18-digit reference number, or the 10-digit Customer ID, from any old bill, plus the security code shown on the portal. MyBillPak does not fetch AJK bills — the check happens on PITC’s own page, linked below, free and without sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch AJK bills. The electricity lookup on this site covers the 11 PITC electricity companies (LESCO, IESCO, GEPCO and the rest) only. AJK bills run on PITC's separate AJK page — check yours on the official link below.",
+        text: "MyBillPak does not fetch AJK bills. The electricity lookup on this site covers the 11 PITC electricity companies (LESCO, IESCO, GEPCO and the rest) only. AJK bills run on PITC's separate AJK page — check yours on the official link below.",
       },
       { type: "heading", level: 2, text: "What you need: your reference number" },
       {
@@ -239,7 +239,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official AJK portal",
-        text: "These bills are checked there, not on MYBILL.PK — PITC's AJK page is the system AJKED prints its bills from.",
+        text: "These bills are checked there, not on MyBillPakPak — PITC's AJK page is the system AJKED prints its bills from.",
         label: "Open the official AJK bill portal",
         href: "https://bill.pitc.com.pk/ajkbill",
       },
@@ -294,7 +294,7 @@ export const routes: RouteRecord[] = [
 {
         type: "cta",
         title: "More electricity bills",
-        text: "MyBill checks duplicate bills for the 11 PITC electricity companies, and explains the ones it does not cover.",
+        text: "MyBillPak checks duplicate bills for the 11 PITC electricity companies, and explains the ones it does not cover.",
         label: "See all electricity bills",
         href: "/electricity-bills/",
       },
@@ -309,8 +309,8 @@ export const routes: RouteRecord[] = [
         a: "No. The PITC billing system returns AJK bills by reference number or Customer ID only. A name or CNIC alone is not enough to find a bill.",
       },
       {
-        q: "Can I check an AJK bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies (DISCOs) only, and AJKED is a separate government department, not a DISCO. Use the official PITC AJK page linked above.",
+        q: "Can I check an AJK bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies (DISCOs) only, and AJKED is a separate government department, not a DISCO. Use the official PITC AJK page linked above.",
       },
       {
         q: "How do I pay my AJK electricity bill?",
@@ -336,7 +336,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/k-electric-bill/",
     label: "K-Electric Bill",
-    title: "K-Electric Bill Check Online 2026 | MyBill",
+    title: "K-Electric Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your K-Electric bill online with the 13-digit account number: the official ke.com.pk portal, WhatsApp and SMS options, and helplines.",
     hubLabel: "Electricity Bills",
@@ -345,12 +345,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a K-Electric bill online with the 13-digit account number printed at the top right of any KE bill. Use the official ke.com.pk portal, the KE Live app, WhatsApp or SMS — MyBill does not fetch KE bills, because K-Electric runs its own billing system, separate from PITC. Checking is free and needs no sign-up.",
+        text: "This page explains how to check a K-Electric bill online with the 13-digit account number printed at the top right of any KE bill. Use the official ke.com.pk portal, the KE Live app, WhatsApp or SMS — MyBillPak does not fetch KE bills, because K-Electric runs its own billing system, separate from PITC. Checking is free and needs no sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch K-Electric bills. The electricity lookup on this site covers the 11 PITC electricity companies only. K-Electric is a private company with its own billing system, separate from PITC — check your bill on its official site below.",
+        text: "MyBillPak does not fetch K-Electric bills. The electricity lookup on this site covers the 11 PITC electricity companies only. K-Electric is a private company with its own billing system, separate from PITC — check your bill on its official site below.",
       },
       { type: "heading", level: 2, text: "What you need: your 13-digit account number" },
       {
@@ -381,7 +381,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official K-Electric portal",
-        text: "These bills are checked there, not on MYBILL.PK — ke.com.pk is K-Electric's own site.",
+        text: "These bills are checked there, not on MyBillPakPak — ke.com.pk is K-Electric's own site.",
         label: "Open the official K-Electric portal",
         href: "https://www.ke.com.pk",
       },
@@ -447,7 +447,7 @@ export const routes: RouteRecord[] = [
 {
         type: "cta",
         title: "More electricity bills",
-        text: "MyBill checks duplicate bills for the 11 PITC electricity companies, and explains the ones it does not cover.",
+        text: "MyBillPak checks duplicate bills for the 11 PITC electricity companies, and explains the ones it does not cover.",
         label: "See all electricity bills",
         href: "/electricity-bills/",
       },
@@ -458,8 +458,8 @@ export const routes: RouteRecord[] = [
         a: "At the top right of every KE bill. It is 13 digits long and never changes from month to month. The 8-digit consumer number printed near it is for complaints and new connections, not for the online check.",
       },
       {
-        q: "Can I check a K-Electric bill on MyBill?",
-        a: "No. K-Electric runs its own billing system, separate from the PITC system MyBill's checker uses for the 11 DISCOs. Check your bill on ke.com.pk, in the KE Live app, or on WhatsApp.",
+        q: "Can I check a K-Electric bill on MyBillPak?",
+        a: "No. K-Electric runs its own billing system, separate from the PITC system MyBillPak's checker uses for the 11 DISCOs. Check your bill on ke.com.pk, in the KE Live app, or on WhatsApp.",
       },
       {
         q: "How do I get a K-Electric duplicate bill on WhatsApp?",
@@ -488,7 +488,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/sngpl-bill/",
     label: "SNGPL Bill",
-    title: "SNGPL Gas Bill Check Online 2026 | MyBill",
+    title: "SNGPL Gas Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your SNGPL gas bill online with the 11-digit consumer number on sngpl.com.pk, plus helpline 1199, the OGRA tariff and gas safety advice.",
     hubLabel: "Gas Bills",
@@ -497,12 +497,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check an SNGPL gas bill online on sngpl.com.pk with the 11-digit consumer number from any old bill. Enter the number and the captcha, and the bill opens. MyBill does not fetch gas bills — they are not on the PITC electricity system — so the check happens on SNGPL’s own site, free, no sign-up.",
+        text: "This page explains how to check an SNGPL gas bill online on sngpl.com.pk with the 11-digit consumer number from any old bill. Enter the number and the captcha, and the bill opens. MyBillPak does not fetch gas bills — they are not on the PITC electricity system — so the check happens on SNGPL’s own site, free, no sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch SNGPL bills. The electricity lookup on this site covers the 11 PITC electricity companies only — gas bills are not on the PITC system at all. Check your gas bill on SNGPL's official site below.",
+        text: "MyBillPak does not fetch SNGPL bills. The electricity lookup on this site covers the 11 PITC electricity companies only — gas bills are not on the PITC system at all. Check your gas bill on SNGPL's official site below.",
       },
       { type: "heading", level: 2, text: "What you need: your 11-digit consumer number" },
       {
@@ -533,7 +533,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official SNGPL portal",
-        text: "These bills are checked there, not on MYBILL.PK — sngpl.com.pk is SNGPL's own site.",
+        text: "These bills are checked there, not on MyBillPakPak — sngpl.com.pk is SNGPL's own site.",
         label: "Open the official SNGPL portal",
         href: "https://www.sngpl.com.pk",
       },
@@ -608,8 +608,8 @@ export const routes: RouteRecord[] = [
         a: "The form accepts exactly 11 digits, no more and no less. A 14-digit electricity reference number will not work, and neither will a meter number. Copy the consumer number from an old bill, digits only.",
       },
       {
-        q: "Can I check an SNGPL bill on MyBill?",
-        a: "No. Gas bills are not on the PITC electricity system that MyBill's checker uses. Check your bill on sngpl.com.pk under Get Your Gas Bill, or in the SNGPL ConnectOn app.",
+        q: "Can I check an SNGPL bill on MyBillPak?",
+        a: "No. Gas bills are not on the PITC electricity system that MyBillPak's checker uses. Check your bill on sngpl.com.pk under Get Your Gas Bill, or in the SNGPL ConnectOn app.",
       },
       {
         q: "What do I do if I smell gas at home?",
@@ -634,7 +634,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/ssgc-bill/",
     label: "SSGC Bill",
-    title: "SSGC Gas Bill Check Online 2026 | MyBill",
+    title: "SSGC Gas Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your SSGC gas bill online in 2026 with the 10-digit customer number at viewbill.ssgc.com.pk, plus helpline 1199 and gas safety advice.",
     hubLabel: "Gas Bills",
@@ -643,12 +643,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check an SSGC gas bill at viewbill.ssgc.com.pk with the 10-digit customer number from any old bill. Type the number and the bill opens as a PDF to download or print. MyBill does not fetch gas bills — they are not on the PITC system — so the check happens on SSGC’s portal, free, no sign-up.",
+        text: "This page explains how to check an SSGC gas bill at viewbill.ssgc.com.pk with the 10-digit customer number from any old bill. Type the number and the bill opens as a PDF to download or print. MyBillPak does not fetch gas bills — they are not on the PITC system — so the check happens on SSGC’s portal, free, no sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch SSGC bills. The electricity lookup on this site covers the 11 PITC electricity companies only — gas bills are not on the PITC system at all. Check your gas bill on SSGC's official portal below.",
+        text: "MyBillPak does not fetch SSGC bills. The electricity lookup on this site covers the 11 PITC electricity companies only — gas bills are not on the PITC system at all. Check your gas bill on SSGC's official portal below.",
       },
       { type: "heading", level: 2, text: "What you need: your 10-digit customer number" },
       {
@@ -679,7 +679,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official SSGC portal",
-        text: "These bills are checked there, not on MYBILL.PK — viewbill.ssgc.com.pk is SSGC's own billing portal.",
+        text: "These bills are checked there, not on MyBillPakPak — viewbill.ssgc.com.pk is SSGC's own billing portal.",
         label: "Open the official SSGC bill portal",
         href: "https://viewbill.ssgc.com.pk",
       },
@@ -755,8 +755,8 @@ export const routes: RouteRecord[] = [
         a: "In the top section of any old bill, above the billing period, near your name and address. It is ten digits with no letters, and it does not change month to month.",
       },
       {
-        q: "Can I check an SSGC bill on MyBill?",
-        a: "No. Gas bills are not on the PITC electricity system that MyBill's checker uses. Check your bill at viewbill.ssgc.com.pk with your 10-digit customer number.",
+        q: "Can I check an SSGC bill on MyBillPak?",
+        a: "No. Gas bills are not on the PITC electricity system that MyBillPak's checker uses. Check your bill at viewbill.ssgc.com.pk with your 10-digit customer number.",
       },
       {
         q: "What does the SSGC bill open as?",
@@ -786,7 +786,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-lahore-bill/",
     label: "WASA Lahore Bill",
-    title: "WASA Lahore Water Bill Check Online 2026 | MyBill",
+    title: "WASA Lahore Water Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your WASA Lahore water bill online in 2026 with the 8-digit account number on wasa.punjab.gov.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
@@ -795,12 +795,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a WASA Lahore water bill online on wasa.punjab.gov.pk with the 8-digit account number from any old bill. Open Billing, then Duplicate Bills, and enter the number. MyBill does not fetch WASA bills — each WASA keeps its own billing records — so the check happens on WASA Lahore’s own portal, free, no sign-up.",
+        text: "This page explains how to check a WASA Lahore water bill online on wasa.punjab.gov.pk with the 8-digit account number from any old bill. Open Billing, then Duplicate Bills, and enter the number. MyBillPak does not fetch WASA bills — each WASA keeps its own billing records — so the check happens on WASA Lahore’s own portal, free, no sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Lahore bill is checked on WASA Lahore's own portal below — a Lahore account number will not work on any other city's portal.",
+        text: "MyBillPak does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Lahore bill is checked on WASA Lahore's own portal below — a Lahore account number will not work on any other city's portal.",
       },
       { type: "heading", level: 2, text: "What you need: your 8-digit account number" },
       {
@@ -830,7 +830,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Lahore portal",
-        text: "These bills are checked there, not on MYBILL.PK — wasa.punjab.gov.pk is WASA Lahore's own site.",
+        text: "These bills are checked there, not on MyBillPakPak — wasa.punjab.gov.pk is WASA Lahore's own site.",
         label: "Open the official WASA Lahore portal",
         href: "https://wasa.punjab.gov.pk",
       },
@@ -901,8 +901,8 @@ export const routes: RouteRecord[] = [
         a: "The site goes down for maintenance from time to time. Send your account number on WASA Lahore's WhatsApp at 0334-1334470, call 1334 for the amount due, or pay with the Raast QR code printed on your last bill.",
       },
       {
-        q: "Can I check a WASA Lahore bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on wasa.punjab.gov.pk under Billing and then Duplicate Bills.",
+        q: "Can I check a WASA Lahore bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on wasa.punjab.gov.pk under Billing and then Duplicate Bills.",
       },
       {
         q: "Can I search for my WASA bill by CNIC or name?",
@@ -928,7 +928,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-rawalpindi-bill/",
     label: "WASA Rawalpindi Bill",
-    title: "WASA Rawalpindi Water Bill Check Online 2026 | MyBill",
+    title: "WASA Rawalpindi Water Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your WASA Rawalpindi water bill online in 2026 with your consumer code (C-Code) on wasarwp.gop.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
@@ -937,12 +937,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a WASA Rawalpindi water bill on wasarwp.gop.pk with your consumer code, the C-Code: one letter followed by digits, up to 10 characters. Enter the code, letter first, and the bill opens on WASA’s own site. MyBill does not fetch WASA bills — each WASA bills separately — the check happens there, free.",
+        text: "This page explains how to check a WASA Rawalpindi water bill on wasarwp.gop.pk with your consumer code, the C-Code: one letter followed by digits, up to 10 characters. Enter the code, letter first, and the bill opens on WASA’s own site. MyBillPak does not fetch WASA bills — each WASA bills separately — the check happens there, free.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Rawalpindi bill is checked on WASA Rawalpindi's own portal below.",
+        text: "MyBillPak does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Rawalpindi bill is checked on WASA Rawalpindi's own portal below.",
       },
       { type: "heading", level: 2, text: "What you need: your consumer code (C-Code)" },
       {
@@ -971,7 +971,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Rawalpindi portal",
-        text: "These bills are checked there, not on MYBILL.PK — wasarwp.gop.pk is WASA Rawalpindi's own site.",
+        text: "These bills are checked there, not on MyBillPakPak — wasarwp.gop.pk is WASA Rawalpindi's own site.",
         label: "Open the official WASA Rawalpindi portal",
         href: "https://wasarwp.gop.pk",
       },
@@ -1042,8 +1042,8 @@ export const routes: RouteRecord[] = [
         a: "Not necessarily. In cantonment areas such as Chaklala and Westridge, the water bill may come from the Cantonment Board instead of WASA. Check which authority is printed on your bill.",
       },
       {
-        q: "Can I check a WASA Rawalpindi bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on wasarwp.gop.pk with your C-Code.",
+        q: "Can I check a WASA Rawalpindi bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on wasarwp.gop.pk with your C-Code.",
       },
       {
         q: "How do I print or save my WASA Rawalpindi bill as a PDF?",
@@ -1069,7 +1069,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-faisalabad-bill/",
     label: "WASA Faisalabad Bill",
-    title: "WASA Faisalabad Water Bill Check Online 2026 | MyBill",
+    title: "WASA Faisalabad Water Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your WASA Faisalabad water bill online with the 10-digit account number on wasafaisalabad.gop.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
@@ -1078,12 +1078,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a WASA Faisalabad water bill online on wasafaisalabad.gop.pk with the 10-digit account number from any old bill. Open the Duplicate Bill page, enter the number, and your current bill appears. MyBill does not fetch WASA bills — each WASA bills separately — so the check happens on WASA Faisalabad’s own portal, free, no sign-up.",
+        text: "This page explains how to check a WASA Faisalabad water bill online on wasafaisalabad.gop.pk with the 10-digit account number from any old bill. Open the Duplicate Bill page, enter the number, and your current bill appears. MyBillPak does not fetch WASA bills — each WASA bills separately — so the check happens on WASA Faisalabad’s own portal, free, no sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Faisalabad bill is checked on WASA Faisalabad's own portal below — a Faisalabad account number does not work on the Lahore or Rawalpindi portal.",
+        text: "MyBillPak does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Faisalabad bill is checked on WASA Faisalabad's own portal below — a Faisalabad account number does not work on the Lahore or Rawalpindi portal.",
       },
       { type: "heading", level: 2, text: "What you need: your 10-digit account number" },
       {
@@ -1113,7 +1113,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Faisalabad portal",
-        text: "These bills are checked there, not on MYBILL.PK — wasafaisalabad.gop.pk is WASA Faisalabad's own site.",
+        text: "These bills are checked there, not on MyBillPakPak — wasafaisalabad.gop.pk is WASA Faisalabad's own site.",
         label: "Open the official WASA Faisalabad portal",
         href: "https://wasafaisalabad.gop.pk",
       },
@@ -1181,8 +1181,8 @@ export const routes: RouteRecord[] = [
         a: "Near the top of the bill, with your name and address. Some bills label it the consumer number or the reference number — all three mean the same number on a Faisalabad bill.",
       },
       {
-        q: "Can I check a WASA Faisalabad bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on wasafaisalabad.gop.pk under Duplicate Bill.",
+        q: "Can I check a WASA Faisalabad bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on wasafaisalabad.gop.pk under Duplicate Bill.",
       },
       {
         q: "I have lost all my WASA Faisalabad bills. How do I find my account number?",
@@ -1212,7 +1212,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-multan-bill/",
     label: "WASA Multan Bill",
-    title: "WASA Multan Water Bill Check Online 2026 | MyBill",
+    title: "WASA Multan Water Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your WASA Multan water bill online with your account number (three digits, a slash, six digits) on cms.wasamultan.gop.pk, plus helpline 1334.",
     hubLabel: "Water Bills",
@@ -1221,12 +1221,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a WASA Multan water bill online at cms.wasamultan.gop.pk/online_bill with your account number: three digits, a slash, then six digits, for example 001/000006. Type it exactly as printed, slash included, and the bill opens free with no login. MyBill does not fetch WASA bills — each WASA bills separately.",
+        text: "This page explains how to check a WASA Multan water bill online at cms.wasamultan.gop.pk/online_bill with your account number: three digits, a slash, then six digits, for example 001/000006. Type it exactly as printed, slash included, and the bill opens free with no login. MyBillPak does not fetch WASA bills — each WASA bills separately.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Multan bill is checked on WASA Multan's own portal below.",
+        text: "MyBillPak does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Multan bill is checked on WASA Multan's own portal below.",
       },
       { type: "heading", level: 2, text: "What you need: your account number, with the slash" },
       {
@@ -1256,7 +1256,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Multan portal",
-        text: "These bills are checked there, not on MYBILL.PK — cms.wasamultan.gop.pk is WASA Multan's own billing system.",
+        text: "These bills are checked there, not on MyBillPakPak — cms.wasamultan.gop.pk is WASA Multan's own billing system.",
         label: "Open the official WASA Multan bill page",
         href: "https://cms.wasamultan.gop.pk/online_bill",
       },
@@ -1327,8 +1327,8 @@ export const routes: RouteRecord[] = [
         a: "The commonest reason is a missing slash: the portal wants the number as three digits, a slash, then six digits. Check the number against an old bill and try again.",
       },
       {
-        q: "Can I check a WASA Multan bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill at cms.wasamultan.gop.pk/online_bill.",
+        q: "Can I check a WASA Multan bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill at cms.wasamultan.gop.pk/online_bill.",
       },
       {
         q: "How do I file a WASA Multan complaint online?",
@@ -1354,7 +1354,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/wasa-gujranwala-bill/",
     label: "WASA Gujranwala Bill",
-    title: "WASA Gujranwala Water Bill Check Online 2026 | MyBill",
+    title: "WASA Gujranwala Water Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your WASA Gujranwala water bill online in 2026 with the 6-digit account number on onlinebill.wasagujranwala.gop.pk, plus helpline 1334.",
     hubLabel: "Water Bills",
@@ -1363,12 +1363,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a WASA Gujranwala water bill online at onlinebill.wasagujranwala.gop.pk with the 6-digit account number from any old bill — or the registration number in the second search box. Enter the number and your current bill appears. MyBill does not fetch WASA bills, so the check happens on WASA Gujranwala’s own bill site, free, no sign-up.",
+        text: "This page explains how to check a WASA Gujranwala water bill online at onlinebill.wasagujranwala.gop.pk with the 6-digit account number from any old bill — or the registration number in the second search box. Enter the number and your current bill appears. MyBillPak does not fetch WASA bills, so the check happens on WASA Gujranwala’s own bill site, free, no sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Gujranwala bill is checked on WASA Gujranwala's own bill site below.",
+        text: "MyBillPak does not fetch WASA bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Every WASA bills separately, so a Gujranwala bill is checked on WASA Gujranwala's own bill site below.",
       },
       { type: "heading", level: 2, text: "What you need: your 6-digit account number" },
       {
@@ -1398,7 +1398,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official WASA Gujranwala portal",
-        text: "These bills are checked there, not on MYBILL.PK — onlinebill.wasagujranwala.gop.pk is WASA Gujranwala's own bill site.",
+        text: "These bills are checked there, not on MyBillPakPak — onlinebill.wasagujranwala.gop.pk is WASA Gujranwala's own bill site.",
         label: "Open the official WASA Gujranwala bill site",
         href: "https://onlinebill.wasagujranwala.gop.pk",
       },
@@ -1465,8 +1465,8 @@ export const routes: RouteRecord[] = [
         a: "The 6-digit account number printed on your bill. The same page has a second box for the registration number, in the form 00/00-000000, if that is the number you have.",
       },
       {
-        q: "Can I check a WASA Gujranwala bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill at onlinebill.wasagujranwala.gop.pk.",
+        q: "Can I check a WASA Gujranwala bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill at onlinebill.wasagujranwala.gop.pk.",
       },
       {
         q: "Can I search for my WASA Gujranwala bill by CNIC?",
@@ -1496,7 +1496,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/kwsc-karachi-bill/",
     label: "KWSC Karachi Bill",
-    title: "KWSC Karachi Water Bill Check Online 2026 | MyBill",
+    title: "KWSC Karachi Water Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your KWSC Karachi water bill online in 2026 with the 12-character consumer number on kwsc.gos.pk, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
@@ -1505,12 +1505,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a KWSC Karachi water bill online on kwsc.gos.pk with the 12-character consumer number from any old paper bill — it starts with a letter, for example H0020635000A. Press Get Your Bill, enter the number, and the full bill loads with a 12-month payment history. MyBill does not fetch KWSC bills.",
+        text: "This page explains how to check a KWSC Karachi water bill online on kwsc.gos.pk with the 12-character consumer number from any old paper bill — it starts with a letter, for example H0020635000A. Press Get Your Bill, enter the number, and the full bill loads with a 12-month payment history. MyBillPak does not fetch KWSC bills.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch KWSC bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Karachi's water bills live on KWSC's own website — check yours on the official link below.",
+        text: "MyBillPak does not fetch KWSC bills. The electricity lookup on this site covers the 11 PITC electricity companies only. Karachi's water bills live on KWSC's own website — check yours on the official link below.",
       },
       { type: "heading", level: 2, text: "What you need: your 12-character consumer number" },
       {
@@ -1540,7 +1540,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official KWSC portal",
-        text: "These bills are checked there, not on MYBILL.PK — kwsc.gos.pk is KWSC's own website.",
+        text: "These bills are checked there, not on MyBillPakPak — kwsc.gos.pk is KWSC's own website.",
         label: "Open the official KWSC portal",
         href: "https://kwsc.gos.pk",
       },
@@ -1611,8 +1611,8 @@ export const routes: RouteRecord[] = [
         a: "Yes. The Karachi Water and Sewerage Board (KWSB) was renamed the Karachi Water and Sewerage Corporation (KWSC). Your consumer number and bill history are unchanged, and an old KWSB bill works exactly like a new KWSC one.",
       },
       {
-        q: "Can I check a KWSC bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only. Check your Karachi water bill on kwsc.gos.pk under Get Your Bill.",
+        q: "Can I check a KWSC bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only. Check your Karachi water bill on kwsc.gos.pk under Get Your Bill.",
       },
       {
         q: "What does “please check your consumer ID” mean?",
@@ -1638,7 +1638,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/suthra-punjab-bill/",
     label: "Suthra Punjab Bill",
-    title: "Suthra Punjab Bill Check Online 2026 | MyBill",
+    title: "Suthra Punjab Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your Suthra Punjab sanitation bill online in 2026 with the 20-digit PSID on suthra.punjab.gov.pk, plus the fee table and helpline 1139.",
     hubLabel: "Water Bills",
@@ -1647,12 +1647,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a Suthra Punjab sanitation bill online on suthra.punjab.gov.pk with the 20-digit PSID printed on your sanitation bill. Enter all 20 digits and the portal shows the billing month, amount due, due date and service category. MyBill does not fetch Suthra bills — the sanitation fee is billed separately from electricity, gas and water.",
+        text: "This page explains how to check a Suthra Punjab sanitation bill online on suthra.punjab.gov.pk with the 20-digit PSID printed on your sanitation bill. Enter all 20 digits and the portal shows the billing month, amount due, due date and service category. MyBillPak does not fetch Suthra bills — the sanitation fee is billed separately from electricity, gas and water.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch Suthra Punjab bills. The electricity lookup on this site covers the 11 PITC electricity companies only. The sanitation fee is billed separately from electricity, gas and water — check it on the official Suthra Punjab portal below, using the 20-digit PSID from your bill.",
+        text: "MyBillPak does not fetch Suthra Punjab bills. The electricity lookup on this site covers the 11 PITC electricity companies only. The sanitation fee is billed separately from electricity, gas and water — check it on the official Suthra Punjab portal below, using the 20-digit PSID from your bill.",
       },
       { type: "heading", level: 2, text: "What you need: your 20-digit PSID" },
       {
@@ -1682,7 +1682,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official Suthra Punjab portal",
-        text: "These bills are checked there, not on MYBILL.PK — suthra.punjab.gov.pk is the programme's own government site.",
+        text: "These bills are checked there, not on MyBillPakPak — suthra.punjab.gov.pk is the programme's own government site.",
         label: "Open the official Suthra Punjab bill check",
         href: "https://suthra.punjab.gov.pk/bill-check.php",
       },
@@ -1773,8 +1773,8 @@ export const routes: RouteRecord[] = [
         a: "For urban homes: Rs 300 a month up to 5 marla, Rs 500 above 5 to 10 marla, Rs 1,000 above 10 to 20 marla, Rs 2,000 above 20 to 40 marla, and Rs 5,000 above 40 marla. Rural rates are lower. Your printed bill is the final word — rates can be revised.",
       },
       {
-        q: "Can I check a Suthra Punjab bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only. Check your sanitation bill on suthra.punjab.gov.pk/bill-check.php with your 20-digit PSID.",
+        q: "Can I check a Suthra Punjab bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only. Check your sanitation bill on suthra.punjab.gov.pk/bill-check.php with your 20-digit PSID.",
       },
       {
         q: "How do I pay my Suthra Punjab bill?",
@@ -1796,7 +1796,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/ptcl-bill/",
     label: "PTCL Bill",
-    title: "PTCL Bill Check Online 2026 | MyBill",
+    title: "PTCL Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your PTCL bill online in 2026: the 10-digit Account ID, the DBill portal, the bill inquiry page, helpline 1218, and payment options.",
     hubLabel: "Internet Bills",
@@ -1805,12 +1805,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a PTCL bill with your phone number and 10-digit Account ID from an old bill. The DBill portal at dbill.ptcl.net.pk gives the duplicate bill as a PDF, while the Bill Inquiry page on ptcl.com.pk shows the amount due. MyBill does not fetch PTCL bills — the check happens on PTCL’s pages, free, no sign-up.",
+        text: "This page explains how to check a PTCL bill with your phone number and 10-digit Account ID from an old bill. The DBill portal at dbill.ptcl.net.pk gives the duplicate bill as a PDF, while the Bill Inquiry page on ptcl.com.pk shows the amount due. MyBillPak does not fetch PTCL bills — the check happens on PTCL’s pages, free, no sign-up.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch PTCL bills. The electricity lookup on this site covers the 11 PITC electricity companies only. PTCL bills are checked on PTCL's own pages — the duplicate-bill portal linked below, or the bill inquiry page on ptcl.com.pk.",
+        text: "MyBillPak does not fetch PTCL bills. The electricity lookup on this site covers the 11 PITC electricity companies only. PTCL bills are checked on PTCL's own pages — the duplicate-bill portal linked below, or the bill inquiry page on ptcl.com.pk.",
       },
       { type: "heading", level: 2, text: "What you need: your phone number and 10-digit Account ID" },
       {
@@ -1840,7 +1840,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official PTCL portal",
-        text: "These bills are checked there, not on MYBILL.PK — dbill.ptcl.net.pk is PTCL's own duplicate-bill service.",
+        text: "These bills are checked there, not on MyBillPakPak — dbill.ptcl.net.pk is PTCL's own duplicate-bill service.",
         label: "Open the official PTCL DBill portal",
         href: "https://dbill.ptcl.net.pk",
       },
@@ -1915,8 +1915,8 @@ export const routes: RouteRecord[] = [
         a: "Call the PTCL helpline on 1218 with your registered phone number and CNIC — after verification they give you the Account ID. You can also use the Know your Account ID option on the eBill Registration page.",
       },
       {
-        q: "Can I check a PTCL bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only. Check your PTCL bill on dbill.ptcl.net.pk or the Bill Inquiry page on ptcl.com.pk.",
+        q: "Can I check a PTCL bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only. Check your PTCL bill on dbill.ptcl.net.pk or the Bill Inquiry page on ptcl.com.pk.",
       },
       {
         q: "What if the DBill portal does not open?",
@@ -1938,7 +1938,7 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/nayatel-bill/",
     label: "Nayatel Bill",
-    title: "Nayatel Bill Check Online 2026 | MyBill",
+    title: "Nayatel Bill Check Online 2026 | MyBillPak",
     description:
       "How to check your Nayatel bill online in 2026 in the Customer Portal with your User ID and NTL number, plus helpline 1441, payment options and support.",
     hubLabel: "Internet Bills",
@@ -1947,12 +1947,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains how to check a Nayatel bill at customer.nayatel.com with your User ID and password, or the current bill without logging in using your User ID and NTL number. Both numbers are printed at the top right of your invoice. MyBill does not fetch Nayatel bills — a bill lives behind your own account login.",
+        text: "This page explains how to check a Nayatel bill at customer.nayatel.com with your User ID and password, or the current bill without logging in using your User ID and NTL number. Both numbers are printed at the top right of your invoice. MyBillPak does not fetch Nayatel bills — a bill lives behind your own account login.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "MyBill does not fetch Nayatel bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A Nayatel bill lives behind your own account login — never type your Nayatel password into any website except Nayatel's own Customer Portal, linked below.",
+        text: "MyBillPak does not fetch Nayatel bills. The electricity lookup on this site covers the 11 PITC electricity companies only. A Nayatel bill lives behind your own account login — never type your Nayatel password into any website except Nayatel's own Customer Portal, linked below.",
       },
       { type: "heading", level: 2, text: "What you need: your User ID and NTL number" },
       {
@@ -1983,7 +1983,7 @@ export const routes: RouteRecord[] = [
       {
         type: "cta",
         title: "Check your bill on the official Nayatel portal",
-        text: "These bills are checked there, not on MYBILL.PK — customer.nayatel.com is Nayatel's own Customer Portal.",
+        text: "These bills are checked there, not on MyBillPakPak — customer.nayatel.com is Nayatel's own Customer Portal.",
         label: "Open the official Nayatel Customer Portal",
         href: "https://customer.nayatel.com",
       },
@@ -2054,8 +2054,8 @@ export const routes: RouteRecord[] = [
         a: "Yes, for the current bill only: open Nayatel's online bill payment page, enter your User ID and NTL number, and press Review Details. The bill loads with the amount and due date. Full billing history needs the Customer Portal login.",
       },
       {
-        q: "Can I check a Nayatel bill on MyBill?",
-        a: "No. MyBill's live lookup covers the 11 PITC electricity companies only, and a Nayatel bill lives behind your own account login. MyBill never asks for your password — use customer.nayatel.com directly.",
+        q: "Can I check a Nayatel bill on MyBillPak?",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and a Nayatel bill lives behind your own account login. MyBillPak never asks for your password — use customer.nayatel.com directly.",
       },
       {
         q: "I forgot my Nayatel User ID or password. What now?",

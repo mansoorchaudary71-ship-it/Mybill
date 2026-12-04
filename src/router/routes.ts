@@ -173,11 +173,11 @@ export interface RouteRecord {
  */
 export const HOME_RECORD: RouteRecord = {
   path: "/",
-  title: "MyBill — Check Duplicate Electricity Bills 2026",
+  title: "MyBillPak — Check Duplicate Electricity Bills 2026",
   description:
     "Check duplicate electricity bills for all 11 DISCOs across Pakistan in 2026. Free, no sign-up — your real bill from the official portal, right here.",
   canonical: `${SITE_URL}/`,
-  ogTitle: "MyBill — Check Duplicate Electricity Bills 2026",
+  ogTitle: "MyBillPak — Check Duplicate Electricity Bills 2026",
   ogDescription:
     "Check duplicate electricity bills for all 11 DISCOs across Pakistan in 2026. Free, no sign-up — your real bill from the official portal, right here.",
   /** The home page shows Urdu text (the tagline). */
@@ -186,21 +186,21 @@ export const HOME_RECORD: RouteRecord = {
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "MyBill",
+      name: "MyBillPak",
       url: `${SITE_URL}/`,
       inLanguage: "en-PK",
     },
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "MyBill",
+      name: "MyBillPak",
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/favicon.svg`,
     },
     {
       "@context": "https://schema.org",
       "@type": "AboutPage",
-      name: "About MyBill",
+      name: "About MyBillPak",
       url: `${SITE_URL}/about/`,
     },
     {
@@ -262,7 +262,7 @@ function discoverRoutes(): RouteRecord[] {
 /** All registered routes, in discovery order (home first). */
 export const ROUTES: RouteRecord[] = discoverRoutes();
 
-/** Look a route up by any pathname spelling ('/lesco-bill', '/Mybill/lesco-bill/', ...). */
+/** Look a route up by any pathname spelling ('/lesco-bill', '/lesco-bill/index.html', ...). */
 export function getRoute(rawPath: string): RouteRecord | undefined {
   const path = normalizePath(rawPath);
   return ROUTES.find((r) => normalizePath(r.path) === path);

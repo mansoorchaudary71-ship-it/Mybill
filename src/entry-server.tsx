@@ -57,7 +57,7 @@ export function buildHead(route: RouteRecord | undefined): string {
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
     `<meta property="og:image" content="${esc(ogImage)}" />`,
-    `<meta property="og:site_name" content="MyBill" />`,
+    `<meta property="og:site_name" content="MyBillPak" />`,
     `<meta property="og:locale" content="en_PK" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(ogTitle)}" />`,
