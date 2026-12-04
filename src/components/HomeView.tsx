@@ -790,10 +790,10 @@ export function HomeView({
               })}
             </div>
           </div>
-          {/* Ronin-style search bar — grey pill, magnifier, clear X */}
-          <div className="flex items-center gap-2.5 rounded-full bg-[#F3F4F6] dark:bg-white/5 px-4 py-1.5 transition-shadow focus-within:ring-2 focus-within:ring-oneui/40">
+          {/* Ronin-style search bar — grey pill, magnifier, clear X, thin border */}
+          <div className="flex items-center gap-2.5 rounded-full border border-slate-300 dark:border-line bg-[#F3F4F6] dark:bg-white/5 px-4 py-1.5 shadow-sm transition-shadow focus-within:border-oneui focus-within:ring-2 focus-within:ring-oneui/40">
             <Search
-              className="h-5 w-5 shrink-0 text-slate-400"
+              className="h-5 w-5 shrink-0 text-slate-500"
               aria-hidden="true"
             />
             <input
