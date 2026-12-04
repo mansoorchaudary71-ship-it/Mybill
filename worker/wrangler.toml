@@ -18,4 +18,4 @@ mode = "smart"
 PITC_ORIGIN = "https://bill.pitc.com.pk"
 # Origins allowed to call the API (comma-separated). The live site origin
 # plus localhost for dev. Change this if the site moves to its own domain.
-ALLOWED_ORIGINS = "https://mansoorchaudary71-ship-it.github.io,http://localhost:3000,http://localhost:5173"
+ALLOWED_ORIGINS = "https://mybillpak.com,https://www.mybillpak.com,https://mansoorchaudary71-ship-it.github.io,http://localhost:3000,http://localhost:5173"
