@@ -106,7 +106,7 @@ export function CompanyIdentityCard({
     <button
       type="button"
       onClick={() => onOpen(provider.id)}
-      className="group disco-card aspect-square sm:aspect-auto min-h-[150px] sm:min-h-[180px] flex flex-col overflow-hidden rounded-[12px] bg-surface border border-line shadow-oneui hover:border-oneui transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="group disco-card aspect-square sm:aspect-auto min-h-[150px] sm:min-h-[180px] flex flex-col overflow-hidden rounded-[12px] bg-surface border border-slate-200/80 shadow-oneui hover:border-oneui hover:-translate-y-1 transition-all duration-200 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
       <div
         className="relative flex h-[52%] sm:h-auto sm:aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden"

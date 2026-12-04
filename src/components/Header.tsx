@@ -1,0 +1,499 @@
+/**
+ * SiteHeader — Ronin-style floating/sticky header.
+ *
+ * Frosted pure white (rgba(255,255,255,0.92) + backdrop blur, 1px
+ * #E5E7EB bottom border), 64px desktop / 56px mobile. Logo left,
+ * desktop nav center (dropdowns for Electricity DISCOs, WASA cities,
+ * Cellular and Calculators — all built from the existing registry and
+ * routes, no new data), search trigger + Saved Bills badge right, and a
+ * hamburger slide-over drawer under 768px. The dark-mode toggle is
+ * kept working; the frosted white is the light-mode target.
+ */
+
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  Search,
+  Menu,
+  X,
+  Sun,
+  Moon,
+  Bookmark,
+  ChevronDown,
+} from "lucide-react";
+import {
+  FETCH_PROVIDERS,
+  PROVIDERS,
+  getProviderIdentity,
+  type ProviderInfo,
+} from "../utils/providers";
+import { loadSavedRefs, type TrackedBill } from "../utils/billStorage";
+import { LogoLockup } from "./Logo";
+import { toHref } from "../router/router";
+import { ProviderLogo } from "./ProviderIdentity";
+
+type ActiveTab = "home" | "check" | "status" | "help";
+
+const CALCULATOR_LINKS = [
+  { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+  { label: "Meter Reading Tracker", href: "/tools/meter-reading-tracker/" },
+  { label: "Bill Payment Status", href: "/tools/bill-payment-status/" },
+  { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
+  { label: "Peak Hours", href: "/tools/peak-hours/" },
+];
+
+const WATER_PROVIDERS = PROVIDERS.filter((p) => p.category === "water");
+const CELLULAR_PROVIDERS = PROVIDERS.filter((p) => p.category === "cellular");
+
+function DropdownItem({ provider }: { provider: ProviderInfo }) {
+  const identity = getProviderIdentity(provider);
+  return (
+    <a
+      href={toHref(provider.route)}
+      className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-surface-2"
+    >
+      <ProviderLogo provider={provider} size={28} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-medium text-ink">
+          {provider.name}
+        </span>
+        {identity.scopeLabel && (
+          <span className="block truncate text-xs text-ink-3">
+            {identity.scopeLabel}
+          </span>
+        )}
+      </span>
+    </a>
+  );
+}
+
+function NavDropdown({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="group relative">
+      <button
+        type="button"
+        aria-haspopup="true"
+        className="inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+      >
+        {label}
+        <ChevronDown
+          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180"
+          aria-hidden="true"
+        />
+      </button>
+      <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+        <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-line bg-white p-2 shadow-xl shadow-slate-900/10 dark:bg-surface dark:shadow-black/30">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NavLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={toHref(href)}
+      className="inline-flex min-h-[36px] items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+    >
+      {label}
+    </a>
+  );
+}
+
+export function SiteHeader({
+  trackedBills,
+  onNavigateTab,
+  onOpenProvider,
+  theme,
+  onToggleTheme,
+}: {
+  trackedBills: TrackedBill[];
+  onNavigateTab: (tab: ActiveTab) => void;
+  onOpenProvider: (providerId: string, referenceNumber?: string) => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+}) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Saved reference numbers (mybill_saved_refs_v1) are managed outside
+  // App state, so re-read them whenever the tab regains focus; the
+  // tracked bills come in as a prop and are always live.
+  const [savedRefCount, setSavedRefCount] = useState(
+    () => loadSavedRefs().length,
+  );
+  useEffect(() => {
+    const refresh = () => setSavedRefCount(loadSavedRefs().length);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+  const savedCount = trackedBills.length + savedRefCount;
+
+  // Lock body scroll while the search modal or drawer is open; ESC closes.
+  useEffect(() => {
+    const open = searchOpen || drawerOpen;
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [searchOpen, drawerOpen]);
+  useEffect(() => {
+    if (!searchOpen && !drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setDrawerOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [searchOpen, drawerOpen]);
+  useEffect(() => {
+    if (searchOpen) searchInputRef.current?.focus();
+  }, [searchOpen]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return PROVIDERS.slice(0, 8);
+    return PROVIDERS.filter((p) => {
+      const hay = [
+        p.name,
+        p.fullName,
+        p.region,
+        getProviderIdentity(p).scopeLabel ?? "",
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 8);
+  }, [query]);
+
+  const closeAll = () => {
+    setSearchOpen(false);
+    setDrawerOpen(false);
+  };
+
+  const searchResults = (
+    <div className="max-h-[50vh] overflow-y-auto">
+      {results.length === 0 ? (
+        <p className="px-3 py-6 text-center text-sm text-ink-3">
+          No utility matches “{query}”.
+        </p>
+      ) : (
+        results.map((p) => {
+          const identity = getProviderIdentity(p);
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => {
+                closeAll();
+                onOpenProvider(p.id);
+              }}
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-surface-2"
+            >
+              <ProviderLogo provider={p} size={32} />
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-medium text-ink">
+                  {p.name}
+                </span>
+                <span className="block truncate text-xs text-ink-3">
+                  {identity.scopeLabel} · {p.fullName}
+                </span>
+              </span>
+            </button>
+          );
+        })
+      )}
+    </div>
+  );
+
+  return (
+    <>
+      <header className="no-print sticky top-0 z-40 border-b border-[#E5E7EB] bg-[rgba(255,255,255,0.92)] backdrop-blur-md dark:border-line dark:bg-surface/90">
+        <div className="mx-auto flex h-14 max-w-[1060px] items-center justify-between gap-2 px-3 md:h-16 md:px-[18px] md:gap-3">
+          {/* Left: brand */}
+          <button
+            type="button"
+            onClick={() => onNavigateTab("home")}
+            className="flex shrink-0 items-center gap-[11px] rounded-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+            aria-label="MYBILLPAK — home"
+          >
+            <LogoLockup
+              iconClassName="h-8 w-8 md:h-10 md:w-10"
+              wordmarkClassName="text-[19px] md:text-[24px]"
+            />
+          </button>
+
+          {/* Center: desktop nav */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-0.5 lg:flex"
+          >
+            <NavDropdown label="Electricity">
+              {FETCH_PROVIDERS.map((p) => (
+                <DropdownItem key={p.id} provider={p} />
+              ))}
+            </NavDropdown>
+            <NavLink href="/gas-bills/" label="Gas" />
+            <NavDropdown label="Water & WASA">
+              {WATER_PROVIDERS.map((p) => (
+                <DropdownItem key={p.id} provider={p} />
+              ))}
+            </NavDropdown>
+            <NavLink href="/internet-bills/" label="Telecom & PTCL" />
+            <NavDropdown label="Cellular">
+              {CELLULAR_PROVIDERS.map((p) => (
+                <DropdownItem key={p.id} provider={p} />
+              ))}
+            </NavDropdown>
+            <NavDropdown label="Calculators">
+              {CALCULATOR_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={toHref(link.href)}
+                  className="block truncate rounded-xl px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </NavDropdown>
+            <NavLink href="/help-center/" label="Help" />
+          </nav>
+
+          {/* Right: search, saved, theme, hamburger */}
+          <div className="flex shrink-0 items-center gap-1.5 md:gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search provider or city"
+              className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-line bg-white px-2 md:min-h-[36px] md:px-2.5 text-sm text-ink-3 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface sm:px-3"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden text-[13px] xl:inline">
+                Search provider or city...
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateTab("status")}
+              aria-label={`Saved bills (${savedCount} saved)`}
+              title="Saved Bills"
+              className="relative inline-flex min-h-[32px] min-w-[32px] md:min-h-[36px] md:min-w-[36px] items-center justify-center rounded-full border border-line bg-white px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface"
+            >
+              <Bookmark className="h-5 w-5" aria-hidden="true" />
+              {savedCount > 0 && (
+                <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-oneui px-1 text-[11px] font-bold text-white">
+                  {savedCount}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Moon className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={drawerOpen}
+              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface lg:hidden"
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Search modal */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search utilities"
+        >
+          <button
+            type="button"
+            aria-label="Close search"
+            onClick={() => setSearchOpen(false)}
+            className="absolute inset-0 bg-slate-900/40"
+          />
+          <div className="relative w-full max-w-[520px] overflow-hidden rounded-3xl border border-line bg-white shadow-2xl dark:bg-surface">
+            <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+              <Search className="h-5 w-5 shrink-0 text-ink-3" aria-hidden="true" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search provider or city..."
+                aria-label="Search provider or city"
+                className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink-3"
+              />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+                className="rounded-full p-1 text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="p-2">{searchResults}</div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile drawer */}
+      <div
+        className={`fixed inset-0 z-[60] lg:hidden ${drawerOpen ? "" : "pointer-events-none"}`}
+        aria-hidden={!drawerOpen}
+      >
+        <div
+          className={`absolute inset-0 bg-slate-900/40 transition-opacity duration-200 ${drawerOpen ? "opacity-100" : "opacity-0"}`}
+          onClick={() => setDrawerOpen(false)}
+        />
+        <div
+          className={`absolute right-0 top-0 flex h-full w-[300px] max-w-[85vw] flex-col bg-white shadow-xl transition-transform duration-200 dark:bg-surface ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
+            <LogoLockup iconClassName="h-9 w-9" />
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              aria-label="Close menu"
+              className="rounded-full p-2 text-ink-2 transition-colors hover:bg-surface-2"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto px-4 py-4">
+            <button
+              type="button"
+              onClick={() => {
+                closeAll();
+                setSearchOpen(true);
+              }}
+              className="flex w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.5 text-sm text-ink-3"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              Search provider or city...
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                closeAll();
+                onNavigateTab("status");
+              }}
+              className="mt-3 flex w-full items-center justify-between rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-sm font-medium text-ink"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Bookmark className="h-4 w-4" aria-hidden="true" />
+                Saved Bills
+              </span>
+              {savedCount > 0 && (
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-oneui px-1.5 text-[11px] font-bold text-white">
+                  {savedCount}
+                </span>
+              )}
+            </button>
+            <nav aria-label="Mobile navigation" className="mt-5 space-y-5">
+              <div>
+                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                  Electricity
+                </p>
+                {FETCH_PROVIDERS.map((p) => (
+                  <a
+                    key={p.id}
+                    href={toHref(p.route)}
+                    onClick={() => setDrawerOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                  >
+                    {p.name} Bill
+                  </a>
+                ))}
+              </div>
+              <div>
+                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                  Water &amp; WASA
+                </p>
+                {WATER_PROVIDERS.map((p) => (
+                  <a
+                    key={p.id}
+                    href={toHref(p.route)}
+                    onClick={() => setDrawerOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                  >
+                    {p.name} Bill
+                  </a>
+                ))}
+              </div>
+              <div>
+                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                  Cellular
+                </p>
+                {CELLULAR_PROVIDERS.map((p) => (
+                  <a
+                    key={p.id}
+                    href={toHref(p.route)}
+                    onClick={() => setDrawerOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                  >
+                    {p.name} Bill
+                  </a>
+                ))}
+              </div>
+              <div>
+                <p className="px-1 pb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-3">
+                  More
+                </p>
+                {[
+                  { label: "Gas Bills", href: "/gas-bills/" },
+                  { label: "Telecom & PTCL", href: "/internet-bills/" },
+                  { label: "Calculators", href: "/tools/electricity-bill-calculator/" },
+                  { label: "Help Center", href: "/help-center/" },
+                ].map((link) => (
+                  <a
+                    key={link.href}
+                    href={toHref(link.href)}
+                    onClick={() => setDrawerOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

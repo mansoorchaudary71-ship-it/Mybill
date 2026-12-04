@@ -1,12 +1,8 @@
 import {
   useState,
   useEffect,
-  useMemo,
-  useRef,
   FormEvent,
   ReactNode,
-  PointerEvent as ReactPointerEvent,
-  TransitionEvent as ReactTransitionEvent,
 } from "react";
 import {
   CheckCircle2,
@@ -17,6 +13,9 @@ import {
   Search,
   Gauge,
   CalendarDays,
+  Zap,
+  Bookmark,
+  Calculator,
 } from "lucide-react";
 import {
   FETCH_PROVIDERS,
@@ -40,6 +39,7 @@ import {
   type SavedRef,
 } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
+import { HeroShowcase } from "./HeroShowcase";
 import { FAQS } from "./GuidesView";
 import { FaqAccordion } from "./ContentBlocks";
 import { toHref, publicAsset } from "../router/router";
@@ -54,30 +54,6 @@ interface HomeViewProps {
     referenceNumber: string;
   }>;
 }
-
-/** Hero carousel slides: MyBillPak's own copy. The gradient is uniform —
- * emerald to ocean blue — on the carousel surface, not per slide. */
-const HERO_SLIDES: Array<{
-  title: string;
-  accent: string;
-  text: string;
-}> = [
-  {
-    title: "Check your electricity bill.",
-    accent: "One tap, no queue.",
-    text: "Duplicate electricity bills for all 11 DISCOs in Pakistan — free, no sign-up.",
-  },
-  {
-    title: "11 DISCOs.",
-    accent: "One place.",
-    text: "IESCO, LESCO, MEPCO, FESCO, GEPCO and more — every bill behind one familiar screen.",
-  },
-  {
-    title: "Your real bill.",
-    accent: "Right here, free.",
-    text: "Amount, due date and payment status from the official portal — plus a printable duplicate copy.",
-  },
-];
 
 /**
  * Latest Bill Guides — article cards.
@@ -637,7 +613,7 @@ export function HomeView({
     key: "all" | ProviderCategory;
     label: string;
   }> = [
-    { key: "all", label: "All" },
+    { key: "all", label: "All Utilities" },
     { key: "electricity", label: "Electricity" },
     { key: "gas", label: "Gas" },
     { key: "water", label: "Water & WASA" },
@@ -680,112 +656,6 @@ export function HomeView({
     // fetches the real bill in-site (the official portal's security code is
     // typed once on our page). No other website opens.
     onOpenProvider(lookupProvider.id, validation.cleaned);
-  };
-
-  // Hero carousel: stepped auto-scroll every 3 s on a horizontal track.
-  // Seamless infinite loop via cloned end slides: the track holds
-  // [last, 1, 2, 3, first]; when a transition lands on a clone, the
-  // track jumps back to the matching real slide with the transition
-  // disabled, so there is no snap or reverse rewind.
-  const HERO_TRACK = useMemo(
-    () => [
-      HERO_SLIDES[HERO_SLIDES.length - 1],
-      ...HERO_SLIDES,
-      HERO_SLIDES[0],
-    ],
-    [],
-  );
-  // Track position: 0 = clone of last, 1..3 = real slides, 4 = clone of first.
-  const [trackIndex, setTrackIndex] = useState(1);
-  const trackIndexRef = useRef(1);
-  const [heroAnimating, setHeroAnimating] = useState(true);
-  const [heroPaused, setHeroPaused] = useState(false);
-  const [heroDragX, setHeroDragX] = useState(0);
-  const heroTrackRef = useRef<HTMLDivElement | null>(null);
-  const heroDraggingRef = useRef(false);
-  const heroHoveringRef = useRef(false);
-  const heroDragStartX = useRef(0);
-
-  const goToHeroSlide = (next: number) => {
-    trackIndexRef.current = next;
-    setTrackIndex(next);
-  };
-  const advanceHero = (dir: 1 | -1) => {
-    const i = trackIndexRef.current;
-    // Never step past a clone while a wrap reset is still pending.
-    if (i + dir > HERO_SLIDES.length + 1 || i + dir < 0) return;
-    goToHeroSlide(i + dir);
-  };
-
-  // Auto-advance: one 3 s timeout chained after every slide change.
-  // Cleared while paused, so the next slide lands 3 s after the
-  // interaction ends. Reduced motion stops auto-scroll entirely.
-  useEffect(() => {
-    if (heroPaused) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const timer = window.setTimeout(() => advanceHero(1), 3000);
-    return () => window.clearTimeout(timer);
-  }, [heroPaused, trackIndex]);
-
-  // Re-enable the track transition on the frame after a seamless wrap
-  // jump (double rAF: the jumped position is painted first, so the
-  // re-enable cannot animate the jump itself).
-  useEffect(() => {
-    if (!heroAnimating) {
-      let raf2 = 0;
-      const raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => setHeroAnimating(true));
-      });
-      return () => {
-        cancelAnimationFrame(raf1);
-        cancelAnimationFrame(raf2);
-      };
-    }
-  }, [heroAnimating]);
-
-  const handleHeroTransitionEnd = (
-    e: ReactTransitionEvent<HTMLDivElement>,
-  ) => {
-    if (e.target !== e.currentTarget) return;
-    const i = trackIndexRef.current;
-    if (i === HERO_SLIDES.length + 1) {
-      setHeroAnimating(false);
-      goToHeroSlide(1);
-    } else if (i === 0) {
-      setHeroAnimating(false);
-      goToHeroSlide(HERO_SLIDES.length);
-    }
-  };
-
-  const onHeroPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    setHeroPaused(true);
-    heroDraggingRef.current = true;
-    heroDragStartX.current = e.clientX;
-    setHeroDragX(0);
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onHeroPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!heroDraggingRef.current) return;
-    setHeroDragX(e.clientX - heroDragStartX.current);
-  };
-  const finishHeroDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!heroDraggingRef.current) return;
-    heroDraggingRef.current = false;
-    // A cancelled gesture has no reliable end position — just snap back.
-    if (e.type !== "pointercancel") {
-      const dx = e.clientX - heroDragStartX.current;
-      if (dx <= -50) advanceHero(1);
-      else if (dx >= 50) advanceHero(-1);
-    }
-    setHeroDragX(0);
-    // Stay paused while the cursor is still hovering the card.
-    setHeroPaused(heroHoveringRef.current);
   };
 
   // Peak hours: live Pakistan time (Asia/Karachi), checked every 30 s.
@@ -831,7 +701,7 @@ export function HomeView({
       {/* Checker first — visible on open like the official portal — then hero + Urdu line */}
       <div className="space-y-5">
       {/* 1. Bill lookup — type a reference number, land on the company page with it */}
-      <section>
+      <section id="bill-checker">
         <form
           onSubmit={handleLookupSubmit}
           className="checker-bar bg-surface rounded-3xl border border-line shadow-oneui p-6 space-y-4 text-left"
@@ -926,118 +796,8 @@ export function HomeView({
 
       </section>
 
-      {/* 2. Hero carousel — compact gradient slider, stepped auto-scroll, pill dots */}
-      <section
-        aria-roledescription="carousel"
-        aria-label="MyBillPak highlights"
-        onMouseEnter={() => {
-          heroHoveringRef.current = true;
-          setHeroPaused(true);
-        }}
-        onMouseLeave={() => {
-          heroHoveringRef.current = false;
-          if (!heroDraggingRef.current) setHeroPaused(false);
-        }}
-        style={{
-          background:
-            "radial-gradient(120% 90% at 88% -10%, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%), radial-gradient(90% 70% at 0% 110%, rgba(255,255,255,0.10), rgba(255,255,255,0) 50%), linear-gradient(135deg, #22C55E 0%, #0EA5E9 100%)",
-          boxShadow:
-            "inset 0 0 0 1px rgba(255,255,255,0.25), 0 12px 28px -8px rgba(14,165,233,0.28)",
-        }}
-        className="relative mx-auto w-[calc(100%-32px)] sm:w-full sm:max-w-[720px] rounded-[14px] overflow-hidden"
-      >
-        {/* Faint geometric sheen: a soft ring peeking in from the top-right. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full border-[24px] border-white/10"
-        />
-        <div
-          className="overflow-hidden touch-pan-y cursor-grab select-none active:cursor-grabbing"
-          onPointerDown={onHeroPointerDown}
-          onPointerMove={onHeroPointerMove}
-          onPointerUp={finishHeroDrag}
-          onPointerCancel={finishHeroDrag}
-        >
-          <div
-            ref={heroTrackRef}
-            className="hero-track flex"
-            style={{
-              width: `${(HERO_SLIDES.length + 2) * 100}%`,
-              transform: `translateX(calc(${-trackIndex * (100 / (HERO_SLIDES.length + 2))}% - var(--hero-peek) + ${heroDragX}px))`,
-              transition:
-                heroDraggingRef.current || !heroAnimating
-                  ? "none"
-                  : "transform 500ms cubic-bezier(0.25, 1, 0.5, 1)",
-            }}
-            onTransitionEnd={handleHeroTransitionEnd}
-          >
-            {HERO_TRACK.map((slide, i) => {
-              const isClone = i === 0 || i === HERO_TRACK.length - 1;
-              const realIndex = isClone
-                ? i === 0
-                  ? HERO_SLIDES.length - 1
-                  : 0
-                : i - 1;
-              const visible = trackIndex === i;
-              return (
-                <div
-                  key={`${slide.title}-${i}`}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${realIndex + 1} of ${HERO_SLIDES.length}`}
-                  aria-hidden={isClone || !visible}
-                  style={{
-                    width: `${100 / (HERO_SLIDES.length + 2)}%`,
-                    // Faint left edge: marks each slide as its own card, so
-                    // the desktop peek reads as the adjacent card's edge.
-                    boxShadow: "inset 1px 0 0 rgba(255,255,255,0.18)",
-                  }}
-                  className="shrink-0 flex flex-col items-center justify-center text-center px-5 py-6 sm:px-6 sm:py-7 min-h-[170px] sm:min-h-[190px]"
-                >
-                  {!isClone && realIndex === 0 ? (
-                    <h1 className="hero-slide-title">
-                      {slide.title}
-                      <br />
-                      {slide.accent}
-                    </h1>
-                  ) : (
-                    <p aria-hidden="true" className="hero-slide-title">
-                      {slide.title}
-                      <br />
-                      {slide.accent}
-                    </p>
-                  )}
-                  <p className="text-white/90 text-sm max-w-[44ch] mt-3 leading-relaxed">
-                    {slide.text}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5">
-          {HERO_SLIDES.map((slide, i) => {
-            const activeDot =
-              ((trackIndex - 1 + HERO_SLIDES.length) %
-                HERO_SLIDES.length) ===
-              i;
-            return (
-              <button
-                key={slide.title}
-                type="button"
-                onClick={() => goToHeroSlide(i + 1)}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={activeDot}
-                className={`rounded-full transition-all duration-300 ${
-                  activeDot
-                    ? "w-[22px] h-[6px] bg-white"
-                    : "w-1.5 h-1.5 bg-white/45 hover:bg-white/70"
-                }`}
-              />
-            );
-          })}
-        </div>
-      </section>
+      {/* 2. Hero showcase — Ronin-style banner above the providers */}
+      <HeroShowcase />
 
       </div>
 
@@ -1045,7 +805,7 @@ export function HomeView({
       <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
 
       {/* 3. All providers — category filter tabs above the grid */}
-      <section aria-label="All providers">
+      <section id="providers" aria-label="All providers">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
@@ -1074,10 +834,10 @@ export function HomeView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setProviderTab(tab.key)}
-                className={`flex-none inline-flex items-center h-9 px-3.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
+                className={`flex-none inline-flex items-center h-9 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
-                    : "text-ink-2 hover:text-ink"
+                    ? "bg-slate-900 text-white shadow-sm dark:bg-emerald-600 dark:text-white"
+                    : "text-ink-2 hover:text-ink hover:bg-white dark:hover:bg-surface-2"
                 }`}
               >
                 {tab.label}
@@ -1094,6 +854,75 @@ export function HomeView({
               onOpen={onOpenProvider}
             />
           ))}
+        </div>
+      </section>
+
+      {/* Trust strip — what the site does, in three lines */}
+      <section aria-label="Why MyBillPak">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="rounded-3xl border border-line bg-surface p-5 space-y-2">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-oneui-soft text-oneui">
+              <Zap className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-base font-semibold text-ink">
+              Instant PITC &amp; Official Lookup
+            </h3>
+            <p className="text-sm leading-relaxed text-ink-2">
+              Your real bill, fetched live from PITC or the official portal —
+              no demo, no fake data.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById("bill-checker")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-oneui"
+            >
+              Check your bill
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="rounded-3xl border border-line bg-surface p-5 space-y-2">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-oneui-soft text-oneui">
+              <Bookmark className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-base font-semibold text-ink">
+              Save Reference Numbers Locally
+            </h3>
+            <p className="text-sm leading-relaxed text-ink-2">
+              Your IDs stay in this browser only — one tap next month,
+              nothing sent to us.
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigateTab("status")}
+              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-oneui"
+            >
+              View saved bills
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="rounded-3xl border border-line bg-surface p-5 space-y-2">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-oneui-soft text-oneui">
+              <Calculator className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-base font-semibold text-ink">
+              Bill Estimator &amp; Tax Calculators
+            </h3>
+            <p className="text-sm leading-relaxed text-ink-2">
+              Estimate any bill with the verified Feb 2026 tariff, FCA, QTA
+              and GST included.
+            </p>
+            <a
+              href={toHref("/tools/electricity-bill-calculator/")}
+              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-oneui"
+            >
+              Open the calculator
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 

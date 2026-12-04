@@ -75,15 +75,18 @@ export function IconMark({ className }: { className?: string }) {
 
 export function LogoLockup({
   iconClassName = "h-12 w-12",
+  wordmarkClassName = "text-[24px]",
 }: {
   /** Size classes for the icon mark (e.g. "h-10 w-10 sm:h-12 sm:w-12"). */
   iconClassName?: string;
+  /** Size classes for the wordmark (e.g. "text-[19px] md:text-[24px]"). */
+  wordmarkClassName?: string;
 }) {
   return (
     <span className="flex items-center gap-[11px]">
       <IconMark className={`${iconClassName} shrink-0`} />
       <span className="text-left leading-none">
-        <span className="block text-[24px] font-extrabold tracking-[-0.03em] whitespace-nowrap">
+        <span className={`block ${wordmarkClassName} font-extrabold tracking-[-0.03em] whitespace-nowrap`}>
           <span className="text-ink">MY</span>
           <span className="text-[#2563EB]">B</span>
           <span className="text-[#F59E0B]">I</span>

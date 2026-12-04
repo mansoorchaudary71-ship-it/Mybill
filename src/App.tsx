@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import { Sun, Moon } from "lucide-react";
 import {
   INITIAL_TRACKED_BILLS,
   TrackedBill,
@@ -11,7 +10,8 @@ import { HomeView } from "./components/HomeView";
 import { BillCheckerView } from "./components/BillCheckerView";
 import { TrackedBillsView } from "./components/TrackedBillsView";
 import { GuidesView } from "./components/GuidesView";
-import { LogoLockup } from "./components/Logo";
+import { SiteHeader } from "./components/Header";
+import { SiteFooter } from "./components/Footer";
 import { PageShell } from "./components/PageShell";
 import { GenericRoutePage } from "./components/GenericRoutePage";
 import { NotFoundPage } from "./components/NotFoundPage";
@@ -21,7 +21,6 @@ import {
   splitLocation,
   isRouterLink,
   normalizePath,
-  toHref,
   RouteContext,
   ROUTE_CHANGE_EVENT,
 } from "./router/router";
@@ -36,14 +35,6 @@ const STORAGE_BILLS_KEY = "billcheck_pk_tracked_bills_v1";
 const STORAGE_THEME_KEY = "billcheck_pk_a11y_v1";
 
 type ThemeMode = "light" | "dark";
-
-const POPULAR_BILLS: Array<{ id: string; label: string }> = [
-  { id: "lesco", label: "LESCO Bill" },
-  { id: "iesco", label: "IESCO Bill" },
-  { id: "mepco", label: "MEPCO Bill" },
-  { id: "fesco", label: "FESCO Bill" },
-  { id: "gepco", label: "GEPCO Bill" },
-];
 
 export default function App({ initialPath }: { initialPath?: string } = {}) {
   const [activeTab, setActiveTab] = useState<ActiveTab>("home");
@@ -228,15 +219,6 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     [],
   );
 
-  const navItems: Array<{
-    id: ActiveTab;
-    label: string;
-  }> = [
-    { id: "home", label: "Home" },
-    { id: "check", label: "Check Bill" },
-    { id: "status", label: "Payment Status" },
-    { id: "help", label: "Help Center" },
-  ];
 
   const isHome = route?.kind === "home" || normalizePath(location.path) === "/";
   const RouteComponent = route?.component;
@@ -252,65 +234,13 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           Skip to main content
         </a>
 
-        {/* Top bar: brand mark + live chip, nav links, theme toggle */}
-        <header className="no-print sticky top-0 z-40 bg-white dark:bg-surface shadow-[0_2px_12px_rgba(15,32,64,0.06)]">
-          <div className="max-w-[1060px] mx-auto px-[18px] py-4 flex items-center justify-between gap-4">
-            {/* Brand: MYBILLPAK Concept A lockup */}
-            <button
-              type="button"
-              onClick={() => handleNavigateTab("home")}
-              className="flex items-center gap-[11px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui rounded-[13px]"
-              aria-label="MYBILLPAK — home"
-            >
-              <LogoLockup iconClassName="h-10 w-10 sm:h-12 sm:w-12" />
-            </button>
-
-            {/* Desktop nav links */}
-            <nav
-              aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-1"
-            >
-              {navItems.map((item) => {
-                const active = isHome && activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleNavigateTab(item.id)}
-                    aria-current={active ? "page" : undefined}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
-                      active
-                        ? "bg-oneui-soft text-oneui font-medium"
-                        : "text-ink-2 hover:bg-surface hover:text-ink"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                aria-label={
-                  theme === "dark"
-                    ? "Switch to light mode"
-                    : "Switch to dark mode"
-                }
-                title={theme === "dark" ? "Light mode" : "Dark mode"}
-                className="min-h-[36px] min-w-[36px] px-2 py-1.5 rounded-full bg-surface border border-line text-ink-2 hover:text-ink hover:border-surface-3 inline-flex items-center justify-center transition-colors shrink-0"
-              >
-                {theme === "dark" ? (
-                  <Sun className="w-5 h-5" />
-                ) : (
-                  <Moon className="w-5 h-5" />
-                )}
-              </button>
-            </div>
-          </div>
-        </header>
+        <SiteHeader
+          trackedBills={trackedBills}
+          onNavigateTab={handleNavigateTab}
+          onOpenProvider={handleOpenProvider}
+          theme={theme}
+          onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
+        />
 
         {/* Main Content Area */}
         <main
@@ -369,128 +299,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           )}
         </main>
 
-        {/* Footer: independence note, 3 columns, copyright */}
-        <footer className="mt-16 py-10 border-t border-line text-sm text-ink-2 no-print bg-white dark:bg-surface">
-          <div className="max-w-[1060px] mx-auto px-[18px]">
-            <div className="bg-surface border border-line rounded-[14px] px-[18px] py-4 mb-10">
-              <b className="text-ink">
-                MyBillPak is an independent helper site.
-              </b>{" "}
-              It is not affiliated with, authorised or endorsed by any
-              electricity company, PITC, NEPRA or
-              any government body. All bills are issued by your electricity company
-              and checked here from its official portal.
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
-              {/* Brand + short paragraph */}
-              <div className="space-y-3">
-                <LogoLockup iconClassName="h-12 w-12" />
-                <p className="leading-relaxed">
-                  Check duplicate electricity bills for
-                  all 11 DISCOs in Pakistan. Free, no sign-up — your real
-                  bill, from the official portal, right here.
-                </p>
-              </div>
-
-              {/* Contact + quick links */}
-              <div className="space-y-3">
-                <h3 className="text-sm font-medium text-ink">
-                  Contact &amp; Links
-                </h3>
-                <p>
-                  Official bill portal:{" "}
-                  <a
-                    href="https://bill.pitc.com.pk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-oneui"
-                  >
-                    bill.pitc.com.pk
-                  </a>
-                </p>
-                <p>
-                  Electricity complaints:{" "}
-                  <a href="tel:118" className="font-medium text-oneui">
-                    118
-                  </a>
-                </p>
-                <p>
-                  Email:{" "}
-                  <a
-                    href="mailto:support@mybillpak.com"
-                    className="font-medium text-oneui"
-                  >
-                    support@mybillpak.com
-                  </a>
-                </p>
-                <nav
-                  aria-label="Footer navigation"
-                  className="flex flex-col items-start gap-1.5 pt-1"
-                >
-                  {navItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleNavigateTab(item.id)}
-                      className="font-medium text-ink-2 hover:text-oneui transition-colors"
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </nav>
-                <nav
-                  aria-label="Site pages"
-                  className="flex flex-col items-start gap-1.5 pt-1"
-                >
-                  {[
-                    { label: "About MyBillPak", href: "/about/" },
-                    { label: "Contact", href: "/contact/" },
-                    { label: "Privacy Policy", href: "/privacy-policy/" },
-                    { label: "Terms of Use", href: "/terms/" },
-                    { label: "Disclaimer", href: "/disclaimer/" },
-                  ].map((link) => (
-                    <a
-                      key={link.href}
-                      href={toHref(link.href)}
-                      className="font-medium text-ink-2 hover:text-oneui transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </nav>
-              </div>
-
-              {/* Popular bills */}
-              <div className="space-y-3">
-                <h3 className="text-sm font-medium text-ink">Popular Bills</h3>
-                <div className="flex flex-wrap gap-2">
-                  {POPULAR_BILLS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleOpenProvider(item.id)}
-                      className="min-h-[36px] px-3.5 rounded-lg bg-surface border border-line text-xs font-semibold text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 pt-5 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-ink-3">
-              <p>
-                &copy; 2026 MyBillPak — Made for everyone who has ever waited for
-                a paper bill that never came.
-              </p>
-              <p>
-                Independent helper — not affiliated with any electricity company or
-                government body.
-              </p>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter onNavigateTab={handleNavigateTab} />
       </div>
     </RouteContext.Provider>
   );
