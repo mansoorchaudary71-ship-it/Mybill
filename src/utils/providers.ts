@@ -111,7 +111,11 @@ export interface ProviderInfo {
   portalUrl: string | null;
   /** Input spec for the ID the handoff (and DISCO lookup) validates. */
   input: ProviderInputSpec;
-  /** Bill page route, always `/${id}-bill/`. */
+  /** Bill page route — the actual registered page path. This is NOT
+   * always `/${id}-bill/`: four ids differ from their slugs (ke →
+   * /k-electric-bill/, wasa-fsd → /wasa-faisalabad-bill/, wasa-rwp →
+   * /wasa-rawalpindi-bill/, kwsc → /kwsc-karachi-bill/). Never build a
+   * provider URL from the id — always use this field. */
   route: string;
 }
 
@@ -474,7 +478,7 @@ export const PROVIDERS: ProviderInfo[] = [
         hint: 'Printed on your K-Electric bill, usually starting with 0400.',
       },
     },
-    route: '/ke-bill/',
+    route: '/k-electric-bill/',
     name: 'K-Electric',
     fullName: 'K-Electric Limited',
     category: 'electricity',
@@ -602,7 +606,7 @@ export const PROVIDERS: ProviderInfo[] = [
         hint: 'Printed on your WASA Faisalabad bill.',
       },
     },
-    route: '/wasa-fsd-bill/',
+    route: '/wasa-faisalabad-bill/',
     name: 'WASA Faisalabad',
     fullName: 'Water and Sanitation Agency Faisalabad',
     category: 'water',
@@ -632,7 +636,7 @@ export const PROVIDERS: ProviderInfo[] = [
         hint: 'Printed on your WASA Rawalpindi bill — one letter followed by digits.',
       },
     },
-    route: '/wasa-rwp-bill/',
+    route: '/wasa-rawalpindi-bill/',
     name: 'WASA Rawalpindi',
     fullName: 'Water and Sanitation Agency Rawalpindi',
     category: 'water',
@@ -723,7 +727,7 @@ export const PROVIDERS: ProviderInfo[] = [
         hint: 'Printed on your KWSC bill — 12 characters starting with a letter.',
       },
     },
-    route: '/kwsc-bill/',
+    route: '/kwsc-karachi-bill/',
     name: 'KWSC',
     fullName: 'Karachi Water and Sewerage Corporation',
     category: 'water',

@@ -15,6 +15,8 @@ import {
   validateReferenceNumber,
   normalizeReferenceInput,
 } from './providers';
+import { routes as discoRoutes } from '../data/routes/disco';
+import { routes as infoRoutes } from '../data/routes/info';
 
 function repoFile(relPath: string): string {
   return fileURLToPath(new URL(`../../${relPath}`, import.meta.url));
@@ -62,7 +64,14 @@ test('the registry also carries the 20 handoff providers (verified portal, no fa
   ]);
   for (const provider of HANDOFF_PROVIDERS) {
     assert.equal(provider.mode, 'handoff', `${provider.id}: must be handoff`);
-    assert.equal(provider.route, `/${provider.id}-bill/`, `${provider.id}: route must match id`);
+    // The route is the real page path — it is NOT always /<id>-bill/:
+    // ke → /k-electric-bill/, wasa-fsd → /wasa-faisalabad-bill/,
+    // wasa-rwp → /wasa-rawalpindi-bill/, kwsc → /kwsc-karachi-bill/.
+    // The cross-check test below pins every route to a registered page.
+    assert.ok(
+      provider.route.startsWith('/') && provider.route.endsWith('-bill/'),
+      `${provider.id}: route must be a /...-bill/ page path`,
+    );
     // Every handoff provider has a verified portal URL — except Wi-Tribe,
     // whose customer portal no longer resolves (licence revoked 2021):
     // a missing link is honest, a guessed one is not.
@@ -84,6 +93,33 @@ test('the registry also carries the 20 handoff providers (verified portal, no fa
       undefined,
       `${id}: must not be on the site`,
     );
+  }
+});
+
+test('every provider route resolves to a registered page — no card may 404', () => {
+  // The Dec 2026 404 bug: navigation built /<id>-bill/ from the registry
+  // id, but ke/wasa-fsd/wasa-rwp/kwsc have different slugs, so tapping
+  // their cards went to /ke-bill/ etc. — all 404. The registry `route`
+  // is now the single source of truth; pin it to the route tables.
+  const registered = new Set([
+    ...discoRoutes.map((r) => r.path),
+    ...infoRoutes.map((r) => r.path),
+  ]);
+  for (const provider of PROVIDERS) {
+    assert.ok(
+      registered.has(provider.route),
+      `${provider.id}: route ${provider.route} is not a registered page`,
+    );
+  }
+  // The four mismatched ids, pinned explicitly.
+  const byId = (id: string) => PROVIDERS.find((p) => p.id === id)!;
+  assert.equal(byId('ke').route, '/k-electric-bill/');
+  assert.equal(byId('wasa-fsd').route, '/wasa-faisalabad-bill/');
+  assert.equal(byId('wasa-rwp').route, '/wasa-rawalpindi-bill/');
+  assert.equal(byId('kwsc').route, '/kwsc-karachi-bill/');
+  // And the old id-derived slugs must NOT be registered pages.
+  for (const slug of ['/ke-bill/', '/wasa-fsd-bill/', '/wasa-rwp-bill/', '/kwsc-bill/']) {
+    assert.ok(!registered.has(slug), `${slug} must not be a registered page`);
   }
 });
 

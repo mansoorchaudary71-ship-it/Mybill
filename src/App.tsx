@@ -6,7 +6,7 @@ import {
   toggleBillPaidStatus,
   upsertTrackedBill,
 } from "./utils/billStorage";
-import { PROVIDERS } from "./utils/providers";
+import { PROVIDERS, getProviderById } from "./utils/providers";
 import { HomeView } from "./components/HomeView";
 import { BillCheckerView } from "./components/BillCheckerView";
 import { TrackedBillsView } from "./components/TrackedBillsView";
@@ -177,16 +177,18 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     setTrackedBills((prev) => prev.filter((b) => b.id !== id));
   }, []);
 
-  // Opening a provider now navigates to its DISCO page (/<id>-bill/),
-  // which hosts the checker preselected to that company. A reference
-  // number travels as ?ref= so the lookup starts there, exactly like
-  // the old home → checker-tab flow.
+  // Opening a provider navigates to its company page (the registry
+  // `route` — never `/${id}-bill/`: four ids do not match their slugs,
+  // e.g. ke → /k-electric-bill/). A reference number travels as ?ref=
+  // so the lookup starts there, exactly like the old home → checker-tab
+  // flow.
   const handleOpenProvider = useCallback(
     (providerId: string, referenceNumber?: string) => {
       const query = referenceNumber
         ? `?ref=${encodeURIComponent(referenceNumber)}`
         : "";
-      navigate(`/${providerId}-bill/${query}`);
+      const route = getProviderById(providerId)?.route ?? `/${providerId}-bill/`;
+      navigate(`${route}${query}`);
     },
     [],
   );

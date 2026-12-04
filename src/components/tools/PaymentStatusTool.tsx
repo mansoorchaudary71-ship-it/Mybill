@@ -430,7 +430,7 @@ export function PaymentStatusTool() {
           {PROVIDERS.map((p) => (
             <a
               key={p.id}
-              href={toHref(`/${p.id}-bill/`)}
+              href={toHref(p.route)}
               className="min-h-[36px] inline-flex items-center px-3.5 rounded-lg border border-line bg-surface text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
             >
               {p.name} Bill

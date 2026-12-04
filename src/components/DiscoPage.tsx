@@ -64,7 +64,7 @@ export function DiscoPage({
     );
   }
 
-  const route = getRoute(`/${providerId}-bill/`);
+  const route = getRoute(provider.route);
   const content = route?.content ?? [];
   const faq = route?.faq ?? [];
 

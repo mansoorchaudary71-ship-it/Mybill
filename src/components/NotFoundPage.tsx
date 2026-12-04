@@ -4,7 +4,7 @@
 import { useEffect } from "react";
 import { toHref } from "../router/router";
 import { FETCH_PROVIDERS } from "../utils/providers";
-import { stripLegacyMybillPrefix } from "../utils/legacyPath";
+import { resolveMovedSlug, stripLegacyMybillPrefix } from "../utils/legacyPath";
 
 export function NotFoundPage() {
   // Old github.io links still carry the "/Mybill/" prefix, which is not a
@@ -15,6 +15,15 @@ export function NotFoundPage() {
     if (target !== null) {
       window.location.replace(
         target + window.location.search + window.location.hash,
+      );
+      return;
+    }
+    // Old /<id>-bill/ slugs (ke, wasa-fsd, wasa-rwp, kwsc) never matched
+    // a route; send the visitor to the real company page instead.
+    const moved = resolveMovedSlug(window.location.pathname);
+    if (moved !== null) {
+      window.location.replace(
+        moved + window.location.search + window.location.hash,
       );
     }
   }, []);
@@ -48,7 +57,7 @@ export function NotFoundPage() {
           {FETCH_PROVIDERS.map((p) => (
             <a
               key={p.id}
-              href={toHref(`/${p.id}-bill/`)}
+              href={toHref(p.route)}
               className="min-h-[36px] inline-flex items-center px-3.5 rounded-lg bg-surface border border-line text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
             >
               {p.name} Bill

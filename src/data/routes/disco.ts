@@ -24,7 +24,7 @@ const ELECTRICITY_HUB = "/electricity-bills/";
 function discoSiblings(selfId: string) {
   return PROVIDERS.filter((p) => p.id !== selfId).map((p) => ({
     label: `${p.name} Bill`,
-    href: `/${p.id}-bill/`,
+    href: p.route,
   }));
 }
 
@@ -78,7 +78,7 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
   const directLine = p.helpline.split(" / ")[1] ?? p.helpline;
   const siblingLinks = PROVIDERS.filter((q) => q.id !== p.id)
     .slice(0, 3)
-    .map((q) => ({ label: `${q.name} Bill`, href: `/${q.id}-bill/` }));
+    .map((q) => ({ label: `${q.name} Bill`, href: q.route }));
   return [
     {
       type: "paragraph",
