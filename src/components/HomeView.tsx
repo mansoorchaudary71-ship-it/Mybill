@@ -714,14 +714,6 @@ export function HomeView({
           onSubmit={handleLookupSubmit}
           className="checker-bar bg-surface rounded-[28px] border border-line shadow-oneui p-5 sm:p-7 space-y-5 text-left"
         >
-          {/* Live-checker pill badge — white pill, NEW ARRIVALS style */}
-          <span className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-surface-2 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-ink-2 shadow-sm ring-1 ring-slate-200 dark:ring-line">
-            <span
-              className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
-              aria-hidden="true"
-            />
-            Live Bill Checker
-          </span>
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-ink">
               Check your bill
