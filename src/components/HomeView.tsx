@@ -788,10 +788,11 @@ export function HomeView({
               })}
             </div>
           </div>
-          {/* Ronin-style search bar — grey pill, magnifier, clear X, thin border */}
-          <div className="flex items-center gap-2.5 rounded-full border border-slate-300 dark:border-line bg-[#F3F4F6] dark:bg-white/5 px-4 py-1.5 shadow-sm transition-shadow focus-within:border-oneui focus-within:ring-2 focus-within:ring-oneui/40">
+          {/* Main checker search bar — banner language: white pill,
+              sky→teal gradient border, teal magnifier and clear chip */}
+          <div className="search-bar flex items-center gap-2.5 rounded-full px-4 py-1.5 transition-shadow">
             <Search
-              className="h-5 w-5 shrink-0 text-slate-500"
+              className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
               aria-hidden="true"
             />
             <input
@@ -812,7 +813,7 @@ export function HomeView({
                 type="button"
                 onClick={handleClearLookupRef}
                 aria-label="Clear reference number"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white dark:bg-surface-2 text-slate-500 dark:text-ink-2 shadow-sm ring-1 ring-slate-200 dark:ring-line transition-colors hover:text-slate-700 dark:hover:text-ink"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 shadow-sm ring-1 ring-teal-100 dark:ring-teal-500/30 transition-colors hover:bg-teal-100 dark:hover:bg-teal-500/25"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
