@@ -1,10 +1,24 @@
 /** Clean 404 page for unknown paths (also prerendered to dist/404.html
  * as the GitHub Pages fallback). */
 
+import { useEffect } from "react";
 import { toHref } from "../router/router";
 import { PROVIDERS } from "../utils/providers";
+import { stripLegacyMybillPrefix } from "../utils/legacyPath";
 
 export function NotFoundPage() {
+  // Old github.io links still carry the "/Mybill/" prefix, which is not a
+  // route on the custom domain. GitHub Pages serves this 404 page at any
+  // depth, so catch those here and send the visitor to the matching path.
+  useEffect(() => {
+    const target = stripLegacyMybillPrefix(window.location.pathname);
+    if (target !== null) {
+      window.location.replace(
+        target + window.location.search + window.location.hash,
+      );
+    }
+  }, []);
+
   return (
     <div className="space-y-8">
       <section className="pt-2 space-y-3 text-center">
