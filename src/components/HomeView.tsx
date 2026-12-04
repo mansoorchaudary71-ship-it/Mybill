@@ -43,6 +43,7 @@ import {
   type SavedRef,
 } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
+import { HeroShowcase } from "./HeroShowcase";
 import { FAQS } from "./GuidesView";
 import { FaqAccordion } from "./ContentBlocks";
 import { toHref, publicAsset } from "../router/router";
@@ -832,6 +833,9 @@ export function HomeView({
           )}
         </form>
       </section>
+
+      {/* 2. Hero showcase — Ronin-style banner with the pile of bills */}
+      <HeroShowcase />
 
       {/* Saved reference numbers — label a number once, one-tap lookup after */}
       <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
