@@ -181,11 +181,11 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
   return (
     <div className="rounded-3xl border border-line bg-surface p-6 space-y-4 text-left">
       <div className="space-y-1.5">
-        <h3 className="text-lg font-semibold text-ink">
+        <h2 className="text-lg font-semibold text-ink">
           {hasPortal
             ? `Check your ${provider.name} bill on the official portal`
             : `Save your ${provider.name} ID for next month`}
-        </h3>
+        </h2>
         <p className="text-sm leading-relaxed text-ink-2">
           {hasPortal
             ? `MyBillPak does not fetch ${provider.name} bills — ${provider.name} runs its own billing system. Type your ${primary.label.toLowerCase()} below: this page checks the format, copies the ID, and opens the official portal, where you paste it and sign in.`

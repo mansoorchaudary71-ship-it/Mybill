@@ -111,6 +111,7 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Everything about your Pakistani utility bill, explained in plain words — what each line means, which slab you are on, where your reference number sits, and who to call when something is wrong. Start with the guide you need, or work through them in order.",
       },
+      { type: "heading", level: 2, text: "All bill guides" },
       ...GUIDES.map((g) => ({
         type: "cta" as const,
         title: g.title,

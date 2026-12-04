@@ -104,7 +104,7 @@ function PredictorInner({
       {/* Quick add + log */}
       <div className="space-y-4">
         <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h3 className="text-base font-medium text-ink">Your readings</h3>
+          <h2 className="text-base font-medium text-ink">Your readings</h2>
           <p className="text-xs text-ink-3">
             Stored only in this browser — nothing is sent anywhere.
           </p>

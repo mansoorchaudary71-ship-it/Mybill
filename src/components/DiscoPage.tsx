@@ -129,7 +129,7 @@ export function DiscoPage({
       {faq.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
-            Frequently asked questions
+            Frequently asked questions about {provider.name} bills
           </h2>
           <ContentBlocks blocks={[{ type: "faq", items: faq }]} />
         </section>

@@ -564,9 +564,9 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
       {/* Slab visualization + the 200-unit cliff, priced live. */}
       <div data-testid={`${idPrefix}-slab-bar`} className="mt-8 space-y-3">
         <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h3 className="text-sm font-medium text-ink">
+          <h2 className="text-sm font-medium text-ink">
             Where your units fall on the slabs
-          </h3>
+          </h2>
           <p className="text-xs text-ink-3">
             Green is the protected side (200 units or less) — amber and red
             are the unprotected slabs.

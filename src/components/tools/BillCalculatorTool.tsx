@@ -71,7 +71,10 @@ export function BillCalculatorTool() {
         title="Electricity bill taxes, FCA and QTA — explained"
         text="What each line on your bill means: fuel adjustment, quarterly adjustment, FC surcharge, GST and the taxes that only some homes pay."
       />
-      <ToolFaq items={BILL_CALCULATOR_FAQS} />
+      <ToolFaq
+        items={BILL_CALCULATOR_FAQS}
+        heading="Frequently asked questions about the electricity bill calculator"
+      />
     </div>
   );
 }

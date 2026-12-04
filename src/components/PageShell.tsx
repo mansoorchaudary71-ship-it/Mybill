@@ -36,6 +36,9 @@ export function PageShell({
   children: ReactNode;
 }) {
   const crumbs = route.breadcrumbs;
+  // Per-page override where the kind-based heading would duplicate
+  // another page's h2 (help-center, contact, net-metering tool).
+  const sibHeading = route.siblingHeading ?? siblingHeading(route.kind);
   return (
     <div className="space-y-8">
       {/* Breadcrumbs */}
@@ -85,11 +88,11 @@ export function PageShell({
       {/* Sibling pages (e.g. the other DISCOs) */}
       {route.siblings && route.siblings.length > 0 && (
         <section
-          aria-label={siblingHeading(route.kind)}
+          aria-label={sibHeading}
           className="space-y-3"
         >
           <h2 className="text-lg font-semibold text-ink">
-            {siblingHeading(route.kind)}
+            {sibHeading}
           </h2>
           <div className="flex flex-wrap gap-2">
             {route.siblings.map((s) => {

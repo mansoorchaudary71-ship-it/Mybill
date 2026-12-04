@@ -317,7 +317,7 @@ export function HelpCenter() {
       {faq.length > 0 && (
         <section aria-label="Frequently asked questions" className="space-y-4">
           <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
-            Frequently asked questions
+            Help Center — frequently asked questions
           </h2>
           <FaqAccordion items={faq} />
         </section>

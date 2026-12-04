@@ -443,7 +443,10 @@ export function PaymentStatusTool() {
         title="Electricity bill taxes, FCA and QTA — explained"
         text="Which parts of your bill count towards the late surcharge, and which parts — GST, duty and other taxes — do not."
       />
-      <ToolFaq items={PAYMENT_STATUS_FAQS} />
+      <ToolFaq
+        items={PAYMENT_STATUS_FAQS}
+        heading="Frequently asked questions about bill payment status"
+      />
     </div>
   );
 }

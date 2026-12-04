@@ -426,7 +426,10 @@ export function NetMeteringTool() {
         title="Electricity bill taxes, FCA and QTA — explained"
         text="How the import side of a solar bill is worked out: slab rates, fixed charge, fuel and quarterly adjustments, and GST."
       />
-      <ToolFaq items={NET_METERING_FAQS} />
+      <ToolFaq
+        items={NET_METERING_FAQS}
+        heading="Frequently asked questions about net metering"
+      />
     </div>
   );
 }

@@ -3,6 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Referrer-Policy (Screaming Frog: GitHub Pages sends no
+         Referrer-Policy header, and Pages cannot set custom headers, so
+         the policy ships as a meta tag — it lands on every page because
+         it sits outside the ROUTE_HEAD markers). -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Content-Security-Policy (Screaming Frog: GitHub Pages sends no
+         CSP header, and Pages cannot set custom headers, so the policy
+         ships as a meta tag — outside the ROUTE_HEAD markers, so the
+         prerender keeps it on every page. Placed before the route head
+         so it governs every resource that follows.
+         Allowed loads, and why:
+         - script 'self' + 'unsafe-inline': the Vite bundle (same
+           origin) and the inline stale-chunk boot script below. The
+           JSON-LD blocks are data, not scripts.
+         - style 'self' + 'unsafe-inline' + Google Fonts + PITC: the
+           app CSS, PITC's bill styles inside the srcDoc bill iframe
+           (which inherits this policy), and inline <style>/style=""
+           from the sanitized bill HTML.
+         - font 'self' + Google Fonts + cdnfonts + PITC: Inter /
+           JetBrains Mono, Jameel Noori Nastaleeq, and any font PITC's
+           bill CSS references.
+         - img 'self' + data: + blob: + PITC: logos, the captcha image
+           (a base64 data URL from the Worker), and bill images inside
+           the srcDoc iframe.
+         - connect Worker only: the bill API and the redirect log.
+         - frame 'self' + PITC: the srcDoc bill iframe.
+         - object 'none'; form-action 'self'.
+         NOT covered: base-uri is deliberately omitted — the sanitized
+         bill HTML injects <base href="https://bill.pitc.com.pk/"> inside
+         the srcDoc iframe, and a base-uri 'self' would break it.
+         HSTS / X-Frame-Options / X-Content-Type-Options cannot be set
+         via meta or on GitHub Pages — see the SEO-issues audit. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://bill.pitc.com.pk; font-src 'self' https://fonts.gstatic.com https://fonts.cdnfonts.com https://bill.pitc.com.pk data:; img-src 'self' data: blob: https://bill.pitc.com.pk; connect-src 'self' https://mybill-bill-api.mybill-pk.workers.dev; frame-src 'self' https://bill.pitc.com.pk; object-src 'none'; form-action 'self'"
+    />
     <!-- ROUTE_HEAD_START -->
     <!-- Route-specific head (title, meta, canonical, OG, JSON-LD). The
          home defaults live here so `vite dev` and the un-prerendered

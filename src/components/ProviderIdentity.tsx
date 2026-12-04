@@ -37,13 +37,19 @@ const BADGE_ELEVATION_SHADOW =
 export function ProviderLogo({
   provider,
   size = 40,
-  alt = "",
+  alt,
   className = "",
   elevated = false,
 }: ProviderLogoProps) {
   const identity = getProviderIdentity(provider);
   const [failed, setFailed] = useState(false);
   const showLogo = Boolean(identity.logoImage) && !failed;
+  // Descriptive alt by default ("LESCO logo"); pass alt="" only to
+  // deliberately hide a logo from assistive technology.
+  const logoAlt = alt ?? `${provider.name} logo`;
+  // The <img> renders at 72% of the badge — give it matching
+  // width/height attributes so the layout reserves the right space.
+  const imgSize = Math.round(size * 0.72);
 
   if (showLogo) {
     return (
@@ -58,7 +64,9 @@ export function ProviderLogo({
       >
         <img
           src={publicAsset(identity.logoImage)}
-          alt={alt}
+          alt={logoAlt}
+          width={imgSize}
+          height={imgSize}
           onError={() => setFailed(true)}
           loading="lazy"
           className="h-[72%] w-[72%] object-contain"

@@ -86,6 +86,8 @@ interface PageSpec {
   content: ContentBlock[];
   /** Optional FAQs — rendered by the page component and as FAQPage JSON-LD. */
   faq?: Array<{ q: string; a: string }>;
+  /** Optional override for the sibling-pills section heading. */
+  siblingHeading?: string;
 }
 
 const PAGE_SIBLINGS = [
@@ -152,6 +154,9 @@ function pageRoute(spec: PageSpec): RouteRecord {
     heading: spec.heading,
     content: spec.content,
     ...(spec.faq ? { faq: spec.faq } : {}),
+    ...(spec.siblingHeading
+      ? { siblingHeading: spec.siblingHeading }
+      : {}),
     lookup: "informational",
   };
 }
@@ -221,6 +226,7 @@ export const routes: RouteRecord[] = [
     component: HelpCenter,
     breadcrumbs: [{ label: "Home", href: "/" }, { label: "Help Center" }],
     siblings: PAGE_SIBLINGS.filter((s) => s.href !== "/help-center/"),
+    siblingHeading: "More bills in this category — Help Center",
     heading: "Help Center",
     faq: HELP_CENTER_FAQS,
     lookup: "informational",
@@ -283,6 +289,7 @@ export const routes: RouteRecord[] = [
     description:
       "How to reach the person behind MyBillPak — email support@mybillpak.com for site questions. For bill problems, use the helpline numbers listed here.",
     pageType: "ContactPage",
+    siblingHeading: "More bills in this category — Contact MyBillPak",
     content: [
       {
         type: "paragraph",
@@ -301,6 +308,24 @@ export const routes: RouteRecord[] = [
       {
         type: "paragraph",
         text: "MyBillPak cannot fix a bill, change a reading, or confirm a payment. For wrong readings, high bills, or payment questions, call the electricity helpline 118 or your DISCO's complaint number — see the helplines guide.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What to include in your email",
+      },
+      {
+        type: "paragraph",
+        text: "Say which page you were on, what you tried to do, and what happened instead. If the problem is about a bill checker, include the company name — and never send a full reference number or a photo of a bill by email; the first few digits are enough for us to find the page.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What MyBillPak can and cannot do",
+      },
+      {
+        type: "paragraph",
+        text: "MyBillPak can answer questions about the site, fix a page that does not load, and take suggestions for a new company or guide. It cannot change a bill amount, correct a meter reading, confirm a payment, or speed up a complaint — only your distribution company can do that, through helpline 118.",
       },
       {
         type: "links",
@@ -360,7 +385,7 @@ export const routes: RouteRecord[] = [
     path: "/terms/",
     label: "Terms of Use",
     heading: "Terms of Use",
-    title: "Terms of Use 2026 | MyBillPak",
+    title: "Terms of Use 2026 — MyBillPak Utility Bills",
     description:
       "MyBillPak is a free, independent tool provided as-is. Bills come from the official PITC portal; estimates are estimates only. Read the full terms here.",
     pageType: "WebPage",
@@ -396,7 +421,7 @@ export const routes: RouteRecord[] = [
     path: "/disclaimer/",
     label: "Disclaimer",
     heading: "Disclaimer",
-    title: "Disclaimer 2026 | MyBillPak",
+    title: "Disclaimer 2026 — MyBillPak Utility Bill Checker",
     description:
       "MyBillPak is an independent tool, not an official portal. Bills come from bill.pitc.com.pk; figures are not guaranteed and estimates are estimates only.",
     pageType: "WebPage",

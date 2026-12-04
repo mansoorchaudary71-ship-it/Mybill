@@ -716,9 +716,9 @@ export function HomeView({
           className="checker-bar bg-surface rounded-[28px] border border-line shadow-oneui p-5 sm:p-7 space-y-5 text-left"
         >
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-ink">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               Check your bill
-            </h2>
+            </h1>
             <p className="text-sm text-ink-2 mt-1">
               Pick your company, type the reference number from an old bill,
               and your real bill opens here — you type the official
@@ -1315,6 +1315,8 @@ export function HomeView({
               <img
                 src={publicAsset(card.cover)}
                 alt={card.title}
+                width={800}
+                height={450}
                 loading="lazy"
                 className="h-36 sm:h-40 w-full object-cover shrink-0"
               />

@@ -148,6 +148,7 @@ export const routes: RouteRecord[] = [
     component: NetMeteringTool,
     breadcrumbs: toolBreadcrumbs("Net Metering Calculator"),
     siblings: TOOL_SIBLINGS,
+    siblingHeading: "More tools — Net Metering Calculator",
     faq: NET_METERING_FAQS,
     lookup: "informational",
   },

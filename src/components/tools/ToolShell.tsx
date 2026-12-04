@@ -38,11 +38,18 @@ export function ToolHead({
   );
 }
 
-export function ToolFaq({ items }: { items: Array<{ q: string; a: string }> }) {
+export function ToolFaq({
+  items,
+  heading = "Frequently asked questions",
+}: {
+  items: Array<{ q: string; a: string }>;
+  /** FAQ section heading — tool-specific so each tool page's h2 is unique. */
+  heading?: string;
+}) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section aria-label="Frequently asked questions" className="space-y-4">
-      <h2 className="text-lg font-semibold text-ink">Frequently asked questions</h2>
+      <h2 className="text-lg font-semibold text-ink">{heading}</h2>
       <div className="divide-y divide-line rounded-3xl border border-line bg-surface overflow-hidden">
         {items.map((item, i) => {
           const isOpen = open === i;

@@ -422,7 +422,10 @@ export function MeterTrackerTool() {
         title="Protected vs unprotected slabs — the full guide"
         text="Why 200 units is the line that matters, what the slab cliff costs, and how to stay on the cheap side of it."
       />
-      <ToolFaq items={METER_TRACKER_FAQS} />
+      <ToolFaq
+        items={METER_TRACKER_FAQS}
+        heading="Frequently asked questions about the meter reading tracker"
+      />
     </div>
   );
 }

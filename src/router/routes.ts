@@ -147,6 +147,12 @@ export interface RouteRecord {
   breadcrumbs: Array<{ label: string; href?: string }>;
   /** Sibling pages shown as pills under the content (e.g. the other DISCOs). */
   siblings?: Array<{ label: string; href: string }>;
+  /**
+   * Override for the sibling-pills section heading. Used where the
+   * kind-based heading ("More bills in this category", "More tools")
+   * would duplicate another page's h2 — keeps each page's h2 unique.
+   */
+  siblingHeading?: string;
   /** H1 for generic content-only rendering; defaults to the last breadcrumb label. */
   heading?: string;
   /** Page body as data blocks (rendered by ContentBlocks). */

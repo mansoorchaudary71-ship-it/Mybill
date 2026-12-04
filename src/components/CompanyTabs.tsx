@@ -29,6 +29,7 @@ export function CompanyTabs({
   checkBill,
   findId,
   faq,
+  faqHeading = "Frequently asked questions",
 }: {
   /** The checker: PortalHandoff for handoff pages. */
   checkBill: ReactNode;
@@ -36,6 +37,8 @@ export function CompanyTabs({
   findId: ContentBlock[];
   /** The record's FAQs (also the FAQPage JSON-LD — keep in sync). */
   faq: Array<{ q: string; a: string }>;
+  /** FAQ section heading — provider-specific so each page's h2 is unique. */
+  faqHeading?: string;
 }) {
   const [active, setActive] = useState<TabId>("check");
   return (
@@ -79,7 +82,7 @@ export function CompanyTabs({
       <div role="tabpanel" hidden={active !== "faq"}>
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
-            Frequently asked questions
+            {faqHeading}
           </h2>
           <ContentBlocks blocks={[{ type: "faq", items: faq }]} />
         </section>

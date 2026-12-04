@@ -667,7 +667,7 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "In December 2026, that means peak is 5 to 9 in the evening for every government distribution company. The next change comes on 1 March, when the window moves to 6 to 10 PM.",
       },
-      { type: "heading", level: 2, text: "K-Electric (Karachi) is different" },
+      { type: "heading", level: 2, text: "Why K-Electric (Karachi) peak hours differ" },
       {
         type: "table",
         headers: ["Months", "Peak hours (K-Electric)", "Off-peak"],
@@ -1322,7 +1322,7 @@ const GUIDES: GuideDef[] = [
     intro:
       "You can check any Pakistani electricity bill online in under a minute: take the 14-digit reference number from any old bill, type it into the checker for your distribution company, type the 6-character security code shown, and your real bill — amount, due date and units — appears straight from the official PITC portal. It is free, needs no account, and works for all 11 DISCOs.",
     content: [
-      { type: "heading", level: 2, text: "The short answer" },
+      { type: "heading", level: 2, text: "The short answer: check on the official PITC portal" },
       {
         type: "paragraph",
         text: "Open your DISCO's page on this site, enter the 14-digit reference number from the top-left box of any previous bill, type the security code shown, and the bill opens. The bill is fetched live from bill.pitc.com.pk — the same portal the DISCOs use — so the amount and due date are the real ones, not an estimate.",
@@ -1458,7 +1458,7 @@ const GUIDES: GuideDef[] = [
     crumb: "Duplicate Bill Download",
     title: "Duplicate Electricity Bill Download 2026 | MyBillPak",
     description:
-      "Download a duplicate electricity bill for LESCO, MEPCO, IESCO and all 11 DISCOs in 2026 — the real bill as a PDF, free, with the 14-digit reference number.",
+      "Download a duplicate electricity bill for LESCO, MEPCO, IESCO and all 11 DISCOs — the real bill as a PDF, free, with the 14-digit reference number.",
     heading: "Duplicate Electricity Bill Download",
     intro:
       "A duplicate bill is your real bill, fetched again from the official portal — the same figures, the same due date, accepted for payment like the original. You need only the 14-digit reference number and the security code, and the download is free for LESCO, MEPCO, IESCO and all 11 DISCOs.",
@@ -1582,7 +1582,7 @@ const GUIDES: GuideDef[] = [
         tone: "info",
         text: "MyBillPak does not fetch gas bills. The electricity lookup on this site covers the 11 PITC electricity companies only — gas bills are not on the PITC system at all. Check your gas bill on the official portal below.",
       },
-      { type: "heading", level: 2, text: "The short answer" },
+      { type: "heading", level: 2, text: "The short answer: check on the official gas portal" },
       {
         type: "paragraph",
         text: "SNGPL supplies gas in Punjab, Khyber Pakhtunkhwa and Islamabad; SSGC supplies Sindh and Balochistan, including Karachi, Hyderabad, Sukkur, Larkana, Quetta and Gwadar. Take the number from the top of any old bill — 11 digits for SNGPL, 10 digits for SSGC — open the company's portal, type the number, and the duplicate bill opens to download or print.",

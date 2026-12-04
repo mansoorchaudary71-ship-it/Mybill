@@ -212,7 +212,7 @@ export function PeakHoursTool() {
 
         <div>
           <h2 className="text-lg font-semibold text-ink mb-3">
-            K-Electric (Karachi) is different
+            K-Electric (Karachi) has different peak hours
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-line">
             <table className="w-full text-left text-sm">
@@ -313,7 +313,10 @@ export function PeakHoursTool() {
         title="WAPDA Peak Hours Schedule — the full guide"
         text="The seasonal timetable, who it applies to, and how to tell if you are on a ToU meter — in one plain-language guide."
       />
-      <ToolFaq items={PEAK_HOURS_TOOL_FAQS} />
+      <ToolFaq
+        items={PEAK_HOURS_TOOL_FAQS}
+        heading="Frequently asked questions about peak hours"
+      />
     </div>
   );
 }
