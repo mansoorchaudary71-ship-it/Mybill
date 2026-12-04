@@ -172,7 +172,11 @@ test('every provider carries a scope label and any referenced logo file exists',
 
 test('every provider that declares a logoImage has the file on disk', () => {
   const withLogo = PROVIDERS.filter((p) => getProviderIdentity(p).logoImage);
-  assert.ok(withLogo.length >= 10, `expected at least 10 providers with logos, got ${withLogo.length}`);
+  assert.strictEqual(
+    withLogo.length,
+    PROVIDERS.length,
+    `expected all ${PROVIDERS.length} providers to have logos, got ${withLogo.length}`,
+  );
   for (const provider of withLogo) {
     const identity = getProviderIdentity(provider);
     assert.ok(
@@ -180,19 +184,13 @@ test('every provider that declares a logoImage has the file on disk', () => {
       `${provider.id}: logo ${identity.logoImage} missing on disk`
     );
   }
-  // Providers without a clean logo use the initials monogram by design:
-  // TESCO (its emblem is unusable) plus all 20 handoff providers, which
-  // have no logo file seeded — the monogram renders on their brand color.
+  // Every provider now has a real logo seeded (Dec 2026 logo sweep):
+  // 7 true-vector SVGs (pushable) + raster logos (PNG/WebP) that live in
+  // public/logos/ on disk and are uploaded via the GitHub web UI. The
+  // initials monogram stays only as a runtime fallback when an image
+  // fails to load — no provider relies on it by design any more.
   const withoutLogo = PROVIDERS.filter((p) => !getProviderIdentity(p).logoImage).map((p) => p.id);
-  assert.deepEqual(
-    withoutLogo.sort(),
-    [
-      'jazz', 'ke', 'kwsc', 'nayatel', 'ptcl', 'sngpl', 'ssgc',
-      'stormfiber', 'suthra-punjab', 'telenor', 'tesco', 'transworld',
-      'ufone', 'wasa-fsd', 'wasa-gujranwala', 'wasa-lahore',
-      'wasa-multan', 'wasa-rwp', 'wi-tribe', 'worldcall', 'zong',
-    ],
-  );
+  assert.deepEqual(withoutLogo.sort(), []);
 });
 
 test('no provider carries a portal live-check URL (no portal fallback left)', () => {
