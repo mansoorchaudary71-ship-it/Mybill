@@ -1151,31 +1151,8 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 9. Payment verification and helpline shortcuts */}
-      <section
-        aria-label="Payment verification and helpline shortcuts"
-        className="grid grid-cols-1 md:grid-cols-2 gap-6"
-      >
-        <div className="bg-oneui-green-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
-          <div className="space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-oneui">
-              Payment Verification
-            </div>
-            <p className="text-sm text-ink-2">
-              Keep track of your electricity bill payments and avoid late
-              fees. Verify and mark bills paid in seconds.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigateTab("status")}
-            className="w-full min-h-[42px] px-5 py-2 rounded-full border border-oneui/40 bg-transparent text-oneui hover:bg-oneui-soft font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
-          >
-            <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-            <span>Check If Bill Paid or Not</span>
-          </button>
-        </div>
-
+      {/* 9. Helpline shortcuts */}
+      <section aria-label="Helpline shortcuts">
         <div className="bg-oneui-teal-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
             <div className="text-xs font-semibold uppercase tracking-wider text-oneui-teal">
