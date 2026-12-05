@@ -246,6 +246,42 @@
   background-image: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
 }
 
+/* Frosted glass (Ronin-style transparency, measured from ronin.pk
+ * 2026-12-05: Ronin's header is roughly rgba(255,255,255,0.10-0.25)
+ * with a ~16-24px blur, and its dropdown panel roughly
+ * rgba(255,255,255,0.25-0.40) with the same blur — the page shows
+ * through clearly but blurred. Ours sits at the TOP of those ranges
+ * because Ronin's header text is WHITE over dark photography while
+ * ours is DARK ink over a light site: the extra tint is what keeps
+ * dark text readable over the site's one dark section (the glowing
+ * Helplines card) as it passes under the sticky bar. The dropdown
+ * panel sits a touch higher still (0.55): Ronin's opens over hero
+ * photography, ours opens over the text-heavy bill checker, and at
+ * 0.40 the checker's own headings bled through and collided with the
+ * menu items — at 0.55 the colours still show through softly blurred
+ * while the menu text stays clearly on top. Content cards stay
+ * solid — glass there would cost readability for nothing. */
+.glass-bar {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+}
+.dark .glass-bar {
+  background: rgba(15, 23, 42, 0.45);
+}
+.glass-panel {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.28);
+}
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.5);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
 /* Glowing dark card (Helplines & Reference Guides): the Ronin-style
  * backdrop — a dark navy base with a teal/sky glow blooming from the
  * top and a diagonal shine sweep, dark fading to light. Text on it

@@ -1,13 +1,16 @@
 /**
  * SiteHeader — Ronin-style floating/sticky header.
  *
- * Frosted pure white (rgba(255,255,255,0.92) + backdrop blur, 1px
- * #E5E7EB bottom border), 64px desktop / 56px mobile. Logo left,
- * desktop nav center (dropdowns for Electricity DISCOs, WASA cities,
- * Cellular and Calculators — all built from the existing registry and
- * routes, no new data), search trigger + Saved Bills badge right, and a
+ * Frosted glass (Ronin-style transparency): the bar is a very
+ * see-through white (~60%) with a strong backdrop blur, and the nav
+ * dropdowns, search modal and mobile drawer use the same frosted
+ * glass-panel treatment, so the page behind shows through softly
+ * blurred. 64px desktop / 56px mobile. Logo left, desktop nav
+ * center (dropdowns for Electricity DISCOs, WASA cities, Cellular
+ * and Calculators — all built from the existing registry and routes,
+ * no new data), search trigger + Saved Bills badge right, and a
  * hamburger slide-over drawer under 768px. The dark-mode toggle is
- * kept working; the frosted white is the light-mode target.
+ * kept working; the glass classes carry their own dark variants.
  */
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -49,7 +52,7 @@ function DropdownItem({ provider }: { provider: ProviderInfo }) {
   return (
     <a
       href={toHref(provider.route)}
-      className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-surface-2"
+      className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/10"
     >
       <ProviderLogo provider={provider} size={28} />
       <span className="min-w-0">
@@ -87,7 +90,7 @@ function NavDropdown({
         />
       </button>
       <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-line bg-white p-2 shadow-xl shadow-slate-900/10 dark:bg-surface dark:shadow-black/30">
+        <div className="glass-panel max-h-[70vh] overflow-y-auto rounded-2xl p-2">
           {children}
         </div>
       </div>
@@ -202,7 +205,7 @@ export function SiteHeader({
                 closeAll();
                 onOpenProvider(p.id);
               }}
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-surface-2"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/10"
             >
               <ProviderLogo provider={p} size={32} />
               <span className="min-w-0">
@@ -222,7 +225,7 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="no-print sticky top-0 z-40 border-b border-[#E5E7EB] bg-[rgba(255,255,255,0.92)] backdrop-blur-md dark:border-line dark:bg-surface/90">
+      <header className="no-print glass-bar sticky top-0 z-40 border-b border-slate-200/60 dark:border-white/10">
         <div className="mx-auto flex h-14 max-w-[1060px] items-center justify-between gap-2 px-3 md:h-16 md:px-[18px] md:gap-3">
           {/* Left: brand */}
           <button
@@ -264,7 +267,7 @@ export function SiteHeader({
                 <a
                   key={link.href}
                   href={toHref(link.href)}
-                  className="block truncate rounded-xl px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-slate-50 dark:hover:bg-surface-2 hover:text-ink"
+                  className="block truncate rounded-xl px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -279,7 +282,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search provider or city"
-              className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-slate-200/80 bg-white px-2 md:min-h-[36px] md:px-2.5 text-sm text-ink-3 shadow-sm transition-colors hover:border-slate-300 hover:text-ink dark:bg-surface sm:px-3"
+              className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-slate-200/80 bg-white/70 backdrop-blur px-2 md:min-h-[36px] md:px-2.5 text-sm text-ink-3 shadow-sm transition-colors hover:border-slate-300 hover:text-ink dark:bg-white/10 sm:px-3"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               <span className="hidden text-[13px] xl:inline">
@@ -291,7 +294,7 @@ export function SiteHeader({
               onClick={() => onNavigateTab("status")}
               aria-label={`Saved bills (${savedCount} saved)`}
               title="Saved Bills"
-              className="relative inline-flex min-h-[32px] min-w-[32px] md:min-h-[36px] md:min-w-[36px] items-center justify-center rounded-full border border-line bg-white px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface"
+              className="relative inline-flex min-h-[32px] min-w-[32px] md:min-h-[36px] md:min-w-[36px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10"
             >
               <Bookmark className="h-5 w-5" aria-hidden="true" />
               {savedCount > 0 && (
@@ -307,7 +310,7 @@ export function SiteHeader({
                 theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
               }
               title={theme === "dark" ? "Light mode" : "Dark mode"}
-              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface"
+              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10"
             >
               {theme === "dark" ? (
                 <Sun className="h-5 w-5" aria-hidden="true" />
@@ -320,7 +323,7 @@ export function SiteHeader({
               onClick={() => setDrawerOpen(true)}
               aria-label="Open menu"
               aria-expanded={drawerOpen}
-              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-surface lg:hidden"
+              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10 lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -342,7 +345,7 @@ export function SiteHeader({
             onClick={() => setSearchOpen(false)}
             className="absolute inset-0 bg-slate-900/40"
           />
-          <div className="relative w-full max-w-[520px] overflow-hidden rounded-3xl border border-line bg-white shadow-2xl dark:bg-surface">
+          <div className="glass-panel relative w-full max-w-[520px] overflow-hidden rounded-3xl">
             {/* Search row — same search-bar pill as the home checker. */}
             <div className="search-bar mx-3 mt-3 flex items-center gap-2.5 rounded-full px-4 py-2">
               <Search className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
@@ -359,7 +362,7 @@ export function SiteHeader({
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
-                className="rounded-full p-1 text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink"
+                className="rounded-full p-1 text-ink-3 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -379,7 +382,7 @@ export function SiteHeader({
           onClick={() => setDrawerOpen(false)}
         />
         <div
-          className={`absolute right-0 top-0 flex h-full w-[300px] max-w-[85vw] flex-col bg-white shadow-xl transition-transform duration-200 dark:bg-surface ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}
+          className={`glass-panel absolute right-0 top-0 flex h-full w-[300px] max-w-[85vw] flex-col transition-transform duration-200 ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
@@ -390,7 +393,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close menu"
-              className="rounded-full p-2 text-ink-2 transition-colors hover:bg-surface-2"
+              className="rounded-full p-2 text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -412,7 +415,7 @@ export function SiteHeader({
                 closeAll();
                 setSearchOpen(true);
               }}
-              className="mt-3 flex w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.5 text-sm text-ink-3"
+              className="mt-3 flex w-full items-center gap-2 rounded-full border border-white/60 bg-white/60 dark:border-white/10 dark:bg-white/5 px-3.5 py-2.5 text-sm text-ink-3"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               Search provider or city...
@@ -423,7 +426,7 @@ export function SiteHeader({
                 closeAll();
                 onNavigateTab("status");
               }}
-              className="mt-3 flex w-full items-center justify-between rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-sm font-medium text-ink"
+              className="mt-3 flex w-full items-center justify-between rounded-2xl border border-white/60 bg-white/60 dark:border-white/10 dark:bg-white/5 px-3.5 py-2.5 text-sm font-medium text-ink"
             >
               <span className="inline-flex items-center gap-2">
                 <Bookmark className="h-4 w-4" aria-hidden="true" />
@@ -445,7 +448,7 @@ export function SiteHeader({
                     key={p.id}
                     href={toHref(p.route)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
                   >
                     {p.name} Bill
                   </a>
@@ -460,7 +463,7 @@ export function SiteHeader({
                     key={p.id}
                     href={toHref(p.route)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
                   >
                     {p.name} Bill
                   </a>
@@ -475,7 +478,7 @@ export function SiteHeader({
                     key={p.id}
                     href={toHref(p.route)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
                   >
                     {p.name} Bill
                   </a>
@@ -495,7 +498,7 @@ export function SiteHeader({
                     key={link.href}
                     href={toHref(link.href)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
                   >
                     {link.label}
                   </a>
