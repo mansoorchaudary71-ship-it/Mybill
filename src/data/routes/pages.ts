@@ -1,8 +1,8 @@
 /**
  * Site pages (Wave 2D): About, Contact, Privacy Policy, Terms of Use,
- * Disclaimer.
+ * Disclaimer, Cookie Policy.
  *
- * 5 pages, all kind 'info', lookup 'informational'. Plain, honest
+ * 6 pages, all kind 'info', lookup 'informational'. Plain, honest
  * content: who runs MyBillPak, that it is independent and not affiliated
  * with PITC or any DISCO, how bills are fetched from the official
  * portal, that the security code is typed by the visitor (never solved
@@ -12,6 +12,16 @@
  * itself is set up separately via free email forwarding). Never use
  * another site's address here (e.g. support@easygradetool.com, which
  * belongs to a different site).
+ *
+ * Storage facts (verified from the repo, not assumed): MyBillPak sets no
+ * cookies of its own — no tracking, advertising or analytics cookies,
+ * and no analytics service runs on the site. Everything the site
+ * remembers lives in the visitor's browser under the keys listed in
+ * STORAGE_TABLE below (localStorage) plus one sessionStorage key. The
+ * Cloudflare Worker that fetches a bill keeps nothing after the check:
+ * no KV, no Durable Objects, no log of reference numbers. Fonts load
+ * from Google Fonts and cdnfonts; the bill itself comes from
+ * bill.pitc.com.pk.
  *
  * Rendering: each record points at the tiny generic `PageView` below
  * (same pattern as InfoPage in info.ts), which renders the record's
@@ -96,8 +106,75 @@ const PAGE_SIBLINGS = [
   { label: "Privacy Policy", href: "/privacy-policy/" },
   { label: "Terms of Use", href: "/terms/" },
   { label: "Disclaimer", href: "/disclaimer/" },
+  { label: "Cookie Policy", href: "/cookie-policy/" },
   { label: "Help Center", href: "/help-center/" },
 ];
+
+/**
+ * Every key the site stores in the visitor's browser, with what it holds
+ * and why. One source of truth, shared by the Privacy Policy and the
+ * Cookie Policy so the two pages can never drift apart. Verified against
+ * src/utils/billStorage.ts, src/utils/paidMarks.ts,
+ * src/utils/meterReadings.ts, src/App.tsx,
+ * src/components/tools/PaymentStatusTool.tsx and
+ * src/utils/chunkReload.ts.
+ */
+const STORAGE_TABLE: ContentBlock = {
+  type: "table",
+  headers: ["Stored in your browser", "What it holds", "Why it is there"],
+  rows: [
+    [
+      "mybill_saved_refs_v1",
+      "Reference numbers and account IDs you saved, with the provider and the nickname you gave them",
+      "One-click chips, so you don't retype the number next month",
+    ],
+    [
+      "billcheck_pk_tracked_bills_v1",
+      "Bills you saved in the Payment Status tab: nickname, provider, reference number, amount, due date, your paid/unpaid note, reminder days",
+      "So you can track what you owe",
+    ],
+    [
+      "mybill_payment_status_v1",
+      "Your paid/unpaid note for a reference number, in the Payment Status tool",
+      "So the tool remembers what you marked paid",
+    ],
+    [
+      "mybill_paid_marks_v1",
+      "Your 'Mark as paid' notes: reference digits, bill month, and when you marked it",
+      "So a bill you marked stays marked when you check it again",
+    ],
+    [
+      "mybill_meter_readings_v1",
+      "Meter readings you entered: date and reading",
+      "The meter tracker and bill forecast",
+    ],
+    [
+      "mybill_meter_tracker_tool_v1",
+      "An older pair of meter readings from the first version of the tracker",
+      "Read once, if present, to carry your old readings into the new log",
+    ],
+    [
+      "mybill_meter_tracker_v1",
+      "An older pair of meter readings with no dates, from the first home tracker",
+      "No longer read by the site; it can only be removed by clearing your browser data",
+    ],
+    [
+      "mybill_estimator_prefs_v1",
+      "The consumer type and sanctioned load you last used in the bill estimator",
+      "So the estimator opens with your last choices",
+    ],
+    [
+      "billcheck_pk_a11y_v1",
+      "Your light or dark theme choice",
+      "So the site keeps the look you picked",
+    ],
+    [
+      "mbp-chunk-reload-at (session storage)",
+      "The time of the last automatic reload after a site update",
+      "Stops the page reloading in a loop if a file is missing after an update; gone when you close the tab",
+    ],
+  ],
+};
 
 function pageRoute(spec: PageSpec): RouteRecord {
   return {
@@ -237,37 +314,57 @@ export const routes: RouteRecord[] = [
     heading: "About MyBillPak",
     title: "About MyBillPak 2026 — Who Runs This Site | MyBillPak",
     description:
-      "MyBillPak is a free, independent bill checker run by Muhammad Mansoor Haidar. It is not affiliated with PITC or any DISCO — learn who runs it and why.",
+      "MyBillPak is a free, independent bill checker for 31 Pakistani utilities, run by Muhammad Mansoor Haidar. No sign-up, no account.",
     pageType: "AboutPage",
     content: [
-      { type: "heading", level: 2, text: "Who runs MyBillPak?" },
+      { type: "heading", level: 2, text: "What MyBillPak is" },
       {
         type: "paragraph",
-        text: "MyBillPak is run by Muhammad Mansoor Haidar, a building inspector in Punjab, Pakistan. He built it because checking a duplicate electricity bill meant a trip to the office or a confusing portal — this site puts the real bill on one page, for free.",
+        text: "MyBillPak is a free, independent checker for Pakistani utility bills. It covers 31 providers — electricity, gas, water, telecom, cellular and sanitation — and shows you the real bill, not a sample and not a guess. There is no sign-up, no account and no payment: open the site, enter the number from your bill, and check it.",
+      },
+      { type: "heading", level: 2, text: "The two ways a bill is checked" },
+      {
+        type: "paragraph",
+        text: "The 11 electricity distribution companies (LESCO, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO and TESCO) are checked directly on this site: you enter the 14-digit reference number, read the 6-character security code from the official PITC portal yourself, and the live bill appears here — with a download-PDF and print option. The other 20 providers (K-Electric, SNGPL, SSGC, the five WASA companies, KWSC Karachi, Suthra Punjab, PTCL, Nayatel, StormFiber, Transworld, WorldCall, Wi-Tribe, Jazz, Zong, Telenor and Ufone) work by portal handoff: this site checks the ID you typed, saves it in your browser if you ask, copies it to your clipboard, and opens that provider's own official portal in a new tab — you check the bill there.",
+      },
+      { type: "heading", level: 2, text: "How a DISCO bill check works, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Pick your electricity company from the list on the home page.",
+          "Enter the 14-digit reference number from any previous bill.",
+          "Read the 6-character security code shown by the official PITC portal and type it in yourself.",
+          "Your live bill appears on this site — the same bill the portal returns.",
+          "Download it as a PDF, print it, or save the reference number for next month.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Who runs MyBillPak" },
+      {
+        type: "paragraph",
+        text: "MyBillPak is run by Muhammad Mansoor Haidar, a building inspector in Punjab, Pakistan. He built it because checking a duplicate electricity bill meant a trip to the office or a confusing portal — this site puts the real bill on one page, for free. Questions about the site itself can be emailed to support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Independent — not affiliated" },
       {
         type: "paragraph",
-        text: "MyBillPak is independent. It is not run by, affiliated with, or endorsed by PITC (whose portal serves the bills), WAPDA, or any of the 11 electricity distribution companies (DISCOs). The bill you see is fetched live from the official portal at bill.pitc.com.pk.",
+        text: "MyBillPak is independent. It is not run by, affiliated with, or endorsed by PITC (whose portal serves the bills), WAPDA, NEPRA, or any electricity, gas, water or telecom company. The bill you see is fetched live from the official portal — MyBillPak issues no bill itself.",
       },
-      { type: "heading", level: 2, text: "How a bill is fetched" },
+      { type: "heading", level: 2, text: "What MyBillPak does NOT do" },
       {
         type: "list",
         items: [
-          "You enter your 14-digit reference number and choose your DISCO.",
-          "MyBillPak asks the official PITC portal for that bill.",
-          "The portal shows a security code — you type the 6 characters yourself. MyBillPak never solves or bypasses it.",
-          "Your bill appears on this site, with a download-PDF and print option.",
+          "Never fakes a bill — if a bill cannot be fetched from the official portal, this site shows nothing instead of inventing one.",
+          "Never solves or bypasses the security code — you always type the 6 characters yourself.",
+          "Never takes a payment — bills are paid on the official portal, at a bank, or through JazzCash or Easypaisa, never here.",
+          "Never changes a bill figure — the amount, due date and units are shown exactly as the official portal returns them.",
+          "Cannot confirm a payment — the official bill page only records a payment once the next bill is issued, so a bill you paid this month shows 'Payment not confirmed' until then. The 'Mark as paid' button is only your own note in this browser.",
+          "Cannot fix a wrong reading, a high bill, or a missing bill — only your utility can do that, through helpline 118.",
         ],
       },
-      { type: "heading", level: 2, text: "What is stored — and what is not" },
+      { type: "heading", level: 2, text: "Free, and built to stay free" },
       {
         type: "paragraph",
-        text: "Saved bills and reference numbers are stored only in your own browser (localStorage on your device). MyBillPak has no accounts and no database. The server that talks to PITC processes your reference number and security code to fetch the bill and keeps nothing after the check.",
-      },
-      {
-        type: "paragraph",
-        text: "Questions about the site itself can be emailed to support@mybillpak.com.",
+        text: "The whole service runs on free tiers — GitHub Pages for the site and Cloudflare Workers Free for the bill lookup. There is no paid service, no card on file, no advertising and no analytics. What is free today stays free.",
       },
       {
         type: "links",
@@ -277,6 +374,7 @@ export const routes: RouteRecord[] = [
           { label: "Contact MyBillPak", href: "/contact/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },
           { label: "Terms of Use", href: "/terms/" },
+          { label: "Cookie Policy", href: "/cookie-policy/" },
         ],
       },
     ],
@@ -298,16 +396,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "warning",
-        text: "Contact email: support@mybillpak.com. Email here only about the site itself — for bill problems, call the electricity helpline 118 or your DISCO's complaint number.",
-      },
-      {
-        type: "heading",
-        level: 2,
-        text: "For bill problems, contact your DISCO",
-      },
-      {
-        type: "paragraph",
-        text: "MyBillPak cannot fix a bill, change a reading, or confirm a payment. For wrong readings, high bills, or payment questions, call the electricity helpline 118 or your DISCO's complaint number — see the helplines guide.",
+        text: "The only way to contact MyBillPak is email: support@mybillpak.com. MyBillPak has no phone number of its own — the numbers on this site (118, 1199, 1334 and the rest) belong to the utilities, not to MyBillPak.",
       },
       {
         type: "heading",
@@ -315,17 +404,49 @@ export const routes: RouteRecord[] = [
         text: "What to include in your email",
       },
       {
-        type: "paragraph",
-        text: "Say which page you were on, what you tried to do, and what happened instead. If the problem is about a bill checker, include the company name — and never send a full reference number or a photo of a bill by email; the first few digits are enough for us to find the page.",
+        type: "list",
+        items: [
+          "Which bill or provider the problem is about — for example LESCO, SNGPL or PTCL.",
+          "What you tried to do, and what happened instead.",
+          "A screenshot, if it helps show the problem.",
+          "If the problem is about a bill checker, the first few digits of the reference number are enough — never send the full number, and never send a photo of a whole bill by email.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Never send passwords, bank details, card numbers or full CNIC numbers by email — to MyBillPak or to anyone else. MyBillPak will never ask you for any of them.",
       },
       {
         type: "heading",
         level: 2,
-        text: "What MyBillPak can and cannot do",
+        text: "What MyBillPak can help with",
+      },
+      {
+        type: "list",
+        items: [
+          "A page that does not load, or a checker that will not accept a valid number.",
+          "A wrong link, a mistake in a guide, or a figure on the site that looks out of date.",
+          "A suggestion for a new company, tool or guide.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What must go to your utility",
       },
       {
         type: "paragraph",
-        text: "MyBillPak can answer questions about the site, fix a page that does not load, and take suggestions for a new company or guide. It cannot change a bill amount, correct a meter reading, confirm a payment, or speed up a complaint — only your distribution company can do that, through helpline 118.",
+        text: "MyBillPak cannot change a bill amount, correct a meter reading, confirm a payment, or speed up a complaint — only your utility can do that. For a billing error, a wrong meter reading, a new connection, a bill that never arrived, or a disconnection, contact the utility directly: electricity helpline 118 (universal, toll-free, 24 hours a day), SMS complaints to 8118, gas (SNGPL and SSGC) on 1199, WASA on 1334, and the Wafaqi Mohtasib on 1055 if the utility does not resolve it. For electricity regulation, NEPRA is on 051-2013200. The full helpline table is in the helplines guide.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "When will you hear back?",
+      },
+      {
+        type: "paragraph",
+        text: "Every email is read and answered as soon as possible. There is one person behind this site, so there is no fixed response-time promise — but no email goes unread. If your problem is urgent, such as a wrong bill or a disconnection, do not wait for an email reply: call helpline 118.",
       },
       {
         type: "links",
@@ -347,37 +468,82 @@ export const routes: RouteRecord[] = [
     heading: "Privacy Policy",
     title: "Privacy Policy 2026 | MyBillPak",
     description:
-      "MyBillPak stores your saved bills and reference numbers only in your browser. No accounts, no database, no tracking cookies. Read the full 2026 policy.",
+      "MyBillPak stores your saved bills and reference numbers only in your browser — every key listed. No accounts, no database, no tracking cookies.",
     pageType: "WebPage",
     content: [
-      { type: "heading", level: 2, text: "What MyBillPak stores" },
+      { type: "heading", level: 2, text: "The short version" },
+      {
+        type: "paragraph",
+        text: "MyBillPak has no accounts, no database, no advertising and no analytics. Nothing you type is kept on a server. What the site remembers — saved reference numbers, meter readings, paid marks — lives only in your own browser, and you can erase it any time by clearing your browser data.",
+      },
+      { type: "heading", level: 2, text: "What MyBillPak collects" },
       {
         type: "list",
         items: [
-          "Saved bills and reference numbers — only in your browser (localStorage on your device). You can clear them any time from the Payment Status tab.",
-          "No accounts. MyBillPak has no sign-up, no login, and no user database.",
-          "No tracking cookies. MyBillPak does not set advertising or analytics cookies.",
+          "The reference number or account ID you type, and the security code you read from the official portal — sent to the portal to fetch your bill, and not stored anywhere after the check.",
+          "Your email address, only if you write to support@mybillpak.com — used only to reply to you.",
+          "Nothing else. There is no sign-up form and no profile to fill in.",
         ],
       },
-      { type: "heading", level: 2, text: "What the server sees" },
+      { type: "heading", level: 2, text: "What is stored in your browser" },
       {
         type: "paragraph",
-        text: "When you check a bill, the MyBillPak server (a Cloudflare Worker) sends your reference number to the official PITC portal at bill.pitc.com.pk and returns the bill to your browser. It keeps nothing after the check — no log of reference numbers, no stored bills, no database.",
+        text: "Everything below is stored in your browser's local storage (or, for the last row, session storage) on your own device. None of it is sent to MyBillPak's servers.",
       },
-      { type: "heading", level: 2, text: "The security code" },
+      STORAGE_TABLE,
+      { type: "heading", level: 2, text: "What is NOT collected" },
+      {
+        type: "list",
+        items: [
+          "No name, address, phone number, CNIC number or bank details — the site never asks for them.",
+          "No location, no browsing history, no list of the pages you visited.",
+          "No analytics — the site runs no analytics service and sets no tracking or advertising cookies.",
+          "No advertising — there are no ads on the site, and no advertiser receives anything about you.",
+        ],
+      },
+      { type: "heading", level: 2, text: "The bill check: what the server sees" },
       {
         type: "paragraph",
-        text: "The portal shows a security code that you type yourself. MyBillPak never solves or bypasses it, and the code is never stored.",
+        text: "When you check a DISCO bill, a Cloudflare Worker (the free service that fetches the bill) sends your reference number and the security code you typed to the official PITC portal at bill.pitc.com.pk and returns the bill to your browser. It keeps nothing after the check — no log of reference numbers, no stored bills, no database. For the other 20 providers, nothing is sent anywhere at all: the ID stays in your browser and the provider's own portal opens in your tab.",
       },
       { type: "heading", level: 2, text: "Third parties" },
       {
         type: "paragraph",
-        text: "The bill comes from bill.pitc.com.pk. Fonts are loaded from Google Fonts. No other third party receives your data.",
+        text: "Three other services are involved, and nothing else: the official PITC portal at bill.pitc.com.pk, which supplies the bill; Cloudflare, which runs the Worker that fetches it; and the font services Google Fonts and cdnfonts, from which your browser downloads the site's fonts. Your browser fetches those font files directly — MyBillPak sends those services nothing about you. No other third party receives your data.",
+      },
+      { type: "heading", level: 2, text: "Cookies" },
+      {
+        type: "paragraph",
+        text: "MyBillPak sets no cookies — no first-party cookies and no third-party tracking or advertising cookies. What the site stores is browser storage (the table above), not cookies. The full detail is on the Cookie Policy page.",
+      },
+      { type: "heading", level: 2, text: "Children's privacy" },
+      {
+        type: "paragraph",
+        text: "MyBillPak is a general tool for checking utility bills. It collects no personal data from anyone, including children, and nothing on the site is aimed at children. If you are under 18, please ask a parent or guardian before using the site to check a household bill.",
+      },
+      { type: "heading", level: 2, text: "Your rights — deleting everything" },
+      {
+        type: "paragraph",
+        text: "There is no account to delete and nothing stored on a server. Clearing your browser's site data for mybillpak.com erases everything in the table above. To remove one saved number, use the delete button next to it on the site; to remove one meter reading or tracked bill, use the delete button on that tool. Questions about this policy: support@mybillpak.com.",
+      },
+      { type: "heading", level: 2, text: "Changes to this policy" },
+      {
+        type: "paragraph",
+        text: "This policy may be updated when the site changes — for example, if a new tool stores something new in your browser. The date below shows the current version; if the storage table changes, it will be updated here first.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "This policy was last updated on 3 Dec 2026.",
+        text: "This policy was last updated on 5 Dec 2026.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Cookie Policy", href: "/cookie-policy/" },
+          { label: "Terms of Use", href: "/terms/" },
+          { label: "About MyBillPak", href: "/about/" },
+          { label: "Contact MyBillPak", href: "/contact/" },
+        ],
       },
     ],
   }),
@@ -393,27 +559,67 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "The service" },
       {
         type: "paragraph",
-        text: "MyBillPak is a free, independent tool for checking duplicate electricity bills from the 11 PITC distribution companies. It is provided as-is, with no guarantee that the official portal is available at any given time.",
+        text: "MyBillPak is a free, independent tool for checking duplicate utility bills in Pakistan. It covers 31 providers: the 11 PITC electricity distribution companies, checked directly on this site, and 20 other providers (K-Electric, gas, water, telecom, cellular and sanitation), checked by opening each provider's own official portal. The service is provided as-is, with no sign-up, no account and no payment.",
       },
-      { type: "heading", level: 2, text: "Bills and estimates" },
+      { type: "heading", level: 2, text: "Acceptable use" },
+      {
+        type: "list",
+        items: [
+          "Use MyBillPak for your own bills, or for a household bill you are responsible for.",
+          "Read the security code from the official portal yourself — never try to bypass the portal's security or the code.",
+          "Do not bulk-check other people's bills, scrape the site, or automate checks against the official portal.",
+          "Do not use the site to mislead anyone about a bill, a payment, or a meter reading.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Accuracy — verify before you pay" },
       {
         type: "paragraph",
-        text: "Bills shown are fetched live from bill.pitc.com.pk. MyBillPak does not create, alter, or guarantee bill figures. The bill calculator and meter tracker give estimates based on the published NEPRA tariff — an estimate is not your bill.",
+        text: "Bills shown are fetched live from the official portals and displayed exactly as returned. MyBillPak does not create, alter, or guarantee any figure on a bill — the amount, due date, units or surcharges. Always verify on the official portal or with your utility before paying. The bill calculator, the estimator, the meter tracker and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own readings: an estimate is not your bill.",
       },
-      { type: "heading", level: 2, text: "Fair use" },
+      { type: "heading", level: 2, text: "Payment status" },
       {
         type: "paragraph",
-        text: "Use MyBillPak for your own bills. Do not use it to bulk-check other people's bills, scrape the site, or automate checks against the official portal.",
+        text: "The official bill page only records a payment once the next bill is issued, so a bill you paid this month shows 'Payment not confirmed' until then. The 'Mark as paid' button is only your own note in this browser — it is not a confirmation from the portal, and it never changes your utility's record. A bank, JazzCash or Easypaisa receipt is the proof of payment.",
       },
-      { type: "heading", level: 2, text: "Independence" },
+      { type: "heading", level: 2, text: "Availability" },
       {
         type: "paragraph",
-        text: "MyBillPak is not affiliated with PITC, WAPDA, or any DISCO. The security code on the portal is typed by you, the visitor — it is never solved or bypassed by MyBillPak.",
+        text: "The service is free and may change: pages, tools and providers can be added, changed or removed. The official portal can be down or slow, and this site cannot fix that. There is no guarantee of uninterrupted access.",
+      },
+      { type: "heading", level: 2, text: "Intellectual property" },
+      {
+        type: "paragraph",
+        text: "The site's text, guides, tools and design are MyBillPak's. Utility names, logos and bill formats belong to their owners. You may share a link to any page on this site.",
+      },
+      { type: "heading", level: 2, text: "Limitation of liability" },
+      {
+        type: "paragraph",
+        text: "MyBillPak is provided as-is. It is not liable for portal downtime, bill errors, late fees, surcharges, disconnection, or any loss from relying on an estimate or on a figure shown here. The bill issued by your utility is always the final word.",
+      },
+      { type: "heading", level: 2, text: "Governing law" },
+      {
+        type: "paragraph",
+        text: "These terms are governed by the laws of Pakistan.",
+      },
+      { type: "heading", level: 2, text: "Changes to these terms" },
+      {
+        type: "paragraph",
+        text: "These terms may be updated when the service changes. The date below shows the current version, and continued use of the site after a change means you accept the updated terms.",
       },
       {
         type: "callout",
         tone: "info",
-        text: "These terms were last updated on 3 Dec 2026.",
+        text: "These terms were last updated on 5 Dec 2026.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "About MyBillPak", href: "/about/" },
+          { label: "Privacy Policy", href: "/privacy-policy/" },
+          { label: "Disclaimer", href: "/disclaimer/" },
+          { label: "Cookie Policy", href: "/cookie-policy/" },
+          { label: "Contact MyBillPak", href: "/contact/" },
+        ],
       },
     ],
   }),
@@ -441,6 +647,16 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "The bill calculator, the estimator and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own meter readings. An estimate is not your bill: fuel and quarterly adjustments, surcharges, taxes and your meter's actual reading can move the real total. Tariffs change by government notification, so a figure on this site can go out of date — your bill is always the final word.",
       },
+      { type: "heading", level: 2, text: "Payment status — what 'Payment not confirmed' means" },
+      {
+        type: "paragraph",
+        text: "The official bill page only records a payment once the next bill is issued. So a bill you already paid this month shows 'Payment not confirmed' until the next bill's history includes the payment — that is how the portal works, not a mistake on this site. The 'Mark as paid' button is only your own note in this browser; it is not a confirmation from the portal, and it never changes your utility's record. A bank, JazzCash or Easypaisa receipt (with its transaction ID) is the proof of payment.",
+      },
+      { type: "heading", level: 2, text: "Late fees and disconnection" },
+      {
+        type: "paragraph",
+        text: "MyBillPak is not responsible for late fees, surcharges or disconnection. Due dates and surcharges come from the bill itself — pay by the due date shown on the official bill. If a bill arrived late, ask your sub-divisional officer for a date extension before the due date passes.",
+      },
       { type: "heading", level: 2, text: "No professional advice" },
       {
         type: "paragraph",
@@ -454,7 +670,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This disclaimer was last updated on 4 Dec 2026.",
+        text: "This disclaimer was last updated on 5 Dec 2026.",
       },
       {
         type: "links",
@@ -462,6 +678,7 @@ export const routes: RouteRecord[] = [
           { label: "About MyBillPak", href: "/about/" },
           { label: "Terms of Use", href: "/terms/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },
+          { label: "Cookie Policy", href: "/cookie-policy/" },
           { label: "Contact MyBillPak", href: "/contact/" },
         ],
       },
@@ -478,6 +695,72 @@ export const routes: RouteRecord[] = [
       {
         q: "Are the calculator and estimator results my real bill?",
         a: "No — they are estimates from the published NEPRA tariff and your own readings. Fuel and quarterly adjustments, surcharges, taxes and the actual meter reading can move the real total. Your bill is always the final word.",
+      },
+    ],
+  }),
+  pageRoute({
+    path: "/cookie-policy/",
+    label: "Cookie Policy",
+    heading: "Cookie Policy",
+    title: "Cookie Policy 2026 | MyBillPak",
+    description:
+      "MyBillPak sets no cookies. Your saved reference numbers, meter readings and paid marks live only in your browser — every key listed here.",
+    pageType: "WebPage",
+    content: [
+      { type: "heading", level: 2, text: "The short version" },
+      {
+        type: "paragraph",
+        text: "MyBillPak sets no cookies at all — no tracking cookies, no advertising cookies, no analytics cookies. What the site does use is your browser's local storage and session storage: small pieces of data kept on your own device, listed in full below. Nothing in that list is ever sent to MyBillPak's servers.",
+      },
+      { type: "heading", level: 2, text: "What is stored in your browser" },
+      {
+        type: "paragraph",
+        text: "Every key below is stored in your browser only, on your own device. MyBillPak has no account system and no server copy of any of it.",
+      },
+      STORAGE_TABLE,
+      { type: "heading", level: 2, text: "Session storage" },
+      {
+        type: "paragraph",
+        text: "Session storage is like local storage, except it is cleared when you close the tab. The site uses one session-storage key: mbp-chunk-reload-at, the time of the last automatic reload after a site update. After an update, a tab opened before the update can point at files that no longer exist; the site reloads the page once so the fresh files load, and this timestamp stops it reloading in a loop. It never leaves your browser and it is gone when the tab closes.",
+      },
+      { type: "heading", level: 2, text: "Third-party cookies" },
+      {
+        type: "paragraph",
+        text: "There are none through this site. MyBillPak sets no cookies, and no third party sets a tracking or advertising cookie through mybillpak.com. The site does load font files from Google Fonts and cdnfonts, and bill images and styles from bill.pitc.com.pk — those are plain file downloads, and MyBillPak does not use them to store anything about you.",
+      },
+      { type: "heading", level: 2, text: "How to clear or block them" },
+      {
+        type: "list",
+        items: [
+          "Clear everything at once: in your browser settings, clear site data (or cookies and site data) for mybillpak.com.",
+          "Remove one saved number: use the delete button next to it in the saved-numbers bar or on the provider page.",
+          "Remove one meter reading or tracked bill: use the delete button on the Meter Reading Tracker or Payment Status tool.",
+          "Block them entirely: turn off local storage for this site in your browser settings. The bill checker still works — you just re-enter the number every time, and nothing is remembered.",
+        ],
+      },
+      { type: "heading", level: 2, text: "What happens if you clear them" },
+      {
+        type: "paragraph",
+        text: "Your saved reference numbers, tracked bills, paid marks, meter readings and estimator choices disappear from this browser, and the site forgets your theme choice. The site itself still works exactly as before — you just type the number again next time. Nothing is lost anywhere else, because nothing was ever sent to a server.",
+      },
+      { type: "heading", level: 2, text: "Changes to this policy" },
+      {
+        type: "paragraph",
+        text: "This policy may be updated when the site changes — for example, if a new tool stores something new in your browser. The date below shows the current version; if the storage table changes, it will be updated here first.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "This policy was last updated on 5 Dec 2026.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Privacy Policy", href: "/privacy-policy/" },
+          { label: "Terms of Use", href: "/terms/" },
+          { label: "About MyBillPak", href: "/about/" },
+          { label: "Contact MyBillPak", href: "/contact/" },
+        ],
       },
     ],
   }),

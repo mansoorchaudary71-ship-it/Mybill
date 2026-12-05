@@ -34,6 +34,7 @@ const LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/privacy-policy/" },
   { label: "Terms of Use", href: "/terms/" },
   { label: "Disclaimer", href: "/disclaimer/" },
+  { label: "Cookie Policy", href: "/cookie-policy/" },
 ];
 
 function FooterColumn({

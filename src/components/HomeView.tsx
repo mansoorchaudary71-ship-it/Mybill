@@ -1153,15 +1153,15 @@ export function HomeView({
 
       {/* 9. Helpline shortcuts */}
       <section aria-label="Helpline shortcuts">
-        <div className="bg-oneui-teal-soft rounded-3xl border border-line shadow-oneui p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
+        <div className="glow-card rounded-3xl border border-teal-300/20 p-6 sm:p-8 flex flex-col justify-between gap-6 text-center">
           <div className="space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-oneui-teal">
+            <div className="text-xs font-semibold uppercase tracking-wider text-teal-300">
               Electricity Help
             </div>
-            <h2 className="text-2xl font-semibold tracking-[-0.01em]">
+            <h2 className="text-2xl font-semibold tracking-[-0.01em] text-white">
               Helplines &amp; Reference Guides
             </h2>
-            <p className="text-sm text-ink-2">
+            <p className="text-sm text-slate-300">
               Need help finding your 14-digit reference number, SMS alert code,
               or official complaint helpline?
             </p>
@@ -1169,7 +1169,7 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onNavigateTab("help")}
-            className="w-full min-h-[42px] px-5 py-2 rounded-full border border-oneui-teal/40 bg-transparent text-oneui-teal hover:bg-oneui-teal-soft font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[42px] px-5 py-2 rounded-full border border-teal-300/50 bg-transparent text-teal-200 hover:bg-teal-400/10 font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Headphones className="w-4 h-4" aria-hidden="true" />
             <span>View Help Center &amp; Helplines</span>

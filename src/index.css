@@ -246,6 +246,28 @@
   background-image: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
 }
 
+/* Glowing dark card (Helplines & Reference Guides): the Ronin-style
+ * backdrop — a dark navy base with a teal/sky glow blooming from the
+ * top and a diagonal shine sweep, dark fading to light. Text on it
+ * must be light. The ::before shine paints under the content (it is
+ * the first child), so the text and button stay crisp above it. */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(45, 212, 191, 0.38), rgba(45, 212, 191, 0) 55%),
+    radial-gradient(80% 70% at 85% 100%, rgba(2, 132, 199, 0.32), rgba(2, 132, 199, 0) 60%),
+    linear-gradient(160deg, #0a1a2e 0%, #0f172a 55%, #0b2231 100%);
+  box-shadow: 0 18px 50px -12px rgba(13, 148, 136, 0.45);
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.12) 46%, rgba(255, 255, 255, 0.03) 58%, transparent 72%);
+  pointer-events: none;
+}
+
 /* Banner pill badge (HeroShowcase): frosted white pill, slate text.
  * The hairline ring keeps it legible on the plain #F8FAFC canvas,
  * where the banner's own gradient backdrop is absent. */
