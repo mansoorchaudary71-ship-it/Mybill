@@ -229,7 +229,7 @@ export function TrackedBillsView({
                 value={nickname}
                 onChange={(e) => setNickname(e.target.value)}
                 placeholder="e.g. Parents House LESCO"
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm focus:outline-none focus:border-oneui"
+                className="input-gradient w-full min-h-[48px] px-4 rounded-2xl text-sm focus:outline-none"
               />
             </div>
 
@@ -278,7 +278,7 @@ export function TrackedBillsView({
                     ? `${selectedProvider.expectedDigits[0]} digits`
                     : "Your consumer / account number"
                 }
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-lg font-medium focus:outline-none focus:border-oneui"
+                className="input-gradient w-full min-h-[48px] px-4 rounded-2xl font-mono-tabular text-lg font-medium focus:outline-none"
               />
             </div>
 
@@ -299,7 +299,7 @@ export function TrackedBillsView({
                   if (formError) setFormError(null);
                 }}
                 placeholder="From your latest bill"
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-sm focus:outline-none focus:border-oneui"
+                className="input-gradient w-full min-h-[48px] px-4 rounded-2xl font-mono-tabular text-sm focus:outline-none"
               />
             </div>
 
@@ -318,7 +318,7 @@ export function TrackedBillsView({
                   setDueDateInput(e.target.value);
                   if (formError) setFormError(null);
                 }}
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-sm focus:outline-none focus:border-oneui"
+                className="input-gradient w-full min-h-[48px] px-4 rounded-2xl text-sm focus:outline-none"
               />
             </div>
 
@@ -382,13 +382,15 @@ export function TrackedBillsView({
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="relative">
+            {/* Tracked-bills search — same search-bar pill as the home
+                checker. */}
+            <div className="search-bar flex w-full items-center gap-2 rounded-full px-3.5 sm:w-56">
               <label htmlFor="tracked-search" className="sr-only">
                 Search tracked bills
               </label>
               <Search
                 aria-hidden="true"
-                className="w-4 h-4 text-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400 pointer-events-none"
               />
               <input
                 id="tracked-search"
@@ -396,7 +398,7 @@ export function TrackedBillsView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search label or ref..."
-                className="w-full sm:w-56 min-h-[52px] pl-10 pr-4 rounded-xl bg-surface-2 border border-line text-sm shadow-oneui focus:outline-none focus:border-oneui"
+                className="min-w-0 flex-1 bg-transparent min-h-[48px] text-sm focus:outline-none"
               />
             </div>
           </div>

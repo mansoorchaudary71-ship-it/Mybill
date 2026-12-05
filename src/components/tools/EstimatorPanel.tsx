@@ -376,7 +376,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
                       step={0.0001}
                       value={fpa}
                       onChange={(e) => setFpa(e.target.value)}
-                      className="w-full min-h-[48px] px-3 rounded-xl bg-surface border border-line font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui"
+                      className="input-gradient w-full min-h-[48px] px-3 rounded-xl font-mono-tabular text-sm font-semibold focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -395,7 +395,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
                       step={0.0001}
                       value={qta}
                       onChange={(e) => setQta(e.target.value)}
-                      className="w-full min-h-[48px] px-3 rounded-xl bg-surface border border-line font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui"
+                      className="input-gradient w-full min-h-[48px] px-3 rounded-xl font-mono-tabular text-sm font-semibold focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -415,7 +415,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
                       step={0.1}
                       value={dutyPct}
                       onChange={(e) => setDutyPct(e.target.value)}
-                      className="w-full min-h-[48px] px-3 rounded-xl bg-surface border border-line font-mono-tabular text-sm font-semibold focus:outline-none focus:border-oneui"
+                      className="input-gradient w-full min-h-[48px] px-3 rounded-xl font-mono-tabular text-sm font-semibold focus:outline-none"
                     />
                   </div>
                 </div>

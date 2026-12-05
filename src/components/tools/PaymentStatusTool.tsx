@@ -16,7 +16,7 @@
  */
 
 import { useState, type FormEvent } from "react";
-import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Search } from "lucide-react";
 import { formatPKR, PROVIDERS } from "../../utils/providers";
 import { daysUntilDue, dueDateLabel } from "../../utils/dueDate";
 import { calculateLateSurcharge } from "../../utils/lateSurcharge";
@@ -155,15 +155,25 @@ export function PaymentStatusTool() {
               <label htmlFor="status-ref" className={labelClass}>
                 Reference number (14 digits)
               </label>
-              <input
-                id="status-ref"
-                type="text"
-                inputMode="numeric"
-                value={reference}
-                onChange={(e) => setReference(e.target.value)}
-                placeholder="e.g. 01123456789012"
-                className={inputClass}
-              />
+              {/* Reference input — same search-bar pill as the home
+                  checker (gradient border + teal focus glow + magnifier).
+                  The due-date / amount fields below keep the shared
+                  inputClass. */}
+              <div className="search-bar flex items-center gap-2.5 rounded-full px-4 py-1.5 transition-shadow">
+                <Search
+                  className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
+                  aria-hidden="true"
+                />
+                <input
+                  id="status-ref"
+                  type="text"
+                  inputMode="numeric"
+                  value={reference}
+                  onChange={(e) => setReference(e.target.value)}
+                  placeholder="e.g. 01123456789012"
+                  className="min-w-0 flex-1 bg-transparent py-2.5 font-mono-tabular text-base font-semibold text-ink placeholder:text-ink-3 focus:outline-none"
+                />
+              </div>
               <p className="text-xs text-ink-3">
                 From the top-left box of your bill, labelled Reference No.
               </p>

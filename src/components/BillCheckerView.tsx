@@ -13,6 +13,7 @@ import {
   Info,
   Loader2,
   RefreshCw,
+  Search,
   ShieldCheck,
   UserCheck,
   FileText,
@@ -864,48 +865,57 @@ export function BillCheckerView({
                 >
                   {selectedProvider.idLabel}
                 </label>
-                <input
-                  id="reference-number-input"
-                  type="text"
-                  inputMode="numeric"
-                  value={referenceInput}
-                  onFocus={() => {
-                    // Start fetching the captcha challenge while the
-                    // visitor is still typing — it is usually ready by
-                    // the time Check Bill is pressed.
-                    warmChallenge(selectedProvider.id);
-                  }}
-                  onChange={(e) => {
-                    setReferenceInput(e.target.value);
-                    if (errorMsg) setErrorMsg(null);
-                    // Once the reference is a valid length, warm the
-                    // challenge: typing 14 digits takes longer than the
-                    // fetch, so the captcha is ready at button-press
-                    // time. warmChallenge is a no-op while one is ready
-                    // or in flight, so this is cheap on every keystroke.
-                    if (
-                      validateReferenceNumber(selectedProvider, e.target.value)
-                        .valid
-                    ) {
+                {/* Reference input — same search-bar pill as the home
+                    checker: white pill, sky→teal gradient border, teal
+                    magnifier. The 6-char captcha input below stays as is. */}
+                <div className="search-bar flex items-center gap-2.5 rounded-full px-4 py-1.5 transition-shadow">
+                  <Search
+                    className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="reference-number-input"
+                    type="text"
+                    inputMode="numeric"
+                    value={referenceInput}
+                    onFocus={() => {
+                      // Start fetching the captcha challenge while the
+                      // visitor is still typing — it is usually ready by
+                      // the time Check Bill is pressed.
                       warmChallenge(selectedProvider.id);
-                    }
-                    // Editing the reference after the captcha appeared
-                    // invalidates the Worker's captcha session (it is tied
-                    // to the submitted ref): drop back to Step 1 so the
-                    // next Check Bill starts a fresh session.
-                    if (stage === "captcha") {
-                      setStage("idle");
-                      setSession(null);
-                      setCaptchaImage(null);
-                      setCaptchaInput("");
-                      setCaptchaError(null);
-                    }
-                  }}
-                  aria-describedby="reference-hint reference-error"
-                  aria-invalid={Boolean(errorMsg)}
-                  placeholder={inputPlaceholder}
-                  className="w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-slate-300 dark:border-line font-mono-tabular text-lg font-semibold text-ink focus:outline-none focus:border-oneui"
-                />
+                    }}
+                    onChange={(e) => {
+                      setReferenceInput(e.target.value);
+                      if (errorMsg) setErrorMsg(null);
+                      // Once the reference is a valid length, warm the
+                      // challenge: typing 14 digits takes longer than the
+                      // fetch, so the captcha is ready at button-press
+                      // time. warmChallenge is a no-op while one is ready
+                      // or in flight, so this is cheap on every keystroke.
+                      if (
+                        validateReferenceNumber(selectedProvider, e.target.value)
+                          .valid
+                      ) {
+                        warmChallenge(selectedProvider.id);
+                      }
+                      // Editing the reference after the captcha appeared
+                      // invalidates the Worker's captcha session (it is tied
+                      // to the submitted ref): drop back to Step 1 so the
+                      // next Check Bill starts a fresh session.
+                      if (stage === "captcha") {
+                        setStage("idle");
+                        setSession(null);
+                        setCaptchaImage(null);
+                        setCaptchaInput("");
+                        setCaptchaError(null);
+                      }
+                    }}
+                    aria-describedby="reference-hint reference-error"
+                    aria-invalid={Boolean(errorMsg)}
+                    placeholder={inputPlaceholder}
+                    className="min-w-0 flex-1 bg-transparent py-2.5 font-mono-tabular text-lg font-semibold text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none"
+                  />
+                </div>
                 <p id="reference-hint" className="text-xs text-ink-2">
                   {selectedProvider.idHint}
                 </p>

@@ -135,9 +135,10 @@ export function OkCallout({ text }: { text: string }) {
   );
 }
 
-/** Shared input styling for tool forms. */
+/** Shared input styling for tool forms. Uses .input-gradient (same white
+ * surface + sky→teal hairline + teal focus glow as the search bar). */
 export const inputClass =
-  "w-full min-h-[52px] px-4 rounded-2xl bg-surface-2 border border-line font-mono-tabular text-base font-semibold focus:outline-none focus:border-oneui";
+  "input-gradient w-full min-h-[52px] px-4 rounded-2xl font-mono-tabular text-base font-semibold focus:outline-none";
 
 /** Shared label styling for tool forms. */
 export const labelClass = "block text-sm font-medium";

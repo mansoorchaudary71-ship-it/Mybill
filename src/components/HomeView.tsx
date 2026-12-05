@@ -483,18 +483,21 @@ function SavedRefsBar({
         <label className="sr-only" htmlFor="saved-ref-number">
           Reference number (14 digits)
         </label>
-        <input
-          id="saved-ref-number"
-          type="text"
-          inputMode="numeric"
-          value={ref}
-          onChange={(e) => {
-            setRef(e.target.value);
-            setError(null);
-          }}
-          placeholder="14-digit reference number"
-          className="flex-1 min-h-[48px] px-4 rounded-2xl bg-surface-2 border border-line text-[15px] font-semibold font-mono-tabular text-ink placeholder:text-ink-3 placeholder:font-medium focus:outline-none focus:border-oneui"
-        />
+        {/* Saved-ref number — same search-bar pill as the home checker. */}
+        <div className="search-bar flex min-w-0 flex-1 items-center rounded-full px-4">
+          <input
+            id="saved-ref-number"
+            type="text"
+            inputMode="numeric"
+            value={ref}
+            onChange={(e) => {
+              setRef(e.target.value);
+              setError(null);
+            }}
+            placeholder="14-digit reference number"
+            className="min-w-0 flex-1 bg-transparent min-h-[44px] text-[15px] font-semibold font-mono-tabular text-ink placeholder:text-ink-3 placeholder:font-medium focus:outline-none"
+          />
+        </div>
         <label className="sr-only" htmlFor="saved-ref-label">
           Label
         </label>

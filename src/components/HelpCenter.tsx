@@ -204,9 +204,10 @@ export function HelpCenter() {
         aria-label="Search helplines"
         className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8 space-y-4"
       >
-        <div className="relative">
+        {/* Helpline search — same search-bar pill as the home checker. */}
+        <div className="search-bar flex items-center gap-2.5 rounded-full px-4">
           <Search
-            className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-ink-3"
+            className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
             aria-hidden="true"
           />
           <input
@@ -216,7 +217,7 @@ export function HelpCenter() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by utility or company — e.g. LESCO, gas, WASA…"
             aria-label="Search helplines by utility or company name"
-            className="w-full min-h-[52px] pl-11 pr-4 rounded-2xl bg-surface-2 border border-line text-[15px] font-medium text-ink placeholder:text-ink-3 focus:outline-none focus:border-oneui"
+            className="min-w-0 flex-1 bg-transparent min-h-[48px] text-[15px] font-medium text-ink placeholder:text-ink-3 focus:outline-none"
           />
         </div>
         <div

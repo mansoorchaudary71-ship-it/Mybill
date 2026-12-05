@@ -224,26 +224,31 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
           >
             {primary.label}
           </label>
-          <input
-            id={`handoff-${provider.id}`}
-            type="text"
-            inputMode={inputMode}
-            autoCapitalize={
-              primary.kind === "ccode" || primary.kind === "alphanumeric"
-                ? "characters"
-                : "none"
-            }
-            autoComplete="off"
-            spellCheck={false}
-            value={value}
-            onChange={(e) => {
-              setValue(e.target.value);
-              setError(null);
-            }}
-            placeholder={primary.placeholder}
-            aria-label={primary.label}
-            className="w-full min-h-[56px] px-[18px] rounded-2xl bg-surface-2 border border-slate-300 dark:border-line text-lg font-semibold font-mono-tabular text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
-          />
+          {/* ID input — same search-bar pill as the home checker
+              (gradient border + teal focus glow, no magnifier: this is
+              an ID field, not a search). */}
+          <div className="search-bar flex items-center rounded-full px-[18px]">
+            <input
+              id={`handoff-${provider.id}`}
+              type="text"
+              inputMode={inputMode}
+              autoCapitalize={
+                primary.kind === "ccode" || primary.kind === "alphanumeric"
+                  ? "characters"
+                  : "none"
+              }
+              autoComplete="off"
+              spellCheck={false}
+              value={value}
+              onChange={(e) => {
+                setValue(e.target.value);
+                setError(null);
+              }}
+              placeholder={primary.placeholder}
+              aria-label={primary.label}
+              className="min-w-0 flex-1 bg-transparent min-h-[52px] font-mono-tabular text-lg font-semibold text-ink placeholder:tracking-normal placeholder:text-[15px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none"
+            />
+          </div>
           <p className="text-[13px] font-normal text-ink-3">{primary.hint}</p>
         </div>
 
@@ -255,21 +260,23 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
             >
               {secondary.label}
             </label>
-            <input
-              id={`handoff-${provider.id}-2`}
-              type="text"
-              inputMode={secondary.kind === "phone" ? "numeric" : "text"}
-              autoComplete="off"
-              spellCheck={false}
-              value={secondValue}
-              onChange={(e) => {
-                setSecondValue(e.target.value);
-                setError(null);
-              }}
-              placeholder={secondary.placeholder}
-              aria-label={secondary.label}
-              className="w-full min-h-[48px] px-[18px] rounded-2xl bg-surface-2 border border-slate-300 dark:border-line text-base font-semibold font-mono-tabular text-ink placeholder:text-[14px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none focus:border-oneui"
-            />
+            <div className="search-bar flex items-center rounded-full px-[18px]">
+              <input
+                id={`handoff-${provider.id}-2`}
+                type="text"
+                inputMode={secondary.kind === "phone" ? "numeric" : "text"}
+                autoComplete="off"
+                spellCheck={false}
+                value={secondValue}
+                onChange={(e) => {
+                  setSecondValue(e.target.value);
+                  setError(null);
+                }}
+                placeholder={secondary.placeholder}
+                aria-label={secondary.label}
+                className="min-w-0 flex-1 bg-transparent min-h-[44px] font-mono-tabular text-base font-semibold text-ink placeholder:text-[14px] placeholder:font-semibold placeholder:text-ink-3 focus:outline-none"
+              />
+            </div>
             <p className="text-[13px] font-normal text-ink-3">
               {secondary.hint}
             </p>
@@ -350,14 +357,16 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
             >
               Nickname for this ID
             </label>
-            <input
-              id={`handoff-${provider.id}-nick`}
-              type="text"
-              value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
-              placeholder="e.g. Home"
-              className="w-full min-h-[48px] px-[18px] rounded-2xl bg-surface-2 border border-slate-300 dark:border-line text-base font-medium text-ink placeholder:text-ink-3 focus:outline-none focus:border-oneui"
-            />
+            <div className="search-bar flex items-center rounded-full px-[18px]">
+              <input
+                id={`handoff-${provider.id}-nick`}
+                type="text"
+                value={nickname}
+                onChange={(e) => setNickname(e.target.value)}
+                placeholder="e.g. Home"
+                className="min-w-0 flex-1 bg-transparent min-h-[44px] text-base font-medium text-ink placeholder:text-ink-3 focus:outline-none"
+              />
+            </div>
           </div>
         ) : null}
 
