@@ -64,13 +64,6 @@ export function buildHead(route: RouteRecord | undefined): string {
     `<meta name="twitter:description" content="${esc(ogDescription)}" />`,
     `<meta name="twitter:image" content="${esc(ogImage)}" />`,
     `<meta name="theme-color" content="#2FB457" />`,
-    // Noto Nastaliq Urdu only on routes that show Urdu text (home
-    // tagline + the Urdu bill guides on company pages).
-    ...(route?.usesUrdu
-      ? [
-          `<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet" />`,
-        ]
-      : []),
     ...(route?.jsonLd ?? []).map(jsonLdScript),
   ];
   return lines.join("\n    ");

@@ -63,9 +63,6 @@ export const NOT_FOUND_SEO = {
     "That page does not exist on MyBillPak. Check a duplicate electricity bill for any of the 11 DISCOs, free and without sign-up.",
 };
 
-const NASTALIQ_HREF =
-  "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400&display=swap";
-
 const OG_IMAGE = `${SITE_URL}/og-default.png`;
 
 /** Apply a route's head tags (or the 404 head when there is no route). */
@@ -106,22 +103,5 @@ export function useSeo(route: RouteRecord | undefined): void {
     upsertMeta("theme-color", { name: "theme-color" }, "#2FB457");
     upsertLinkCanonical(canonical);
     upsertJsonLd(route?.jsonLd ?? []);
-    // Noto Nastaliq Urdu loads only on routes that show Urdu text
-    // (home tagline + the Urdu bill guides on company pages); remove
-    // it again when leaving such a route.
-    const existing = document.querySelector<HTMLLinkElement>(
-      "link[data-nastaliq-font]",
-    );
-    if (route?.usesUrdu) {
-      if (!existing) {
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = NASTALIQ_HREF;
-        link.dataset.nastaliqFont = "true";
-        document.head.appendChild(link);
-      }
-    } else if (existing) {
-      existing.remove();
-    }
   }, [route]);
 }

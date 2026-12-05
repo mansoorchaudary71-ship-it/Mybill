@@ -564,7 +564,7 @@ export const PROVIDERS: ProviderInfo[] = [
   {
     id: 'wasa-lahore',
     mode: 'handoff',
-    portalUrl: 'https://wasa.punjab.gov.pk',
+    portalUrl: 'https://cms.wasalhr.pk/DuplicateBill/searchBill',
     input: {
       primary: {
         kind: 'digits',
@@ -717,7 +717,7 @@ export const PROVIDERS: ProviderInfo[] = [
   {
     id: 'kwsc',
     mode: 'handoff',
-    portalUrl: 'https://www.kwsc.gos.pk/online-duplicate-bill',
+    portalUrl: 'https://www.kwsc.gos.pk/',
     input: {
       primary: {
         kind: 'alphanumeric',

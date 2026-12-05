@@ -182,20 +182,45 @@
   line-height: 2.1;
 }
 
+/* Self-hosted fonts (public/fonts/ — live since 2026-12-05). Inter and
+ * JetBrains Mono are variable fonts: one file per family covers all
+ * weights the site uses. Plus Jakarta Sans still loads from Google
+ * Fonts (see index.html) — it has no self-hosted file yet. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/noto-nastaliq-urdu-400-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 /* Jameel Noori Nastaleeq — primary Nastaliq face for the Urdu bill
- * guides. First source is the cdnfonts copy (verified HTTP 200 with
- * Access-Control-Allow-Origin: * on 2026-12-03); second is the
- * self-hosted copy in public/fonts/ (upload via GitHub web UI — binaries
- * cannot go through the API push). Until that file lands, the CDN copy
- * serves it; if both fail, Noto Nastaliq Urdu (Google Fonts) renders.
- * font-display: swap so text never blocks on the ~6.9 MB file. */
+ * guides. First source is the self-hosted copy in public/fonts/
+ * (live since 2026-12-05, verified HTTP 200); second is the cdnfonts
+ * copy as fallback. If both fail, Noto Nastaliq Urdu (self-hosted)
+ * renders. font-display: swap so text never blocks on the ~6.9 MB file. */
 @font-face {
   font-family: 'Jameel Noori Nastaleeq';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('https://fonts.cdnfonts.com/s/149204/JameelNooriNastaleeqRegular.woff') format('woff'),
-    url('/fonts/jameel-noori-nastaleeq.woff') format('woff');
+  src: url('/fonts/jameel-noori-nastaleeq.woff') format('woff'),
+    url('https://fonts.cdnfonts.com/s/149204/JameelNooriNastaleeqRegular.woff') format('woff');
 }
 
 /* Urdu (RTL) content blocks: Nastaliq face at weight 400 (the face

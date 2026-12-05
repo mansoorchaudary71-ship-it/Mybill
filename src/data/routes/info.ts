@@ -538,7 +538,7 @@ export const routes: RouteRecord[] = [
       },
       {
         q: "Can I check a WASA Lahore bill on MyBillPak?",
-        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on wasa.punjab.gov.pk under Billing and then Duplicate Bills.",
+        a: "No. MyBillPak's live lookup covers the 11 PITC electricity companies only, and each WASA keeps its own billing records. Check your bill on the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill.",
       },
       {
         q: "Can I search for my WASA bill by CNIC or name?",
