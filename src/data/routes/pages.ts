@@ -462,7 +462,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "The short version" },
       {
         type: "paragraph",
-        text: "MyBillPak has no accounts, no database, no advertising and no analytics. Nothing you type is kept on a server. What the site remembers — saved reference numbers, meter readings, paid marks — lives only in your own browser, and you can erase it any time by clearing your browser data.",
+        text: "MyBillPak has no accounts, no database, no advertising and no analytics. Nothing you type is kept on a server. What the site remembers — saved reference numbers, meter readings and tracked bills — lives only in your own browser, and you can erase it any time by clearing your browser data.",
       },
       { type: "heading", level: 2, text: "What MyBillPak collects" },
       {
@@ -682,7 +682,7 @@ export const routes: RouteRecord[] = [
     heading: "Cookie Policy",
     title: "Cookie Policy 2026 | MyBillPak",
     description:
-      "MyBillPak sets no cookies. Your saved reference numbers, meter readings and paid marks live only in your browser — every key listed here.",
+      "MyBillPak sets no cookies. Your saved reference numbers, meter readings and tracked bills live only in your browser — every key listed here.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "The short version" },
@@ -712,14 +712,14 @@ export const routes: RouteRecord[] = [
         items: [
           "Clear everything at once: in your browser settings, clear site data (or cookies and site data) for mybillpak.com.",
           "Remove one saved number: use the delete button next to it in the saved-numbers bar or on the provider page.",
-          "Remove one meter reading or tracked bill: use the delete button on the Meter Reading Tracker or Payment Status tool.",
+          "Remove one meter reading or tracked bill: use the delete button on the Meter Reading Tracker or in Saved Bills.",
           "Block them entirely: turn off local storage for this site in your browser settings. The bill checker still works — you just re-enter the number every time, and nothing is remembered.",
         ],
       },
       { type: "heading", level: 2, text: "What happens if you clear them" },
       {
         type: "paragraph",
-        text: "Your saved reference numbers, tracked bills, paid marks, meter readings and estimator choices disappear from this browser, and the site forgets your theme choice. The site itself still works exactly as before — you just type the number again next time. Nothing is lost anywhere else, because nothing was ever sent to a server.",
+        text: "Your saved reference numbers, tracked bills, meter readings and estimator choices disappear from this browser, and the site forgets your theme choice. The site itself still works exactly as before — you just type the number again next time. Nothing is lost anywhere else, because nothing was ever sent to a server.",
       },
       { type: "heading", level: 2, text: "Changes to this policy" },
       {

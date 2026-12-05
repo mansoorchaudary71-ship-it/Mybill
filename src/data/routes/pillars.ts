@@ -417,7 +417,7 @@ const electricityContent: ContentBlock[] = [
   { type: "heading", level: 2, text: "Free tools on this site" },
   {
     type: "paragraph",
-    text: "The site carries an electricity bill calculator (units, consumer type and sanctioned load in, estimated bill out), a meter reading tracker that projects your month's usage from weekly readings, and a bill payment status view where saved bills keep their due dates and can be marked Paid or Unpaid. The guides linked above explain protected vs unprotected slabs, the tax lines on your bill, and where the reference number sits.",
+    text: "The site carries an electricity bill calculator (units, consumer type and sanctioned load in, estimated bill out), a meter reading tracker that projects your month's usage from weekly readings, and a saved-bills view where saved bills keep their due dates. The guides linked above explain protected vs unprotected slabs, the tax lines on your bill, and where the reference number sits.",
   },
   {
     type: "callout",

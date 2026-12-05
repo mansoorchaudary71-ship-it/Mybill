@@ -490,7 +490,7 @@ function SavedRefsBar({
               setRef(e.target.value);
               setError(null);
             }}
-            placeholder="14-digit reference number"
+            placeholder="1234567890"
             className="min-w-0 flex-1 bg-transparent min-h-[44px] text-[15px] font-semibold font-mono-tabular text-ink placeholder:text-ink-3 placeholder:font-medium focus:outline-none"
           />
         </div>

@@ -830,7 +830,10 @@ export function BillCheckerView({
                   htmlFor="reference-number-input"
                   className="block text-sm font-medium text-ink-2"
                 >
-                  {selectedProvider.idLabel}
+                  {selectedProvider.idLabel}{" "}
+                  <span className="font-normal text-ink-3">
+                    — e.g. 1234567890
+                  </span>
                 </label>
                 {/* Reference input — same search-bar pill as the home
                     checker: white pill, sky→teal gradient border, teal

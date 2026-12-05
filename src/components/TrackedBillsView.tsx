@@ -225,6 +225,12 @@ export function TrackedBillsView({
                 className="block text-sm font-medium"
               >
                 {selectedProvider.idLabel}
+                {selectedProvider.mode === "fetch" && (
+                  <span className="font-normal text-ink-3">
+                    {" "}
+                    — e.g. 1234567890
+                  </span>
+                )}
               </label>
               <input
                 id="add-bill-ref"

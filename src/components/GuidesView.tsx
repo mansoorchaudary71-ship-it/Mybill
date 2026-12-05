@@ -21,7 +21,7 @@ export const FAQS = [
   },
   {
     q: "How do I get free SMS alerts before my due date?",
-    a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+    a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
   },
 ];
 

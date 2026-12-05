@@ -215,11 +215,11 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How can I check whether my LESCO bill has been paid?",
-      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
     {
       q: "How do I get free SMS alerts before my LESCO due date?",
-      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
     },
     {
       q: "Who do I call if my LESCO bill has a wrong reading or never arrived?",
@@ -245,7 +245,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get free SMS alerts before my IESCO due date?",
-      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
     },
     {
       q: "Who do I call about a wrong meter reading on my IESCO bill?",
@@ -263,7 +263,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "Can I check my MEPCO bill without the paper bill?",
-      a: "Yes, if you know the 14-digit reference number — it is printed on past JazzCash, Easypaisa or bank payment receipts. Saved bills also appear under the Payment Status tab. If you have no record of it, visit your subdivision office with your CNIC and address, or call 118.",
+      a: "Yes, if you know the 14-digit reference number — it is printed on past JazzCash, Easypaisa or bank payment receipts. Saved bills also appear in Saved Bills. If you have no record of it, visit your subdivision office with your CNIC and address, or call 118.",
     },
     {
       q: "What is the security code the checker asks for?",
@@ -275,7 +275,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get SMS alerts before my MEPCO due date?",
-      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
     },
   ],
   fesco: [
@@ -301,7 +301,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I check whether my FESCO bill is paid?",
-      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
   ],
   gepco: [
@@ -319,7 +319,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get free SMS alerts for my GEPCO bill?",
-      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
     },
     {
       q: "What happens if I pay my GEPCO bill after the due date?",
@@ -349,7 +349,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I check whether my PESCO bill has been paid?",
-      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
     {
       q: "Who do I call for a PESCO billing complaint?",
@@ -375,7 +375,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get SMS alerts before my HESCO due date?",
-      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
     },
     {
       q: "What should I do if my HESCO bill shows arrears?",
@@ -397,7 +397,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get free SMS alerts for my HAZECO bill?",
-      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
     },
     {
       q: "What happens if I pay my HAZECO bill late?",
@@ -427,7 +427,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I check whether my SEPCO bill has been paid?",
-      a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device \u2014 it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
+      a: "MyBillPak cannot confirm whether a bill has been paid. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
     },
     {
       q: "Who do I call if my SEPCO bill never arrived?",
@@ -449,7 +449,7 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: "How do I get SMS alerts before my QESCO due date?",
-      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in the Payment Status tool on this site.",
+      a: "MyBillPak does not send SMS alerts. 8118 is PITC's SMS short code: text your reference number to 8118 for bill information by SMS, or use it to lodge a complaint. To track due dates, save the bill in Saved Bills on this site.",
     },
     {
       q: "What is the security code the checker asks for?",
