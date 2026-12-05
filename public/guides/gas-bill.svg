@@ -11,9 +11,9 @@
   <circle cx="88" cy="388" r="56" fill="#FFFFFF" opacity="0.45"/>
   <circle cx="660" cy="392" r="10" fill="#2FB457" opacity="0.18"/>
   <circle cx="120" cy="80" r="8" fill="#0D9488" opacity="0.2"/>
-  <ellipse cx="400" cy="392" rx="140" ry="14" fill="#0D9488" opacity="0.08"/>
+  <ellipse cx="400" cy="392" rx="140" ry="14" fill="#0F172A" opacity="0.08"/>
   <rect x="296" y="72" width="208" height="312" rx="26" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-  <rect x="326" y="98" width="148" height="38" rx="10" fill="#ECFEFF"/>
+  <rect x="326" y="98" width="148" height="38" rx="10" fill="#E7F6EC"/>
   <circle cx="400" cy="262" r="82" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   <path d="M 330 262 A 70 70 0 0 1 470 262" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/>
   <path d="M400 196 C 372 226 362 248 362 268 A 38 38 0 0 0 438 268 C 438 248 428 226 400 196 Z" fill="#F59E0B"/>
