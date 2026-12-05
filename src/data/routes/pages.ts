@@ -114,8 +114,7 @@ const PAGE_SIBLINGS = [
  * Every key the site stores in the visitor's browser, with what it holds
  * and why. One source of truth, shared by the Privacy Policy and the
  * Cookie Policy so the two pages can never drift apart. Verified against
- * src/utils/billStorage.ts, src/utils/paidMarks.ts,
- * src/utils/meterReadings.ts, src/App.tsx,
+ * src/utils/billStorage.ts, src/utils/meterReadings.ts, src/App.tsx,
  * src/components/tools/PaymentStatusTool.tsx and
  * src/utils/chunkReload.ts.
  */
@@ -137,11 +136,6 @@ const STORAGE_TABLE: ContentBlock = {
       "mybill_payment_status_v1",
       "Your paid/unpaid note for a reference number, in the Payment Status tool",
       "So the tool remembers what you marked paid",
-    ],
-    [
-      "mybill_paid_marks_v1",
-      "Your 'Mark as paid' notes: reference digits, bill month, and when you marked it",
-      "So a bill you marked stays marked when you check it again",
     ],
     [
       "mybill_meter_readings_v1",
@@ -357,7 +351,6 @@ export const routes: RouteRecord[] = [
           "Never solves or bypasses the security code — you always type the 6 characters yourself.",
           "Never takes a payment — bills are paid on the official portal, at a bank, or through JazzCash or Easypaisa, never here.",
           "Never changes a bill figure — the amount, due date and units are shown exactly as the official portal returns them.",
-          "Cannot confirm a payment — the official bill page only records a payment once the next bill is issued, so a bill you paid this month shows 'Payment not confirmed' until then. The 'Mark as paid' button is only your own note in this browser.",
           "Cannot fix a wrong reading, a high bill, or a missing bill — only your utility can do that, through helpline 118.",
         ],
       },
@@ -576,11 +569,6 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Bills shown are fetched live from the official portals and displayed exactly as returned. MyBillPak does not create, alter, or guarantee any figure on a bill — the amount, due date, units or surcharges. Always verify on the official portal or with your utility before paying. The bill calculator, the estimator, the meter tracker and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own readings: an estimate is not your bill.",
       },
-      { type: "heading", level: 2, text: "Payment status" },
-      {
-        type: "paragraph",
-        text: "The official bill page only records a payment once the next bill is issued, so a bill you paid this month shows 'Payment not confirmed' until then. The 'Mark as paid' button is only your own note in this browser — it is not a confirmation from the portal, and it never changes your utility's record. A bank, JazzCash or Easypaisa receipt is the proof of payment.",
-      },
       { type: "heading", level: 2, text: "Availability" },
       {
         type: "paragraph",
@@ -646,11 +634,6 @@ export const routes: RouteRecord[] = [
       {
         type: "paragraph",
         text: "The bill calculator, the estimator and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own meter readings. An estimate is not your bill: fuel and quarterly adjustments, surcharges, taxes and your meter's actual reading can move the real total. Tariffs change by government notification, so a figure on this site can go out of date — your bill is always the final word.",
-      },
-      { type: "heading", level: 2, text: "Payment status — what 'Payment not confirmed' means" },
-      {
-        type: "paragraph",
-        text: "The official bill page only records a payment once the next bill is issued. So a bill you already paid this month shows 'Payment not confirmed' until the next bill's history includes the payment — that is how the portal works, not a mistake on this site. The 'Mark as paid' button is only your own note in this browser; it is not a confirmation from the portal, and it never changes your utility's record. A bank, JazzCash or Easypaisa receipt (with its transaction ID) is the proof of payment.",
       },
       { type: "heading", level: 2, text: "Late fees and disconnection" },
       {

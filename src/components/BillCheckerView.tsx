@@ -1,8 +1,6 @@
 import { useState, useMemo, useEffect, useRef, useCallback, FormEvent } from "react";
 import {
   ArrowRight,
-  CheckCircle2,
-  Clock,
   AlertTriangle,
   Download,
   Copy,
@@ -15,7 +13,6 @@ import {
   RefreshCw,
   Search,
   ShieldCheck,
-  UserCheck,
   FileText,
   Printer,
 } from "lucide-react";
@@ -42,14 +39,6 @@ import {
   billApiErrorMessage,
 } from "../config/billApi";
 import { TrackedBill } from "../utils/billStorage";
-import {
-  loadPaidMarks,
-  savePaidMarks,
-  isMarkedPaid,
-  togglePaidMark,
-  resolveDisplayStatus,
-  type PaidMark,
-} from "../utils/paidMarks";
 import { daysUntilDue, dueDateLabel } from "../utils/dueDate";
 import { ProviderHeroBanner, ProviderLogo } from "./ProviderIdentity";
 
@@ -102,7 +91,6 @@ export function BillCheckerView({
   // twice for the same 6 characters. Reset when the input is cleared.
   const autoSubmittedRef = useRef("");
   const [activeBill, setActiveBill] = useState<RealBill | null>(null);
-  const [paidMarks, setPaidMarks] = useState<PaidMark[]>(() => loadPaidMarks());
   const [billProvider, setBillProvider] = useState<ProviderInfo | null>(null);
   const [fullBillHtml, setFullBillHtml] = useState<string | null>(null);
   const [showFullBill, setShowFullBill] = useState(false);
@@ -618,27 +606,6 @@ export function BillCheckerView({
     activeBill?.payableAfterDueDate?.after14Ec ??
     activeBill?.payableAfterDueDate?.till14Ec;
 
-  // "Mark as paid" — the visitor's own note, stored only in this
-  // browser. A PITC-confirmed Paid always wins; the mark is ignored
-  // then and the button is hidden.
-  const markedPaid = activeBill
-    ? isMarkedPaid(paidMarks, activeBill.referenceDigits, activeBill.billMonth ?? "")
-    : false;
-  const displayStatus = activeBill
-    ? resolveDisplayStatus(activeBill.status, markedPaid)
-    : null;
-
-  const handleTogglePaidMark = useCallback(() => {
-    if (!activeBill) return;
-    const next = togglePaidMark(
-      paidMarks,
-      activeBill.referenceDigits,
-      activeBill.billMonth ?? "",
-    );
-    setPaidMarks(next);
-    savePaidMarks(next);
-  }, [activeBill, paidMarks]);
-
   /**
    * Bill details as a document-style sheet: grouped rows under small-caps
    * section labels (Consumer / Billing / Meter), values right-aligned,
@@ -1081,54 +1048,6 @@ export function BillCheckerView({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  {displayStatus === "paid" && (
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-oneui-green">
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>Paid</span>
-                    </span>
-                  )}
-                  {displayStatus === "unpaid" && (
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-oneui-amber">
-                      <Clock className="w-4 h-4" />
-                      <span>
-                        Unpaid
-                        {activeBill.dueDate ? ` · Due ${activeBill.dueDate}` : ""}
-                        {dueLabel ? ` · ${dueLabel}` : ""}
-                      </span>
-                    </span>
-                  )}
-                  {displayStatus === "unknown" && (
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-2">
-                      <Info className="w-4 h-4" />
-                      <span>
-                        Payment not confirmed
-                        {activeBill.dueDate ? ` · Due ${activeBill.dueDate}` : ""}
-                        {dueLabel ? ` · ${dueLabel}` : ""}
-                      </span>
-                    </span>
-                  )}
-                  {displayStatus === "marked-paid" && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-line bg-surface-2 px-2.5 py-1 text-sm font-semibold text-ink">
-                      <UserCheck className="w-4 h-4" />
-                      <span>Paid — marked by you</span>
-                    </span>
-                  )}
-                  {activeBill.status !== "paid" && (
-                    <button
-                      type="button"
-                      onClick={handleTogglePaidMark}
-                      aria-pressed={markedPaid}
-                      title={
-                        markedPaid
-                          ? "Remove your paid mark"
-                          : "Record that you paid this bill — your own note only, not an official confirmation"
-                      }
-                      className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors no-print"
-                    >
-                      <Check className="w-4 h-4" aria-hidden="true" />
-                      <span>{markedPaid ? "Remove mark" : "Mark as paid"}</span>
-                    </button>
-                  )}
                   {fullBillHtml && (
                     <button
                       type="button"
@@ -1147,26 +1066,6 @@ export function BillCheckerView({
                   )}
                 </div>
               </div>
-
-              {activeBill.status === "unknown" && (
-                <p className="text-xs leading-relaxed text-ink-2">
-                  The official bill page only records a payment once the next
-                  bill is issued, so it can&apos;t confirm this month yet. If
-                  you paid, your bank or JazzCash / Easypaisa receipt
-                  (Transaction ID) is the proof — and the payment will show
-                  as Paid here on next month&apos;s bill.
-                </p>
-              )}
-
-              {displayStatus === "marked-paid" && (
-                <p className="text-xs leading-relaxed text-ink-2">
-                  You marked this bill as paid on this device. This is your
-                  own note — the official portal hasn&apos;t confirmed it
-                  yet. When the official record confirms the payment, the
-                  official Paid label takes over. Tap &ldquo;Remove
-                  mark&rdquo; if you marked it by mistake.
-                </p>
-              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-6 border-b border-line">
                 <div>
