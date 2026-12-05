@@ -1,8 +1,7 @@
 /**
- * The five /tools/ routes (Wave 2D + Peak Hours tool). All kind 'tool', all lookup
- * 'informational' — none of them performs a bill lookup or fetches a
- * bill; the meter tracker and bill calculator estimate from typed-in
- * figures, the payment status tool is a manual calculator, and the
+ * The four /tools/ routes. All kind 'tool', all lookup 'informational'
+ * — none of them performs a bill lookup or fetches a bill; the meter
+ * tracker and bill calculator estimate from typed-in figures, and the
  * net metering calculator nets typed-in import/export units.
  *
  * Each record's `faq` feeds the FAQPage JSON-LD (via useSeo) and is
@@ -16,14 +15,12 @@ import type { RouteRecord } from "../../router/routes";
 import { SITE_URL } from "../../router/router";
 import { MeterTrackerTool, METER_TRACKER_FAQS } from "../../components/tools/MeterTrackerTool";
 import { BillCalculatorTool, BILL_CALCULATOR_FAQS } from "../../components/tools/BillCalculatorTool";
-import { PaymentStatusTool, PAYMENT_STATUS_FAQS } from "../../components/tools/PaymentStatusTool";
 import { NetMeteringTool, NET_METERING_FAQS } from "../../components/tools/NetMeteringTool";
 import { PeakHoursTool, PEAK_HOURS_TOOL_FAQS } from "../../components/tools/PeakHoursTool";
 
 const TOOL_SIBLINGS = [
   { label: "Meter Reading Tracker", href: "/tools/meter-reading-tracker/" },
   { label: "Bill Calculator", href: "/tools/electricity-bill-calculator/" },
-  { label: "Payment Status", href: "/tools/bill-payment-status/" },
   { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
   { label: "Peak Hours", href: "/tools/peak-hours/" },
 ];
@@ -107,27 +104,6 @@ export const routes: RouteRecord[] = [
     breadcrumbs: toolBreadcrumbs("Electricity Bill Calculator"),
     siblings: TOOL_SIBLINGS,
     faq: BILL_CALCULATOR_FAQS,
-    lookup: "informational",
-  },
-  {
-    path: "/tools/bill-payment-status/",
-    title: "Bill Payment Status 2026 — Due Date | MyBillPak",
-    description:
-      "Work out a bill's payment status from its details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
-    canonical: `${SITE_URL}/tools/bill-payment-status/`,
-    ogTitle: "Bill Payment Status 2026 — Due Date | MyBillPak",
-    ogDescription:
-      "Work out a bill's payment status from its details: days left before the due date and the late surcharge after it. Manual — it does not fetch your bill.",
-    jsonLd: toolJsonLd(
-      "/tools/bill-payment-status/",
-      "Bill Payment Status",
-      PAYMENT_STATUS_FAQS,
-    ),
-    kind: "tool",
-    component: PaymentStatusTool,
-    breadcrumbs: toolBreadcrumbs("Bill Payment Status"),
-    siblings: TOOL_SIBLINGS,
-    faq: PAYMENT_STATUS_FAQS,
     lookup: "informational",
   },
   {

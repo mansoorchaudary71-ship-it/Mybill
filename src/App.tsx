@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import {
   INITIAL_TRACKED_BILLS,
   TrackedBill,
-  toggleBillPaidStatus,
   upsertTrackedBill,
 } from "./utils/billStorage";
 import { PROVIDERS, getProviderById } from "./utils/providers";
@@ -160,10 +159,6 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     setTrackedBills((prev) => upsertTrackedBill(prev, bill));
   }, []);
 
-  const handleTogglePaid = useCallback((id: string) => {
-    setTrackedBills((prev) => toggleBillPaidStatus(prev, id));
-  }, []);
-
   const handleDeleteBill = useCallback((id: string) => {
     setTrackedBills((prev) => prev.filter((b) => b.id !== id));
   }, []);
@@ -269,7 +264,6 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               {activeTab === "status" && (
                 <TrackedBillsView
                   bills={trackedBills}
-                  onTogglePaid={handleTogglePaid}
                   onDeleteBill={handleDeleteBill}
                   onAddBill={handleSaveBill}
                   onOpenInChecker={(provId, refNo) =>

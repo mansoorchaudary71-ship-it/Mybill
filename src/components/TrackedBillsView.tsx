@@ -1,7 +1,5 @@
 import { useState, useMemo, FormEvent } from "react";
 import {
-  CheckCircle2,
-  Clock,
   AlertTriangle,
   Plus,
   Search,
@@ -16,7 +14,6 @@ import {
 } from "../utils/providers";
 import {
   TrackedBill,
-  TrackedBillStatus,
   computeTrackedSummary,
   filterTrackedBills,
 } from "../utils/billStorage";
@@ -25,29 +22,17 @@ import { CategoryIcon } from "./CategoryIcon";
 
 interface TrackedBillsViewProps {
   bills: TrackedBill[];
-  onTogglePaid: (id: string) => void;
   onDeleteBill: (id: string) => void;
   onAddBill: (bill: TrackedBill) => void;
   onOpenInChecker: (providerId: string, referenceNumber: string) => void;
 }
 
-const STATUS_TABS: Array<{ id: TrackedBillStatus | "all"; label: string }> = [
-  { id: "all", label: "All Bills" },
-  { id: "unpaid", label: "Unpaid" },
-  { id: "overdue", label: "Overdue" },
-  { id: "paid", label: "Paid" },
-];
-
 export function TrackedBillsView({
   bills,
-  onTogglePaid,
   onDeleteBill,
   onAddBill,
   onOpenInChecker,
 }: TrackedBillsViewProps) {
-  const [statusFilter, setStatusFilter] = useState<TrackedBillStatus | "all">(
-    "all",
-  );
   const [searchQuery, setSearchQuery] = useState("");
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -63,12 +48,12 @@ export function TrackedBillsView({
   const summary = useMemo(() => computeTrackedSummary(bills), [bills]);
   const filteredBills = useMemo(
     () =>
-      filterTrackedBills(bills, "all", statusFilter, searchQuery).filter(
+      filterTrackedBills(bills, "all", searchQuery).filter(
         // Saved bills from before the site became electricity-only may
         // name a company that no longer exists — never render those.
         (bill) => PROVIDERS.some((p) => p.id === bill.providerId),
       ),
-    [bills, statusFilter, searchQuery],
+    [bills, searchQuery],
   );
 
   const selectedProvider = useMemo(
@@ -113,7 +98,6 @@ export function TrackedBillsView({
       referenceNumber: validation.cleaned,
       amount: Math.round(amount),
       dueDate: dueDateInput,
-      status: "unpaid",
       autoRemindDays: 3,
     });
 
@@ -151,43 +135,11 @@ export function TrackedBillsView({
         </button>
       </section>
 
-      {/* 4-Column Summary KPI Strip */}
+      {/* Summary — counts and totals only; no payment status. */}
       <section
         aria-label="Monthly billing summary"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+        className="grid grid-cols-2 gap-4"
       >
-        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
-          <div className="text-xs font-medium text-ink-2">Total Unpaid Due</div>
-          <div className="text-2xl font-semibold font-mono-tabular text-ink">
-            {formatPKR(summary.totalUnpaidAmount)}
-          </div>
-          <div className="text-xs text-oneui-amber font-medium tabular-nums">
-            {summary.unpaidCount} {summary.unpaidCount === 1 ? "bill" : "bills"}{" "}
-            pending
-          </div>
-        </div>
-
-        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
-          <div className="text-xs font-medium text-ink-2">Paid This Cycle</div>
-          <div className="text-2xl font-semibold font-mono-tabular text-oneui-green">
-            {formatPKR(summary.totalPaidAmount)}
-          </div>
-          <div className="text-xs text-ink-2 font-medium tabular-nums">
-            {summary.paidCount} {summary.paidCount === 1 ? "bill" : "bills"}{" "}
-            settled
-          </div>
-        </div>
-
-        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
-          <div className="text-xs font-medium text-ink-2">Overdue Bills</div>
-          <div className="text-2xl font-semibold font-mono-tabular text-oneui-red">
-            {summary.overdueCount}
-          </div>
-          <div className="text-xs text-ink-2 font-medium">
-            Needs immediate payment
-          </div>
-        </div>
-
         <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Tracked Accounts</div>
           <div className="text-2xl font-semibold font-mono-tabular text-oneui">
@@ -195,6 +147,16 @@ export function TrackedBillsView({
           </div>
           <div className="text-xs text-ink-2 font-medium">
             Electricity accounts
+          </div>
+        </div>
+
+        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
+          <div className="text-xs font-medium text-ink-2">Total Amount</div>
+          <div className="text-2xl font-semibold font-mono-tabular text-ink">
+            {formatPKR(summary.totalAmount)}
+          </div>
+          <div className="text-xs text-ink-2 font-medium">
+            Sum of tracked bills
           </div>
         </div>
       </section>
@@ -354,33 +316,6 @@ export function TrackedBillsView({
       {/* Filter & Search Toolbar + Bill List */}
       <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 sm:p-6 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          {/* Status Filter Tabs */}
-          <div
-            role="tablist"
-            aria-label="Filter bills by payment status"
-            className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-2 border border-line overflow-x-auto"
-          >
-            {STATUS_TABS.map((tab) => {
-              const active = statusFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setStatusFilter(tab.id)}
-                  className={`min-h-[36px] px-3.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    active
-                      ? "bg-surface text-oneui shadow-oneui"
-                      : "text-ink-2 hover:text-ink "
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             {/* Tracked-bills search — same search-bar pill as the home
                 checker. */}
@@ -416,10 +351,7 @@ export function TrackedBillsView({
             </p>
             <button
               type="button"
-              onClick={() => {
-                setStatusFilter("all");
-                setSearchQuery("");
-              }}
+
               className="min-h-[40px] px-5 rounded-full bg-surface-2 text-sm font-semibold text-oneui"
             >
               Show All Bills
@@ -463,25 +395,6 @@ export function TrackedBillsView({
                         Due {bill.dueDate}
                         {dueLabel ? ` · ${dueLabel}` : ""}
                       </span>
-                      <span aria-hidden="true">·</span>
-                      {bill.status === "paid" && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-oneui-green">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Paid</span>
-                        </span>
-                      )}
-                      {bill.status === "unpaid" && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-oneui-amber">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>Unpaid</span>
-                        </span>
-                      )}
-                      {bill.status === "overdue" && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-oneui-red">
-                          <AlertTriangle className="w-3.5 h-3.5" />
-                          <span>Overdue</span>
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -490,23 +403,6 @@ export function TrackedBillsView({
                   <div className="text-lg font-semibold font-mono-tabular text-ink mr-2">
                     {formatPKR(bill.amount)}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onTogglePaid(bill.id)}
-                    aria-label={
-                      bill.status === "paid"
-                        ? `Mark ${bill.nickname} as unpaid`
-                        : `Mark ${bill.nickname} as paid`
-                    }
-                    className={`min-h-[38px] px-3.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                      bill.status === "paid"
-                        ? "bg-surface-2 text-ink-2 hover:bg-surface-3"
-                        : "bg-oneui text-white hover:bg-oneui-dark"
-                    }`}
-                  >
-                    {bill.status === "paid" ? "Mark Unpaid" : "Mark Paid"}
-                  </button>
 
                   <button
                     type="button"

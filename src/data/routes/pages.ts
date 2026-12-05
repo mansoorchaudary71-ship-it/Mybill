@@ -129,13 +129,8 @@ const STORAGE_TABLE: ContentBlock = {
     ],
     [
       "billcheck_pk_tracked_bills_v1",
-      "Bills you saved in the Payment Status tab: nickname, provider, reference number, amount, due date, your paid/unpaid note, reminder days",
+      "Bills you saved in the Saved Bills view: nickname, provider, reference number, amount, due date, reminder days",
       "So you can track what you owe",
-    ],
-    [
-      "mybill_payment_status_v1",
-      "Your paid/unpaid note for a reference number, in the Payment Status tool",
-      "So the tool remembers what you marked paid",
     ],
     [
       "mybill_meter_readings_v1",

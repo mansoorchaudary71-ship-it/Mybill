@@ -62,7 +62,6 @@ LESCO, IESCO and MEPCO first — they carry the most search demand.
 |---|-----|
 | 1 | https://mybillpak.com/tools/electricity-bill-calculator/ |
 | 2 | https://mybillpak.com/tools/meter-reading-tracker/ |
-| 3 | https://mybillpak.com/tools/bill-payment-status/ |
 | 4 | https://mybillpak.com/tools/net-metering-calculator/ |
 | 5 | https://mybillpak.com/tools/peak-hours/ |
 

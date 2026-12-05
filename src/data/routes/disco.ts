@@ -178,7 +178,6 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
       items: [
         ...siblingLinks,
         { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
-        { label: "Bill Payment Status Checker", href: "/tools/bill-payment-status/" },
       ],
     },
     {

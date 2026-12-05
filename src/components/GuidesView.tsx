@@ -16,10 +16,6 @@ export const FAQS = [
     a: "Look at the top-left summary box on any previous IESCO, LESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO, or TESCO bill. Enter all 14 digits without spaces or the trailing R/U letter.",
   },
   {
-    q: "How can I verify whether my bill has been paid or not?",
-    a: "MyBillPak cannot confirm whether a bill has been paid. The Payment Status tool only keeps your own Paid/Unpaid note on this device — it checks nothing. To confirm payment, check your bank, JazzCash or Easypaisa receipt, or call the electricity helpline 118.",
-  },
-  {
     q: "Are duplicate bills printed from MyBillPak accepted at banks and JazzCash/Easypaisa?",
     a: "Usually, yes — a duplicate bill is accepted if it shows your reference number. Every duplicate bill sheet displays your Reference Number, Consumer ID, Payable Within Due Date, and After Due Date totals, and can be downloaded as a PDF via the Download PDF button. Confirm with your bank first if you are unsure.",
   },

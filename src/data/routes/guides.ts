@@ -318,13 +318,6 @@ const GUIDES: GuideDef[] = [
         label: "Open the meter tracker",
         href: "/tools/meter-reading-tracker/",
       },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "The slab decides the amount; the due date decides the extra. Work out the days left on your bill and the surcharge if you pay late.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
-      },
     ],
     faq: [
       {
@@ -472,13 +465,6 @@ const GUIDES: GuideDef[] = [
         label: "Browse electricity bills",
         href: "/electricity-bills/",
       },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "Taxes explain the total; the due date decides whether a surcharge is added. Work out the days left and the late fee on your bill.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
-      },
     ],
     faq: [
       {
@@ -599,13 +585,6 @@ const GUIDES: GuideDef[] = [
         text: "Found the number? Run your monthly units through the estimator and see what the bill should be, line by line.",
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
-      },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "With the bill in hand, work out the days left before the due date and the surcharge if you pay after it.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
       },
     ],
     faq: [
@@ -744,13 +723,6 @@ const GUIDES: GuideDef[] = [
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
       },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "Peak hours decide the rate; the due date decides the surcharge. Work out the days left and the late fee on your bill.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
-      },
     ],
     faq: [
       {
@@ -886,13 +858,6 @@ const GUIDES: GuideDef[] = [
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
       },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "Once the first bill arrives, work out the days left before its due date and the surcharge if you pay after it.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
-      },
     ],
     faq: [
       {
@@ -1023,13 +988,6 @@ const GUIDES: GuideDef[] = [
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
       },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "A complaint does not pause the due date. Work out the days left and the surcharge if you pay late.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
-      },
     ],
     faq: [
       {
@@ -1150,13 +1108,6 @@ const GUIDES: GuideDef[] = [
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
       },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "While the reading is being corrected, work out the days left on the bill and the surcharge if you pay after the due date.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
-      },
     ],
     faq: [
       {
@@ -1274,13 +1225,6 @@ const GUIDES: GuideDef[] = [
         text: "Run your import units through the estimator to see what the grid side of a solar month costs.",
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
-      },
-      {
-        type: "cta",
-        title: "Work out the due date and late surcharge",
-        text: "Solar or not, the due date still applies. Work out the days left and the surcharge if you pay late.",
-        label: "Check due date & surcharge",
-        href: "/tools/bill-payment-status/",
       },
     ],
     faq: [
@@ -1537,7 +1481,6 @@ const GUIDES: GuideDef[] = [
           { label: "Download IESCO duplicate bill", href: "/iesco-bill/" },
           { label: "How to check your bill online", href: "/guides/check-electricity-bill-online-pakistan/" },
           { label: "Find your reference number", href: "/guides/find-reference-number-consumer-id/" },
-          { label: "Bill payment status checker", href: "/tools/bill-payment-status/" },
           { label: "Help Center", href: "/help-center/" },
         ],
       },

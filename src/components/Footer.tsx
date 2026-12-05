@@ -15,7 +15,6 @@ type ActiveTab = "home" | "check" | "status" | "help";
 const TOOL_LINKS = [
   { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
   { label: "Meter Reading Tracker", href: "/tools/meter-reading-tracker/" },
-  { label: "Bill Payment Status", href: "/tools/bill-payment-status/" },
   { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
   { label: "Peak Hours", href: "/tools/peak-hours/" },
 ];

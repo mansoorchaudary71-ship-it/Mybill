@@ -138,11 +138,6 @@ const HUB_LINKS: Record<string, HubLink[]> = {
       href: "/tools/meter-reading-tracker/",
     },
     {
-      label: "Bill payment status",
-      note: "Saved bills, due dates and Paid/Unpaid marks.",
-      href: "/tools/bill-payment-status/",
-    },
-    {
       label: "Protected vs unprotected slabs",
       note: "Why a 201-unit bill costs so much more than 199 units.",
       href: "/guides/protected-vs-unprotected-electricity-slabs/",
@@ -235,11 +230,6 @@ const HUB_LINKS: Record<string, HubLink[]> = {
       label: "Electricity bill calculator",
       note: "Estimate your bill from the Feb 2026 NEPRA tariff.",
       href: "/tools/electricity-bill-calculator/",
-    },
-    {
-      label: "Bill payment status",
-      note: "Saved bills, due dates and Paid/Unpaid marks.",
-      href: "/tools/bill-payment-status/",
     },
     {
       label: "Utility helplines & complaint numbers",
