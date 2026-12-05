@@ -15,9 +15,6 @@ import {
   Search,
   Gauge,
   CalendarDays,
-  Zap,
-  Bookmark,
-  Calculator,
   X,
 } from "lucide-react";
 import {
@@ -30,7 +27,6 @@ import {
   validateReferenceNumber,
 } from "../utils/providers";
 import { EstimatorPanel } from "./tools/EstimatorPanel";
-import { MeterLogPredictor } from "./tools/MeterLogPredictor";
 import {
   PEAK_PERIODS,
   peakHoursLabel,
@@ -902,74 +898,6 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Trust strip — what the site does, in three lines */}
-      <section aria-label="Why MyBillPak">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 space-y-2 shadow-sm transition-shadow duration-200 hover:shadow-oneui-lg">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300">
-              <Zap className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-semibold text-ink">
-              Instant PITC &amp; Official Lookup
-            </h3>
-            <p className="text-sm leading-relaxed text-ink-2">
-              Your real bill, fetched live from PITC or the official portal —
-              no demo, no fake data.
-            </p>
-            <button
-              type="button"
-              onClick={() =>
-                document
-                  .getElementById("bill-checker")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-teal-600 dark:text-teal-400"
-            >
-              Check your bill
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 space-y-2 shadow-sm transition-shadow duration-200 hover:shadow-oneui-lg">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300">
-              <Bookmark className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-semibold text-ink">
-              Save Reference Numbers Locally
-            </h3>
-            <p className="text-sm leading-relaxed text-ink-2">
-              Your IDs stay in this browser only — one tap next month,
-              nothing sent to us.
-            </p>
-            <button
-              type="button"
-              onClick={() => onNavigateTab("status")}
-              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-teal-600 dark:text-teal-400"
-            >
-              View saved bills
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 space-y-2 shadow-sm transition-shadow duration-200 hover:shadow-oneui-lg">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300">
-              <Calculator className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="text-base font-semibold text-ink">
-              Bill Estimator &amp; Tax Calculators
-            </h3>
-            <p className="text-sm leading-relaxed text-ink-2">
-              Estimate any bill with the verified Feb 2026 tariff, FCA, QTA
-              and GST included.
-            </p>
-            <a
-              href={toHref("/tools/electricity-bill-calculator/")}
-              className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-teal-600 dark:text-teal-400"
-            >
-              Open the calculator
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
 
       {/* Bill hubs — all five, including the new civic hub */}
       <section aria-label="Bill hubs">
@@ -1089,34 +1017,6 @@ export function HomeView({
         </section>
       )}
 
-      {/* 6. Meter Reading Tracker & Bill Predictor */}
-      <section aria-label="Meter reading tracker" className="space-y-8">
-        <SectionHead
-          eyebrow="Smart Tool"
-          title={
-            <>
-              Meter Reading Tracker &amp; <span className="text-teal-600 dark:text-teal-400">Bill Predictor</span>
-            </>
-          }
-          intro="Read your meter today and know where the month is heading: your pace so far, the units you are on track to finish with, and roughly what the bill will say — while there is still time to change it."
-        />
-        <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
-          <MeterLogPredictor idPrefix="home-log" />
-          <p className="text-xs text-ink-3 mt-6">
-            <strong>Estimate only; actual bill may differ.</strong> The
-            forecast assumes a 30-day billing cycle and is priced on the
-            current NEPRA tariff with the November 2026 fuel adjustment (Rs
-            2.3673/unit) and the September–November 2026 quarterly adjustment
-            (Rs 0.5194/unit). Arrears on a real bill are not included. Your
-            readings are stored only in this browser, and the same log is
-            shared with the{" "}
-            <a href={toHref("/tools/meter-reading-tracker/")} className="font-medium text-oneui hover:underline">
-              Meter Reading Tracker tool page
-            </a>
-            .
-          </p>
-        </div>
-      </section>
 
       {/* 7. Bill & Slab Estimator */}
       <section aria-label="Electricity bill and slab estimator" className="space-y-8">
@@ -1261,9 +1161,6 @@ export function HomeView({
             <div className="text-xs font-semibold uppercase tracking-wider text-oneui">
               Payment Verification
             </div>
-            <h2 className="text-2xl font-semibold tracking-[-0.01em]">
-              Check Your Bill Payment Status
-            </h2>
             <p className="text-sm text-ink-2">
               Keep track of your electricity bill payments and avoid late
               fees. Verify and mark bills paid in seconds.
