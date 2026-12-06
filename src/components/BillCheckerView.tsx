@@ -12,7 +12,6 @@ import {
   Loader2,
   RefreshCw,
   Search,
-  ShieldCheck,
   FileText,
   Printer,
   X,
@@ -745,14 +744,11 @@ export function BillCheckerView({
 
   /**
    * Bill details as a document-style sheet: grouped rows under small-caps
-   * section labels (Consumer / Billing / Meter), values right-aligned,
+   * section labels (Consumer / Billing), values right-aligned,
    * mono for numbers and dates. Same fields as before — nothing invented,
    * missing fields are skipped. PITC prints name & address as one
    * combined string, so it is shown once, in the sheet header.
    */
-  const detailTariff = [activeBill?.tariff, activeBill?.tariffCategory]
-    .filter(Boolean)
-    .join(" · ");
   const detailGroups: Array<{
     label: string;
     rows: Array<{ label: string; value: string; mono?: boolean }>;
@@ -764,10 +760,6 @@ export function BillCheckerView({
         { label: "Consumer ID", value: activeBill?.consumerId ?? "—", mono: true },
         ...(activeBill?.meterNo
           ? [{ label: "Meter No", value: activeBill.meterNo, mono: true }]
-          : []),
-        ...(detailTariff ? [{ label: "Tariff", value: detailTariff }] : []),
-        ...(activeBill?.feeder
-          ? [{ label: "Feeder", value: activeBill.feeder }]
           : []),
         ...(activeBill?.subDivision
           ? [{ label: "Sub Division", value: activeBill.subDivision }]
@@ -783,43 +775,8 @@ export function BillCheckerView({
         ...(activeBill?.readingDate
           ? [{ label: "Reading Date", value: activeBill.readingDate, mono: true }]
           : []),
-        ...(activeBill?.issueDate
-          ? [{ label: "Issue Date", value: activeBill.issueDate, mono: true }]
-          : []),
         ...(activeBill?.dueDate
           ? [{ label: "Due Date", value: activeBill.dueDate, mono: true }]
-          : []),
-      ],
-    },
-    {
-      label: "Meter",
-      rows: [
-        ...(activeBill?.previousReading !== undefined
-          ? [
-              {
-                label: "Previous Reading",
-                value: String(activeBill.previousReading),
-                mono: true,
-              },
-            ]
-          : []),
-        ...(activeBill?.presentReading !== undefined
-          ? [
-              {
-                label: "Present Reading",
-                value: String(activeBill.presentReading),
-                mono: true,
-              },
-            ]
-          : []),
-        ...(activeBill?.units !== undefined
-          ? [
-              {
-                label: "Units",
-                value: `${activeBill.units} units`,
-                mono: true,
-              },
-            ]
           : []),
       ],
     },
@@ -1269,15 +1226,6 @@ export function BillCheckerView({
               </div>
             )}
 
-            <p className="flex items-start gap-2 text-xs text-ink-2 leading-relaxed">
-              <ShieldCheck className="w-4 h-4 shrink-0 text-oneui-green mt-px" aria-hidden="true" />
-              <span>
-                Your real bill opens here — no other website opens. The
-                official portal asks for a 6-character security code; after
-                you press Check Bill it appears above the button — type it
-                in and your bill loads.
-              </span>
-            </p>
           </section>
 
           {/* Real Bill Result Sheet */}
@@ -1399,17 +1347,14 @@ export function BillCheckerView({
                 </div>
                 <div>
                   <div className="text-xs font-medium text-ink-2">Units</div>
-                  <div className="text-xl font-semibold font-mono-tabular text-oneui mt-1.5">
-                    {activeBill.units !== undefined
-                      ? `${activeBill.units} units`
-                      : "—"}
+                  <div className="text-3xl font-semibold font-mono-tabular text-ink mt-1">
+                    {activeBill.units !== undefined ? activeBill.units : "—"}
                   </div>
-                  {activeBill.presentReading !== undefined &&
-                    activeBill.previousReading !== undefined && (
-                      <div className="text-xs text-ink-3 mt-1">
-                        {activeBill.previousReading} → {activeBill.presentReading}
-                      </div>
-                    )}
+                  {activeBill.units !== undefined && (
+                    <div className="text-xs text-ink-3 mt-1">
+                      consumed this month
+                    </div>
+                  )}
                 </div>
               </div>
 
