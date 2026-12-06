@@ -709,6 +709,22 @@ const GUIDES: GuideDef[] = [
           "Do not run everything at once the moment peak ends: the saving is the same whenever you use the unit in off-peak hours.",
         ],
       },
+      { type: "heading", level: 2, text: "Winter peak hours: December to February" },
+      {
+        type: "paragraph",
+        text: "Winter is when peak hours bite hardest, because the peak window lands exactly on the evening heating hours. From December to February, peak is 5 to 9 PM for every government distribution company, and 6 to 10 PM for K-Electric in Karachi. On a time-of-use meter that means the heater and the geyser are running at Rs 46.85 a unit instead of Rs 34.53 off-peak — a difference of Rs 12.32 on every unit. The window moves to 6–10 PM on 1 March.",
+      },
+      {
+        type: "paragraph",
+        text: "The winter fix is timing, not less heat: heat the geyser before 5 PM and switch it off during the peak window — a full geyser stays hot for hours — warm rooms before the window starts, and run the washing machine and water pump in the morning or after 9 PM. For the full winter picture — how heaters and geysers push a home over the 200-unit protected line, and how one cold month can cost protected status for half a year — see the winter bill tips guide.",
+      },
+      {
+        type: "cta",
+        title: "Winter electricity bill tips",
+        text: "Heater and geyser load, the 200-unit protected line, and seven ways to keep the winter bill down.",
+        label: "Read the winter tips",
+        href: "/guides/winter-electricity-bill-tips/",
+      },
       {
         type: "cta",
         title: "Track your readings against the peak window",
@@ -1211,6 +1227,13 @@ const GUIDES: GuideDef[] = [
         text: "Enter your import and export units and see the credit and payable balance under net billing or old net metering.",
         label: "Open the net metering calculator",
         href: "/tools/net-metering-calculator/",
+      },
+      {
+        type: "cta",
+        title: "How to apply for net metering with LESCO",
+        text: "The PITC net billing portal, the 5 kW rule, the documents and the NEPRA deadlines — for a new solar connection.",
+        label: "Read the apply guide",
+        href: "/guides/net-metering-apply-lesco/",
       },
       {
         type: "cta",
@@ -2179,6 +2202,836 @@ const GUIDES: GuideDef[] = [
       {
         q: "I did not receive my Suthra bill. What do I do?",
         a: "Call helpline 1139 or visit the local Excise office — Excise handles billing and corrections under the 2026 system. You can also use the portal's Locate Us page to find the nearest Suthra office by district, tehsil or town.",
+      },
+    ],
+  },
+  {
+    path: "/guides/net-metering-apply-lesco/",
+    cover: "/guides/net-metering-apply.svg",
+    source: { label: "NEPRA (Prosumer) Regulations, 2026 — SRO 251(I)/2026", href: "https://www.nepra.org.pk" },
+    crumb: "Apply for Net Metering (LESCO)",
+    title: "Apply for Net Metering (LESCO) 2026 | MyBillPak",
+    description:
+      "How to apply for net metering with LESCO in 2026: the PITC net billing portal, the 5 kW rule, the documents, NEPRA deadlines and costs, step by step.",
+    heading: "How to Apply for Net Metering with LESCO",
+    intro:
+      "Applying for rooftop solar with LESCO is now an online process on PITC's net billing portal — but since 9 February 2026 a new application no longer gets old-style net metering. It gets net billing instead: your imports are billed at the normal tariff and your exports are credited separately. This guide covers the portal, who qualifies, the documents, the deadlines NEPRA gives LESCO at each step, and what it costs.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "The short answer: apply on the PITC net billing portal" },
+      {
+        type: "paragraph",
+        text: "For LESCO and the other ten government distribution companies, applications go through PITC's net billing portal at nmp.pitc.com.pk. You or your installer apply there — LESCO does not take these applications on paper at the sub-division office. K-Electric customers in Karachi use K-Electric's own system instead. Before you open the form, check the four conditions below: the portal checks your connection as soon as you enter your reference number and stops you if any of them fails.",
+      },
+      { type: "heading", level: 2, text: "Who can apply: the four conditions" },
+      {
+        type: "list",
+        items: [
+          "Three-phase connection. The regulations define an applicant as a three-phase 400V or 11kV consumer — a single-phase home must first convert to three-phase.",
+          "Sanctioned load of at least 5 kW. The portal checks this from your reference number; below 5 kW the application does not proceed. If you need a bigger load, raise it through the ENC portal first.",
+          "Solar system no bigger than your sanctioned load. A 5 kW load means at most a 5 kW system — the old rule that allowed up to 1.5 times the load no longer applies to new applications.",
+          "Room on your transformer. LESCO may not accept an application once solar on your distribution transformer reaches 80% of its rated capacity.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "Net metering is the old name. Since 9 February 2026, new connections are on net billing under NEPRA's (Prosumer) Regulations, 2026 (SRO 251(I)/2026): exports are credited at the national average energy purchase price — Rs 8.13 per unit by default — instead of cancelling imports one for one. The application steps are the same either way.",
+      },
+      { type: "heading", level: 2, text: "How to apply, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Engage an AEDB-certified installer and sign a customer agreement with them before work starts. The installer must be registered on the portal — you will need their portal password to verify them in the form.",
+          "Open nmp.pitc.com.pk and click “Apply For Net Billing (By Consumer)”. Your installer can apply for you with the installer button instead.",
+          "Pick the case: “Convert to Net Meter” for an existing connection, “Connection Applied in ENC” for a new connection still in process, or “New Net Meter Connection”.",
+          "Enter your 14-digit LESCO reference number (or the 10-digit consumer ID), choose LESCO, and click “Check Eligibility for net metering”.",
+          "Verify the installer: the installer types its portal password and you click “Verify Installer”.",
+          "Fill in your details in English, your system size in kW, and the feeder and tariff shown on your bill, plus your CNIC, email, two mobile numbers and two witnesses' CNICs.",
+          "Add the inverter and panel details, upload the documents as JPG, JPEG or PDF, and submit. Save the tracking ID — it is how you follow the application.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Documents to upload" },
+      {
+        type: "list",
+        items: [
+          "NEPRA Schedules II to V (2026 set) — the application form and the papers for NEPRA's concurrence where your system needs it — and the Schedule I interconnection agreement with LESCO. The forms come free from the portal, and LESCO must give you NEPRA's documents free within 2 working days if you ask.",
+          "Attested CNIC copy and your last paid LESCO bill in the same name — the applicant's name and the name on the bill must match.",
+          "Panel and inverter data with datasheets, a single-line diagram of the system, a site plan, and the installer's inspection certificate.",
+          "A customer agreement with your installer under the AEDB rules.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Deadlines: what NEPRA gives LESCO at each step" },
+      {
+        type: "paragraph",
+        text: "The deadlines below are working days from the Prosumer Regulations, regulations 3 and 4. They add up to about 56 working days from application to a working meter — roughly two to three months on the calendar — and real timelines are often longer.",
+      },
+      {
+        type: "table",
+        headers: ["Step", "Who acts", "Deadline"],
+        rows: [
+          ["Give you the forms and information on request, free", "LESCO", "2 working days"],
+          ["Acknowledge the application, say if anything is missing", "LESCO", "5 working days"],
+          ["Supply any missing documents", "You", "3 working days"],
+          ["Initial technical review", "LESCO", "15 working days"],
+          ["Sign the interconnection agreement", "Both", "7 working days"],
+          ["Connection charge estimate (demand notice) issued", "LESCO", "7 working days"],
+          ["Pay the demand notice", "You", "7 working days"],
+          ["Install the bidirectional meter after payment", "LESCO", "15 working days"],
+        ],
+      },
+      { type: "heading", level: 2, text: "What it costs" },
+      {
+        type: "paragraph",
+        text: "For a system of 25 kW or less there is no NEPRA fee and no NEPRA approval step — LESCO approves the application itself. Above 25 kW, LESCO forwards the case to NEPRA for concurrence, with the Schedule III form, a Schedule V affidavit on Rs 50 stamp paper and a fee of Rs 1,000 per kW; NEPRA can decide within 7 working days. The bidirectional meter and connection cost are charged through LESCO's own estimate — the demand notice issued after the agreement is signed — so the meter price is whatever your estimate says, not a fixed published figure.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Do not pay anyone for the application forms — they are free from the portal and from LESCO. And do not trust a fixed meter price quoted by a helper site: several quote figures for the meter and a processing fee, but they disagree with each other and none of them is on an official page, so this guide does not repeat them. Your demand notice is the only authoritative price.",
+      },
+      { type: "heading", level: 2, text: "What you get once it is running" },
+      {
+        type: "paragraph",
+        text: "New agreements last five years. Your imports are billed at your normal tariff and your exports are credited separately at the national average energy purchase price — NEPRA used Rs 8.13 per unit for April–June 2026, and revises the rate by notification, so check your own bill for the current figure. Because exports earn far less per unit than imports cost, the saving comes from using your own solar during the day, not from exporting it.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Net metering & solar export units on DISCO bills", href: "/guides/net-metering-solar-import-export-readings/" },
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "New electricity connection (ENC) guide", href: "/guides/new-electricity-connection-enc-guide/" },
+          { label: "Net metering calculator", href: "/tools/net-metering-calculator/" },
+          { label: "How to reduce your electricity bill", href: "/guides/how-to-reduce-electricity-bill/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Where do I apply for net metering with LESCO?",
+        a: "On PITC's net billing portal at nmp.pitc.com.pk — click “Apply For Net Billing (By Consumer)”, or let your AEDB-certified installer apply with the installer button. LESCO does not take these applications on paper at the sub-division office.",
+      },
+      {
+        q: "Is net metering still available for new solar connections?",
+        a: "Not under the old rules. Since 9 February 2026, new connections are on net billing under NEPRA's (Prosumer) Regulations, 2026. Imports are billed at your normal tariff and exports are credited separately at the national average energy purchase price — units are no longer swapped one for one.",
+      },
+      {
+        q: "How big a solar system can I install?",
+        a: "No bigger than your sanctioned load — a 5 kW load means at most a 5 kW system — and your connection must be three-phase with a sanctioned load of at least 5 kW. Solar on your distribution transformer must also stay within 80% of its rated capacity.",
+      },
+      {
+        q: "How long does a LESCO net metering application take?",
+        a: "NEPRA's deadlines add up to about 56 working days from application to a working meter — roughly two to three months — including 15 working days for the meter installation after you pay the demand notice. Real timelines are often longer.",
+      },
+      {
+        q: "What does it cost to apply?",
+        a: "For a system of 25 kW or less there is no NEPRA fee and no NEPRA approval step. Above 25 kW the NEPRA fee is Rs 1,000 per kW. The bidirectional meter and connection cost come through LESCO's own estimate (demand notice) — there is no fixed published meter price, so do not trust one quoted by a helper site.",
+      },
+      {
+        q: "Net metering ke liye apply karne ke liye kam az kam kitne kW ka load chahiye?",
+        a: "Kam az kam 5 kW ka sanctioned load chahiye, aur connection three-phase hona chahiye. Solar system aap ke sanctioned load se bara nahi ho sakta — 5 kW load par zyada se zyada 5 kW ka system lag sakta hai.",
+      },
+    ],
+  },
+  {
+    path: "/guides/electricity-meter-name-change/",
+    cover: "/guides/meter-name-change.svg",
+    source: { label: "NEPRA Consumer Service Manual (LESCO copy)", href: "https://lesco.gov.pk/DCS/CONSUMER%20SERVICE%20MANUAL%20(CSM)%20NOV-2025.pdf" },
+    crumb: "Electricity Meter Name Change",
+    title: "Electricity Meter Name Change 2026 | MyBillPak",
+    description:
+      "Change the name on your electricity meter in Pakistan: the NEPRA rule, the documents for buyers, heirs and companies, the 10-day timeline and the cost.",
+    heading: "Electricity Meter Name Change",
+    intro:
+      "When a house changes hands, the electricity meter should change hands too — until the name on the bill matches the new owner, the bills, the notices and the legal responsibility all stay with the old owner. The process is the same across Pakistan under NEPRA's Consumer Service Manual, and much of it can now be started online. This guide covers when a name change is needed, the documents, the steps and how long it takes.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "The short answer" },
+      {
+        type: "paragraph",
+        text: "A change of name is covered by clause 2.13 of NEPRA's Consumer Service Manual. It applies when ownership changes, when the consumer dies, or when a company changes hands. Clear any arrears first, fill in the application form (Annex-I) with “Change of Name” ticked, attach ownership proof, the last paid bill and an attested CNIC copy, and submit it at your sub-division office — or start it on the ENC portal where your company offers the option. Once all requirements are met, the name should change within 10 days. The meter and the reference number stay the same; only the registered name changes.",
+      },
+      { type: "heading", level: 2, text: "When you need a name change — and when you do not" },
+      {
+        type: "list",
+        items: [
+          "Buying a house or plot: the buyer moves the connection into their own name — the most common case.",
+          "Inheritance: the legal heirs move the connection after the owner's death, with a succession certificate from a competent court.",
+          "Gift or family transfer: a parent transferring the house to a child, with a gift or transfer deed.",
+          "Company change: a business connection moving to a new company name, with SECP documents and a board resolution.",
+          "Tenants do not need one: if you rent, the connection stays in the owner's name. You can still register your own mobile number for bill alerts.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Documents you need" },
+      {
+        type: "paragraph",
+        text: "The application is made on the standard form (Annex-I), available free at your distribution company's sub-division, division and circle offices and on its website. The supporting documents depend on who you are:",
+      },
+      {
+        type: "table",
+        headers: ["Applicant", "Documents"],
+        rows: [
+          ["Buyer of a house or plot", "Registry or sale deed, last paid bill, attested CNIC copy, power supply contract"],
+          ["Legal heirs", "Succession certificate from a competent court, ownership documents, CNICs, last paid bill"],
+          ["Gift or family transfer", "Gift or transfer deed, attested CNIC copy, last paid bill, power supply contract"],
+          ["Company", "Certificate of incorporation, board resolution, list of directors with CNICs, ownership proof, last paid bill"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "In every case the last bill must have nothing pending — no arrears, no installments and no deferred amounts. Some offices also ask for an undertaking on stamp paper, especially where there is a dispute or an original document is missing; the manual itself does not list an affidavit or NOC, so ask your own office what it requires rather than assuming.",
+      },
+      { type: "heading", level: 2, text: "How to apply: at the office" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Clear the bill. Pay off any arrears, installments or deferred amounts first — the last bill must have nothing pending.",
+          "Get the forms. Pick up the application form (Annex-I) and the power supply contract free from your sub-division, division or circle office, or download them from your company's website.",
+          "Fill in the form. Tick “Change of Name” under Purpose of application and fill in the details. The sub-division's one-window desk or customer service centre can help.",
+          "Attach the documents. Ownership proof, the last paid bill, an attested CNIC copy and the power supply contract — plus the succession certificate if you are an heir.",
+          "Submit and get a receipt. Hand the file in at your area's sub-division office and keep the stamped receipt.",
+          "Pay the security deposit difference. A change of name updates the security deposit to current rates, after adjusting what was already paid — the office issues a demand notice for the difference, payable only through official banking channels.",
+          "Check the next bill. The name should change within 10 days of meeting all requirements.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How to apply: online on the ENC portal" },
+      {
+        type: "paragraph",
+        text: "Most distribution companies now work through the ENC portal, the same national system used for new connections — LESCO included. Open the portal, choose the Change of Name option, enter your 14-digit reference number so the system loads your connection details, fill in the new owner's details exactly as they appear on the CNIC, upload clear scans of the CNIC, the ownership proof and the contract, and submit. Note the tracking ID the portal gives you. When the demand notice is issued, pay it through a bank branch or mobile banking. If the online option is not offered for your company, the sub-division office route above is the reliable one.",
+      },
+      { type: "heading", level: 2, text: "What it costs and how long it takes" },
+      {
+        type: "paragraph",
+        text: "The manual lists no separate application fee for a name change — the forms are free, and what you actually pay is the security deposit difference, updated to current rates after adjusting what the old owner already paid. For a standard single-phase home connection that difference is commonly a few thousand rupees, but the amount depends on your sanctioned load and what was already deposited, so your demand notice is the only authoritative figure. NEPRA's Consumer Service Manual says the name should change within 10 days once all requirements are complete.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Ignore anyone charging for the forms — they are free. And do not trust a flat fee quoted by a helper site: some quote a fixed Rs 500 processing fee and a 7-day timeline, but the manual lists no separate fee and gives 10 days, so this guide follows the manual and your demand notice, not the helper sites.",
+      },
+      { type: "heading", level: 2, text: "Two things people get wrong" },
+      {
+        type: "list",
+        items: [
+          "The reference number does not change. It belongs to the connection, not the person — the same meter keeps the same 14-digit reference number, so old bills and saved bill-payee entries keep working.",
+          "A net-metering connection needs a second change. For a solar connection, the generation licence name must be changed separately too — the meter name change alone does not move the licence.",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "New electricity connection (ENC) guide", href: "/guides/new-electricity-connection-enc-guide/" },
+          { label: "Find your reference number & consumer ID", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Check electricity bill by CNIC", href: "/guides/check-electricity-bill-by-cnic/" },
+          { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How do I change the name on my electricity bill in Pakistan?",
+        a: "Clear any arrears, fill in the application form (Annex-I) with “Change of Name” ticked, attach ownership proof, the last paid bill, an attested CNIC copy and the power supply contract, and submit it at your sub-division office — or start it on the ENC portal where your company offers the option. The name should change within 10 days once all requirements are met.",
+      },
+      {
+        q: "What documents are needed to transfer a meter to my name?",
+        a: "The application form (Annex-I), proof of ownership such as the registry or sale deed, a copy of the last paid bill with nothing pending, an attested CNIC copy and the power supply contract. Heirs also need a succession certificate from a competent court; companies need SECP documents and a board resolution.",
+      },
+      {
+        q: "How much does a meter name change cost?",
+        a: "The manual lists no separate application fee — the forms are free. What you pay is the security deposit difference: the deposit is updated to current rates, after adjusting what was already paid, and the office issues a demand notice for the difference.",
+      },
+      {
+        q: "How long does a name change take?",
+        a: "NEPRA's Consumer Service Manual says the name should change within 10 days once all requirements are complete — documents in, arrears cleared and the security deposit difference paid.",
+      },
+      {
+        q: "Does the reference number change when the name changes?",
+        a: "No. The reference number belongs to the connection, not the person, so the same meter keeps the same 14-digit reference number. Old bills and saved bill-payee entries keep working.",
+      },
+      {
+        q: "Meter ka naam change karne ke liye kya documents chahiye?",
+        a: "Application form (Annex-I), malkiyat ka saboot jaise registry ya sale deed, aakhri paid bill, attested CNIC ki copy aur power supply contract. Waris hon to succession certificate bhi chahiye.",
+      },
+    ],
+  },
+  {
+    path: "/guides/sngpl-gas-tariff-rates/",
+    cover: "/guides/sngpl-gas-tariff.svg",
+    source: { label: "OGRA domestic gas sale prices notification, 29 June 2025", href: "https://www.ogra.org.pk" },
+    crumb: "SNGPL Gas Tariff Rates",
+    title: "SNGPL Gas Tariff Rates 2026 | MyBillPak",
+    description:
+      "SNGPL gas tariff rates for 2026: protected and non-protected domestic slabs per MMBTU, fixed charges, meter rent, and how your gas bill is worked out.",
+    heading: "SNGPL Gas Tariff Rates",
+    intro:
+      "Gas is not priced like electricity: your SNGPL bill charges by energy (rupees per MMBTU), in slabs set by how much gas you used, with a fixed charge on top — and the rate you pay depends on whether your home is protected or non-protected. This guide gives the full domestic tariff in force for 2026, explains the protected test, and works out a real bill so you can check your own.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "The short answer" },
+      {
+        type: "paragraph",
+        text: "The domestic gas tariff in force for 2026 is the one OGRA notified on 29 June 2025, effective 1 July 2025 — the government kept the same consumer prices for 2026-27 even after OGRA lowered the companies' prescribed prices in July 2026. The same schedule applies to SNGPL (Punjab, Khyber Pakhtunkhwa and Islamabad) and to SSGC (Sindh and Balochistan). Protected homes pay Rs 200 to Rs 350 per MMBTU with a Rs 600 fixed charge; non-protected homes pay Rs 500 to Rs 4,200 per MMBTU with a Rs 1,500 or Rs 3,000 fixed charge. Meter rent is Rs 40 a month for both.",
+      },
+      { type: "heading", level: 2, text: "Protected or non-protected: the winter test" },
+      {
+        type: "paragraph",
+        text: "A home is protected when its average gas use over the last four winter months — November to February — is 0.9 hm3 or less a month. One hm3 is a hundred cubic metres, so the limit is 90 cubic metres a month on average. Every other home is non-protected. The category is decided by your past winter readings, not chosen by you each month, and it is printed on your bill — so one heavy winter can move your home to non-protected rates for the following billing year, even if your use later drops. That is why winter gas use matters twice: it raises this winter's bill and it can raise next year's rates.",
+      },
+      { type: "heading", level: 2, text: "Domestic gas tariff: protected homes" },
+      {
+        type: "table",
+        headers: ["Monthly use", "Rate (Rs per MMBTU)"],
+        rows: [
+          ["Up to 0.25 hm3 (25 m3)", "200"],
+          ["0.25 to 0.5 hm3 (25 to 50 m3)", "250"],
+          ["0.5 to 0.6 hm3 (50 to 60 m3)", "300"],
+          ["0.6 to 0.9 hm3 (60 to 90 m3)", "350"],
+          ["Fixed charge", "Rs 600 a month"],
+          ["Meter rent", "Rs 40 a month"],
+        ],
+      },
+      { type: "heading", level: 2, text: "Domestic gas tariff: non-protected homes" },
+      {
+        type: "table",
+        headers: ["Monthly use", "Rate (Rs per MMBTU)"],
+        rows: [
+          ["Up to 0.25 hm3 (25 m3)", "500"],
+          ["0.25 to 0.6 hm3 (25 to 60 m3)", "850"],
+          ["0.6 to 1 hm3 (60 to 100 m3)", "1,250"],
+          ["1 to 1.5 hm3 (100 to 150 m3)", "1,450"],
+          ["1.5 to 2 hm3 (150 to 200 m3)", "1,900"],
+          ["2 to 3 hm3 (200 to 300 m3)", "3,300"],
+          ["3 to 4 hm3 (300 to 400 m3)", "3,800"],
+          ["Above 4 hm3 (400 m3)", "4,200"],
+          ["Fixed charge", "Rs 1,500 a month up to 1.5 hm3; Rs 3,000 above 1.5 hm3"],
+          ["Meter rent", "Rs 40 a month"],
+        ],
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "One preceding slab benefit: the gas up to the previous slab's limit is charged at that slab's rate, and only the rest at your own slab's rate. The exception is use above 4 hm3, where all the gas is charged at Rs 4,200 per MMBTU.",
+      },
+      { type: "heading", level: 2, text: "How the bill is worked out: hm3, MMBTU and GCV" },
+      {
+        type: "paragraph",
+        text: "Your meter measures cubic metres. Divide by 100 to get hm3 — the unit the slabs are defined in. The price, though, is per MMBTU (million British thermal units) of energy, so the volume is converted using the gas calorific value (GCV) printed on your bill: MMBTU equals cubic metres divided by 28.17385, times GCV, divided by 1,000. Then the gas charge, the fixed charge and the meter rent are added, and GST is applied — GST on gas bills is 18%.",
+      },
+      { type: "heading", level: 2, text: "Worked example: a non-protected home using 1 hm3" },
+      {
+        type: "paragraph",
+        text: "Take a non-protected home that used 100 cubic metres (1 hm3) in the month, with a GCV of 942 — an example value; your own bill prints your GCV. The energy is 100 divided by 28.17385, times 942, divided by 1,000: about 3.34 MMBTU. The month falls in the 0.6 to 1 hm3 slab at Rs 1,250 per MMBTU, with the one preceding slab benefit: the first 0.6 hm3 (about 2.01 MMBTU) at Rs 850, and the remaining 0.4 hm3 (about 1.34 MMBTU) at Rs 1,250. That is about Rs 1,705 plus about Rs 1,672 — a gas charge of about Rs 3,377. Add the Rs 1,500 fixed charge and Rs 40 meter rent: about Rs 4,917 before GST, or about Rs 5,802 once 18% GST is added.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Watch the fixed charge: SNGPL's own bill-calculation page still shows the older fixed charges (Rs 400 protected, Rs 1,000 and Rs 2,000 non-protected). The 29 June 2025 OGRA notification raised them to Rs 600, Rs 1,500 and Rs 3,000, and three independent tariff guides agree on the new figures. If a page shows the old numbers, it predates the notification — your own bill is the final word.",
+      },
+      { type: "heading", level: 2, text: "Why winter gas bills jump" },
+      {
+        type: "paragraph",
+        text: "Gas use in winter is dominated by heating water and rooms, and the slabs climb steeply: a non-protected home crossing from 1.5 to 2 hm3 moves from Rs 1,450 to Rs 1,900 per MMBTU, and crossing 2 hm3 jumps to Rs 3,300. On top of the bigger bill, heavy winter use can push the November-to-February average above 0.9 hm3 and cost the home its protected status for the next year. Keeping winter use down protects both this month's bill and next year's rates.",
+      },
+      { type: "heading", level: 2, text: "Where to check your own rates" },
+      {
+        type: "paragraph",
+        text: "Your own bill is the final word: it prints your category (protected or non-protected), your hm3 use, the GCV, the slab rate applied and the fixed charge. Rates are revised by OGRA notification — normally around July — so if a new notification appears, the tables above are what changes. SNGPL's helpline is 1199.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "SNGPL Bill", href: "/sngpl-bill/" },
+          { label: "SNGPL & SSGC duplicate gas bill", href: "/guides/sngpl-ssgc-duplicate-gas-bill/" },
+          { label: "Winter electricity bill tips", href: "/guides/winter-electricity-bill-tips/" },
+          { label: "How to reduce your electricity bill", href: "/guides/how-to-reduce-electricity-bill/" },
+          { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What are the SNGPL gas tariff rates for 2026?",
+        a: "The OGRA-notified domestic rates effective 1 July 2025, kept unchanged for 2026-27: protected homes pay Rs 200 to Rs 350 per MMBTU with a Rs 600 fixed charge, and non-protected homes pay Rs 500 to Rs 4,200 per MMBTU with a Rs 1,500 fixed charge up to 1.5 hm3 and Rs 3,000 above it. Meter rent is Rs 40 a month. The same schedule applies to SNGPL and SSGC.",
+      },
+      {
+        q: "What is a protected gas consumer?",
+        a: "A domestic consumer whose average gas use over the last four winter months, November to February, is 0.9 hm3 (90 cubic metres) a month or less. Protected homes get the four lower slabs and the Rs 600 fixed charge; everyone else is non-protected.",
+      },
+      {
+        q: "What is 1 hm3 of gas?",
+        a: "One hm3 is a hundred cubic metres — the unit the gas slabs are defined in. Divide the cubic metres on your meter by 100 to get hm3. The price is per MMBTU of energy, converted from volume using the GCV printed on your bill.",
+      },
+      {
+        q: "Why is my winter gas bill so high?",
+        a: "Winter use climbs into the steep upper slabs — a non-protected home pays Rs 1,900 per MMBTU at 1.5 to 2 hm3 and Rs 3,300 above 2 hm3 — and heavy winter use can also push your November-to-February average above 0.9 hm3, costing protected status for the next year.",
+      },
+      {
+        q: "Do SNGPL and SSGC charge the same gas rates?",
+        a: "Yes. Both companies bill homes on the same OGRA-notified domestic schedule — the same slabs, the same fixed charges and the same Rs 40 meter rent.",
+      },
+      {
+        q: "SNGPL gas tariff kitne ka hai?",
+        a: "Protected gharon ke liye Rs 200 se Rs 350 per MMBTU aur Rs 600 fixed charge; non-protected ke liye Rs 500 se Rs 4,200 per MMBTU aur Rs 1,500 ya Rs 3,000 fixed charge. Meter rent Rs 40 mahina hai. Yeh rates 1 July 2025 se lagu hain aur 2026-27 ke liye wahi hain.",
+      },
+    ],
+  },
+  {
+    path: "/guides/check-electricity-bill-from-abroad/",
+    cover: "/guides/check-bill-abroad.svg",
+    source: { label: "State Bank of Pakistan — Roshan Digital Account", href: "https://www.sbp.org.pk" },
+    crumb: "Check Bill from Abroad",
+    title: "Check Electricity Bill from Abroad 2026 | MyBillPak",
+    description:
+      "Check an electricity bill from abroad: why the official portal blocks overseas users, how to check it anyway, and how to pay it from outside Pakistan.",
+    heading: "How to Check Your Electricity Bill from Abroad",
+    intro:
+      "Overseas Pakistanis run into the same wall every month: the house back home has a bill, but the official portal will not open from outside Pakistan. The bill itself is not the problem — it is the same 14-digit reference number and the same portal. This guide explains why the official site blocks you, how to check the bill anyway, and how to pay it from abroad before the due date.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "The short answer" },
+      {
+        type: "paragraph",
+        text: "Yes, you can check a Pakistani electricity bill from abroad — but not always on the official portal itself, which overseas users report as inaccessible from outside Pakistan, likely because of regional IP restrictions. The workaround is a checker whose server fetches the bill from inside Pakistan: MyBillPak's checker works that way, so it opens from abroad with the same 14-digit reference number and the same 6-character security code. Once you have the bill, you can pay it from abroad through a Roshan Digital Account, a Pakistani bank app, or a relative in Pakistan.",
+      },
+      { type: "heading", level: 2, text: "Why the official portal does not open abroad" },
+      {
+        type: "paragraph",
+        text: "PITC's official bill site, which holds every DISCO bill, is reported as geo-blocked for international users — overseas Pakistanis find it does not load from the UAE, the UK, the USA, Canada, Saudi Arabia or Australia. The block is on the portal's side, not on your connection: the same reference number works fine from inside Pakistan. Independent checkers get around it by fetching the bill from a server inside Pakistan and showing it to you — that is what MyBillPak's checker does, through its own bill-fetching service, and why it works from abroad where the official portal does not.",
+      },
+      { type: "heading", level: 2, text: "Check the bill from abroad, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Get the 14-digit reference number. It never changes for a connection, so one old bill is enough — ask family at home to photograph the top of any old bill, or find the number in a saved bill-payee entry in your bank or wallet app, or on a past payment receipt.",
+          "Open the checker for your company on MyBillPak — LESCO, MEPCO, IESCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO or TESCO — and enter the 14 digits, with no spaces, dashes or letters.",
+          "Type the 6-character security code shown, and your real bill appears: amount, due date and units, straight from the official PITC system.",
+          "Download the PDF or save the bill, and save the reference number in your phone so next month is a single tap.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "If you have no old bill at all, ask family at home to read the number off any bill, or call helpline 118 with the CNIC and address and ask. There is no way to look a bill up by CNIC, name or phone number — the portal only takes the reference number or the consumer ID.",
+      },
+      { type: "heading", level: 2, text: "Other bills from abroad" },
+      {
+        type: "list",
+        items: [
+          "K-Electric (Karachi): use the 13-digit account number on the KE bill — no Pakistani SIM or physical presence is needed to check it.",
+          "SNGPL gas: the 11-digit consumer number from any old gas bill opens the bill on the SNGPL portal.",
+          "SSGC gas: the 10-digit customer number on the SSGC bill.",
+          "Water, PTCL and cellular postpaid: the consumer or account number printed on that bill — the same number you would use in Pakistan.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How to pay the bill from abroad" },
+      {
+        type: "paragraph",
+        text: "Checking is the easy half; paying needs a Pakistani payment route, because foreign cards do not pay a DISCO bill directly. The realistic options are:",
+      },
+      {
+        type: "table",
+        headers: ["Way to pay", "Works from abroad?", "What you need"],
+        rows: [
+          ["Roshan Digital Account (RDA)", "Yes — made for non-resident Pakistanis", "An RDA funded with money sent from abroad; SBP told RDA banks to offer utility and 1BILL payments in their apps"],
+          ["Pakistani bank app or internet banking", "Yes, if the bank's security codes can reach you abroad", "A Pakistani account with digital banking"],
+          ["A relative in Pakistan", "Yes — the most common route", "Their bank account or wallet, and your reference number"],
+          ["JazzCash or Easypaisa", "Check before relying on it", "Easypaisa says its accounts operate only in Pakistan; JazzCash does not say"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "In every case you need the same three things: the bill's reference or consumer number, the company name, and the amount due before the due date. Pay through the bill-payments or 1BILL section of the bank app, check the amount the app shows against your bill, and save the receipt with the transaction ID. Raast only transfers money within Pakistan, to a person — it does not pay a bill — so it helps only as a way to get money to someone in Pakistan who pays for you.",
+      },
+      { type: "heading", level: 2, text: "Mind the due date and the time zone" },
+      {
+        type: "paragraph",
+        text: "The due date on the bill is in Pakistan time, and a late payment adds a surcharge — so check the bill as soon as it is issued rather than waiting for the paper copy to reach the house. Bills are usually issued a few days after the meter reading date printed on the previous bill, so that date tells you when to start checking. If the bill is already past due when you check it, pay the amount shown including the surcharge rather than the original amount.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
+          { label: "SNGPL Bill", href: "/sngpl-bill/" },
+          { label: "How to check your electricity bill online", href: "/guides/check-electricity-bill-online-pakistan/" },
+          { label: "Check electricity bill by CNIC", href: "/guides/check-electricity-bill-by-cnic/" },
+          { label: "Duplicate electricity bill download", href: "/guides/duplicate-electricity-bill-download/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check my electricity bill from abroad?",
+        a: "Yes. The official PITC portal is reported as blocked outside Pakistan, but a checker whose server fetches the bill from inside Pakistan works from abroad — MyBillPak's checker works that way. You need the same 14-digit reference number and the 6-character security code.",
+      },
+      {
+        q: "Why does the official LESCO bill portal not open outside Pakistan?",
+        a: "Overseas users report that PITC's official bill site is inaccessible from outside Pakistan, likely because of regional IP restrictions. The block is on the portal's side — the same reference number works fine from inside Pakistan.",
+      },
+      {
+        q: "What do I need to check a bill from abroad?",
+        a: "Only the 14-digit reference number from any old bill — it never changes for a connection — plus the 6-character security code shown when you check. There is no lookup by CNIC, name or phone number.",
+      },
+      {
+        q: "How can I pay a Pakistani electricity bill from abroad?",
+        a: "Through a Roshan Digital Account — SBP told RDA banks to offer utility and 1BILL payments in their apps — or a Pakistani bank app with digital banking, or a relative in Pakistan who pays from their account or wallet. You need the reference number, the company name and the amount due before the due date.",
+      },
+      {
+        q: "Can I pay with JazzCash or Easypaisa from abroad?",
+        a: "Check before relying on it. Easypaisa says its accounts operate only in Pakistan; JazzCash does not say. A Roshan Digital Account or a Pakistani bank app is the reliable route from abroad.",
+      },
+      {
+        q: "Bahir mulk se bijli ka bill kaise check karein?",
+        a: "Purane bill se 14-digit reference number lein — yeh kabhi nahi badalta — aur MyBillPak par apni company ka checker kholein. Official PITC portal bahir mulk se aksar nahi khulta, lekin MyBillPak ka checker Pakistan ke andar se bill fetch karta hai, is liye bahir se bhi chal jata hai.",
+      },
+    ],
+  },
+  {
+    path: "/guides/how-to-reduce-electricity-bill/",
+    cover: "/guides/reduce-bill.svg",
+    source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
+    crumb: "Reduce Electricity Bill",
+    title: "How to Reduce Electricity Bill 2026 | MyBillPak",
+    description:
+      "How to reduce your electricity bill in Pakistan: protect your 200-unit status, cut the heaviest appliances, and shift load off-peak — with worked numbers.",
+    heading: "How to Reduce Your Electricity Bill",
+    intro:
+      "Most advice about cutting your electricity bill is vague — “use less” — and most of it misses the one thing that matters most in Pakistan: the slab you land in. Your bill is decided by three things only: how many units you used, whether you kept protected status, and (on a time-of-use meter) when you used them. This guide works through each one with real numbers from the February 2026 tariff, so you can see which change is actually worth making.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "The short answer: three levers, in order" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Stay at or below 200 units in every month. That keeps protected status — the cheapest rates — and one month over 200 breaks it for the next six months.",
+          "Cut the heaviest appliances first. A heater and a geyser can add more units than everything else in the house combined.",
+          "If you are on a time-of-use meter (sanctioned load 5 kW or more), move heavy loads out of the four peak hours — each shifted unit saves Rs 12.32.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Lever 1: protected status is worth more than any gadget" },
+      {
+        type: "paragraph",
+        text: "A protected home is one that used 200 units or less in each of the previous six months. Protected homes pay Rs 10.54 a unit for the first 100 units and Rs 13.01 above that, with the previous-slab benefit; unprotected homes pay every unit at the slab rate of the month's total — Rs 22.44 up to 100 units, Rs 28.91 up to 200, Rs 33.10 up to 300. Worked out with the same method as this site's bill estimator (1 kW load, fuel adjustment Rs 2.3673, quarterly adjustment Rs 0.5194, no duty, filer), 200 units protected costs Rs 3,915 — and 201 units unprotected costs Rs 9,714. One extra unit, in the wrong month, can nearly triple the bill.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "The test looks at each of the previous six months one by one, not at an average — and a heavy month stays inside your six-month window until it rolls out. So the month to protect is the one before the heavy season, not the heavy month itself: keep the months before winter and before summer under 200, and the expensive months hurt less.",
+      },
+      { type: "heading", level: 2, text: "Lever 2: find your heaviest appliances" },
+      {
+        type: "paragraph",
+        text: "One unit is 1,000 watts running for one hour, so an appliance's monthly units are its watts times the hours it runs each day times 30, divided by 1,000. The watts below are typical rating-plate figures from K-Electric's energy consumption calculator — check your own appliance's plate for the exact figure.",
+      },
+      {
+        type: "table",
+        headers: ["Appliance", "Typical watts", "Units in a month"],
+        rows: [
+          ["Electric room heater (1,500 W)", "1,500", "4 hours a day: 180 units"],
+          ["Electric geyser (2,000 W)", "2,000", "2 hours a day: 120 units"],
+          ["Inverter AC 1.5 ton", "1,000–1,200", "8 hours a day: 240–288 units"],
+          ["Non-inverter AC 1.5 ton", "1,800–2,000", "8 hours a day: 432–480 units"],
+          ["Water pump / motor 1 HP", "750", "1 hour a day: 22 units"],
+          ["Electric iron", "1,020", "Half an hour a day: 15 units"],
+          ["Electric kettle", "1,500", "12 minutes a day: 9 units"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Read the table from the top: a single 1,500-watt heater running four hours an evening adds 180 units a month — enough on its own to push a home over the 200-unit line. A 2,000-watt geyser left on two hours a day adds 120. The kettle, the iron and the pump are small by comparison, however often you use them.",
+      },
+      { type: "heading", level: 2, text: "What to actually change" },
+      {
+        type: "list",
+        items: [
+          "Heat one room, not the house. A heater in the room you are sitting in, switched off when you leave it, is the single biggest saving in winter — 180 units a month becomes 90 if you halve the hours.",
+          "Put the geyser on a timer. Heat it for an hour before bathing time and switch it off after; a full geyser stays hot for hours, and two hours a day is already 120 units.",
+          "Run the AC at 26°C and pre-cool before peak hours. Every degree lower adds load, and on a time-of-use meter the evening hours cost the most.",
+          "Run the washing machine, water pump and iron outside the peak window if you are on a time-of-use meter — these are the biggest movable loads in most homes.",
+          "Switch things off at the socket. Standby load is small per device, but it runs 24 hours a day — and unlike the heater, it is pure waste.",
+          "Check the meter weekly. Save a reading in the meter tracker and compare it with last month: a home heading for 210 units can still be pulled back under 200 in the last week, and that is worth more than any saving after the reading date.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Lever 3: shift load off-peak (time-of-use homes only)" },
+      {
+        type: "paragraph",
+        text: "Peak hours change your bill only if you have a time-of-use (ToU) meter — homes with a sanctioned load of 5 kW or more, on tariff A-1(b). For them a residential unit costs Rs 46.85 in the four peak hours and Rs 34.53 off-peak, a difference of Rs 12.32 per unit. Shifting 5 units a day out of the peak window saves about Rs 1,850 a month — 150 units times Rs 12.32 — without using one unit less. Homes below 5 kW pay the single-rate tariff A-1(a): for them the time of day makes no difference, and only the month's total units matter.",
+      },
+      { type: "heading", level: 2, text: "Solar: use it yourself, do not export it" },
+      {
+        type: "paragraph",
+        text: "If you have rooftop solar on a new net billing agreement, your exports are credited at Rs 8.13 a unit by default — far less than the Rs 22 to Rs 47 a unit your imports cost. The saving comes from using your own solar during the day: every unit you use yourself is a unit you do not buy at the full tariff. Run the washing machine, the pump and the iron in the sunny hours, and the panels pay for themselves far faster than they do by exporting.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "No gadget on the market cuts your bill by itself. Anything sold as a “power saver” that plugs into a socket does not change what your meter records — the meter counts real units, and only using fewer units, or using them at a cheaper time, changes the bill.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Protected vs unprotected electricity slabs", href: "/guides/protected-vs-unprotected-electricity-slabs/" },
+          { label: "WAPDA peak hours schedule", href: "/guides/wapda-peak-hours-schedule/" },
+          { label: "Winter electricity bill tips", href: "/guides/winter-electricity-bill-tips/" },
+          { label: "Electricity bill & slab estimator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Net metering & solar export units", href: "/guides/net-metering-solar-import-export-readings/" },
+          { label: "Meter reading tracker", href: "/tools/meter-reading-tracker/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the best way to reduce my electricity bill in Pakistan?",
+        a: "Stay at or below 200 units in every month to keep protected status — one month over 200 can nearly triple the bill, from Rs 3,915 for 200 protected units to Rs 9,714 for 201 unprotected units. Then cut the heaviest appliances: a 1,500-watt heater adds 180 units a month at four hours a day, and a 2,000-watt geyser adds 120 at two hours a day.",
+      },
+      {
+        q: "How many units does a room heater use in a month?",
+        a: "A 1,500-watt heater uses 1.5 units an hour, so four hours an evening is 180 units a month — enough on its own to push a home over the 200-unit protected line. A 1,000-watt heater uses 1 unit an hour, or 120 units a month at four hours a day.",
+      },
+      {
+        q: "Does using appliances at night save money?",
+        a: "Only on a time-of-use meter — homes with a sanctioned load of 5 kW or more, on tariff A-1(b). For them a peak unit costs Rs 46.85 and an off-peak unit Rs 34.53, so shifting load out of the four peak hours saves Rs 12.32 a unit. Homes below 5 kW pay the single rate whatever time they use electricity.",
+      },
+      {
+        q: "Will solar panels reduce my bill?",
+        a: "Yes, mainly by replacing grid units you use during the day — every unit you use yourself is a unit you do not buy at the full tariff. On a new net billing agreement your exports are only credited at Rs 8.13 a unit by default, so exporting earns far less than self-use saves.",
+      },
+      {
+        q: "Do power saver devices reduce the electricity bill?",
+        a: "No. A plug-in “power saver” does not change what your meter records — the meter counts real units. Only using fewer units, or using them at a cheaper time on a time-of-use meter, changes the bill.",
+      },
+      {
+        q: "Bijli ka bill kam karne ka sab se asaan tarika kya hai?",
+        a: "Har mahine 200 units se neeche rahein — is se protected status bachta hai aur bill aadha reh jata hai. Phir heater aur geyser ka istemal kam karein: 1,500 watt ka heater roz 4 ghante chalane se mahine ke 180 units ban jate hain.",
+      },
+    ],
+  },
+  {
+    path: "/guides/winter-electricity-bill-tips/",
+    cover: "/guides/winter-bill-tips.svg",
+    source: { label: "NEPRA schedule of tariff", href: "https://www.nepra.org.pk" },
+    crumb: "Winter Electricity Bill Tips",
+    title: "Winter Electricity Bill Tips 2026 | MyBillPak",
+    description:
+      "Why winter electricity bills rise in Pakistan and how to keep them down: heater and geyser load, the 200-unit protected line, and winter peak hours.",
+    heading: "Winter Electricity Bill Tips",
+    intro:
+      "Winter bills surprise people twice: first when the bill arrives, and again when the next six months' bills come in at unprotected rates. The cause is simple — heaters and geysers are the heaviest loads in the house, and winter is when they run longest. This guide shows where the winter units come from, how to keep them under control, and how one cold month can cost you protected status for half a year.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "Why winter bills are high" },
+      {
+        type: "paragraph",
+        text: "In summer the air conditioner is the heavy load; in winter it is the heater and the geyser. A 1,500-watt room heater uses 1.5 units an hour, so four hours an evening is 180 units a month. A 2,000-watt electric geyser uses 2 units an hour while heating, so two hours a day is 120 units a month. Together they add up to 300 units — more than the whole rest of the house — and they arrive in exactly the months when daylight is shortest and evenings are longest.",
+      },
+      {
+        type: "table",
+        headers: ["Winter appliance", "Typical watts", "Units in a month"],
+        rows: [
+          ["Electric room heater (1,500 W)", "1,500", "4 hours a day: 180 units"],
+          ["Electric room heater (1,000 W)", "1,000", "4 hours a day: 120 units"],
+          ["Electric geyser (2,000 W)", "2,000", "2 hours a day: 120 units"],
+          ["Electric geyser (1,500 W)", "1,500", "2 hours a day: 90 units"],
+          ["Inverter AC on heat mode (1.5 ton)", "1,000–1,200", "6 hours a day: 180–216 units"],
+        ],
+      },
+      { type: "heading", level: 2, text: "The real cost: one winter month can break protected status" },
+      {
+        type: "paragraph",
+        text: "A protected home pays Rs 10.54 a unit for the first 100 units and Rs 13.01 above that; an unprotected home pays every unit at the slab rate of the month's total. Worked out with the same method as this site's bill estimator, 200 units protected costs Rs 3,915 — and 201 units unprotected costs Rs 9,714. The danger is the six-month rule: protected status needs 200 units or less in each of the previous six months, and a heavy month stays inside that window until it rolls out. So a January of 260 units does not just make January expensive — it makes the next five months expensive too, because every one of them is judged against a window that still contains January.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Protect the months before winter, not just winter itself. If October and November stay under 200 units, a heavy December still costs you one expensive month; if October was already over 200, December's bill arrives with protected status already gone.",
+      },
+      { type: "heading", level: 2, text: "Winter peak hours: 5 to 9 PM" },
+      {
+        type: "paragraph",
+        text: "From December to February, peak hours for all government distribution companies are 5 to 9 in the evening — the four hours when winter heating load is at its highest. K-Electric in Karachi uses 6 to 10 PM from November to March. Peak hours change your bill only if you have a time-of-use meter (sanctioned load 5 kW or more, tariff A-1(b)): for those homes a peak unit costs Rs 46.85 against Rs 34.53 off-peak, a difference of Rs 12.32 a unit. Homes below 5 kW pay the single rate whatever time they use electricity — for them the total units are all that matters.",
+      },
+      {
+        type: "list",
+        items: [
+          "Heat the geyser before 5 PM and switch it off during the peak window — a full geyser stays hot for hours.",
+          "Warm the room before the peak window starts, then run the heater on a lower setting during it.",
+          "Run the washing machine and water pump in the morning or after 9 PM, not in the evening peak.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Seven ways to keep the winter bill down" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Heat one room, not the house. Close the doors, heat the room you are sitting in, and switch the heater off when you leave it — halving the hours halves the 180 units.",
+          "Put the geyser on a timer. One hour before each bathing time is enough; a geyser left on all day heats water nobody uses.",
+          "Use gas for water heating if you have it. A gas geyser heats the same water without touching your electricity units — and keeps you under the 200-unit line.",
+          "Seal the draughts. A towel under the door and closed curtains at night keep the heat you have already paid for inside the room.",
+          "Wear the winter indoors. An extra layer is free; an extra hour of heater is 1.5 units.",
+          "Check the meter every week. Save a reading in the meter tracker and compare it with last month — a home heading for 210 units can still be pulled back under 200 in the last week.",
+          "Do not run everything the moment peak ends. The saving is the same whenever you use the unit in off-peak hours — there is no rush at 9 PM.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Winter gas matters too" },
+      {
+        type: "paragraph",
+        text: "Gas has its own winter trap: a home is protected for gas only when its average use over the last four winter months — November to February — is 0.9 hm3 (90 cubic metres) a month or less. Heavy gas heating this winter can move your home to non-protected gas rates for the following year, where the top slabs reach Rs 4,200 per MMBTU. The same discipline applies on both bills: the winter months set next year's rates.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "WAPDA peak hours schedule", href: "/guides/wapda-peak-hours-schedule/" },
+          { label: "How to reduce your electricity bill", href: "/guides/how-to-reduce-electricity-bill/" },
+          { label: "Protected vs unprotected electricity slabs", href: "/guides/protected-vs-unprotected-electricity-slabs/" },
+          { label: "SNGPL gas tariff rates", href: "/guides/sngpl-gas-tariff-rates/" },
+          { label: "Electricity bill & slab estimator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Meter reading tracker", href: "/tools/meter-reading-tracker/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why is my electricity bill so high in winter?",
+        a: "Heaters and geysers are the heaviest loads in the house: a 1,500-watt heater adds 180 units a month at four hours an evening, and a 2,000-watt geyser adds 120 at two hours a day. Together they can add 300 units — more than the rest of the house — and push the month over the 200-unit protected line.",
+      },
+      {
+        q: "What are the peak hours in winter?",
+        a: "From December to February, peak is 5 to 9 PM for all government distribution companies, and 6 to 10 PM for K-Electric in Karachi. Peak hours only change the bill on a time-of-use meter (sanctioned load 5 kW or more); homes below 5 kW pay the single rate at any time of day.",
+      },
+      {
+        q: "Can one winter month make my bills expensive for months?",
+        a: "Yes. Protected status needs 200 units or less in each of the previous six months, and a heavy month stays inside that window until it rolls out. A January of 260 units makes the next five months unprotected too — 201 unprotected units cost Rs 9,714 against Rs 3,915 for 200 protected units.",
+      },
+      {
+        q: "Is it cheaper to heat water with gas or electricity in winter?",
+        a: "For the electricity bill, gas is cheaper in units — a gas geyser adds no electricity units at all, which helps keep you under the 200-unit line. But watch the gas bill too: heavy winter gas use can push your November-to-February average above 0.9 hm3 and cost protected gas status for the next year.",
+      },
+      {
+        q: "How can I reduce my heater's electricity use?",
+        a: "Heat one room with the doors closed, switch the heater off when you leave the room, and warm the room before the 5 PM peak window starts. Halving four hours a day to two cuts a 1,500-watt heater from 180 units a month to 90.",
+      },
+      {
+        q: "Sardiyon mein bijli ka bill zyada kyun aata hai?",
+        a: "Heater aur geyser ghar ke sab se bhari load hain: 1,500 watt ka heater roz 4 ghante chale to mahine ke 180 units, aur 2,000 watt ka geyser roz 2 ghante chale to 120 units. Yeh dono mil kar bill ko 200 units se upar le jate hain aur protected status khatam ho jata hai.",
+      },
+    ],
+  },
+  {
+    path: "/guides/bijli-ka-bill-check-karne-ka-tarika/",
+    cover: "/guides/bijli-ka-bill-roman-urdu.svg",
+    source: { label: "PITC official bill portal", href: "https://bill.pitc.com.pk" },
+    crumb: "Bijli Ka Bill Check Karne Ka Tarika",
+    title: "Bijli Ka Bill Check Karne Ka Tarika | MyBillPak",
+    description:
+      "Bijli ka bill check karne ka tarika: 14-digit reference number se LESCO, MEPCO, IESCO aur tamam DISCOs ka bill check karein, free aur bina login ke.",
+    heading: "Bijli Ka Bill Check Karne Ka Tarika",
+    intro:
+      "Bijli ka bill check karna bohat asaan hai: purane bill se 14-digit reference number lein, apni company ka checker kholein, 6 characters ka security code likhein, aur aap ka asli bill — raqam, due date aur units — foran screen par aa jayega. Yeh free hai, is ke liye koi account ya login nahi chahiye, aur yeh tamam 11 DISCOs ke liye kaam karta hai.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "Mukhtasar jawab: bill 1 minute mein check karein" },
+      {
+        type: "paragraph",
+        text: "Aap ko sirf aik number chahiye: 14-digit reference number, jo har purane bill ke upar likha hota hai aur kabhi nahi badalta. MyBillPak par apni bijli company chunein — LESCO, MEPCO, IESCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO ya TESCO — reference number likhein, security code likhein, aur bill dekh lein. Koi app download karne ki zaroorat nahi, koi paisa nahi, aur koi login nahi.",
+      },
+      { type: "heading", level: 2, text: "Reference number kahan se milega?" },
+      {
+        type: "list",
+        items: [
+          "Purana bill dekhein: reference number bill ke upar wale box mein pehli line par likha hota hai — 14 digits, baghair kisi space ya dash ke.",
+          "Consumer ID bhi wahin hota hai: reference number ke neeche 10-digit consumer ID likha hota hai, is se bhi bill khul jata hai.",
+          "Bank ya wallet ki purani receipt dekhein: JazzCash, Easypaisa ya bank ki payment receipt par bhi reference number likha hota hai.",
+          "Agar purane bill gum ho gaye hon to sub-division office ya customer service centre CNIC aur pata le kar jayein — wahan se duplicate bill mil jata hai.",
+          "Helpline 118 par call kar ke CNIC aur pata bata kar number pooch sakte hain.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Bill check karne ke steps" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Apni company chunein: bill ke upar company ka naam likha hota hai — LESCO Lahore ke liye, MEPCO Multan ke liye, IESCO Islamabad aur Rawalpindi ke liye, aur isi tarah baqi.",
+          "14-digit reference number likhein: sirf digits likhein, koi space, dash ya harf nahi. Agar number ke baad U ya R likha ho to sirf 14 digits likhein.",
+          "Security code likhein: screen par 6 characters ka code nazar aayega, wahi likh kar Check Bill dabayein.",
+          "Bill dekhein aur save karein: raqam, due date aur units nazar aayenge. PDF download kar lein ya print kar lein, aur reference number phone mein save kar lein taake agle mahine dobara na dhoondna pare.",
+        ],
+      },
+      { type: "heading", level: 2, text: "LESCO bill check karne ka tarika" },
+      {
+        type: "paragraph",
+        text: "LESCO ka bill check karne ke liye bhi wahi tarika hai: purane LESCO bill se 14-digit reference number lein aur MyBillPak par LESCO Bill kholein. LESCO Lahore, Kasur, Okara, Sheikhupura aur Nankana Sahib ko bijli deta hai. Bill mein raqam, due date, units aur pichle 12 mahine ki history nazar aati hai. Karachi ke liye LESCO nahi — wahan K-Electric hai, jis ka bill 13-digit account number se check hota hai.",
+      },
+      { type: "heading", level: 2, text: "Sui gas ka bill bhi isi tarah check hota hai" },
+      {
+        type: "paragraph",
+        text: "SNGPL gas ka bill 11-digit consumer number se check hota hai aur SSGC ka bill 10-digit customer number se. Yeh number bhi gas ke purane bill par likha hota hai. Bijli ki tarah gas ka bill bhi free check hota hai aur is ke liye bhi koi login nahi chahiye.",
+      },
+      { type: "heading", level: 2, text: "CNIC se bill check ho sakta hai?" },
+      {
+        type: "paragraph",
+        text: "Nahi. Official portal par bill sirf reference number ya consumer ID se khulta hai — CNIC, naam, pata, meter number ya mobile number se bill check karne ka koi tareeqa nahi hai. Jo website CNIC se bill check karne ka dawa kare, woh ghalat hai. Agar reference number gum ho gaya ho to purani receipt dekhein ya sub-division office jayein.",
+      },
+      { type: "heading", level: 2, text: "Bahir mulk se bill check karna" },
+      {
+        type: "paragraph",
+        text: "Agar aap Pakistan se bahir rehte hain to official PITC portal aksar bahir mulk se nahi khulta. MyBillPak ka checker Pakistan ke andar se bill fetch karta hai, is liye woh bahir se bhi chal jata hai — wahi reference number aur wahi security code. Bill check karne ke baad Roshan Digital Account, Pakistani bank app ya Pakistan mein kisi rishtedar ke zariye bill pay kar sakte hain.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "MEPCO Bill", href: "/mepco-bill/" },
+          { label: "IESCO Bill", href: "/iesco-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
+          { label: "SNGPL Bill", href: "/sngpl-bill/" },
+          { label: "Bill bahir mulk se check karne ka tarika", href: "/guides/check-electricity-bill-from-abroad/" },
+          { label: "Reference number kahan se milega", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Bijli ka bill online check karne ka tarika kya hai?",
+        a: "Purane bill se 14-digit reference number lein, MyBillPak par apni company ka checker kholein, number aur 6 characters ka security code likhein — bill foran aa jayega. Yeh free hai aur is ke liye koi login nahi chahiye.",
+      },
+      {
+        q: "LESCO bill check karne ka tarika kya hai?",
+        a: "Purane LESCO bill se 14-digit reference number lein aur MyBillPak par LESCO Bill kholein. LESCO Lahore, Kasur, Okara, Sheikhupura aur Nankana Sahib ko bijli deta hai. Bill mein raqam, due date aur units nazar aate hain.",
+      },
+      {
+        q: "Reference number kahan likha hota hai?",
+        a: "Bill ke upar wale box mein pehli line par — 14 digits. Is ke neeche 10-digit consumer ID likha hota hai, is se bhi bill khul jata hai. Yeh number kabhi nahi badalta.",
+      },
+      {
+        q: "Kya CNIC se bijli ka bill check ho sakta hai?",
+        a: "Nahi. Official portal par bill sirf reference number ya consumer ID se khulta hai. CNIC, naam ya mobile number se bill check karne ka koi tareeqa nahi hai.",
+      },
+      {
+        q: "Bill check karne ke liye kya zaroori hai?",
+        a: "Sirf 14-digit reference number aur 6 characters ka security code. Koi account, koi app aur koi paisa nahi chahiye.",
+      },
+      {
+        q: "Bahir mulk se bijli ka bill kaise check karein?",
+        a: "MyBillPak ka checker bahir mulk se bhi chal jata hai, kyun ke woh Pakistan ke andar se bill fetch karta hai. Wahi reference number aur wahi security code istemal hota hai.",
       },
     ],
   },

@@ -84,6 +84,41 @@ const GUIDES: Array<{ href: string; title: string; text: string }> = [
     title: "Suthra Punjab Fee Rates",
     text: "Sanitation fee rates by property size, how to pay by 20-digit PSID, where to confirm your amount, and helpline 1139.",
   },
+  {
+    href: "/guides/net-metering-apply-lesco/",
+    title: "Apply for Net Metering (LESCO)",
+    text: "The PITC net billing portal, the 5 kW rule, documents, NEPRA deadlines and what it costs — for new solar connections.",
+  },
+  {
+    href: "/guides/electricity-meter-name-change/",
+    title: "Electricity Meter Name Change",
+    text: "Move a meter into a new owner's name: the NEPRA rule, the documents for buyers, heirs and companies, and the 10-day timeline.",
+  },
+  {
+    href: "/guides/sngpl-gas-tariff-rates/",
+    title: "SNGPL Gas Tariff Rates",
+    text: "Protected and non-protected domestic gas slabs per MMBTU, fixed charges, meter rent, and a worked bill example.",
+  },
+  {
+    href: "/guides/check-electricity-bill-from-abroad/",
+    title: "Check Electricity Bill from Abroad",
+    text: "Why the official portal blocks overseas users, how to check the bill anyway, and how to pay it from outside Pakistan.",
+  },
+  {
+    href: "/guides/how-to-reduce-electricity-bill/",
+    title: "How to Reduce Your Electricity Bill",
+    text: "Protect your 200-unit status, cut the heaviest appliances, and shift load off-peak — with worked numbers from the 2026 tariff.",
+  },
+  {
+    href: "/guides/winter-electricity-bill-tips/",
+    title: "Winter Electricity Bill Tips",
+    text: "Why winter bills rise, how heaters and geysers push you over 200 units, winter peak hours and how to keep the bill down.",
+  },
+  {
+    href: "/guides/bijli-ka-bill-check-karne-ka-tarika/",
+    title: "Bijli Ka Bill Check Karne Ka Tarika",
+    text: "Roman Urdu mein: 14-digit reference number se LESCO, MEPCO, IESCO aur tamam DISCOs ka bill check karne ka tarika.",
+  },
 ];
 
 export const routes: RouteRecord[] = [
@@ -91,11 +126,11 @@ export const routes: RouteRecord[] = [
     path: "/guides/",
     title: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     description:
-      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, and Suthra fees.",
+      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, Suthra fees, net metering, name changes, gas tariffs and winter bills.",
     canonical: `${SITE_URL}/guides/`,
     ogTitle: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     ogDescription:
-      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, and Suthra fees.",
+      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, Suthra fees, net metering, name changes, gas tariffs and winter bills.",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -115,7 +150,7 @@ export const routes: RouteRecord[] = [
         "@type": "CollectionPage",
         name: "Bill Guides",
         description:
-          "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, and Suthra fees.",
+          "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, Suthra fees, net metering, name changes, gas tariffs and winter bills.",
         hasPart: GUIDES.map((g) => ({
           "@type": "WebPage",
           "@id": `${SITE_URL}${g.href}`,

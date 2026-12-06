@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A globe with a phone showing a bill">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0F2FE"/>
+      <stop offset="0.55" stop-color="#BAE6FD"/>
+      <stop offset="1" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="92" cy="392" r="54" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="706" cy="84" r="60" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="130" cy="84" r="8" fill="#0369A1" opacity="0.2"/>
+  <circle cx="668" cy="392" r="6" fill="#0284C7" opacity="0.3"/>
+  <ellipse cx="400" cy="398" rx="150" ry="13" fill="#0C4A6E" opacity="0.07"/>
+  <circle cx="300" cy="220" r="110" fill="#0284C7"/>
+  <ellipse cx="300" cy="220" rx="110" ry="44" fill="none" stroke="#BAE6FD" stroke-width="4"/>
+  <ellipse cx="300" cy="220" rx="44" ry="110" fill="none" stroke="#BAE6FD" stroke-width="4"/>
+  <line x1="190" y1="220" x2="410" y2="220" stroke="#BAE6FD" stroke-width="4"/>
+  <path d="M210 160 q40 26 90 10 q50 -14 90 8" fill="none" stroke="#7DD3FC" stroke-width="10" stroke-linecap="round"/>
+  <path d="M215 290 q45 -22 90 -6 q45 14 85 -4" fill="none" stroke="#7DD3FC" stroke-width="10" stroke-linecap="round"/>
+  <rect x="470" y="90" width="170" height="290" rx="20" fill="#0C4A6E"/>
+  <rect x="484" y="108" width="142" height="222" rx="10" fill="#FFFFFF"/>
+  <rect x="500" y="128" width="110" height="12" rx="6" fill="#0369A1"/>
+  <rect x="500" y="154" width="110" height="9" rx="4.5" fill="#BAE6FD"/>
+  <rect x="500" y="174" width="80" height="9" rx="4.5" fill="#BAE6FD"/>
+  <rect x="500" y="194" width="110" height="9" rx="4.5" fill="#BAE6FD"/>
+  <rect x="500" y="214" width="90" height="9" rx="4.5" fill="#BAE6FD"/>
+  <rect x="500" y="248" width="110" height="30" rx="15" fill="#0284C7"/>
+  <rect x="500" y="292" width="110" height="9" rx="4.5" fill="#E0F2FE"/>
+  <circle cx="555" cy="356" r="10" fill="#1E293B"/>
+</svg>
