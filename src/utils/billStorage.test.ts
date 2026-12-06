@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {
   INITIAL_TRACKED_BILLS,
   TrackedBill,
+  SavedRef,
   computeTrackedSummary,
   filterTrackedBills,
+  upsertSavedRef,
   upsertTrackedBill,
 } from './billStorage';
 
@@ -72,6 +74,27 @@ test('computeTrackedSummary totals the tracked bills', () => {
 test('filterTrackedBills filters by category and search query', () => {
   assert.equal(filterTrackedBills(FIXTURE_BILLS, 'electricity', '').length, 4);
   assert.equal(filterTrackedBills(FIXTURE_BILLS, 'all', 'Office').length, 1);
+});
+
+test('upsertSavedRef prepends a new ref and keeps an existing label on re-save', () => {
+  const refs: SavedRef[] = [
+    { providerId: 'lesco', referenceNumber: '01123456789011', label: 'Home' },
+  ];
+  const kept = upsertSavedRef(refs, {
+    providerId: 'lesco',
+    referenceNumber: '01123456789011',
+    label: 'LESCO',
+  });
+  assert.equal(kept.length, 1);
+  assert.equal(kept[0].label, 'Home');
+
+  const added = upsertSavedRef(kept, {
+    providerId: 'iesco',
+    referenceNumber: '02123456789011',
+    label: 'IESCO',
+  });
+  assert.equal(added.length, 2);
+  assert.equal(added[0].providerId, 'iesco');
 });
 
 test('upsertTrackedBill updates existing provider+ref or prepends new bill', () => {

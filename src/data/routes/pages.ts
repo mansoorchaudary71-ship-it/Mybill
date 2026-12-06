@@ -128,6 +128,11 @@ const STORAGE_TABLE: ContentBlock = {
       "One-click chips, so you don't retype the number next month",
     ],
     [
+      "mybill_last_bill_v1",
+      "The last bill you fetched for a reference number: the bill details and the bill page, with the date you fetched it",
+      "So you can view your last fetched bill again without typing the security code",
+    ],
+    [
       "billcheck_pk_tracked_bills_v1",
       "Bills you saved in the Saved Bills view: nickname, provider, reference number, amount, due date, reminder days",
       "So you can track what you owe",

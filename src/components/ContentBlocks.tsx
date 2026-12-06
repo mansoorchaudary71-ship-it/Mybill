@@ -8,7 +8,7 @@
 import { useState, type ReactNode } from "react";
 import { AlertTriangle, Info } from "lucide-react";
 import type { ContentBlock } from "../router/routes";
-import { toHref } from "../router/router";
+import { toHref, publicAsset } from "../router/router";
 import { PortalHandoff } from "./PortalHandoff";
 
 function CtaLink({ href, label }: { href: string; label: string }) {
@@ -304,6 +304,22 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                   <CtaLink href={block.href} label={block.label} />
                 </div>
               </div>
+            );
+          case "image":
+            return (
+              <figure key={i} className="space-y-2">
+                <img
+                  src={publicAsset(block.src)}
+                  alt={block.alt}
+                  loading="lazy"
+                  className="w-full rounded-2xl border border-line bg-white"
+                />
+                {block.caption && (
+                  <figcaption className="text-xs text-ink-3 text-center">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
             );
           case "handoff":
             // Mode B: validated ID input + save toggle + official-portal

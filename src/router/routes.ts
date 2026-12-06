@@ -93,6 +93,15 @@ export type ContentBlock =
       href: string;
     }
   | {
+      type: "image";
+      /** Site-relative path under public/, e.g. "/guides/sample.svg". */
+      src: string;
+      /** Alt text describing the image. */
+      alt: string;
+      /** Short caption shown under the image. */
+      caption?: string;
+    }
+  | {
       type: "handoff";
       /** Registry provider id, e.g. 'sngpl'. Renders the Mode B
           handoff (validated ID input, save toggle, official-portal

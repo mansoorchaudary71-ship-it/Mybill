@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   FileText,
   Printer,
+  X,
 } from "lucide-react";
 import {
   PROVIDERS,
@@ -38,7 +39,21 @@ import {
   checkBill,
   billApiErrorMessage,
 } from "../config/billApi";
-import { TrackedBill } from "../utils/billStorage";
+import {
+  TrackedBill,
+  loadSavedRefs,
+  saveSavedRefs,
+  upsertSavedRef,
+  type SavedRef,
+} from "../utils/billStorage";
+import {
+  findLastBill,
+  formatCachedDate,
+  removeLastBill,
+  saveLastBill,
+  type CachedBill,
+} from "../utils/lastBillCache";
+import { toHref } from "../router/router";
 import { daysUntilDue, dueDateLabel } from "../utils/dueDate";
 import { ProviderHeroBanner, ProviderLogo } from "./ProviderIdentity";
 
@@ -99,6 +114,17 @@ export function BillCheckerView({
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [printing, setPrinting] = useState(false);
+  // Auto-saved reference numbers for this company (mybill_saved_refs_v1):
+  // written after every successful check, shown as one-tap chips under
+  // the field. Loaded once per mount; the home SavedRefsBar owns the
+  // same store and may add its own entries between visits.
+  const [savedRefs, setSavedRefs] = useState<SavedRef[]>(() => loadSavedRefs());
+  // Friendly not-found state: a valid-format ref PITC has no bill for.
+  const [notFound, setNotFound] = useState<{ ref: string } | null>(null);
+  // The cached bill currently on screen (if any) — a previous fetch from
+  // this browser, labelled with its fetch date, never current by default.
+  const [viewingCached, setViewingCached] = useState<CachedBill | null>(null);
+  const referenceInputRef = useRef<HTMLInputElement | null>(null);
   // The captcha block is open from the moment the challenge arrives until
   // the bill loads (or the lookup resets) — and the single primary button
   // follows the same state: Check Bill starts the lookup, Show My Bill
@@ -145,6 +171,35 @@ export function BillCheckerView({
     [trackedBills, selectedProvider.id],
   );
 
+  // Auto-saved numbers for this company, excluding any already shown as
+  // a tracked bill above the form (same number, two rows, helps nobody).
+  const providerSavedRefs = useMemo(
+    () =>
+      savedRefs.filter(
+        (r) =>
+          r.providerId === selectedProvider.id &&
+          !trackedBills.some(
+            (b) =>
+              b.providerId === r.providerId &&
+              b.referenceNumber === r.referenceNumber,
+          ),
+      ),
+    [savedRefs, trackedBills, selectedProvider.id],
+  );
+
+  // A previous fetch of the exact number now in the field: offered as a
+  // one-tap "view your last fetched bill" instead of a fresh lookup.
+  // Only while the checker is idle with no bill on screen.
+  const cachedMatch = useMemo(() => {
+    if (stage !== "idle" || activeBill) return null;
+    const validation = validateReferenceNumber(
+      selectedProvider,
+      referenceInput,
+    );
+    if (!validation.valid) return null;
+    return findLastBill(selectedProvider.id, validation.cleaned);
+  }, [referenceInput, selectedProvider, stage, activeBill]);
+
   const inputPlaceholder =
     selectedProvider.expectedDigits.length === 1
       ? `${selectedProvider.expectedDigits[0]} digits`
@@ -162,6 +217,8 @@ export function BillCheckerView({
     setShowFullBill(false);
     setFullBillSize(null);
     setBusy(false);
+    setNotFound(null);
+    setViewingCached(null);
   };
 
   /**
@@ -281,6 +338,8 @@ export function BillCheckerView({
     }
     setErrorMsg(null);
     setCaptchaError(null);
+    setNotFound(null);
+    setViewingCached(null);
     setActiveBill(null);
     setBillProvider(null);
     setFullBillHtml(null);
@@ -314,10 +373,32 @@ export function BillCheckerView({
       setActiveBill(result.bill);
       setBillProvider(selectedProvider);
       setFullBillHtml(result.fullBillHtml || null);
-      // The original bill shows directly below the summary — no extra tap.
-      setShowFullBill(true);
+      // Summary first: the bill sheet (month, amount, due date) shows
+      // and the full bill stays collapsed behind "View Full Bill".
+      setShowFullBill(false);
+      setViewingCached(null);
       setPdfError(null);
       setStage("done");
+      // Auto-save the number for one-tap recheck next month, and keep
+      // this fetched bill in the browser cache (with its fetch date) so
+      // the same number can be viewed again without a fresh captcha.
+      const cleanedRef = referenceInput.replace(/\D/g, "");
+      const nextRefs = upsertSavedRef(loadSavedRefs(), {
+        providerId: selectedProvider.id,
+        referenceNumber: cleanedRef,
+        label: selectedProvider.name,
+      });
+      saveSavedRefs(nextRefs);
+      setSavedRefs(nextRefs);
+      if (result.fullBillHtml) {
+        saveLastBill({
+          providerId: selectedProvider.id,
+          referenceNumber: cleanedRef,
+          fetchedAt: new Date().toISOString(),
+          bill: result.bill,
+          fullBillHtml: result.fullBillHtml,
+        });
+      }
     } catch (err) {
       const code = err instanceof Error ? err.message : "upstream";
       if (code === "captcha") {
@@ -348,7 +429,16 @@ export function BillCheckerView({
           setCaptchaImage(null);
         }
       } else {
-        setErrorMsg(billApiErrorMessage(code));
+        // No bill for this number: show the friendly not-found card
+        // (format reminder + where to find the number + Try Again)
+        // instead of a bare error line.
+        if (code === "invalid_ref") {
+          setNotFound({ ref: referenceInput.replace(/\D/g, "") });
+          setErrorMsg(null);
+        } else {
+          setNotFound(null);
+          setErrorMsg(billApiErrorMessage(code));
+        }
         setStage("idle");
         setSession(null);
         setCaptchaImage(null);
@@ -387,6 +477,53 @@ export function BillCheckerView({
     resetLookup();
     setReferenceInput(refNum);
     setErrorMsg(null);
+  };
+
+  // One tap on a saved number fills it and starts the live lookup
+  // (the captcha step still runs — the number is saved, the code is not).
+  const handleSavedRefChip = (refNum: string) => {
+    const validation = validateReferenceNumber(selectedProvider, refNum);
+    if (!validation.valid) return;
+    resetLookup();
+    setReferenceInput(validation.cleaned);
+    setErrorMsg(null);
+    void startLookup(selectedProvider, validation.cleaned);
+  };
+
+  const handleDeleteSavedRef = (target: SavedRef) => {
+    const next = savedRefs.filter(
+      (r) =>
+        !(
+          r.providerId === target.providerId &&
+          r.referenceNumber === target.referenceNumber
+        ),
+    );
+    saveSavedRefs(next);
+    setSavedRefs(next);
+  };
+
+  // Show a previously fetched bill from the browser cache — no fresh
+  // captcha. The banner on the sheet says when it was fetched.
+  const handleViewCachedBill = (cached: CachedBill) => {
+    setActiveBill(cached.bill);
+    setBillProvider(selectedProvider);
+    setFullBillHtml(cached.fullBillHtml);
+    setShowFullBill(false);
+    setViewingCached(cached);
+    setErrorMsg(null);
+    setNotFound(null);
+    setStage("done");
+  };
+
+  const handleForgetCachedBill = (cached: CachedBill) => {
+    removeLastBill(cached.providerId, cached.referenceNumber);
+    if (
+      viewingCached &&
+      viewingCached.providerId === cached.providerId &&
+      viewingCached.referenceNumber === cached.referenceNumber
+    ) {
+      resetLookup();
+    }
   };
 
   const handleCopyRef = async () => {
@@ -844,6 +981,7 @@ export function BillCheckerView({
                     aria-hidden="true"
                   />
                   <input
+                    ref={referenceInputRef}
                     id="reference-number-input"
                     type="text"
                     inputMode="numeric"
@@ -898,6 +1036,79 @@ export function BillCheckerView({
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </p>
+                )}
+
+                {/* Auto-saved numbers for this company: one tap fills the
+                    number and starts the lookup; × forgets it. Numbers
+                    are saved automatically after a successful check. */}
+                {providerSavedRefs.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-2">
+                    <span className="text-xs font-normal text-ink-3">
+                      Saved numbers:
+                    </span>
+                    {providerSavedRefs.map((saved) => (
+                      <span
+                        key={`${saved.providerId}-${saved.referenceNumber}`}
+                        className="inline-flex items-center gap-1 min-h-[36px] pl-3 pr-1 rounded-xl bg-surface-2 border border-line text-xs font-medium"
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleSavedRefChip(saved.referenceNumber)
+                          }
+                          title={`Check bill for ${saved.referenceNumber}`}
+                          className="font-mono-tabular text-ink hover:text-oneui"
+                        >
+                          {saved.referenceNumber}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteSavedRef(saved)}
+                          aria-label={`Delete saved number ${saved.referenceNumber}`}
+                          className="inline-flex items-center justify-center w-6 h-6 rounded-lg text-ink-3 hover:text-oneui-red hover:bg-surface-3"
+                        >
+                          <X className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Last fetched bill for this number: view it again
+                    without typing the security code, or check live. */}
+                {cachedMatch && (
+                  <div className="rounded-2xl border border-teal-200 bg-teal-50 dark:bg-teal-950/30 dark:border-teal-900 p-4 space-y-2.5">
+                    <p className="text-sm text-ink">
+                      You last checked this bill on{" "}
+                      <span className="font-semibold">
+                        {formatCachedDate(cachedMatch.fetchedAt)}
+                      </span>
+                      .
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleViewCachedBill(cachedMatch)}
+                        className="min-h-[38px] px-4 py-1.5 rounded-full bg-teal-600 text-white hover:bg-teal-700 text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                      >
+                        View last fetched bill
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleCheckSubmit}
+                        className="min-h-[38px] px-4 py-1.5 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                      >
+                        Check for a new bill
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleForgetCachedBill(cachedMatch)}
+                        className="min-h-[38px] px-3 py-1.5 text-xs font-medium text-ink-3 hover:text-oneui-red"
+                      >
+                        Forget this saved bill
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
 
@@ -1018,6 +1229,46 @@ export function BillCheckerView({
               </div>
             </form>
 
+            {/* Friendly not-found: a valid number PITC has no bill for —
+                format reminder, where to find the number, Try Again. */}
+            {notFound && (
+              <div
+                role="alert"
+                className="rounded-2xl border border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-900 p-5 space-y-3"
+              >
+                <h3 className="text-base font-semibold text-ink">
+                  Bill not found
+                </h3>
+                <p className="text-sm text-ink-2 leading-relaxed">
+                  No bill was found for this reference number on the
+                  official portal. Please check the number and try again.
+                </p>
+                <p className="text-sm text-ink-2 leading-relaxed">
+                  It is 14 digits, no spaces or dashes — and leave off the
+                  R or U letter printed after it. The number sits in the
+                  top-left box of any old bill, labelled Reference No.
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotFound(null);
+                      referenceInputRef.current?.focus();
+                    }}
+                    className="min-h-[38px] px-4 py-1.5 rounded-full bg-teal-600 text-white hover:bg-teal-700 text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                  >
+                    Try Again
+                  </button>
+                  <a
+                    href={toHref("/guides/find-reference-number-consumer-id/")}
+                    className="min-h-[38px] px-4 py-1.5 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                  >
+                    How to find your reference number
+                  </a>
+                </div>
+              </div>
+            )}
+
             <p className="flex items-start gap-2 text-xs text-ink-2 leading-relaxed">
               <ShieldCheck className="w-4 h-4 shrink-0 text-oneui-green mt-px" aria-hidden="true" />
               <span>
@@ -1036,6 +1287,37 @@ export function BillCheckerView({
               aria-label="Duplicate bill summary"
               className="print-sheet bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8 space-y-6"
             >
+              {/* Cached copy: fetched earlier in this browser, labelled
+                  with its date — never presented as the current bill. */}
+              {viewingCached && (
+                <div className="rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-800 p-4 space-y-2.5 no-print">
+                  <p className="text-sm text-ink">
+                    Last fetched{" "}
+                    <span className="font-semibold">
+                      {formatCachedDate(viewingCached.fetchedAt)}
+                    </span>{" "}
+                    — this may not be the current bill.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSavedRefChip(viewingCached.referenceNumber)
+                      }
+                      className="min-h-[38px] px-4 py-1.5 rounded-full bg-teal-600 text-white hover:bg-teal-700 text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                    >
+                      Check for a new bill
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleForgetCachedBill(viewingCached)}
+                      className="min-h-[38px] px-3 py-1.5 text-xs font-medium text-ink-3 hover:text-oneui-red"
+                    >
+                      Forget this saved bill
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-line">
                 <div className="space-y-1">
                   <div className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui">
@@ -1269,6 +1551,11 @@ export function BillCheckerView({
                   )}
                 </button>
               </div>
+
+              <p className="text-xs text-ink-3 pt-1 no-print">
+                Tip: in the print dialog, choose “Save as PDF” to save your
+                bill as a PDF.
+              </p>
 
               {pdfError && (
                 <p

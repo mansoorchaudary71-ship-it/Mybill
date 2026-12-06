@@ -106,3 +106,26 @@ export function saveSavedRefs(refs: SavedRef[]): void {
     // Ignore storage errors (private mode, quota).
   }
 }
+
+/**
+ * Auto-save a reference after a successful bill check: one entry per
+ * (provider, ID). A ref the visitor already saved keeps its own label
+ * (Home / Shop / Office); a new one is prepended with the given label.
+ * Pure — callers persist with saveSavedRefs.
+ */
+export function upsertSavedRef(refs: SavedRef[], incoming: SavedRef): SavedRef[] {
+  const exists = refs.some(
+    (r) =>
+      r.providerId === incoming.providerId &&
+      r.referenceNumber === incoming.referenceNumber,
+  );
+  if (exists) {
+    return refs.map((r) =>
+      r.providerId === incoming.providerId &&
+      r.referenceNumber === incoming.referenceNumber
+        ? { ...incoming, label: r.label }
+        : r,
+    );
+  }
+  return [incoming, ...refs];
+}

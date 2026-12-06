@@ -122,6 +122,13 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
       text: `Every ${p.name} bill carries the reference number in the top-left summary box, labelled Reference No. It is 14 digits long (${p.idHint}). Enter all 14 digits without spaces or dashes, and leave off the trailing R or U letter printed after the number — the checker only needs the digits. The letter after the 14 digits says whether the connection is urban (U) or rural (R); it is not part of the number, so leave it off. The same top-left box also prints a 10-digit consumer ID directly below the reference number, and the official PITC portal accepts that instead if the reference number is faded or torn. The reference number is printed again in the payment block at the foot of the bill, beside the barcode. Lost all your bills? Check a past JazzCash, Easypaisa or bank payment receipt — the reference number is on it. Or visit your local subdivision office with your CNIC and address, or call 118 and search by the mobile number or CNIC linked to the connection.`,
     },
     {
+      type: "image",
+      src: "/guides/sample-bill-reference.svg",
+      alt: "Sample electricity bill with an arrow pointing to the Reference No. box in the top-left corner",
+      caption:
+        "The reference number sits in the top-left box of your bill, labelled Reference No.",
+    },
+    {
       type: "heading",
       level: 2,
       text: `Which areas does ${p.name} cover?`,

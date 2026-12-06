@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="sbTitle sbDesc">
+  <title id="sbTitle">Sample electricity bill</title>
+  <desc id="sbDesc">A schematic electricity bill. The reference number sits in the top-left box, labelled Reference No.</desc>
+  <rect width="800" height="520" fill="#F8FAFC"/>
+  <text x="24" y="118" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0D9488">Your</text>
+  <text x="24" y="142" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0D9488">14-digit</text>
+  <text x="24" y="166" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0D9488">Reference</text>
+  <text x="24" y="190" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0D9488">No. is here</text>
+  <line x1="138" y1="152" x2="170" y2="152" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="170,152 158,145 158,159" fill="#0D9488"/>
+  <rect x="180" y="30" width="440" height="460" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="204" y="72" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0F172A" letter-spacing="1">ELECTRICITY BILL</text>
+  <text x="596" y="72" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#64748B" text-anchor="end">NOV 26</text>
+  <line x1="204" y1="92" x2="596" y2="92" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="204" y="108" width="392" height="100" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5"/>
+  <text x="220" y="136" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#0F766E" letter-spacing="2">REFERENCE NO.</text>
+  <text x="220" y="170" font-family="monospace" font-size="26" font-weight="700" fill="#0F172A">01 12345 6789011</text>
+  <text x="220" y="192" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#475569">14 digits — no spaces or dashes</text>
+  <rect x="204" y="224" width="392" height="64" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="220" y="250" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1E40AF">Amount payable within due date</text>
+  <text x="580" y="252" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0F172A" text-anchor="end">Rs 1,871</text>
+  <text x="220" y="272" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Due 11 DEC 26</text>
+  <text x="204" y="322" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64748B">Consumer ID</text>
+  <text x="330" y="322" font-family="monospace" font-size="14" font-weight="600" fill="#0F172A">1234567890</text>
+  <text x="204" y="348" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64748B">Meter No.</text>
+  <text x="330" y="348" font-family="monospace" font-size="14" font-weight="600" fill="#0F172A">1234567</text>
+  <text x="204" y="374" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64748B">Units</text>
+  <text x="330" y="374" font-family="monospace" font-size="14" font-weight="600" fill="#0F172A">100 units</text>
+  <rect x="204" y="396" width="392" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <rect x="220" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="227" y="408" width="4" height="28" fill="#0F172A"/>
+  <rect x="234" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="239" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="245" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="254" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="259" y="408" width="4" height="28" fill="#0F172A"/>
+  <rect x="269" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="275" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="283" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="288" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="294" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="305" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="311" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="317" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="326" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="332" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="342" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="351" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="357" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="363" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="371" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="379" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="388" y="408" width="4" height="28" fill="#0F172A"/>
+  <rect x="398" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="407" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="418" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="426" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="433" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="439" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="449" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="460" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="469" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="475" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="483" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="491" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="500" y="408" width="4" height="28" fill="#0F172A"/>
+  <rect x="507" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="514" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="522" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="533" y="408" width="5" height="28" fill="#0F172A"/>
+  <rect x="544" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="549" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="558" y="408" width="2" height="28" fill="#0F172A"/>
+  <rect x="563" y="408" width="3" height="28" fill="#0F172A"/>
+  <rect x="572" y="408" width="3" height="28" fill="#0F172A"/>
+  <text x="400" y="452" font-family="monospace" font-size="13" fill="#475569" text-anchor="middle">01 12345 6789011</text>
+  <text x="400" y="510" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#94A3B8" text-anchor="middle">Sample bill — schematic only, not a real bill</text>
+</svg>

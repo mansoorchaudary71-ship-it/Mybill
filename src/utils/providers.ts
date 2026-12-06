@@ -463,11 +463,16 @@ export const PROVIDERS: ProviderInfo[] = [
     },
   },
 
-  // Electricity (non-PITC) — K-Electric, mode 'handoff'
+  // Electricity (non-PITC) — K-Electric, mode 'handoff'.
+  // The duplicate-bill form itself lives on KE's staging host
+  // (verified live 2026-12-06: "K-Electric Duplicate Bill", 13-digit
+  // account number + its own captcha), reached from ke.com.pk's
+  // Bills & e-Payments page — so the handoff opens the form directly
+  // instead of the ke.com.pk homepage.
   {
     id: 'ke',
     mode: 'handoff',
-    portalUrl: 'https://www.ke.com.pk',
+    portalUrl: 'https://staging.ke.com.pk:24555/ReBrand/DuplicateBill.aspx',
     input: {
       primary: {
         kind: 'digits',
