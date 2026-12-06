@@ -493,16 +493,17 @@ export const routes: RouteRecord[] = [
 
   /* ---------------------------------------------------------------- */
   /* WASA Lahore bill                                                  */
-  /* ID: 8-digit account number. Portal: wasa.punjab.gov.pk, Billing   */
-  /* → Duplicate Bills (search also at cms.wasalhr.pk). Helpline 1334; */
-  /* WhatsApp 0334-1334470. No tariff figures published — omitted.     */
+  /* ID: 8-digit account number. Portal: cms.wasalhr.pk/           */
+  /* DuplicateBill/searchBill (wasa.punjab.gov.pk shows a           */
+  /* maintenance page). Helpline 1334; WhatsApp 0334-1334470. No    */
+  /* tariff figures published — omitted.                            */
   /* ---------------------------------------------------------------- */
   infoRoute({
     path: "/wasa-lahore-bill/",
     label: "WASA Lahore Bill",
     title: "WASA Lahore Water Bill Check Online 2026 | MyBillPak",
     description:
-      "How to check your WASA Lahore water bill online in 2026 with the 8-digit account number on wasa.punjab.gov.pk, plus helpline 1334 and payment options.",
+      "How to check your WASA Lahore water bill online in 2026 with the 8-digit account number on the WASA Lahore bill search, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
