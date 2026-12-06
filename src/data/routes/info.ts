@@ -541,7 +541,7 @@ export const routes: RouteRecord[] = [
     label: "WASA Lahore Bill",
     title: "WASA Lahore Water Bill Check Online 2026 | MyBillPak",
     description:
-      "How to check your WASA Lahore water bill online in 2026 with the 8-digit account number on the WASA Lahore bill search, plus helpline 1334 and payment options.",
+      "How to check your WASA Lahore water bill online in 2026 with the 8-digit account number, plus helpline 1334 and payment options.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,

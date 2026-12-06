@@ -311,6 +311,8 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                 <img
                   src={publicAsset(block.src)}
                   alt={block.alt}
+                  width={block.width}
+                  height={block.height}
                   loading="lazy"
                   className="w-full rounded-2xl border border-line bg-white"
                 />

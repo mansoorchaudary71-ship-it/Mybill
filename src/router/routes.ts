@@ -100,6 +100,10 @@ export type ContentBlock =
       alt: string;
       /** Short caption shown under the image. */
       caption?: string;
+      /** Native pixel dimensions — rendered as width/height attributes
+          so the browser reserves space before the image loads (CLS). */
+      width?: number;
+      height?: number;
     }
   | {
       type: "handoff";

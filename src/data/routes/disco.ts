@@ -125,6 +125,8 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
       type: "image",
       src: "/guides/sample-bill-reference.svg",
       alt: "Sample electricity bill with an arrow pointing to the Reference No. box in the top-left corner",
+      width: 800,
+      height: 520,
       caption:
         "The reference number sits in the top-left box of your bill, labelled Reference No.",
     },

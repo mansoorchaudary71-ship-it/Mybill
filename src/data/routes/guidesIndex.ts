@@ -126,11 +126,11 @@ export const routes: RouteRecord[] = [
     path: "/guides/",
     title: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     description:
-      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, Suthra fees, net metering, name changes, gas tariffs and winter bills.",
+      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery and more.",
     canonical: `${SITE_URL}/guides/`,
     ogTitle: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     ogDescription:
-      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, Suthra fees, net metering, name changes, gas tariffs and winter bills.",
+      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery and more.",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -150,7 +150,7 @@ export const routes: RouteRecord[] = [
         "@type": "CollectionPage",
         name: "Bill Guides",
         description:
-          "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, Suthra fees, net metering, name changes, gas tariffs and winter bills.",
+          "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery and more.",
         hasPart: GUIDES.map((g) => ({
           "@type": "WebPage",
           "@id": `${SITE_URL}${g.href}`,
