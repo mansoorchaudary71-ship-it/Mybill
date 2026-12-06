@@ -790,8 +790,11 @@ export function HomeView({
             </div>
           </div>
           {/* Main checker search bar — banner language: white pill,
-              sky→teal gradient border, teal magnifier and clear chip */}
-          <div className="search-bar flex items-center gap-2.5 rounded-full px-4 py-1.5 transition-shadow">
+              sky→teal gradient border, teal magnifier and clear chip.
+              Desktop: input narrows and the Check bill button sits
+              alongside it in the same row; mobile stays stacked. */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="search-bar flex min-w-0 flex-1 items-center gap-2.5 rounded-full px-4 py-1.5 transition-shadow">
             <Search
               className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
               aria-hidden="true"
@@ -822,11 +825,12 @@ export function HomeView({
           </div>
           <button
             type="submit"
-            className="btn-gradient min-h-[52px] w-full sm:w-auto px-8 rounded-full text-base font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97]"
+            className="btn-gradient min-h-[52px] w-full shrink-0 sm:w-auto px-8 rounded-full text-base font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97]"
           >
             <span>Check bill</span>
             <Search className="w-4 h-4" />
           </button>
+          </div>
           {lookupError ? (
             <p
               role="alert"
