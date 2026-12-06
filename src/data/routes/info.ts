@@ -25,9 +25,10 @@
  * Rendering: each record points at the shared `InfoPage` component
  * (src/components/InfoPage.tsx). Records with a Mode B handoff block
  * render as three tabs — Check Bill (the handoff form), Find your ID
- * (the condensed `findId` lines) and FAQs — with the related-links
- * row below the tabs. Records without a handoff (AJK) render the
- * classic content + FAQ layout. No App.tsx change was needed.
+ * (the condensed `findId` lines) and FAQs — with the record's article
+ * content (any blocks other than `handoff` and `links`) and the
+ * related-links row below the tabs. Records without a handoff (AJK)
+ * render the classic content + FAQ layout. No App.tsx change was needed.
  */
 
 import { type ContentBlock, type RouteRecord } from "../../router/routes";
@@ -54,6 +55,11 @@ interface InfoSpec {
   /** True only for pages that still show Urdu text (AJK). */
   usesUrdu?: boolean;
   faq: Array<{ q: string; a: string }>;
+  /**
+   * Optional HowTo schema: steps must match a visible ordered list on
+   * the page (the article's "How to check … in 3 steps" list).
+   */
+  howTo?: { name: string; steps: string[] };
 }
 
 function infoRoute(spec: InfoSpec): RouteRecord {
@@ -98,6 +104,20 @@ function infoRoute(spec: InfoSpec): RouteRecord {
         operatingSystem: "Web",
         offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
       },
+      ...(spec.howTo
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "HowTo",
+              name: spec.howTo.name,
+              step: spec.howTo.steps.map((text, i) => ({
+                "@type": "HowToStep",
+                position: i + 1,
+                text,
+              })),
+            },
+          ]
+        : []),
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1608,8 +1628,71 @@ export const routes: RouteRecord[] = [
     hubHref: "/vehicle-challan/",
     siblings: CHALLAN_SIBLINGS,
     usesUrdu: true,
+    howTo: {
+      name: "How to check a Punjab e-challan",
+      steps: [
+        "Open the PSCA portal at echallan.psca.gop.pk and enter the plate number.",
+        "Enter the registered owner's 13-digit CNIC without dashes, or the chassis number from the registration book.",
+        "Complete the security code and read the challan — the violation, the photo, the amount and the PSID.",
+      ],
+    },
     content: [
       { type: "handoff", provider: "punjab-echallan" },
+      {
+        type: "heading",
+        level: 2,
+        text: "What is a Punjab e-challan?",
+      },
+      {
+        type: "paragraph",
+        text: "A Punjab e-challan is a traffic fine issued by the Punjab Safe Cities Authority (PSCA) from its Safe City camera network. The cameras read the number plate when a violation is recorded — red-light jumping, speeding, lane violations and riding without a helmet among them — and the challan is issued to the registered owner, not the driver. It reaches the owner by post and by SMS, and it is logged against the vehicle in the system. PSCA's homepage listed 19,629 cameras in November 2026.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to check a Punjab e-challan in 3 steps",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the PSCA portal at echallan.psca.gop.pk and enter the plate number.",
+          "Enter the registered owner's 13-digit CNIC without dashes, or the chassis number from the registration book.",
+          "Complete the security code and read the challan — the violation, the photo, the amount and the PSID.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to pay a Punjab e-challan",
+      },
+      {
+        type: "paragraph",
+        text: "Every challan carries a PSID (Payment Slip ID). Note it from the portal, then pay it through the e-Pay Punjab app, internet or mobile banking, an ATM, JazzCash or Easypaisa. Check the portal again after 24 to 48 hours — if the challan still shows as unpaid, confirm the payment with your bank or wallet first, then contact PSCA on 15 (option 6) with the receipt and PSID.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What happens if you don't pay",
+      },
+      {
+        type: "paragraph",
+        text: "An unpaid e-challan does not expire — it stays on the vehicle record. The Excise office will not process an ownership transfer or a token tax renewal while challans are unpaid, and traffic officers can see the unpaid challans when they scan a plate at a checkpoint. Each violation also costs 2 to 4 penalty points, and a licence is suspended at 20 points in a year. In serious cases — many unpaid challans, or cloned plates — the vehicle can be impounded. Clear the challans before you sell the car or renew the token.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to dispute a wrong challan",
+      },
+      {
+        type: "paragraph",
+        text: "If the photo shows a different vehicle, plate or colour, do not pay it. Log in on the PSCA portal, open the Review section, select the challan and submit the form with evidence — your registration book, a clear photo of your own plate, or proof the vehicle was elsewhere. PSCA says a challan proven wrong is cancelled within 24 hours of verification. You can also email the same evidence to etclhr@psca.gop.pk. If the review is rejected, the fine stands — pay it rather than ignoring it.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Genuine PSCA messages come only from 9915 and never include a payment link. A challan SMS from any other number, or with a link asking you to pay, is fake — pay only through the official portal, e-Pay Punjab, your bank, JazzCash or Easypaisa.",
+      },
       {
         type: "links",
         items: [
@@ -1668,6 +1751,14 @@ export const routes: RouteRecord[] = [
         q: "What is the PSCA e-challan helpline?",
         a: "Dial 15 and choose option 6 for e-challan help. Genuine challan SMS come only from 9915 — any message from another number asking you to pay a challan is fake.",
       },
+      {
+        q: "Do Punjab e-challans expire?",
+        a: "No. An unpaid e-challan stays on the vehicle record permanently — it does not disappear with time. It can block an ownership transfer and a token tax renewal until it is paid.",
+      },
+      {
+        q: "What happens if I don't pay a Punjab e-challan?",
+        a: "The Excise office will not transfer the vehicle or renew its token tax while challans are unpaid, and the fine stays on the record. Each violation also costs 2 to 4 penalty points, and a licence is suspended at 20 points in a year. In serious cases the vehicle can be impounded.",
+      },
     ],
   }),
   /* ---------------------------------------------------------------- */
@@ -1688,8 +1779,62 @@ export const routes: RouteRecord[] = [
     hubHref: "/vehicle-challan/",
     siblings: CHALLAN_SIBLINGS,
     usesUrdu: true,
+    howTo: {
+      name: "How to check an Islamabad e-challan",
+      steps: [
+        "Open islamabadpolice.gov.pk, find E-Challan Verification in the Services section, and open the portal it links to.",
+        "Choose Vehicle Number or CNIC and type it without dashes.",
+        "Enter the captcha, press Verify Challan, and read the violation, the photo and the amount.",
+      ],
+    },
     content: [
       { type: "handoff", provider: "islamabad-echallan" },
+      {
+        type: "heading",
+        level: 2,
+        text: "What is an Islamabad e-challan?",
+      },
+      {
+        type: "paragraph",
+        text: "An Islamabad e-challan is a traffic ticket issued by the Islamabad Traffic Police (ITP) from Safe City camera footage. The camera reads the plate, the ticket is issued against the registered owner, and it reaches the owner as an SMS e-ticket on the mobile number linked to the vehicle in the excise record. Keep that SMS — it carries the ticket number you need for every later step.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to check an Islamabad e-challan in 3 steps",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open islamabadpolice.gov.pk, find E-Challan Verification in the Services section, and open the portal it links to.",
+          "Choose Vehicle Number or CNIC and type it without dashes.",
+          "Enter the captcha, press Verify Challan, and read the violation, the photo and the amount.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to pay an Islamabad e-challan",
+      },
+      {
+        type: "paragraph",
+        text: "Pay through the secure payment option on the ITP portal — the payment runs on the 1LINK bill-payment rail, using the PSID or the SMS e-ticket ID. You can also pay through your bank's app or a mobile wallet using the same payment reference, or in person at your zone's ITP challan branch. Save the receipt and check the portal again after a day. If the portal will not load, call 051-9001541 or the ITP helpline 1915.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to dispute a wrong challan",
+      },
+      {
+        type: "paragraph",
+        text: "Safe City cameras use automatic number-plate recognition, and misreads happen. Call 1915 first and explain the challan is not against your vehicle — the helpline can note the complaint and tell you whether it qualifies for review. Then visit the Traffic Facilitation Center's dispute resolution desk in F-8 or H-8 with your registration card, CNIC and the challan printout; the committee re-checks the camera footage, and decisions are typically made the same day or the next day. If the footage does not show your vehicle, the challan is cancelled. A dedicated counter at the ICT Police counter in the Pakistan Asaan Khidmat Center also takes e-challan complaints with camera-evidence review.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "A challan usually appears on the portal within 12 to 24 hours of the violation. If nothing shows after 24 to 48 hours, call 1915 before concluding there is no fine.",
+      },
       {
         type: "links",
         items: [
@@ -1748,6 +1893,14 @@ export const routes: RouteRecord[] = [
         q: "What number do I call about an Islamabad e-challan?",
         a: "The ITP traffic helpline is 1915. For e-challan queries you can also call 051-9001541. In an emergency, dial 15.",
       },
+      {
+        q: "How do I dispute a wrong Islamabad e-challan?",
+        a: "Call 1915 first, then visit the Traffic Facilitation Center's dispute resolution desk in F-8 or H-8 with your registration card, CNIC and the challan printout. The committee re-checks the camera footage, and decisions are typically made the same day or the next day.",
+      },
+      {
+        q: "How long does an Islamabad challan take to appear on the portal?",
+        a: "Usually within 12 to 24 hours of the violation. If nothing shows after 24 to 48 hours, call the ITP helpline 1915 before concluding there is no fine.",
+      },
     ],
   }),
   /* ---------------------------------------------------------------- */
@@ -1767,8 +1920,96 @@ export const routes: RouteRecord[] = [
     hubHref: "/vehicle-challan/",
     siblings: VEHICLE_SIBLINGS,
     usesUrdu: true,
+    howTo: {
+      name: "How to verify a Punjab vehicle",
+      steps: [
+        "Open the MTMIS portal at mtmis.excise.punjab.gov.pk and enter the registration number.",
+        "Enter the registration date from the book or smart card — the form will not search without it.",
+        "Complete the security code and read the record — owner, chassis, engine and token tax paid up to.",
+      ],
+    },
     content: [
       { type: "handoff", provider: "punjab-vehicle" },
+      {
+        type: "heading",
+        level: 2,
+        text: "What does the MTMIS record show?",
+      },
+      {
+        type: "table",
+        headers: ["Record field", "What it tells you"],
+        rows: [
+          [
+            "Owner name",
+            "The registered owner — deal only with this person, or someone with a valid transfer letter in their name.",
+          ],
+          [
+            "Make, model and year",
+            "The vehicle as registered — it must match the car in front of you.",
+          ],
+          [
+            "Chassis number",
+            "The car's real ID — match it against the number stamped on the body.",
+          ],
+          [
+            "Engine number",
+            "Match it against the number on the engine block.",
+          ],
+          ["Colour and category", "Must match the vehicle itself."],
+          [
+            "Token tax paid up to",
+            "Whether the annual tax is current — or pending.",
+          ],
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to pay Punjab token tax online",
+      },
+      {
+        type: "paragraph",
+        text: "Open the e-Pay Punjab app, choose Excise & Taxation, then Token Tax, and enter the registration number. The app shows the amount due; generate the PSID and pay it through internet or mobile banking, an ATM, JazzCash or Easypaisa, or over the counter at a bank. Save the receipt — the payment reflects on the MTMIS record, so a later check shows it as paid.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Punjab token tax rates 2026–27",
+      },
+      {
+        type: "table",
+        headers: ["Vehicle", "Token tax 2026–27"],
+        rows: [
+          ["Cars up to 1,000cc", "Rs 20,000 — one-time"],
+          ["Cars 1,001–2,000cc", "0.3% of the invoice price, every year"],
+          ["Cars above 2,000cc", "0.4% of the invoice price, every year"],
+          ["Motorcycles", "One-time lifetime token"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Pay the full year's tax by 31 August and the Excise Department gives a 10% rebate. The rate is worked out on the invoice price, not today's market value — for your exact amount, use the Excise tax calculator on excise.punjab.gov.pk before generating the PSID.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Buying a used car? Check this first",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Check the MTMIS record — owner, chassis, engine and token tax paid up to.",
+          "Match the chassis number stamped on the body and the engine number on the block against the book.",
+          "Check the vehicle has no unpaid e-challans — in Punjab, unpaid challans block the ownership transfer.",
+          "Deal only with the registered owner, or someone with a valid transfer letter in the owner's name.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "There is no SMS check for challans — 8785 is for the vehicle record only. Text the registration number to 8785 and the owner, chassis, engine and token tax details come back by reply.",
+      },
       {
         type: "links",
         items: [
@@ -1827,6 +2068,14 @@ export const routes: RouteRecord[] = [
         q: "The record doesn't match the car. What do I do?",
         a: "Stop the deal. Check the chassis and engine numbers stamped on the car itself against the registration book, and contact the district Excise office — the Excise helpline is 1035. Never pay for a vehicle whose book, plate and MTMIS record do not agree.",
       },
+      {
+        q: "How do I pay Punjab token tax online?",
+        a: "In the e-Pay Punjab app, choose Excise & Taxation, then Token Tax, enter the registration number and generate the PSID. Pay the PSID through internet or mobile banking, an ATM, JazzCash or Easypaisa, or over the counter at a bank. Pay the full year's tax by 31 August for a 10% rebate.",
+      },
+      {
+        q: "What are the Punjab token tax rates for 2026–27?",
+        a: "Cars up to 1,000cc pay Rs 20,000 once; cars from 1,001 to 2,000cc pay 0.3% of the invoice price every year; cars above 2,000cc pay 0.4% every year; motorcycles pay a one-time lifetime token.",
+      },
     ],
   }),
   /* ---------------------------------------------------------------- */
@@ -1846,8 +2095,62 @@ export const routes: RouteRecord[] = [
     hubHref: "/vehicle-challan/",
     siblings: VEHICLE_SIBLINGS,
     usesUrdu: true,
+    howTo: {
+      name: "How to verify a Sindh vehicle",
+      steps: [
+        "Open excise.gos.pk and choose Vehicle Verification under Online Services.",
+        "Pick the vehicle category — four-wheeler for a car, two-wheeler for a motorcycle.",
+        "Enter the registration number as on the plate and complete the security check — or search by the owner's CNIC to list every vehicle in that name.",
+      ],
+    },
     content: [
       { type: "handoff", provider: "sindh-vehicle" },
+      {
+        type: "heading",
+        level: 2,
+        text: "What does the Sindh record show?",
+      },
+      {
+        type: "paragraph",
+        text: "The Excise Sindh record shows the owner's name, the make, model year and engine number, the tax payment status, and the CPLC, safe-custody and HPA status — whether the vehicle is clear with the police. It does not show the registration date or the chassis number, so match those two from the registration book itself, and from the numbers stamped on the vehicle.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Plates now belong to the owner, not the car",
+      },
+      {
+        type: "paragraph",
+        text: "Since 16 February 2026, Sindh number plates are linked to the owner's CNIC under the Provincial Motor Vehicles (Amendment) Act 2024, and the seller may keep the plate when the car is sold. That makes the chassis number — not the plate — the car's real identity. When you buy, trust the chassis number stamped on the body over anything on the plate.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to check a Sindh vehicle in 3 steps",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open excise.gos.pk and choose Vehicle Verification under Online Services.",
+          "Pick the vehicle category — four-wheeler for a car, two-wheeler for a motorcycle.",
+          "Enter the registration number as on the plate and complete the security check — or search by the owner's CNIC to list every vehicle in that name.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to pay Sindh motor vehicle tax",
+      },
+      {
+        type: "paragraph",
+        text: "Pay through the Excise Department's online portal and banking apps, or the Epayment GOS app. The record's tax status shows whether the tax is paid or pending — check it before you buy, and keep the receipt after you pay. The Sindh Excise call centre is (021) 111-374-634.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "A clean Excise record does not prove a vehicle is not stolen. For a stolen-vehicle check, call the Citizens-Police Liaison Committee (CPLC) Karachi on 1102, 021-35662222 or 021-35682222 with the registration, engine and chassis numbers.",
+      },
       {
         type: "links",
         items: [
@@ -1905,6 +2208,14 @@ export const routes: RouteRecord[] = [
       {
         q: "How do I pay Sindh motor vehicle tax?",
         a: "Through the Excise Department's online portal and banking apps, or the Epayment GOS app. The Sindh Excise call centre is (021) 111-374-634.",
+      },
+      {
+        q: "What does the Sindh vehicle record show — and what doesn't it?",
+        a: "It shows the owner's name, make, model year and engine number, the tax status, and the CPLC, safe-custody and HPA status. It does not show the registration date or the chassis number — match those from the registration book and the numbers stamped on the vehicle.",
+      },
+      {
+        q: "Do Sindh number plates stay with the car when it is sold?",
+        a: "No. Since 16 February 2026, Sindh plates are linked to the owner's CNIC and the seller may keep the plate. The chassis number is now the car's real identity — trust it over the plate.",
       },
     ],
   }),

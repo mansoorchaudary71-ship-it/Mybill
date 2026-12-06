@@ -903,8 +903,51 @@ const vehicleContent: ContentBlock[] = [
     text: "Before you buy a used vehicle",
   },
   {
+
     type: "paragraph",
-    text: "Check the MTMIS or Excise record first, then match the chassis and engine numbers stamped on the vehicle itself against the registration book, and confirm the token tax is paid up to date. In Sindh, also call the CPLC stolen-vehicle check on 1102 with the registration, engine and chassis numbers. Never pay for a vehicle whose book, plate and portal record do not agree.",
+
+    text: "A clean portal record is only the start. Work through this checklist before you pay:",
+
+  },
+
+  {
+
+    type: "list",
+
+    ordered: true,
+
+    items: [
+
+      "Check the MTMIS or Excise record — owner, chassis, engine and token tax paid up to.",
+
+      "Match the chassis number stamped on the body and the engine number on the block against the registration book.",
+
+      "Check for unpaid e-challans — in Punjab they block the ownership transfer.",
+
+      "In Sindh, run the CPLC stolen-vehicle check on 1102 with the registration, engine and chassis numbers — and remember the plate may stay with the seller, so trust the chassis number.",
+
+      "Deal only with the registered owner, or someone with a valid transfer letter in the owner's name.",
+
+    ],
+
+  },
+
+  {
+
+    type: "heading",
+
+    level: 2,
+
+    text: "Unpaid challans follow the vehicle",
+
+  },
+
+  {
+
+    type: "paragraph",
+
+    text: "A challan never expires — it stays on the vehicle record until it is paid. In Punjab, unpaid challans block the ownership transfer and the token tax renewal, and the vehicle can be flagged at police checkpoints. Check for pending challans before you buy, and clear your own challans before you sell.",
+
   },
   {
     type: "callout",
@@ -945,6 +988,14 @@ const vehicleFaqs = [
   {
     q: "I got a challan SMS with a payment link. Is it real?",
     a: "No. Genuine PSCA messages come only from 9915 and never include a payment link. Pay only through the official portal, e-Pay Punjab, your bank, JazzCash or Easypaisa — never from a link in a text message.",
+  },
+  {
+    q: "Can I check a challan with my CNIC alone?",
+    a: "Punjab needs the plate number plus the owner's CNIC or chassis number. Islamabad accepts the plate number or the CNIC. MTMIS needs the plate number and the registration date. Sindh accepts the plate number or the owner's CNIC.",
+  },
+  {
+    q: "Is there an SMS check for challans or vehicles?",
+    a: "For a Punjab vehicle record, text the registration number to 8785. There is no SMS check for challans, and Sindh has no SMS check — and 9915 is only the number genuine PSCA messages come from, not a number you text.",
   },
 ];
 

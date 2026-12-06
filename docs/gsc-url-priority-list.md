@@ -1,9 +1,10 @@
 # GSC URL Submission Priority List — MyBillPak
 
 Property: **https://mybillpak.com/**
-Sitemap: **https://mybillpak.com/sitemap.xml** (53 URLs, generated from the
-route registry at build time — this list was built from the sitemap, so it
-cannot drift from the live site).
+Sitemap: **https://mybillpak.com/sitemap.xml** (70 URLs, generated from the
+route registry at build time — this list was built from the sitemap on
+2026-12-04, when it had 53 URLs, and now lags it: 13 sitemap URLs added
+since are still unlisted below, see Totals).
 
 ## Before submitting
 
@@ -106,8 +107,19 @@ LESCO, IESCO and MEPCO first — they carry the most search demand.
 | 18 | https://mybillpak.com/terms/ |
 | 19 | https://mybillpak.com/disclaimer/ |
 
+## Tier 6 — Vehicle & Challan (5 URLs, submit next)
+
+| # | URL | Why now |
+|---|-----|---------|
+| 1 | https://mybillpak.com/vehicle-challan/ | Hub — the entry point for all four checks |
+| 2 | https://mybillpak.com/punjab-e-challan/ | PSCA e-challan check, pay and dispute |
+| 3 | https://mybillpak.com/islamabad-e-challan/ | ITP e-challan check, pay and dispute |
+| 4 | https://mybillpak.com/punjab-vehicle-verification/ | MTMIS record check and token tax |
+| 5 | https://mybillpak.com/sindh-vehicle-verification/ | Excise Sindh record check and CPLC stolen-vehicle check |
+
 ## Totals
 
-- Tier 1: 6 · Tier 2: 11 · Tier 3: 5 · Tier 4: 12 · Tier 5: 19 = **53 URLs**.
+- Tier 1: 6 · Tier 2: 11 · Tier 3: 4 listed (the /tools/bill-payment-status/ row was removed with the tool; the "5" in the Tier 3 header is stale) · Tier 4: 12 · Tier 5: 19 · Tier 6: 5 = **57 URLs listed of 70 in the sitemap**.
+- 13 sitemap URLs are still not listed here (added after 2026-12-04): /cookie-policy/, /guides/check-electricity-bill-by-cnic/, /guides/electricity-bill-installment-plan/, /guides/lesco-detection-bill/, /guides/suthra-punjab-fee-rates/, /jazz-bill/, /telenor-bill/, /ufone-bill/, /zong-bill/, /stormfiber-bill/, /transworld-bill/, /worldcall-bill/, /wi-tribe-bill/. Place them in Tier 4 (guides) / Tier 5 (info + legal) on the next pass.
 - When a new page is added, add its URL here in the matching tier and
   keep the total in step with the sitemap count.

@@ -6,11 +6,11 @@
  * Records WITH a Mode B handoff block (the 24 providers that redirect
  * to their own portal) render as three tabs — Check Bill (the handoff
  * form, open by default), Find your ID (the record's condensed findId
- * lines) and FAQs — with the related-links row below the tabs. No
- * article prose is rendered on these pages. Vehicle/challan pages use
- * the same tabs with a different first-tab label ("Check Challan" /
- * "Check Record") and a WhatsApp page-share row, and their headings
- * drop the word "bill".
+ * lines) and FAQs — with the record's article content (any blocks other
+ * than `handoff` and `links`) and the related-links row below the tabs.
+ * Vehicle/challan pages use the same tabs with a different first-tab
+ * label ("Check Challan" / "Check Record") and a WhatsApp page-share
+ * row, and their headings drop the word "bill".
  *
  * Records WITHOUT a handoff (AJK) render the classic layout unchanged:
  * H1, content card, FAQ section.
@@ -55,6 +55,12 @@ export function InfoPage(): ReactElement {
     const shareHref = shareable
       ? `https://wa.me/?text=${encodeURIComponent(`${route?.title ?? providerName} ${route?.canonical ?? ""}`)}`
       : "";
+    // Article content: any blocks other than `handoff` and `links`
+    // render below the tabs (vehicle/challan pages; other handoff
+    // pages have none, so this stays empty for them).
+    const article = content.filter(
+      (b) => b.type !== "handoff" && b.type !== "links",
+    );
     return (
       <div className="space-y-8">
         <section className="pt-2 space-y-3">
@@ -84,6 +90,11 @@ export function InfoPage(): ReactElement {
             >
               Share on WhatsApp
             </a>
+          </section>
+        ) : null}
+        {article.length > 0 ? (
+          <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
+            <ContentBlocks blocks={article} />
           </section>
         ) : null}
         {links ? (

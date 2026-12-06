@@ -4,11 +4,12 @@
  * A master searchable / filterable table of every Pakistani utility
  * helpline, SMS code and complaint portal. Every number here is
  * already verified in the repo (src/data/routes/guides.ts helplines
- * guide, src/data/routes/pillars.ts hubs, src/utils/providers.ts) —
- * no number was invented for this page. The search filters by
- * utility / company name, contact or purpose; the category chips
- * filter by service. FAQs are rendered from the route record so the
- * visible answers match the FAQPage JSON-LD in pages.ts.
+ * guide, src/data/routes/pillars.ts hubs, src/data/routes/info.ts
+ * vehicle/challan pages, src/utils/providers.ts) — no number was
+ * invented for this page. The search filters by utility / company
+ * name, contact or purpose; the category chips filter by service.
+ * FAQs are rendered from the route record so the visible answers
+ * match the FAQPage JSON-LD in pages.ts.
  */
 
 import { useMemo, useState } from "react";
@@ -23,6 +24,7 @@ type Category =
   | "Gas"
   | "Water & Sanitation"
   | "Internet & Telecom"
+  | "Vehicle & Challan"
   | "Regulators"
   | "Emergency";
 
@@ -107,6 +109,30 @@ const STATIC_ROWS: HelplineRow[] = [
     purpose: "Sanitation complaints across Punjab — missed rubbish collection — and billing help for the sanitation fee (PSID).",
   },
   {
+    utility: "Punjab e-Challan (PSCA)",
+    category: "Vehicle & Challan",
+    contact: "15 (option 6) · SMS only from 9915",
+    purpose: "Punjab e-challan help and wrong-challan review. Genuine challan SMS come only from 9915 and never include a payment link.",
+  },
+  {
+    utility: "Islamabad e-Challan (ITP)",
+    category: "Vehicle & Challan",
+    contact: "1915 · 051-9001541",
+    purpose: "Islamabad e-challan status and complaints. Wrong challans are disputed at the Traffic Facilitation Center in F-8 or H-8.",
+  },
+  {
+    utility: "Punjab Vehicle Verification (MTMIS)",
+    category: "Vehicle & Challan",
+    contact: "SMS to 8785 · 1035",
+    purpose: "Text the registration number to 8785 for the owner, chassis, engine and token tax. Excise helpline 1035 for record problems.",
+  },
+  {
+    utility: "Sindh Vehicle Verification (Excise Sindh)",
+    category: "Vehicle & Challan",
+    contact: "(021) 111-374-634 · CPLC 1102",
+    purpose: "Sindh Excise call centre for vehicle records and tax. Stolen-vehicle check: CPLC Karachi on 1102.",
+  },
+  {
     utility: "NEPRA (electricity regulator)",
     category: "Regulators",
     contact: "051-2013200 · nepra.org.pk",
@@ -150,6 +176,7 @@ const CATEGORIES: Array<"All" | Category> = [
   "Gas",
   "Water & Sanitation",
   "Internet & Telecom",
+  "Vehicle & Challan",
   "Regulators",
   "Emergency",
 ];
