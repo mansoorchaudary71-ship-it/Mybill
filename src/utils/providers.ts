@@ -6,8 +6,9 @@
  *   in-site through the Cloudflare Worker (bill.pitc.com.pk + captcha).
  *   These are the ONLY providers with a live lookup on this site.
  * - mode 'handoff' — every other provider (K-Electric, gas, WASA,
- *   KWSC, Suthra Punjab, PTCL, Nayatel, ISPs, cellular). Their portals
- *   each have their own captcha/login, which we never bypass, so the
+ *   KWSC, Suthra Punjab, PTCL, Nayatel, ISPs, cellular, vehicle
+ *   verification and e-challan). Their portals each have their own
+ *   captcha/login, which we never bypass, so the
  *   site hands the visitor off to the verified official portal with
  *   their ID copied to the clipboard (Mode B). No bill is ever fetched
  *   or faked for these providers.
@@ -19,7 +20,7 @@
  * provider's own portal or published help pages.
  */
 
-export type ProviderCategory = 'electricity' | 'gas' | 'water' | 'internet' | 'cellular' | 'sanitation' | 'other';
+export type ProviderCategory = 'electricity' | 'gas' | 'water' | 'internet' | 'cellular' | 'sanitation' | 'vehicle' | 'challan' | 'other';
 
 /**
  * 'fetch' = the Worker fetches the real bill in-site (DISCOs only).
@@ -40,6 +41,14 @@ export type ProviderMode = 'fetch' | 'handoff';
  * - 'phone': PTCL landline — 7–8 digits (area code stripped).
  * - 'freetext': no fixed format (Nayatel IDs, Transworld/WorldCall
  *   customer IDs, Wi-Tribe customer ID) — non-empty only, never guessed.
+ * - 'vehicle': registration plate — 2–4 letters then 2–8 digits
+ *   (e.g. LEA-1234, ABC-123, LXZ-07-1111), spaces/dashes stripped.
+ * - 'plate-or-cnic': Islamabad e-challan — plate as above, or the
+ *   owner's 13-digit CNIC.
+ * - 'cnic-or-chassis': Punjab e-challan second field — the owner's
+ *   13-digit CNIC, or the 6–20 char chassis number from the book.
+ * - 'date': registration date (MTMIS second field) — YYYY-MM-DD,
+ *   not in the future.
  */
 export type ProviderInputKind =
   | 'digits'
@@ -48,7 +57,11 @@ export type ProviderInputKind =
   | 'alphanumeric'
   | 'mobile'
   | 'phone'
-  | 'freetext';
+  | 'freetext'
+  | 'vehicle'
+  | 'plate-or-cnic'
+  | 'cnic-or-chassis'
+  | 'date';
 
 export interface ProviderInputField {
   kind: ProviderInputKind;
@@ -111,6 +124,14 @@ export interface ProviderInfo {
   portalUrl: string | null;
   /** Input spec for the ID the handoff (and DISCO lookup) validates. */
   input: ProviderInputSpec;
+  /**
+   * Noun for the check, used by the handoff copy ("Check your {name}
+   * {checkNoun} on the official portal"). Omit for the default 'bill'.
+   * '' (empty) means the name already says what is checked — vehicle
+   * and challan pages use it, so the heading reads "Check your Punjab
+   * e-Challan on the official portal" with no stray "bill".
+   */
+  checkNoun?: string;
   /** Bill page route — the actual registered page path. This is NOT
    * always `/${id}-bill/`: four ids differ from their slugs (ke →
    * /k-electric-bill/, wasa-fsd → /wasa-faisalabad-bill/, wasa-rwp →
@@ -1106,6 +1127,155 @@ export const PROVIDERS: ProviderInfo[] = [
     },
   },
 
+  // Traffic e-challan + vehicle verification (Mode B handoffs, Dec 2026).
+  // All four portals are captcha/session-gated with no public API and no
+  // URL pre-fill, so they hand off like the other 20 — never a fake
+  // lookup. Portal URLs verified Dec 2026: PSCA's own page source
+  // (echallan.psca.gop.pk — plate + CNIC/chassis + captcha), ITP guides
+  // (traffic.islamabadpolice.gov.pk/Echallan), MTMIS guides + firewall
+  // block (mtmis.excise.punjab.gov.pk — plate + registration date +
+  // captcha), Sindh Excise official link (excise.gos.pk/online-services/
+  // vehicle-verification). SMS 8119/9988 from the brief could NOT be
+  // verified for e-challan (8119 is K-Electric's SMS) and are not used.
+  {
+    id: 'punjab-echallan',
+    name: 'Punjab e-Challan',
+    fullName: 'Punjab Safe Cities Authority (PSCA) e-Challan',
+    category: 'challan',
+    region: 'Punjab',
+    idLabel: 'Plate number',
+    idHint: 'As on the number plate, e.g. ABC-1234',
+    expectedDigits: [],
+    helpline: '15',
+    smsCode: '',
+    officialUrl: 'https://psca.gop.pk',
+    identity: {
+      scopeLabel: 'Punjab',
+      logoImage: '/logos/punjab-echallan-logo.svg',
+      brandColor: '#1D4ED8',
+    },
+    mode: 'handoff',
+    portalUrl: 'https://echallan.psca.gop.pk',
+    checkNoun: '',
+    input: {
+      primary: {
+        kind: 'vehicle',
+        label: 'Plate number',
+        placeholder: 'ABC-1234',
+        example: 'ABC-1234',
+        hint: 'As printed on the number plate — letters then digits.',
+      },
+      secondary: {
+        kind: 'cnic-or-chassis',
+        label: 'CNIC or chassis number',
+        placeholder: '13-digit CNIC or chassis no.',
+        example: 'XXXXXXXXXXXXX',
+        hint: "The registered owner's 13-digit CNIC without dashes, or the chassis number from the registration book.",
+      },
+    },
+    route: '/punjab-e-challan/',
+  },
+  {
+    id: 'islamabad-echallan',
+    name: 'Islamabad e-Challan',
+    fullName: 'Islamabad Traffic Police (ITP) e-Challan',
+    category: 'challan',
+    region: 'Islamabad',
+    idLabel: 'Vehicle number or CNIC',
+    idHint: 'Plate as on the vehicle, or 13-digit CNIC',
+    expectedDigits: [],
+    helpline: '1915',
+    smsCode: '',
+    officialUrl: 'https://islamabadpolice.gov.pk',
+    identity: {
+      scopeLabel: 'Islamabad',
+      logoImage: '/logos/islamabad-echallan-logo.svg',
+      brandColor: '#0E7490',
+    },
+    mode: 'handoff',
+    portalUrl: 'https://traffic.islamabadpolice.gov.pk/Echallan',
+    checkNoun: '',
+    input: {
+      primary: {
+        kind: 'plate-or-cnic',
+        label: 'Vehicle number or CNIC',
+        placeholder: 'ABC-1234 or CNIC',
+        example: 'ABC-1234',
+        hint: "Your plate number as on the vehicle, or the owner's 13-digit CNIC without dashes.",
+      },
+    },
+    route: '/islamabad-e-challan/',
+  },
+  {
+    id: 'punjab-vehicle',
+    name: 'Punjab Vehicle Verification',
+    fullName: 'Punjab MTMIS — Excise, Taxation & Narcotics Control Department',
+    category: 'vehicle',
+    region: 'Punjab',
+    idLabel: 'Registration number',
+    idHint: 'As on the number plate, e.g. ABC-1234',
+    expectedDigits: [],
+    helpline: '1035',
+    smsCode: '8785',
+    officialUrl: 'https://excise.punjab.gov.pk',
+    identity: {
+      scopeLabel: 'Punjab',
+      logoImage: '/logos/punjab-vehicle-logo.svg',
+      brandColor: '#166534',
+    },
+    mode: 'handoff',
+    portalUrl: 'https://mtmis.excise.punjab.gov.pk',
+    checkNoun: '',
+    input: {
+      primary: {
+        kind: 'vehicle',
+        label: 'Registration number',
+        placeholder: 'ABC-1234',
+        example: 'ABC-1234',
+        hint: 'As printed on the number plate and the registration book.',
+      },
+      secondary: {
+        kind: 'date',
+        label: 'Registration date',
+        placeholder: 'YYYY-MM-DD',
+        example: 'YYYY-MM-DD',
+        hint: 'The date on the registration book or smart card — the portal will not search without it.',
+      },
+    },
+    route: '/punjab-vehicle-verification/',
+  },
+  {
+    id: 'sindh-vehicle',
+    name: 'Sindh Vehicle Verification',
+    fullName: 'Excise, Taxation & Narcotics Control Department, Government of Sindh',
+    category: 'vehicle',
+    region: 'Sindh',
+    idLabel: 'Registration number',
+    idHint: 'As on the number plate, e.g. ABC-1234',
+    expectedDigits: [],
+    helpline: '021-111-374-634',
+    smsCode: '',
+    officialUrl: 'https://excise.gos.pk',
+    identity: {
+      scopeLabel: 'Sindh',
+      logoImage: '/logos/sindh-vehicle-logo.svg',
+      brandColor: '#B45309',
+    },
+    mode: 'handoff',
+    portalUrl: 'https://excise.gos.pk/online-services/vehicle-verification',
+    checkNoun: '',
+    input: {
+      primary: {
+        kind: 'vehicle',
+        label: 'Registration number',
+        placeholder: 'ABC-1234',
+        example: 'ABC-1234',
+        hint: 'As printed on the number plate — for example ABC-123 or KHI-1234.',
+      },
+    },
+    route: '/sindh-vehicle-verification/',
+  },
+
 
 
 
@@ -1120,6 +1290,8 @@ export const CATEGORY_LABELS: Record<ProviderCategory | 'all', string> = {
   internet: 'Internet',
   cellular: 'Cellular',
   sanitation: 'Sanitation',
+  vehicle: 'Vehicle Record',
+  challan: 'Traffic e-Challan',
   other: 'Other Services',
 };
 
@@ -1343,6 +1515,78 @@ function validateIdField(
         };
       }
       return { valid: true, cleaned: trimmed };
+    }
+    case 'vehicle': {
+      // Plate: 2–4 letters then 2–8 digits (LEA-1234, ABC-123,
+      // LXZ-07-1111). Spaces/dashes stripped, uppercased.
+      const cleaned = trimmed.replace(/[\s-]/g, '').toUpperCase();
+      if (!/^[A-Z]{2,4}[0-9]{2,8}$/.test(cleaned)) {
+        return {
+          valid: false,
+          cleaned,
+          error: `${field.label} is letters then digits, as on the plate (e.g. ${field.example}).`,
+        };
+      }
+      return { valid: true, cleaned };
+    }
+    case 'plate-or-cnic': {
+      // Islamabad e-challan: plate (as 'vehicle') or 13-digit CNIC.
+      const cleaned = trimmed.replace(/[\s-]/g, '').toUpperCase();
+      if (/^\d{13}$/.test(cleaned)) {
+        return { valid: true, cleaned };
+      }
+      if (/^[A-Z]{2,4}[0-9]{2,8}$/.test(cleaned)) {
+        return { valid: true, cleaned };
+      }
+      return {
+        valid: false,
+        cleaned,
+        error: `Enter the plate number as on the vehicle, or the owner's 13-digit CNIC (e.g. ${field.example}).`,
+      };
+    }
+    case 'cnic-or-chassis': {
+      // Punjab e-challan second field: 13-digit CNIC or chassis number.
+      const cleaned = trimmed.replace(/[\s-]/g, '').toUpperCase();
+      if (/^\d{13}$/.test(cleaned)) {
+        return { valid: true, cleaned };
+      }
+      if (/^[A-Z0-9]{6,20}$/.test(cleaned)) {
+        return { valid: true, cleaned };
+      }
+      return {
+        valid: false,
+        cleaned,
+        error: `Enter the owner's 13-digit CNIC, or the chassis number from the registration book.`,
+      };
+    }
+    case 'date': {
+      // MTMIS registration date: YYYY-MM-DD, a real past date.
+      const cleaned = trimmed;
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(cleaned);
+      if (!m) {
+        return {
+          valid: false,
+          cleaned,
+          error: `${field.label} is the date on the registration book — pick it from the calendar.`,
+        };
+      }
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (
+        d.getFullYear() !== Number(m[1]) ||
+        d.getMonth() !== Number(m[2]) - 1 ||
+        d.getDate() !== Number(m[3]) ||
+        Number(m[1]) < 1950 ||
+        d > today
+      ) {
+        return {
+          valid: false,
+          cleaned,
+          error: `${field.label} must be a real date in the past.`,
+        };
+      }
+      return { valid: true, cleaned };
     }
   }
 }

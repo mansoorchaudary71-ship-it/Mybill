@@ -1,4 +1,4 @@
-import { Zap, Flame, Droplets, Wifi, Smartphone, Trash2 } from "lucide-react";
+import { Zap, Flame, Droplets, Wifi, Smartphone, Trash2, Car, Ticket } from "lucide-react";
 import { ProviderCategory } from "../utils/providers";
 
 interface CategoryIconProps {
@@ -32,6 +32,14 @@ const CATEGORY_STYLES: Record<ProviderCategory, { bg: string; text: string }> =
       bg: "bg-oneui-teal-soft",
       text: "text-oneui-teal",
     },
+    vehicle: {
+      bg: "bg-oneui-green-soft",
+      text: "text-oneui-green",
+    },
+    challan: {
+      bg: "bg-oneui-sky-soft",
+      text: "text-oneui-sky",
+    },
     other: {
       bg: "bg-oneui-teal-soft",
       text: "text-oneui-teal",
@@ -55,6 +63,8 @@ export function CategoryIcon({ category, size = "md" }: CategoryIconProps) {
       {category === "internet" && <Wifi className={iconClass} />}
       {category === "cellular" && <Smartphone className={iconClass} />}
       {category === "sanitation" && <Trash2 className={iconClass} />}
+      {category === "vehicle" && <Car className={iconClass} />}
+      {category === "challan" && <Ticket className={iconClass} />}
       {category === "other" && <Trash2 className={iconClass} />}
     </span>
   );

@@ -1,14 +1,21 @@
 /**
  * Informational utility pages (Wave 2C).
  *
- * 21 pages, all kind 'info', lookup 'informational'. None of these pages
+ * 25 pages, all kind 'info', lookup 'informational'. None of these pages
  * fetches a bill: MyBillPak's live lookup covers the 11 PITC electricity
  * companies only. Each page explains what ID the provider asks for, links
  * to that provider's OFFICIAL portal (where the bill is actually checked),
- * lists verified helplines, and answers page-specific FAQs. The 20
+ * lists verified helplines, and answers page-specific FAQs. The 24
  * registry providers (everything except AJK) carry a Mode B handoff
  * block: a validated ID input, a save toggle, and a button that copies
  * the ID and opens the verified official portal.
+ *
+ * The 4 vehicle/challan pages (Dec 2026) follow the same pattern, with
+ * the same tabs — the only differences are the first tab's label
+ * ("Check Challan" / "Check Record"), no "bill" in the headings, a
+ * WhatsApp page-share row, and an Urdu step list in the Find your ID
+ * tab. Their portals are captcha/session-gated, so they are handoffs,
+ * not live lookups — the same as every other non-PITC page.
  *
  * Verification rule applied throughout: every ID format, portal URL,
  * helpline and tariff figure below was checked against a citable source
@@ -113,7 +120,8 @@ function infoRoute(spec: InfoSpec): RouteRecord {
     findId: spec.findId,
     faq: spec.faq,
     lookup: "informational",
-    /** Only pages that still show Urdu text (AJK) load the font. */
+    /** Only pages that still show Urdu text (AJK, the 4 vehicle/challan
+        pages) load the font. */
     usesUrdu: spec.usesUrdu,
   };
 }
@@ -156,6 +164,16 @@ const CELLULAR_SIBLINGS = [
   { label: "Zong Bill", href: "/zong-bill/" },
   { label: "Telenor Bill", href: "/telenor-bill/" },
   { label: "Ufone Bill", href: "/ufone-bill/" },
+];
+
+const CHALLAN_SIBLINGS = [
+  { label: "Punjab e-Challan", href: "/punjab-e-challan/" },
+  { label: "Islamabad e-Challan", href: "/islamabad-e-challan/" },
+];
+
+const VEHICLE_SIBLINGS = [
+  { label: "Punjab Vehicle Verification", href: "/punjab-vehicle-verification/" },
+  { label: "Sindh Vehicle Verification", href: "/sindh-vehicle-verification/" },
 ];
 
 export const routes: RouteRecord[] = [
@@ -1568,6 +1586,325 @@ export const routes: RouteRecord[] = [
       {
         q: "How do I pay my Ufone postpaid bill?",
         a: "In the My Ufone app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number.",
+      },
+    ],
+  }),
+  /* ---------------------------------------------------------------- */
+  /* Punjab e-Challan (PSCA)                                            */
+  /* Portal: echallan.psca.gop.pk — plate + CNIC-or-chassis + captcha  */
+  /* (verified from the portal's own page source, Dec 2026). Payment:  */
+  /* PSID via e-Pay Punjab / banking / ATM / JazzCash / Easypaisa.     */
+  /* Helpline 15 option 6 (PakWheels); genuine SMS only from 9915      */
+  /* (PSCA advisory Sep 2026). SMS 8119/9988 from the brief could NOT  */
+  /* be verified for e-challan (8119 is K-Electric's SMS) — not used.  */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/punjab-e-challan/",
+    label: "Punjab e-Challan",
+    title: "Punjab e-Challan Check Online 2026 | MyBillPak",
+    description:
+      "Check your Punjab e-challan online by plate number and CNIC on the official PSCA portal. See the fine, pay by PSID, and dispute a wrong challan online.",
+    hubLabel: "Vehicle & Challan Checks",
+    hubHref: "/vehicle-challan/",
+    siblings: CHALLAN_SIBLINGS,
+    usesUrdu: true,
+    content: [
+      { type: "handoff", provider: "punjab-echallan" },
+      {
+        type: "links",
+        items: [
+          { label: "Islamabad e-Challan", href: "/islamabad-e-challan/" },
+          { label: "Punjab Vehicle Verification", href: "/punjab-vehicle-verification/" },
+          { label: "Sindh Vehicle Verification", href: "/sindh-vehicle-verification/" },
+          { label: "Vehicle & Challan Checks", href: "/vehicle-challan/" },
+        ],
+      },
+    ],
+    findId: [
+      {
+        type: "paragraph",
+        text: "You need two things: the plate number, as printed on the number plate (letters then digits, e.g. ABC-1234), and either the registered owner's 13-digit CNIC without dashes or the chassis number from the registration book. The PSCA portal asks for both, plus a captcha. Only the plate number is copied and saved here — the CNIC or chassis number is typed again on the portal.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "اپنا چالان کیسے چیک کریں",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنی گاڑی کی نمبر پلیٹ دیکھیں اور حروف اور ہندسے ویسے ہی لکھیں جیسے پلیٹ پر ہیں — مثلاً ABC-1234۔",
+          "رجسٹرڈ مالک کا 13 ہندسوں کا شناختی کارڈ نمبر بغیر ڈیش کے لکھیں، یا رجسٹریشن بک سے چیسس نمبر۔",
+          "اوپر والے خانوں میں نمبر لکھ کر بٹن دبائیں — آپ کا نمبر کاپی ہو جائے گا اور سرکاری پورٹل کھل جائے گا۔",
+          "پورٹل پر نمبر پیسٹ کریں، سیکیورٹی کوڈ مکمل کریں اور اپنا چالان دیکھیں۔",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check my Punjab e-challan on MyBillPak?",
+        a: "No. Punjab e-challans live on the PSCA portal, which asks for the plate number plus the owner's CNIC or chassis number and a security code — another website cannot read it. This page checks your plate format, copies it, and opens the official PSCA portal, where you paste it and complete the check.",
+      },
+      {
+        q: "Do I need my CNIC or my chassis number?",
+        a: "Either one. The PSCA portal asks for the plate number and then the CNIC or chassis number — the registered owner's 13-digit CNIC without dashes, or the chassis number from the registration book. Both work; you do not need both.",
+      },
+      {
+        q: "How do I pay a Punjab e-challan?",
+        a: "The challan carries a PSID (Payment Slip ID). Pay it through the e-Pay Punjab app, internet or mobile banking, an ATM, JazzCash or Easypaisa — any of these accepts a PSID. Do not pay a challan from a link in a text message; genuine PSCA messages come only from 9915 and never include a payment link.",
+      },
+      {
+        q: "Punjab e-challan kaise check karein?",
+        a: "Plate number aur malik ka CNIC ya chassis number tayyar rakhein, phir oopar wale form mein plate likhein — button aap ko PSCA ke official portal par le jayega, jahan number paste kar ke captcha mukammal karein aur challan dekhein.",
+      },
+      {
+        q: "I got a challan for a vehicle I sold. What do I do?",
+        a: "Dispute it on the PSCA portal's review section with your proof (sale deed or transfer papers). PSCA says a wrong challan is cancelled within 24 hours of the review. If the vehicle is still registered in your name, transfer it at the Excise office so future challans stop coming to you.",
+      },
+      {
+        q: "What is the PSCA e-challan helpline?",
+        a: "Dial 15 and choose option 6 for e-challan help. Genuine challan SMS come only from 9915 — any message from another number asking you to pay a challan is fake.",
+      },
+    ],
+  }),
+  /* ---------------------------------------------------------------- */
+  /* Islamabad e-Challan (ITP)                                           */
+  /* Portal: traffic.islamabadpolice.gov.pk/Echallan — plate OR CNIC   */
+  /* + captcha (three independent guides, Oct 2026; the VM cannot      */
+  /* reach the portal directly). Helplines: 1915 (ITP) and             */
+  /* 051-9001541 (e-challan queries). Rawalpindi is NOT on this        */
+  /* portal — it is Punjab (PSCA).                                       */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/islamabad-e-challan/",
+    label: "Islamabad e-Challan",
+    title: "Islamabad e-Challan Check Online 2026 | MyBillPak",
+    description:
+      "Check your Islamabad e-challan online by vehicle number or CNIC on the official ITP portal. See the fine, pay it online, and find the 1915 helpline.",
+    hubLabel: "Vehicle & Challan Checks",
+    hubHref: "/vehicle-challan/",
+    siblings: CHALLAN_SIBLINGS,
+    usesUrdu: true,
+    content: [
+      { type: "handoff", provider: "islamabad-echallan" },
+      {
+        type: "links",
+        items: [
+          { label: "Punjab e-Challan", href: "/punjab-e-challan/" },
+          { label: "Punjab Vehicle Verification", href: "/punjab-vehicle-verification/" },
+          { label: "Sindh Vehicle Verification", href: "/sindh-vehicle-verification/" },
+          { label: "Vehicle & Challan Checks", href: "/vehicle-challan/" },
+        ],
+      },
+    ],
+    findId: [
+      {
+        type: "paragraph",
+        text: "You need one thing: the plate number as on the vehicle (e.g. ABC-1234), or the registered owner's 13-digit CNIC without dashes. The ITP portal accepts either, plus a captcha. Rawalpindi plates are not on this portal — Rawalpindi is in Punjab, so its challans are on the PSCA portal.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "اپنا چالان کیسے چیک کریں",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنی گاڑی کی نمبر پلیٹ دیکھیں اور نمبر ویسا ہی لکھیں جیسا پلیٹ پر ہے — مثلاً ABC-1234۔",
+          "نمبر پلیٹ نہیں ہے تو مالک کا 13 ہندسوں کا شناختی کارڈ نمبر بغیر ڈیش کے لکھیں۔",
+          "اوپر والے خانے میں نمبر لکھ کر بٹن دبائیں — آپ کا نمبر کاپی ہو جائے گا اور اسلام آباد ٹریفک پولیس کا پورٹل کھل جائے گا۔",
+          "پورٹل پر نمبر پیسٹ کریں اور سیکیورٹی کوڈ مکمل کریں۔",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check my Islamabad e-challan on MyBillPak?",
+        a: "No. Islamabad e-challans live on the Islamabad Traffic Police portal, which asks for the vehicle number or CNIC plus a captcha — another website cannot read it. This page checks your format, copies the number, and opens the official ITP portal, where you paste it and complete the check.",
+      },
+      {
+        q: "Do I search by plate number or by CNIC?",
+        a: "Either. The ITP portal accepts the vehicle number as on the plate, or the registered owner's 13-digit CNIC without dashes. Use whichever you have — the result is the same.",
+      },
+      {
+        q: "My challan is from Rawalpindi. Is it on this portal?",
+        a: "No. Rawalpindi is in Punjab, so its challans are issued by the Punjab Safe Cities Authority and checked on the PSCA portal — use the Punjab e-Challan page on this site instead.",
+      },
+      {
+        q: "Islamabad e-challan check karne ka tarika kya hai?",
+        a: "Plate number ya malik ka CNIC tayyar rakhein, oopar wale form mein likhein — button aap ko Islamabad Traffic Police ke official portal par le jayega, jahan number paste kar ke captcha mukammal karein aur challan dekhein.",
+      },
+      {
+        q: "How do I pay an Islamabad e-challan?",
+        a: "Pay through the secure payment option on the ITP portal, or at designated bank branches and through banking apps that list ITP as a biller. Keep the payment receipt until the challan shows as paid on the portal.",
+      },
+      {
+        q: "What number do I call about an Islamabad e-challan?",
+        a: "The ITP traffic helpline is 1915. For e-challan queries you can also call 051-9001541. In an emergency, dial 15.",
+      },
+    ],
+  }),
+  /* ---------------------------------------------------------------- */
+  /* Punjab Vehicle Verification (MTMIS)                                */
+  /* Portal: mtmis.excise.punjab.gov.pk — plate + REGISTRATION DATE    */
+  /* (required) + captcha (verified 14 Nov 2026; the VM cannot reach   */
+  /* the portal directly — firewall blocks the fetcher). SMS 8785      */
+  /* (PITB launch note + guides) and helpline 1035 (dept website).    */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/punjab-vehicle-verification/",
+    label: "Punjab Vehicle Verification",
+    title: "Punjab Vehicle Verification Online 2026 | MyBillPak",
+    description:
+      "Verify a Punjab vehicle online by registration number and date on the official MTMIS portal. Check the owner and token tax — or text the number to 8785.",
+    hubLabel: "Vehicle & Challan Checks",
+    hubHref: "/vehicle-challan/",
+    siblings: VEHICLE_SIBLINGS,
+    usesUrdu: true,
+    content: [
+      { type: "handoff", provider: "punjab-vehicle" },
+      {
+        type: "links",
+        items: [
+          { label: "Sindh Vehicle Verification", href: "/sindh-vehicle-verification/" },
+          { label: "Punjab e-Challan", href: "/punjab-e-challan/" },
+          { label: "Islamabad e-Challan", href: "/islamabad-e-challan/" },
+          { label: "Vehicle & Challan Checks", href: "/vehicle-challan/" },
+        ],
+      },
+    ],
+    findId: [
+      {
+        type: "paragraph",
+        text: "You need two things: the registration number as printed on the plate and the registration book (e.g. ABC-1234), and the registration date from the book or smart card. The MTMIS form marks the date required — it will not search without it. Only the number is copied and saved here — the date is picked again on the portal.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "گاڑی کی تصدیق کیسے کریں",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "گاڑی کی نمبر پلیٹ یا رجسٹریشن بک دیکھیں اور رجسٹریشن نمبر ویسا ہی لکھیں — مثلاً ABC-1234۔",
+          "رجسٹریشن بک یا سمارٹ کارڈ سے رجسٹریشن کی تاریخ دیکھیں — پورٹل تاریخ کے بغیر تلاش نہیں کرتا۔",
+          "اوپر والے خانوں میں نمبر اور تاریخ لکھ کر بٹن دبائیں — آپ کا نمبر کاپی ہو جائے گا اور MTMIS پورٹل کھل جائے گا۔",
+          "پورٹل پر نمبر پیسٹ کریں، تاریخ منتخب کریں اور سیکیورٹی کوڈ مکمل کریں۔",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check a Punjab vehicle on MyBillPak?",
+        a: "No. Punjab vehicle records live on the MTMIS portal of the Excise Department, which asks for the registration number and date plus a captcha — another website cannot read it. This page checks your number format, copies it, and opens the official MTMIS portal, where you paste it and complete the check.",
+      },
+      {
+        q: "Why does the portal ask for a registration date?",
+        a: "The current MTMIS form marks the registration date required — it will not search without it. The date is on the registration book or the smart card. Pick it from the calendar on this page and again on the portal.",
+      },
+      {
+        q: "What number formats does the MTMIS portal accept?",
+        a: "The portal's own examples are LXZ 123, LXZ 0123, LXZ 1111 and LXZ-07-1111 — the letters from the plate followed by the digits. Enter your number the same way, without spaces or dashes, and it will be accepted.",
+      },
+      {
+        q: "Can I check a Punjab vehicle by SMS?",
+        a: "Yes. Text the registration number to 8785 and the owner, chassis, engine and token tax details come back by reply. The SMS check works for Punjab-registered vehicles only.",
+      },
+      {
+        q: "What does the MTMIS record show?",
+        a: "The owner's name and father or husband name, make, model and year, chassis and engine numbers, colour, vehicle category, the token tax paid up to, and any pending tax.",
+      },
+      {
+        q: "The record doesn't match the car. What do I do?",
+        a: "Stop the deal. Check the chassis and engine numbers stamped on the car itself against the registration book, and contact the district Excise office — the Excise helpline is 1035. Never pay for a vehicle whose book, plate and MTMIS record do not agree.",
+      },
+    ],
+  }),
+  /* ---------------------------------------------------------------- */
+  /* Sindh Vehicle Verification (Excise Sindh)                         */
+  /* Portal: excise.gos.pk/online-services/vehicle-verification —     */
+  /* category (two/four-wheeler) + plate + security check (urdupoint,  */
+  /* 9 Nov 2026, official link). Call centre (021) 111-374-634; CPLC  */
+  /* stolen check 1102 / 021-35662222 / 021-35682222. No SMS option.   */
+  /* ---------------------------------------------------------------- */
+  infoRoute({
+    path: "/sindh-vehicle-verification/",
+    label: "Sindh Vehicle Verification",
+    title: "Sindh Vehicle Verification Online 2026 | MyBillPak",
+    description:
+      "Verify a Sindh vehicle online by registration number on the official Excise Sindh portal. Check the owner and record for Karachi and all Sindh plates.",
+    hubLabel: "Vehicle & Challan Checks",
+    hubHref: "/vehicle-challan/",
+    siblings: VEHICLE_SIBLINGS,
+    usesUrdu: true,
+    content: [
+      { type: "handoff", provider: "sindh-vehicle" },
+      {
+        type: "links",
+        items: [
+          { label: "Punjab Vehicle Verification", href: "/punjab-vehicle-verification/" },
+          { label: "Punjab e-Challan", href: "/punjab-e-challan/" },
+          { label: "Islamabad e-Challan", href: "/islamabad-e-challan/" },
+          { label: "Vehicle & Challan Checks", href: "/vehicle-challan/" },
+        ],
+      },
+    ],
+    findId: [
+      {
+        type: "paragraph",
+        text: "You need the registration number as printed on the number plate (e.g. ABC-123 or KHI-1234). On the portal you also pick the vehicle category — two-wheeler or four-wheeler — before the search. The portal also offers a search by CNIC, if you know the owner's 13-digit number.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "گاڑی کی تصدیق کیسے کریں",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "گاڑی کی نمبر پلیٹ دیکھیں اور رجسٹریشن نمبر ویسا ہی لکھیں — مثلاً ABC-123 یا KHI-1234۔",
+          "اوپر والے خانے میں نمبر لکھ کر بٹن دبائیں — آپ کا نمبر کاپی ہو جائے گا اور سندھ ایکسائز کا پورٹل کھل جائے گا۔",
+          "پورٹل پر گاڑی کی قسم منتخب کریں — دو پہیہ یا چار پہیہ — اور نمبر پیسٹ کریں۔",
+          "شناختی کارڈ سے بھی تلاش ممکن ہے — پورٹل پر CNIC والا آپشن استعمال کریں۔",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check a Sindh vehicle on MyBillPak?",
+        a: "No. Sindh vehicle records live on the Excise Department's portal, which asks for the vehicle category and registration number plus a security check — another website cannot read it. This page checks your number format, copies it, and opens the official Excise Sindh portal, where you paste it and complete the check.",
+      },
+      {
+        q: "What do I enter on the Sindh portal?",
+        a: "Pick the vehicle category — two-wheeler or four-wheeler — then enter the registration number as on the plate. The portal also offers a search by the owner's CNIC if you know the 13-digit number.",
+      },
+      {
+        q: "Does it work for Karachi plates?",
+        a: "Yes. Karachi, Hyderabad and all other Sindh registrations are checked on the same Excise Sindh portal.",
+      },
+      {
+        q: "Sindh vehicle verification kaise karein?",
+        a: "Registration number tayyar rakhein, oopar wale form mein likhein — button aap ko Excise Sindh ke official portal par le jayega, jahan category chunein, number paste karein aur security check mukammal karein.",
+      },
+      {
+        q: "How do I check if a Sindh vehicle is stolen?",
+        a: "A clean Excise record does not prove a vehicle is not stolen — always check the chassis and engine numbers on the vehicle itself. For a stolen-vehicle check, call the Citizens-Police Liaison Committee (CPLC) Karachi on 1102, 021-35662222 or 021-35682222 with the registration, engine and chassis numbers.",
+      },
+      {
+        q: "How do I pay Sindh motor vehicle tax?",
+        a: "Through the Excise Department's online portal and banking apps, or the Epayment GOS app. The Sindh Excise call centre is (021) 111-374-634.",
       },
     ],
   }),

@@ -56,6 +56,8 @@ const CATEGORY_FALLBACK: Record<
   internet: { from: "#4F46E5", to: "#312E81" },
   cellular: { from: "#059669", to: "#065F46" },
   sanitation: { from: "#65A30D", to: "#3F6212" },
+  vehicle: { from: "#166534", to: "#14532D" },
+  challan: { from: "#1D4ED8", to: "#1E3A8A" },
   other: { from: "#65A30D", to: "#3F6212" },
 };
 

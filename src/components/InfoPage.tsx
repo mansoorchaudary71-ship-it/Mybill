@@ -3,11 +3,14 @@
  * (src/data/routes/info.ts). Reads the current route record via the
  * router context, so SSR prerender and client agree.
  *
- * Records WITH a Mode B handoff block (the 20 providers that redirect
+ * Records WITH a Mode B handoff block (the 24 providers that redirect
  * to their own portal) render as three tabs — Check Bill (the handoff
  * form, open by default), Find your ID (the record's condensed findId
  * lines) and FAQs — with the related-links row below the tabs. No
- * article prose is rendered on these pages.
+ * article prose is rendered on these pages. Vehicle/challan pages use
+ * the same tabs with a different first-tab label ("Check Challan" /
+ * "Check Record") and a WhatsApp page-share row, and their headings
+ * drop the word "bill".
  *
  * Records WITHOUT a handoff (AJK) render the classic layout unchanged:
  * H1, content card, FAQ section.
@@ -34,8 +37,24 @@ export function InfoPage(): ReactElement {
   const links = content.find((b) => b.type === "links");
 
   if (handoff) {
-    const providerName =
-      getProviderById(handoff.provider)?.name ?? "this provider";
+    const provider = getProviderById(handoff.provider);
+    const providerName = provider?.name ?? "this provider";
+    // Vehicle/challan pages are not bills: the tab, FAQ and links
+    // headings drop the word "bill", and a WhatsApp page-share row
+    // appears below the tabs (shares the PAGE url, not a result —
+    // handoff pages have no result card).
+    const noun = provider?.checkNoun ?? "bill";
+    const isBill = noun === "bill";
+    const checkLabel =
+      provider?.category === "challan"
+        ? "Check Challan"
+        : provider?.category === "vehicle"
+          ? "Check Record"
+          : "Check Bill";
+    const shareable = provider?.category === "vehicle" || provider?.category === "challan";
+    const shareHref = shareable
+      ? `https://wa.me/?text=${encodeURIComponent(`${route?.title ?? providerName} ${route?.canonical ?? ""}`)}`
+      : "";
     return (
       <div className="space-y-8">
         <section className="pt-2 space-y-3">
@@ -45,12 +64,34 @@ export function InfoPage(): ReactElement {
           checkBill={<PortalHandoff providerId={handoff.provider} />}
           findId={route?.findId ?? []}
           faq={faq}
-          faqHeading={`Frequently asked questions about ${providerName} bills`}
+          faqHeading={
+            isBill
+              ? `Frequently asked questions about ${providerName} bills`
+              : `Frequently asked questions about ${providerName}`
+          }
+          checkLabel={checkLabel}
         />
+        {shareable ? (
+          <section className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200/80 dark:border-line bg-surface shadow-sm p-4">
+            <p className="text-sm text-ink-2">
+              Know someone who needs this check? Share this page:
+            </p>
+            <a
+              href={shareHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-gradient inline-flex min-h-[40px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium text-white shadow-oneui transition-all hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+            >
+              Share on WhatsApp
+            </a>
+          </section>
+        ) : null}
         {links ? (
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-ink">
-              Related {providerName} bill checks and tools
+              {isBill
+                ? `Related ${providerName} bill checks and tools`
+                : `Related ${providerName} checks and tools`}
             </h2>
             <ContentBlocks blocks={[links]} />
           </section>

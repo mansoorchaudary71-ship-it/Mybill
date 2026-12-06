@@ -52,12 +52,13 @@ test('fetch mode is exactly the 11 PITC DISCOs — the only live in-site lookup'
   }
 });
 
-test('the registry also carries the 20 handoff providers (verified portal, no fake lookup)', () => {
-  assert.equal(PROVIDERS.length, 31);
-  assert.equal(HANDOFF_PROVIDERS.length, 20);
+test('the registry also carries the 24 handoff providers (verified portal, no fake lookup)', () => {
+  assert.equal(PROVIDERS.length, 35);
+  assert.equal(HANDOFF_PROVIDERS.length, 24);
   const handoffIds = HANDOFF_PROVIDERS.map((p) => p.id).sort();
   assert.deepEqual(handoffIds, [
-    'jazz', 'ke', 'kwsc', 'nayatel', 'ptcl', 'sngpl', 'ssgc',
+    'islamabad-echallan', 'jazz', 'ke', 'kwsc', 'nayatel', 'ptcl',
+    'punjab-echallan', 'punjab-vehicle', 'sindh-vehicle', 'sngpl', 'ssgc',
     'stormfiber', 'suthra-punjab', 'telenor', 'transworld', 'ufone',
     'wasa-fsd', 'wasa-gujranwala', 'wasa-lahore', 'wasa-multan',
     'wasa-rwp', 'wi-tribe', 'worldcall', 'zong',
@@ -67,11 +68,19 @@ test('the registry also carries the 20 handoff providers (verified portal, no fa
     // The route is the real page path — it is NOT always /<id>-bill/:
     // ke → /k-electric-bill/, wasa-fsd → /wasa-faisalabad-bill/,
     // wasa-rwp → /wasa-rawalpindi-bill/, kwsc → /kwsc-karachi-bill/.
+    // Vehicle/challan pages do not end in -bill/ at all
+    // (/punjab-e-challan/, /punjab-vehicle-verification/).
     // The cross-check test below pins every route to a registered page.
     assert.ok(
-      provider.route.startsWith('/') && provider.route.endsWith('-bill/'),
-      `${provider.id}: route must be a /...-bill/ page path`,
+      provider.route.startsWith('/') && provider.route.endsWith('/'),
+      `${provider.id}: route must be a /.../ page path`,
     );
+    if (provider.category !== 'vehicle' && provider.category !== 'challan') {
+      assert.ok(
+        provider.route.endsWith('-bill/'),
+        `${provider.id}: route must be a /...-bill/ page path`,
+      );
+    }
     // Every handoff provider has a verified portal URL — except Wi-Tribe,
     // whose customer portal no longer resolves (licence revoked 2021):
     // a missing link is honest, a guessed one is not.
@@ -166,6 +175,29 @@ test('validateProviderId handles every verified ID format', () => {
   // Freetext IDs: non-empty only, never a guessed format.
   assert.equal(validateProviderId(byId('transworld'), 'CUST-001').valid, true);
   assert.equal(validateProviderId(byId('worldcall'), '   ').valid, false);
+  // Vehicle/challan (Dec 2026): plates are 2–4 letters then 2–8 digits.
+  // Punjab e-challan: plate + CNIC or chassis (secondary required).
+  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-1234', '3520112345678').valid, true);
+  assert.equal(validateProviderId(byId('punjab-echallan'), 'abc1234', 'ABC12345678901234').valid, true);
+  assert.equal(validateProviderId(byId('punjab-echallan'), 'lea-1234', '3520112345678').cleaned, 'LEA1234');
+  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-1234').valid, false);
+  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-123456789').valid, false);
+  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-1234', '123').valid, false);
+  // Islamabad e-challan: plate OR 13-digit CNIC, single field.
+  assert.equal(validateProviderId(byId('islamabad-echallan'), 'ABC-1234').valid, true);
+  assert.equal(validateProviderId(byId('islamabad-echallan'), '3520112345678').valid, true);
+  assert.equal(validateProviderId(byId('islamabad-echallan'), 'ABC').valid, false);
+  // MTMIS: plate + registration date (required, must be a real past date).
+  const mtmis = validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', '2020-05-14');
+  assert.equal(mtmis.valid, true);
+  assert.equal(mtmis.cleanedSecondary, '2020-05-14');
+  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111').valid, false);
+  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', '2099-01-01').valid, false);
+  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', 'not-a-date').valid, false);
+  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', '2020-02-30').valid, false);
+  // Sindh: plate only.
+  assert.equal(validateProviderId(byId('sindh-vehicle'), 'KHI-1234').valid, true);
+  assert.equal(validateProviderId(byId('sindh-vehicle'), '123').valid, false);
 });
 
 test('no demo-bill generation exists in providers (real bills only)', () => {
@@ -224,7 +256,10 @@ test('every provider that declares a logoImage has the file on disk', () => {
   // 7 true-vector SVGs (pushable) + raster logos (PNG/WebP) that live in
   // public/logos/ on disk and are uploaded via the GitHub web UI. The
   // initials monogram stays only as a runtime fallback when an image
-  // fails to load — no provider relies on it by design any more.
+  // fails to load — no provider relies on it by design any more,
+  // except the 4 vehicle/challan pages (Dec 2026), whose government
+  // marks are not reproduced: their logos are brand-color monogram
+  // SVGs by design, not fakes of the official marks.
   const withoutLogo = PROVIDERS.filter((p) => !getProviderIdentity(p).logoImage).map((p) => p.id);
   assert.deepEqual(withoutLogo.sort(), []);
 });

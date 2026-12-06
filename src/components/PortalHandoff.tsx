@@ -114,6 +114,10 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
   const hasPortal = Boolean(provider.portalUrl);
   const primary = spec.primary;
   const secondary = spec.secondary;
+  // What is being checked: 'bill' by default; '' for vehicle/challan
+  // pages, where the provider name already says it (no stray "bill").
+  const noun = provider.checkNoun ?? "bill";
+  const isBill = noun === "bill";
 
   const persistSave = (cleaned: string, label: string) => {
     const entry: SavedRef = {
@@ -169,7 +173,11 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
     // nothing — the portal is open and the ID stays visible in the
     // input for manual typing.
     if (copied) {
-      setToast("Account ID copied! Paste it directly on the official portal.");
+      setToast(
+        isBill
+          ? "Account ID copied! Paste it directly on the official portal."
+          : `${primary.label} copied! Paste it directly on the official portal.`,
+      );
     }
   };
 
@@ -183,12 +191,14 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
       <div className="space-y-1.5">
         <h2 className="text-lg font-semibold text-ink">
           {hasPortal
-            ? `Check your ${provider.name} bill on the official portal`
+            ? `Check your ${provider.name}${noun ? ` ${noun}` : ""} on the official portal`
             : `Save your ${provider.name} ID for next month`}
         </h2>
         <p className="text-sm leading-relaxed text-ink-2">
           {hasPortal
-            ? `MyBillPak does not fetch ${provider.name} bills — ${provider.name} runs its own billing system. Type your ${primary.label.toLowerCase()} below: this page checks the format, copies the ID, and opens the official portal, where you paste it and sign in.`
+            ? isBill
+              ? `MyBillPak does not fetch ${provider.name} bills — ${provider.name} runs its own billing system. Type your ${primary.label.toLowerCase()} below: this page checks the format, copies the ID, and opens the official portal, where you paste it and sign in.`
+              : `MyBillPak cannot check this for you — ${provider.name} keeps its records behind its own security check. Type your ${primary.label.toLowerCase()} below: this page checks the format, copies it, and opens the official portal, where you paste it and complete the check.`
             : `${provider.name} no longer runs a customer bill portal you can open from here, so there is no portal button below. Save your ${primary.label.toLowerCase()} here and it is one tap next month — or check your bill through the email or SMS ${provider.name} sent, or call the helpline ${provider.helpline}.`}
         </p>
       </div>
@@ -233,7 +243,11 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
               type="text"
               inputMode={inputMode}
               autoCapitalize={
-                primary.kind === "ccode" || primary.kind === "alphanumeric"
+                primary.kind === "ccode" ||
+                primary.kind === "alphanumeric" ||
+                primary.kind === "vehicle" ||
+                primary.kind === "plate-or-cnic" ||
+                primary.kind === "cnic-or-chassis"
                   ? "characters"
                   : "none"
               }
@@ -263,8 +277,11 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
             <div className="search-bar flex items-center rounded-full px-[18px]">
               <input
                 id={`handoff-${provider.id}-2`}
-                type="text"
+                type={secondary.kind === "date" ? "date" : "text"}
                 inputMode={secondary.kind === "phone" ? "numeric" : "text"}
+                autoCapitalize={
+                  secondary.kind === "cnic-or-chassis" ? "characters" : "none"
+                }
                 autoComplete="off"
                 spellCheck={false}
                 value={secondValue}
@@ -377,7 +394,10 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
           >
             {hasPortal ? (
               <>
-                <span>Check Bill on Official {provider.name} Portal</span>
+                <span>
+                  Check{isBill ? " Bill" : ""} on Official {provider.name}{" "}
+                  Portal
+                </span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </>
             ) : (

@@ -308,13 +308,13 @@ export const routes: RouteRecord[] = [
     heading: "About MyBillPak",
     title: "About MyBillPak 2026 — Who Runs This Site | MyBillPak",
     description:
-      "MyBillPak is a free, independent bill checker for 31 Pakistani utilities, run by Muhammad Mansoor Haidar. No sign-up, no account.",
+      "MyBillPak is a free, independent bill checker for 35 Pakistani utilities and vehicle checks, run by Muhammad Mansoor Haidar. No sign-up, no account.",
     pageType: "AboutPage",
     content: [
       { type: "heading", level: 2, text: "What MyBillPak is" },
       {
         type: "paragraph",
-        text: "MyBillPak is a free, independent checker for Pakistani utility bills. It covers 31 providers — electricity, gas, water, telecom, cellular and sanitation — and shows you the real bill, not a sample and not a guess. There is no sign-up, no account and no payment: open the site, enter the number from your bill, and check it.",
+        text: "MyBillPak is a free, independent checker for Pakistani utility bills. It covers 35 providers — electricity, gas, water, telecom, cellular, sanitation, vehicle record and traffic e-challan — and shows you the real bill or record from the official source, not a sample and not a guess. There is no sign-up, no account and no payment: open the site, enter the number from your bill, and check it.",
       },
       { type: "heading", level: 2, text: "The two ways a bill is checked" },
       {
@@ -552,7 +552,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "The service" },
       {
         type: "paragraph",
-        text: "MyBillPak is a free, independent tool for checking duplicate utility bills in Pakistan. It covers 31 providers: the 11 PITC electricity distribution companies, checked directly on this site, and 20 other providers (K-Electric, gas, water, telecom, cellular and sanitation), checked by opening each provider's own official portal. The service is provided as-is, with no sign-up, no account and no payment.",
+        text: "MyBillPak is a free, independent tool for checking duplicate utility bills in Pakistan. It covers 35 providers: the 11 PITC electricity distribution companies, checked directly on this site, and 24 other providers (K-Electric, gas, water, telecom, cellular, sanitation, vehicle record and traffic e-challan), checked by opening each provider's own official portal. The service is provided as-is, with no sign-up, no account and no payment.",
       },
       { type: "heading", level: 2, text: "Acceptable use" },
       {

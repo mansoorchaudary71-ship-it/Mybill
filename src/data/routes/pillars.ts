@@ -43,6 +43,7 @@ const HUBS = [
   { path: "/water-bills/", label: "Water Bills" },
   { path: "/internet-bills/", label: "Internet Bills" },
   { path: "/suthra-punjab/", label: "Suthra Punjab" },
+  { path: "/vehicle-challan/", label: "Vehicle & Challan Checks" },
 ];
 
 function hubSiblings(selfPath: string) {
@@ -242,6 +243,28 @@ const HUB_LINKS: Record<string, HubLink[]> = {
       href: "/help-center/",
     },
   ],
+  "/vehicle-challan/": [
+    {
+      label: "Punjab e-Challan",
+      note: "Check by plate number and CNIC on the PSCA portal.",
+      href: "/punjab-e-challan/",
+    },
+    {
+      label: "Islamabad e-Challan",
+      note: "Check by vehicle number or CNIC on the ITP portal.",
+      href: "/islamabad-e-challan/",
+    },
+    {
+      label: "Punjab Vehicle Verification",
+      note: "MTMIS record by registration number and date — or SMS 8785.",
+      href: "/punjab-vehicle-verification/",
+    },
+    {
+      label: "Sindh Vehicle Verification",
+      note: "Excise Sindh record by registration number, all Sindh plates.",
+      href: "/sindh-vehicle-verification/",
+    },
+  ],
 };
 
 const LINK_HEADINGS: Record<string, string> = {
@@ -250,6 +273,7 @@ const LINK_HEADINGS: Record<string, string> = {
   "/water-bills/": "Water bill pages by city",
   "/internet-bills/": "Internet bill pages",
   "/suthra-punjab/": "Suthra Punjab — bill check, tools and help",
+  "/vehicle-challan/": "Vehicle and e-challan checks",
 };
 
 function HubPage(): ReactElement {
@@ -828,6 +852,102 @@ const civicFaqs = [
 /* Records                                                             */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* Vehicle & challan hub                                               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Vehicle & Challan Checks (Dec 2026). Four handoff checks — Punjab
+ * and Islamabad e-challan, Punjab MTMIS and Sindh vehicle
+ * verification. All four portals are captcha/session-gated, so no
+ * record is fetched here: each page prepares the visitor's details
+ * and opens the official portal. Fraud note: genuine PSCA challan SMS
+ * come only from 9915 and never include a payment link (PSCA advisory
+ * Sep 2026); 8119 is K-Electric's SMS, not an e-challan code.
+ */
+const vehicleContent: ContentBlock[] = [
+  {
+    type: "paragraph",
+    text: "Traffic challans and vehicle records in Pakistan live on four official portals — one per authority. MyBillPak does not fetch them: every portal asks for a security code, so each page below checks your details, copies them, and opens the official portal, where you paste them and complete the check. Free, no sign-up.",
+  },
+  { type: "heading", level: 2, text: "Which check do I need?" },
+  {
+    type: "table",
+    headers: ["Check", "Who runs it", "What you need"],
+    rows: [
+      [
+        "Punjab e-Challan",
+        "Punjab Safe Cities Authority (PSCA)",
+        "Plate number + CNIC or chassis number",
+      ],
+      [
+        "Islamabad e-Challan",
+        "Islamabad Traffic Police (ITP)",
+        "Plate number or CNIC",
+      ],
+      [
+        "Punjab Vehicle Verification",
+        "Excise Department (MTMIS)",
+        "Registration number + registration date",
+      ],
+      [
+        "Sindh Vehicle Verification",
+        "Excise Department, Sindh",
+        "Registration number + vehicle category",
+      ],
+    ],
+  },
+  {
+    type: "heading",
+    level: 2,
+    text: "Before you buy a used vehicle",
+  },
+  {
+    type: "paragraph",
+    text: "Check the MTMIS or Excise record first, then match the chassis and engine numbers stamped on the vehicle itself against the registration book, and confirm the token tax is paid up to date. In Sindh, also call the CPLC stolen-vehicle check on 1102 with the registration, engine and chassis numbers. Never pay for a vehicle whose book, plate and portal record do not agree.",
+  },
+  {
+    type: "callout",
+    tone: "warning",
+    text: "Genuine PSCA challan messages come only from 9915 and never include a payment link. A challan SMS from any other number, or with a link asking you to pay, is fake — pay only through the official portal, e-Pay Punjab, your bank, JazzCash or Easypaisa. MyBillPak never asks for your password or OTP.",
+  },
+  {
+    type: "callout",
+    tone: "info",
+    text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by the Punjab Safe Cities Authority, Islamabad Traffic Police, or any Excise department. All challans and vehicle records are issued by those authorities and checked on their own portals.",
+  },
+  {
+    type: "cta",
+    title: "Check a Punjab e-challan",
+    text: "Plate number and CNIC ready? The PSCA portal takes two minutes.",
+    label: "Check Punjab e-Challan",
+    href: "/punjab-e-challan/",
+  },
+];
+
+const vehicleFaqs = [
+  {
+    q: "Can MyBillPak show my challan or vehicle record directly?",
+    a: "No. All four portals — PSCA, Islamabad Traffic Police, MTMIS and Excise Sindh — ask for a security code, so another website cannot read them. Each page on this site checks your details, copies them, and opens the official portal, where you paste them and complete the check.",
+  },
+  {
+    q: "Which portal is for my vehicle?",
+    a: "Punjab plates use the PSCA portal for challans and MTMIS for the vehicle record. Islamabad plates use the Islamabad Traffic Police portal. Sindh plates use the Excise Sindh portal. Rawalpindi is in Punjab, so its challans are on the PSCA portal, not Islamabad's.",
+  },
+  {
+    q: "Can I check a vehicle by SMS?",
+    a: "In Punjab, yes: text the registration number to 8785 and the owner, chassis, engine and token tax details come back by reply. Sindh and the two e-challan portals have no SMS check.",
+  },
+  {
+    q: "What should I check before buying a used car?",
+    a: "The MTMIS or Excise record, the chassis and engine numbers stamped on the car itself against the registration book, and the token tax paid up to. In Sindh, also run the CPLC stolen-vehicle check on 1102 with the registration, engine and chassis numbers.",
+  },
+  {
+    q: "I got a challan SMS with a payment link. Is it real?",
+    a: "No. Genuine PSCA messages come only from 9915 and never include a payment link. Pay only through the official portal, e-Pay Punjab, your bank, JazzCash or Easypaisa — never from a link in a text message.",
+  },
+];
+
 function buildHubRecord(
   path: string,
   title: string,
@@ -894,5 +1014,13 @@ export const routes: RouteRecord[] = [
     "Suthra Punjab",
     civicContent,
     civicFaqs,
+  ),
+  buildHubRecord(
+    "/vehicle-challan/",
+    "Vehicle & Challan Checks in Pakistan 2026 | MyBillPak",
+    "Vehicle and e-challan checks in Pakistan: Punjab and Islamabad e-challan, Punjab MTMIS and Sindh vehicle verification on the official portals, free.",
+    "Vehicle & Challan Checks",
+    vehicleContent,
+    vehicleFaqs,
   ),
 ];

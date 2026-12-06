@@ -6,6 +6,8 @@
  * Tabs: Check Bill (the PortalHandoff form), Find your ID (the record's
  * condensed findId lines — location + format only), FAQs (the record's
  * FAQ accordion, so the FAQPage JSON-LD still matches visible content).
+ * Vehicle/challan pages pass a different check label ("Check Challan" /
+ * "Check Record") — the default stays "Check Bill" for the 20 bill pages.
  *
  * All three panels stay in the DOM — inactive panels get the `hidden`
  * attribute instead of being unmounted — so the prerendered HTML
@@ -19,17 +21,12 @@ import type { ContentBlock } from "../router/routes";
 
 type TabId = "check" | "find" | "faq";
 
-const TABS: Array<{ id: TabId; label: string }> = [
-  { id: "check", label: "Check Bill" },
-  { id: "find", label: "Find your ID" },
-  { id: "faq", label: "FAQs" },
-];
-
 export function CompanyTabs({
   checkBill,
   findId,
   faq,
   faqHeading = "Frequently asked questions",
+  checkLabel = "Check Bill",
 }: {
   /** The checker: PortalHandoff for handoff pages. */
   checkBill: ReactNode;
@@ -39,13 +36,21 @@ export function CompanyTabs({
   faq: Array<{ q: string; a: string }>;
   /** FAQ section heading — provider-specific so each page's h2 is unique. */
   faqHeading?: string;
+  /** Label of the first tab — "Check Bill" for bill pages, "Check
+      Challan" / "Check Record" for vehicle/challan pages. */
+  checkLabel?: string;
 }) {
   const [active, setActive] = useState<TabId>("check");
+  const TABS: Array<{ id: TabId; label: string }> = [
+    { id: "check", label: checkLabel },
+    { id: "find", label: "Find your ID" },
+    { id: "faq", label: "FAQs" },
+  ];
   return (
     <div className="space-y-6">
       <div
         role="tablist"
-        aria-label="Bill options"
+        aria-label="Check options"
         className="flex flex-wrap gap-2"
       >
         {TABS.map((tab) => {

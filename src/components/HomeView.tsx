@@ -624,6 +624,8 @@ export function HomeView({
     { key: "internet", label: "Telecom & Internet" },
     { key: "cellular", label: "Cellular" },
     { key: "sanitation", label: "Sanitation" },
+    { key: "vehicle", label: "Vehicle Record" },
+    { key: "challan", label: "Traffic e-Challan" },
   ];
   const categoryProviders: ProviderInfo[] =
     providerTab === "all"

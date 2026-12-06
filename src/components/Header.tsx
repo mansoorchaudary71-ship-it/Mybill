@@ -45,6 +45,9 @@ const CALCULATOR_LINKS = [
 
 const WATER_PROVIDERS = PROVIDERS.filter((p) => p.category === "water");
 const CELLULAR_PROVIDERS = PROVIDERS.filter((p) => p.category === "cellular");
+const VEHICLE_CHALLAN_PROVIDERS = PROVIDERS.filter(
+  (p) => p.category === "vehicle" || p.category === "challan",
+);
 
 function DropdownItem({ provider }: { provider: ProviderInfo }) {
   const identity = getProviderIdentity(provider);
@@ -258,6 +261,11 @@ export function SiteHeader({
             <NavLink href="/internet-bills/" label="Telecom & PTCL" />
             <NavDropdown label="Cellular">
               {CELLULAR_PROVIDERS.map((p) => (
+                <DropdownItem key={p.id} provider={p} />
+              ))}
+            </NavDropdown>
+            <NavDropdown label="Vehicle & Challan">
+              {VEHICLE_CHALLAN_PROVIDERS.map((p) => (
                 <DropdownItem key={p.id} provider={p} />
               ))}
             </NavDropdown>
@@ -480,6 +488,21 @@ export function SiteHeader({
                     className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
                   >
                     {p.name} Bill
+                  </a>
+                ))}
+              </div>
+              <div>
+                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
+                  Vehicle &amp; Challan
+                </p>
+                {VEHICLE_CHALLAN_PROVIDERS.map((p) => (
+                  <a
+                    key={p.id}
+                    href={toHref(p.route)}
+                    onClick={() => setDrawerOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
+                  >
+                    {p.name}
                   </a>
                 ))}
               </div>

@@ -148,6 +148,18 @@
     <loc>https://mybillpak.com/ufone-bill/</loc>
   </url>
   <url>
+    <loc>https://mybillpak.com/punjab-e-challan/</loc>
+  </url>
+  <url>
+    <loc>https://mybillpak.com/islamabad-e-challan/</loc>
+  </url>
+  <url>
+    <loc>https://mybillpak.com/punjab-vehicle-verification/</loc>
+  </url>
+  <url>
+    <loc>https://mybillpak.com/sindh-vehicle-verification/</loc>
+  </url>
+  <url>
     <loc>https://mybillpak.com/help-center/</loc>
   </url>
   <url>
@@ -182,6 +194,9 @@
   </url>
   <url>
     <loc>https://mybillpak.com/suthra-punjab/</loc>
+  </url>
+  <url>
+    <loc>https://mybillpak.com/vehicle-challan/</loc>
   </url>
   <url>
     <loc>https://mybillpak.com/tools/meter-reading-tracker/</loc>
