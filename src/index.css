@@ -286,7 +286,13 @@
  * menu items — at 0.55 the colours still showed through softly
  * blurred, but the user reported the background items still mixing
  * with the menu, so the panel went to 0.75 (2026-12-05): mostly
- * opaque, only a faint frosted hint of the page behind. Content
+ * opaque, only a faint frosted hint of the page behind. A desktop
+ * screenshot check the same evening showed the checker's teal edge
+ * and intro sentence STILL showing through at 0.75 ("Peak Hours"
+ * least readable), so the panel is now SOLID white (2026-12-05):
+ * no mixing at all. The backdrop blur is dropped with it (dead
+ * code over an opaque background). The header bar keeps its glass
+ * (0.35) — the Ronin look stays on the header. Content
  * cards stay solid — glass there would cost readability for nothing. */
 .glass-bar {
   background: rgba(255, 255, 255, 0.35);
@@ -297,14 +303,12 @@
   background: rgba(15, 23, 42, 0.45);
 }
 .glass-panel {
-  background: rgba(255, 255, 255, 0.75);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  backdrop-filter: blur(22px) saturate(1.4);
+  background: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.28);
 }
 .dark .glass-panel {
-  background: rgba(15, 23, 42, 0.7);
+  background: #0f172a;
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
 }

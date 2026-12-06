@@ -584,7 +584,7 @@ const waterContent: ContentBlock[] = [
   { type: "heading", level: 2, text: "How to check your water bill" },
   {
     type: "paragraph",
-    text: "For the Punjab WASAs, open the WASA Punjab portal (wasa.punjab.gov.pk), go to Billing and then Duplicate Bills, and enter the account number from any old bill — Lahore bills use an 8-digit account number. For Karachi, open the KWSC website (kwsc.gos.pk) and enter your 12-character consumer number, which starts with a letter. If you have lost every old bill, call 1334 with your home address and CNIC ready, or visit your nearest WASA customer centre with your property papers and CNIC.",
+    text: "For Lahore, use the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill and enter the 8-digit account number from any old bill. For the other Punjab WASAs, open the WASA Punjab portal (wasa.punjab.gov.pk), go to Billing and then Duplicate Bills, and enter the account number from any old bill. For Karachi, open the KWSC website (kwsc.gos.pk) and enter your 12-character consumer number, which starts with a letter. If you have lost every old bill, call 1334 with your home address and CNIC ready, or visit your nearest WASA customer centre with your property papers and CNIC.",
   },
   {
     type: "heading",
@@ -603,16 +603,16 @@ const waterContent: ContentBlock[] = [
   {
     type: "cta",
     title: "Check your water bill on the official portal",
-    text: "Punjab WASA customers use the WASA Punjab portal; Karachi customers use the KWSC website.",
-    label: "wasa.punjab.gov.pk",
-    href: "https://wasa.punjab.gov.pk",
+    text: "Lahore customers use the WASA Lahore bill search; Karachi customers use the KWSC website.",
+    label: "cms.wasalhr.pk",
+    href: "https://cms.wasalhr.pk/DuplicateBill/searchBill",
   },
 ];
 
 const waterFaqs = [
   {
     q: "Can MyBillPak check my WASA water bill?",
-    a: "No — not yet. MyBillPak's live lookup covers the 11 electricity companies only. Check a water bill on your city's official portal: wasa.punjab.gov.pk for the Punjab WASAs, or kwsc.gos.pk for Karachi.",
+    a: "No — not yet. MyBillPak's live lookup covers the 11 electricity companies only. Check a water bill on your city's official portal: the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill for Lahore, the WASA Punjab portal for the other Punjab WASAs, or kwsc.gos.pk for Karachi.",
   },
   {
     q: "What is the WASA helpline number?",
@@ -620,7 +620,7 @@ const waterFaqs = [
   },
   {
     q: "How do I check my WASA Lahore bill online?",
-    a: "Open wasa.punjab.gov.pk, go to Billing and then Duplicate Bills, and enter the 8-digit account number from any old bill. You can also pay from your bank app or wallet — Lahore bills carry a Raast QR code you can scan to pay without typing anything.",
+    a: "Open the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill and enter the 8-digit account number from any old bill. You can also pay from your bank app or wallet — Lahore bills carry a Raast QR code you can scan to pay without typing anything.",
   },
   {
     q: "How do I check my Karachi water bill?",

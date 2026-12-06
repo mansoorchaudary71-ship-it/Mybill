@@ -621,7 +621,7 @@ const GUIDES: GuideDef[] = [
     crumb: "Peak Hours Schedule",
     title: "WAPDA Peak Hours Schedule 2026 | MyBillPak",
     description:
-      "Seasonal time-of-use peak hours for all DISCOs and K-Electric: Dec–Feb 5–9 PM, Mar–May and Sep–Nov 6–10 PM, Jun–Aug 7–11 PM, plus who actually pays them.",
+      "Peak hours for all DISCOs and K-Electric by season: Dec–Feb 5–9 PM, Mar–May and Sep–Nov 6–10 PM, Jun–Aug 7–11 PM, plus who pays them.",
     heading: "WAPDA Peak Hours Schedule",
     intro:
       "On a time-of-use meter, a unit used at 8 in the evening costs more than the same unit used at noon — but only during the four peak hours, and only if your meter is a time-of-use meter at all. The peak window moves with the seasons, so a fixed idea of peak time is wrong for most of the year. This guide gives the seasonal timetable for every distribution company and for K-Electric, and explains who it actually applies to.",
@@ -889,7 +889,7 @@ const GUIDES: GuideDef[] = [
   {
     path: "/guides/utility-helplines-complaint-numbers/",
     cover: "/guides/helplines.svg",
-    source: { label: "PITC complaint system", href: "https://ccms.pitc.com.pk" },
+    source: { label: "PITC complaint system", href: "https://ccms.pitc.com.pk/complaint" },
     crumb: "Utility Helplines",
     title: "Utility Helplines & Complaint Numbers 2026 | MyBillPak",
     description:
@@ -1021,7 +1021,7 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/wrong-reading.svg",
     published: "2026-12-03",
     modified: "2026-12-03",
-    source: { label: "PITC complaint system (CCMS)", href: "https://ccms.pitc.com.pk" },
+    source: { label: "PITC complaint system (CCMS)", href: "https://ccms.pitc.com.pk/complaint" },
     crumb: "Correct a Wrong Meter Reading",
     title: "Correct a Wrong Meter Reading 2026 | MyBillPak",
     description:

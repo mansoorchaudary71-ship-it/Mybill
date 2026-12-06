@@ -459,7 +459,7 @@ export const routes: RouteRecord[] = [
       "MyBillPak stores your saved bills and reference numbers only in your browser — every key listed. No accounts, no database, no tracking cookies.",
     pageType: "WebPage",
     content: [
-      { type: "heading", level: 2, text: "The short version" },
+      { type: "heading", level: 2, text: "Privacy at a glance" },
       {
         type: "paragraph",
         text: "MyBillPak has no accounts, no database, no advertising and no analytics. Nothing you type is kept on a server. What the site remembers — saved reference numbers, meter readings and tracked bills — lives only in your own browser, and you can erase it any time by clearing your browser data.",
@@ -685,7 +685,7 @@ export const routes: RouteRecord[] = [
       "MyBillPak sets no cookies. Your saved reference numbers, meter readings and tracked bills live only in your browser — every key listed here.",
     pageType: "WebPage",
     content: [
-      { type: "heading", level: 2, text: "The short version" },
+      { type: "heading", level: 2, text: "Cookies at a glance" },
       {
         type: "paragraph",
         text: "MyBillPak sets no cookies at all — no tracking cookies, no advertising cookies, no analytics cookies. What the site does use is your browser's local storage and session storage: small pieces of data kept on your own device, listed in full below. Nothing in that list is ever sent to MyBillPak's servers.",
