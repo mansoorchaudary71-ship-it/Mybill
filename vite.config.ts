@@ -4,11 +4,26 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({isSsrBuild}) => {
   return {
     // Relative asset paths so the built site works from a domain root
     // (custom domain mybillpak.com) as well as any subpath.
     base: './',
+    // SSR build (vite build --ssr) MUST emit a deterministic entry file:
+    // scripts/prerender.mjs imports dist-server/entry-server.js. Newer
+    // Vite/Rolldown versions hash the entry into dist-server/assets/
+    // (entry-server-<hash>.js) instead, which broke the Cloudflare build
+    // with ERR_MODULE_NOT_FOUND while local builds (older Vite) passed.
+    // Pinning entryFileNames keeps the path stable across Vite versions.
+    ...(isSsrBuild
+      ? {
+          build: {
+            rolldownOptions: {
+              output: {entryFileNames: 'entry-server.js'},
+            },
+          },
+        }
+      : {}),
     plugins: [
       react(),
       tailwindcss(),

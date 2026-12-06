@@ -26,7 +26,28 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const distDir = path.join(root, "dist");
-const serverEntry = path.join(root, "dist-server", "entry-server.js");
+// The SSR build should emit dist-server/entry-server.js (pinned by
+// vite.config.ts), but newer Vite/Rolldown versions may hash it into
+// dist-server/assets/entry-server-<hash>.js instead — that broke the
+// Cloudflare build with ERR_MODULE_NOT_FOUND. Resolve dynamically so
+// the prerender step works with either layout.
+function resolveServerEntry() {
+  const direct = path.join(root, "dist-server", "entry-server.js");
+  if (fs.existsSync(direct)) return direct;
+  const assetsDir = path.join(root, "dist-server", "assets");
+  if (fs.existsSync(assetsDir)) {
+    const match = fs
+      .readdirSync(assetsDir)
+      .filter((f) => /^entry-server-[A-Za-z0-9_-]+\.js$/.test(f))
+      .sort()
+      .at(-1);
+    if (match) return path.join(assetsDir, match);
+  }
+  throw new Error(
+    "prerender: no SSR entry found in dist-server/ (expected entry-server.js or assets/entry-server-*.js)",
+  );
+}
+const serverEntry = resolveServerEntry();
 
 const SITE_URL = "https://mybillpak.com";
 
