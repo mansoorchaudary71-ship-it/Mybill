@@ -1,0 +1,3 @@
+# Keep www.mybillpak.com redirecting to the apex, exactly as it does now.
+# (Cloudflare Pages _redirects format; inert on GitHub Pages.)
+https://www.mybillpak.com/* https://mybillpak.com/:splat 301

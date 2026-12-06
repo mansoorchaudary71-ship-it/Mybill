@@ -1,0 +1,38 @@
+# Cloudflare Pages response headers — MyBillPak
+#
+# This file is read by Cloudflare Pages (NOT by GitHub Pages) and its
+# rules are applied to every static-asset response. It must end up in the
+# build output directory, so it lives in public/ (Vite copies public/
+# verbatim to dist/). Cloudflare does not serve this file itself.
+#
+# Why: Screaming Frog flags 5 missing response headers on all pages
+# (2026-12-05 audit). GitHub Pages cannot set custom headers, so the
+# referrer policy and CSP currently ship as <meta> tags in index.html
+# (which the crawler does not count). After the Cloudflare Pages
+# migration these headers are served for real.
+#
+# Consistency notes — read before changing any value here:
+# - Content-Security-Policy is COPIED EXACTLY from the <meta> tag in
+#   index.html. A browser enforces the INTERSECTION of a CSP header and
+#   a CSP meta tag, so identical values mean no behaviour change. If the
+#   meta policy ever changes, change this line to match, or drop the meta
+#   tag. (frame-ancestors is deliberately absent: X-Frame-Options below
+#   already governs framing; adding it here would be redundant.)
+# - Referrer-Policy matches the <meta name="referrer"> value in
+#   index.html (strict-origin-when-cross-origin).
+# - X-Frame-Options SAMEORIGIN is safe: nothing legitimately frames
+#   mybillpak.com. Our own bill view uses an inline srcdoc iframe, which
+#   is same-origin by nature and unaffected.
+# - Strict-Transport-Security has includeSubDomains but NO preload
+#   directive (preload is a one-way commitment — do not add it without
+#   an explicit decision). It covers www.mybillpak.com; there are no
+#   other subdomains in use. HSTS only applies over HTTPS, which
+#   Cloudflare Pages serves by default.
+# - Limits (Cloudflare docs): max 100 rules, max 2,000 characters per
+#   line. The CSP line below is ~440 characters — well inside the limit.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://bill.pitc.com.pk; font-src 'self' https://fonts.gstatic.com https://fonts.cdnfonts.com https://bill.pitc.com.pk data:; img-src 'self' data: blob: https://bill.pitc.com.pk; connect-src 'self' https://mybill-bill-api.mybill-pk.workers.dev; frame-src 'self' https://bill.pitc.com.pk; object-src 'none'; form-action 'self'
