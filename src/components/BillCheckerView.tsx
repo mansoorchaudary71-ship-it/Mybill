@@ -729,14 +729,20 @@ export function BillCheckerView({
       ? Math.min(1, fullBillWrapWidth / fullBillSize.width)
       : 1;
 
+  const [historyMetric, setHistoryMetric] = useState<"bill" | "units">("bill");
   const recentHistory = useMemo(
     () => (activeBill ? activeBill.history.slice(-6) : []),
     [activeBill],
   );
-  const maxHistoryAmount = useMemo(() => {
+  const maxHistoryValue = useMemo(() => {
     if (recentHistory.length === 0) return 1;
-    return Math.max(...recentHistory.map((h) => h.bill), 1);
-  }, [recentHistory]);
+    return Math.max(
+      ...recentHistory.map((h) =>
+        historyMetric === "bill" ? h.bill : h.units,
+      ),
+      1,
+    );
+  }, [recentHistory, historyMetric]);
 
   const afterDueTotal =
     activeBill?.payableAfterDueDate?.after14Ec ??
@@ -1407,18 +1413,49 @@ export function BillCheckerView({
                   <h3 className="text-sm font-medium tracking-[-0.01em]">
                     6-Month History
                   </h3>
-                  <span className="text-xs text-ink-3">PKR / Month</span>
+                  <div
+                    className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5"
+                    role="group"
+                    aria-label="History metric"
+                  >
+                    {(
+                      [
+                        ["bill", "Amount"],
+                        ["units", "Units"],
+                      ] as const
+                    ).map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => setHistoryMetric(value)}
+                        aria-pressed={historyMetric === value}
+                        className={`min-h-[28px] px-3 rounded-full text-xs font-medium transition-colors ${
+                          historyMetric === value
+                            ? "bg-teal-600 text-white"
+                            : "text-ink-2 hover:text-ink"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 {recentHistory.length > 0 ? (
                   <div
                     className="h-44 flex items-end gap-2.5 pt-4"
                     role="img"
-                    aria-label="6-month billing history bar chart"
+                    aria-label={`6-month billing history bar chart showing ${
+                      historyMetric === "bill"
+                        ? "bill amount in PKR"
+                        : "units consumed"
+                    }`}
                   >
                     {recentHistory.map((point) => {
+                      const value =
+                        historyMetric === "bill" ? point.bill : point.units;
                       const heightPct = Math.max(
                         18,
-                        Math.round((point.bill / maxHistoryAmount) * 100),
+                        Math.round((value / maxHistoryValue) * 100),
                       );
                       return (
                         <div
@@ -1426,13 +1463,15 @@ export function BillCheckerView({
                           className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"
                         >
                           <span className="text-[11px] font-mono-tabular text-ink-2">
-                            {Math.round(point.bill / 1000)}k
+                            {historyMetric === "bill"
+                              ? value.toLocaleString("en-PK")
+                              : value}
                           </span>
                           <div className="w-full flex-1 flex items-end">
                             <div
                               style={{ height: `${heightPct}%` }}
                               className="w-full rounded-t-xl bg-teal-600 transition-all"
-                              title={`${point.month}: ${formatPKR(point.bill)}`}
+                              title={`${point.month}: ${formatPKR(point.bill)} · ${point.units} units`}
                             />
                           </div>
                           <span className="text-xs font-medium text-ink-2">
