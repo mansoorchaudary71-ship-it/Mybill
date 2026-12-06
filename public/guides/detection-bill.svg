@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A bill document under a magnifying glass">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1E6"/>
+      <stop offset="0.55" stop-color="#FFE9D6"/>
+      <stop offset="1" stop-color="#FFE0C2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="94" cy="84" r="62" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="700" cy="388" r="56" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="130" cy="392" r="8" fill="#EA580C" opacity="0.2"/>
+  <circle cx="668" cy="76" r="6" fill="#F97316" opacity="0.3"/>
+  <ellipse cx="400" cy="360" rx="140" ry="12" fill="#9A3412" opacity="0.07"/>
+  <rect x="290" y="80" width="220" height="270" rx="14" fill="#FFFFFF" stroke="#FDBA74" stroke-width="2"/>
+  <rect x="314" y="106" width="120" height="16" rx="8" fill="#FED7AA"/>
+  <rect x="314" y="140" width="172" height="10" rx="5" fill="#FFEDD5"/>
+  <rect x="314" y="162" width="172" height="10" rx="5" fill="#FFEDD5"/>
+  <rect x="314" y="184" width="172" height="10" rx="5" fill="#FFEDD5"/>
+  <rect x="314" y="216" width="172" height="10" rx="5" fill="#FED7AA"/>
+  <rect x="314" y="238" width="120" height="10" rx="5" fill="#FFEDD5"/>
+  <rect x="314" y="270" width="172" height="10" rx="5" fill="#FFEDD5"/>
+  <rect x="314" y="292" width="90" height="10" rx="5" fill="#FFEDD5"/>
+  <circle cx="492" cy="292" r="58" fill="#FFFFFF" fill-opacity="0.88" stroke="#EA580C" stroke-width="13"/>
+  <circle cx="492" cy="292" r="30" fill="none" stroke="#F97316" stroke-width="6" opacity="0.55"/>
+  <line x1="534" y1="334" x2="582" y2="382" stroke="#EA580C" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="150" y="150" r="10" fill="#F97316" opacity="0.35"/>
+  <circle cx="636" y="140" r="8" fill="#EA580C" opacity="0.3"/>
+  <circle cx="620" y="330" r="6" fill="#F97316" opacity="0.4"/>
+</svg>

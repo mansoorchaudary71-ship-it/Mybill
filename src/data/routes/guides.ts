@@ -1635,6 +1635,553 @@ const GUIDES: GuideDef[] = [
       },
     ],
   },
+  {
+    path: "/guides/lesco-detection-bill/",
+    cover: "/guides/detection-bill.svg",
+    source: { label: "NEPRA Consumer Service Manual", href: "https://www.nepra.org.pk" },
+    crumb: "LESCO Detection Bill",
+    title: "LESCO Detection Bill 2026 | MyBillPak",
+    description:
+      "A LESCO detection bill charges for electricity the company says went unrecorded. What it is, the October 2026 portal-only rule, and how to dispute it.",
+    heading: "LESCO Detection Bill",
+    intro:
+      "A detection bill is not your normal monthly bill. It is a separate charge a distribution company raises when it says electricity was used but not recorded — because of theft, a tampered meter or a slow meter. Detection bills are often large, and they come with a disconnection notice. This guide explains what a detection bill is, how to tell whether one is genuine, how the units are worked out, and how to dispute it — including the October 2026 rule that bans manual detection bills.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "What a detection bill is" },
+      {
+        type: "paragraph",
+        text: "A detection bill is a separate bill raised to recover electricity the company says was consumed but never recorded on the meter. It is charged on top of your normal monthly bill, not instead of it. The distribution companies' own FAQ lists the triggers as illegal abstraction of electricity, direct hooking, and meter slowness. For dishonest abstraction the assessment follows section 26-A of the Electricity Act, 1910; direct hooking is an offence under sections 39 and 39-A of the same Act and needs an FIR with the police, and the detection bill to compensate the loss follows section 48.",
+      },
+      {
+        type: "paragraph",
+        text: "A detection bill for slowness is different: it is served where the meter is found slow on mechanical or technical grounds, checked with a check meter or testing equipment. Slowness is attributed only to mechanical or technical faults where no dishonest abstraction is involved, and charging continues until the meter is replaced.",
+      },
+      { type: "heading", level: 2, text: "A slow meter is not always a detection bill" },
+      {
+        type: "paragraph",
+        text: "A meter that is merely slow or faulty through age or a defect — with no tampering — is not a detection-bill case. It falls under the metering rules of NEPRA's Consumer Service Manual: the units lost to a slow meter can be charged for at most the two previous billing cycles, and a burnt or defective meter may be billed on average for two months at most. If your bill says 'detection' but the meter was only slow or faulty, that distinction is the first thing to raise in your reply.",
+      },
+      { type: "heading", level: 2, text: "The October 2026 rule: portal only, no manual bills" },
+      {
+        type: "paragraph",
+        text: "On 23 October 2026 the Power Division ordered all distribution companies to issue detection bills only through the centralised online portal developed by PITC. Manual or discretionary detection bills written by field staff or sub-divisional officers are banned, and issuing one is treated as severe misconduct liable to disciplinary proceedings and major penalties. So the first check on any detection bill is to ask the sub-division office for the detection proforma showing the units and the period, and whether the bill was entered on the PITC portal — under the October 2026 order, a detection bill not issued through the portal should not exist.",
+      },
+      { type: "heading", level: 2, text: "What a genuine detection bill must show" },
+      {
+        type: "paragraph",
+        text: "A detection bill must be issued separately from the monthly bill, and it must show the reason, the number of units, the amount, the period and the taxes. It comes with a disconnection notice giving seven days to pay. If the paper you received shows only an amount with no reason, no units and no period, ask for the full proforma before you pay anything.",
+      },
+      { type: "heading", level: 2, text: "How the units are worked out" },
+      {
+        type: "paragraph",
+        text: "NEPRA's Consumer Service Manual sets three methods, in priority order: first, the consumer's previous consumption and billing history; second, future undisputed consumption if no reliable past record exists; third, a load formula — load in kW, times a load factor, times 730 hours, times the number of months — where the load is the connected or sanctioned load, whichever is higher. Units already billed in normal bills during the detection period must be subtracted.",
+      },
+      {
+        type: "table",
+        headers: ["Consumer category", "Load factor (single-phase)", "Load factor (three-phase)"],
+        rows: [
+          ["A-1 Residential", "20%", "25%"],
+          ["A-2 Commercial", "20%", "25%"],
+          ["A-3 General services", "15%", "20%"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How long a detection bill can cover" },
+      {
+        type: "paragraph",
+        text: "The Consumer Service Manual caps the period a detection bill can cover. For tampering by a registered domestic, commercial or general-services consumer the cap is 3 billing cycles, extendable to 6 months only with the approval of the company's CEO or a committee of at least three Chief Engineer or Director-level officers, decided case by case. For other registered consumers the cap is 6 billing cycles. Direct theft by a registered consumer is capped at 6 months, and direct theft by a non-consumer at 12 months. The Power Division's October 2026 release proposes the same caps as amendments to the manual — they are proposals, not yet confirmed as amended rules.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "The period caps above are from NEPRA's Consumer Service Manual as summarised in independent guides. If a detection bill covers more months than the caps allow, ask the sub-division to show the approval for the extension.",
+      },
+      { type: "heading", level: 2, text: "How to dispute a detection bill" },
+      {
+        type: "paragraph",
+        text: "Before a detection bill is served, the procedure is fixed: the meter is secured without removing it, in front of you or your representative; a check meter is installed and becomes the billing meter; and once tampering is confirmed, the SDO serves a written notice stating the allegations and gives you seven days to reply. The XEN examines your reply — only if it is unsatisfactory, or no reply comes, or you admit the allegation does the SDO, with the XEN's approval, serve the detection bill.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Reply in writing within seven days of the notice or the bill, and keep a received copy stamped by the office.",
+          "Complain at the sub-division office or customer service centre — detection-bill complaints must be settled within 15 days.",
+          "Ask for a review committee hearing. The committee hears objections and you have the right to a personal hearing.",
+          "Take evidence with you: your bills for the past year, photos of the meter and its seals, the notice, check-meter readings, and a list of your appliances.",
+          "If the bill was not issued through the PITC portal, say so in writing — manual detection bills have been banned since October 2026.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Where to complain" },
+      {
+        type: "paragraph",
+        text: "Call the electricity helpline 118 (toll-free for all distribution companies) or SMS 8118. Register the complaint online on PITC's complaint system, CCMS, at ccms.pitc.com.pk/complaint — choose Detection Bill under the non-line complaints; PITC aims to resolve complaints within 14 days. Or go to the sub-division office in person with the bill, your CNIC and a photo of the meter. If the company does not resolve it, complain to NEPRA through its online complaint system or the NEPRA Asaan Approach app, with your CNIC, reference number and documents. You can also go to the Provincial Office of Inspection for metering and billing disputes and appeal its order to NEPRA within 30 days.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Never pay any individual to cancel or reduce a detection bill. No officer, agent or middleman can remove it for cash — anyone asking for money through Easypaisa, JazzCash or a bank transfer to a personal account is committing fraud. Report it to 118.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "ڈیٹیکشن بل کی شکایت کیسے کریں",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "نوٹس یا بل ملنے کے سات دن کے اندر تحریری جواب دیں اور اس کی مہر لگی رسید اپنے پاس رکھیں۔",
+          "SDO آفس یا کسٹمر سروس سینٹر میں شکایت درج کروائیں؛ ڈیٹیکشن بل کی شکایت 15 دن میں حل ہونی چاہیے۔",
+          "ریویو کمیٹی کی سماعت کا مطالبہ کریں — آپ کو ذاتی سماعت کا حق حاصل ہے۔",
+          "پچھلے سال کے بل، میٹر اور سیل کی تصاویر، اور نوٹس ساتھ لے جائیں۔",
+          "ڈیٹیکشن بل ختم کروانے کے لیے کسی شخص کو رقم نہ دیں — یہ فراڈ ہے، 118 پر اطلاع دیں۔",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "Correct a wrong meter reading or overbilling", href: "/guides/correct-wrong-meter-reading-overbilling/" },
+          { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "Duplicate electricity bill download", href: "/guides/duplicate-electricity-bill-download/" },
+          { label: "Find your reference number", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is a detection bill?",
+        a: "A separate bill a distribution company raises to recover electricity it says was used but not recorded — because of theft, direct hooking, a tampered meter or a slow meter. It is charged on top of your normal monthly bill, not instead of it.",
+      },
+      {
+        q: "How do I know if my detection bill is genuine?",
+        a: "It must be issued separately from the monthly bill and must show the reason, the units, the amount, the period and the taxes. Since 23 October 2026 detection bills may only be issued through PITC's centralised online portal — ask the sub-division office for the detection proforma and whether the bill was entered on the portal. Manual detection bills are banned.",
+      },
+      {
+        q: "Can a detection bill cover a whole year?",
+        a: "Not for an ordinary home, shop or general-services connection: NEPRA's Consumer Service Manual caps tampering cases at 3 billing cycles, extendable to 6 months only with the CEO's or a senior committee's approval. Direct theft by a registered consumer is capped at 6 months and by a non-consumer at 12 months.",
+      },
+      {
+        q: "My meter was just slow — can they still charge a detection bill?",
+        a: "A merely slow or faulty meter with no tampering is not a detection-bill case. Under the metering rules the units lost to a slow meter can be charged for at most the two previous billing cycles, and a burnt or defective meter may be billed on average for two months at most. Raise this distinction in your written reply.",
+      },
+      {
+        q: "How do I dispute a detection bill?",
+        a: "Reply in writing within seven days and keep a stamped received copy. Complain at the sub-division office or customer service centre — detection-bill complaints must be settled within 15 days — and ask for a review committee hearing, where you have the right to a personal hearing. Take your past year's bills, photos of the meter and seals, the notice and check-meter readings.",
+      },
+      {
+        q: "What if the company does not resolve my complaint?",
+        a: "Complain to NEPRA through its online complaint system or the NEPRA Asaan Approach app, with your CNIC, reference number and documents. You can also go to the Provincial Office of Inspection for metering and billing disputes and appeal its order to NEPRA within 30 days.",
+      },
+    ],
+  },
+  {
+    path: "/guides/electricity-bill-installment-plan/",
+    cover: "/guides/installment-plan.svg",
+    source: { label: "NEPRA Consumer Service Manual, clause 6.8 (PDF)", href: "https://nepra.org.pk/Legislation/7-Manuals/Amendment%20in%20Consumer%20Service%20Mannual%20CSM-2021%2014-05-2025.PDF" },
+    crumb: "Electricity Bill Installments",
+    title: "Electricity Bill Installment Plan 2026 | MyBillPak",
+    description:
+      "Pay your electricity bill in installments: the NEPRA rule, who qualifies, the LESCO procedure, the 14% markup on later ones, and who must approve it.",
+    heading: "Electricity Bill Installment Plan",
+    intro:
+      "A big electricity bill does not always have to be paid in one go. NEPRA's Consumer Service Manual lets distribution companies split a bill into installments — but it is a facility the company may allow, not a right you can demand, and the rules for the current month's bill and for old arrears are different. This guide explains the NEPRA rule, who qualifies, the LESCO procedure, what it costs, and how to apply.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "Can you pay your electricity bill in installments?" },
+      {
+        type: "paragraph",
+        text: "Yes — NEPRA's Consumer Service Manual, clause 6.8 (amended 14 May 2025), covers extension of the due date and installments of electricity bills. But read the wording carefully: the manual says distribution companies may provide installments and due-date extensions as per their business requirements. It is a facility the company may allow, not a consumer's right, and the company decides case by case. No income test, arrears threshold or consumer-category restriction is written into clause 6.8 itself.",
+      },
+      { type: "heading", level: 2, text: "Current bill vs arrears — the rules are different" },
+      {
+        type: "paragraph",
+        text: "The two kinds of bill are treated differently. For the current month's bill, clause 6.8 says there is no late payment surcharge where the due date is extended, and if an installment of the current month's bill is requested, there is no markup and no surcharge on the first installment if it is paid within the due date — the remaining installments carry markup at 14% per annum on a pro-rata basis. For old arrears, the distribution companies' own FAQ says installments are not admissible on the running (current) bill; they can be given on arrears of electricity dues, interest is charged at the prevailing bank rates, they are given only in genuine and deserving cases, and only where the consumer has not defaulted in payment during the last six months.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "LESCO currently restricts installments to previous dues (arrears) only — it stopped installments on current monthly bills in November 2026 as part of a recovery campaign. NEPRA's rule still allows current-bill splits, but LESCO's current practice is arrears-only, so confirm at your sub-division before you apply.",
+      },
+      { type: "heading", level: 2, text: "How many installments can you get?" },
+      {
+        type: "paragraph",
+        text: "For arrears, the approving officer depends on the amount owed — the bigger the arrears, the more senior the officer who must approve. For the current month's bill, clause 6.8 states no maximum number of installments and no maximum period — only the 14% markup rule applies.",
+      },
+      {
+        type: "table",
+        headers: ["Approving officer", "Arrears the officer can approve", "Maximum installments"],
+        rows: [
+          ["SDO", "Up to Rs 2,000", "3 equal monthly installments"],
+          ["XEN", "Up to Rs 10,000", "3 equal monthly installments"],
+          ["SE", "Up to Rs 100,000", "4 equal monthly installments"],
+          ["CEO", "Above Rs 100,000", "6 equal monthly installments"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Six equal monthly installments is the most that can be allowed, and only the CEO can allow six. How often you can ask is not settled in the published rules — reports differ between once and twice a year — so ask your sub-division when you apply.",
+      },
+      { type: "heading", level: 2, text: "How to apply, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Go to your sub-division office or customer service centre — the sub-division is printed on your bill. Apply before the due date: the no-markup benefit on the first installment depends on paying it by the due date.",
+          "Take your current bill (for the reference number), a copy of your CNIC, and a short written request stating your reference number, the amount, the reason and how many installments you want.",
+          "For arrears, sign the written undertaking the office gives you — you promise to pay the installment bills along with the current consumption bills regularly, and not to ask for further installments on those dues.",
+          "Once approved, the company must issue a computerised bill showing the installment. Pay the first installment by its due date.",
+          "Each later installment is shown on the bill under 'Installments' and is paid together with the current month's charges.",
+        ],
+      },
+      { type: "heading", level: 2, text: "What it costs" },
+      {
+        type: "paragraph",
+        text: "For a current month's bill split under clause 6.8: no markup and no late payment surcharge on the first installment if it is paid by the due date, and 14% per annum markup, pro-rata, on the remaining installments. For arrears installments: interest at the prevailing bank rates — no figure is published, it varies, and you should ask the office for the rate before you sign the undertaking.",
+      },
+      { type: "heading", level: 2, text: "Reconnecting after disconnection" },
+      {
+        type: "paragraph",
+        text: "If your connection was disconnected and you are applying for reconnection with installments, the undertaking is on stamped paper — the supply is liable to be disconnected forthwith if any installment or current bill is not paid. A fresh security deposit at the prevalent rates is payable, a fresh agreement must be executed, and supply is restored only on payment of the first installment and completion of the formalities.",
+      },
+      { type: "heading", level: 2, text: "There is no online application" },
+      {
+        type: "paragraph",
+        text: "No official online form or portal for requesting installments could be verified — the process everywhere is in person at the sub-division or customer service centre. What is online is bill checking and downloading through the official bill portal, and complaint registration through 118 and CCMS. Do not trust any website or agent claiming to arrange installments online for a fee.",
+      },
+      { type: "heading", level: 2, text: "If the arrears on your bill are wrong" },
+      {
+        type: "paragraph",
+        text: "Get the arrears corrected first: show the previous bill's bank receipt at the sub-division, the customer service centre or the bank branch while depositing the bill. Do not accept an installment plan on arrears you do not actually owe.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "قسطوں میں بل ادا کرنے کا طریقہ",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنے سب ڈویژن آفس یا کسٹمر سروس سینٹر جائیں — سب ڈویژن بل پر لکھا ہوتا ہے۔ مقررہ تاریخ سے پہلے درخواست دیں۔",
+          "موجودہ بل، شناختی کارڈ کی کاپی اور تحریری درخواست ساتھ لے جائیں۔",
+          "بقایا جات پر قسطوں کے لیے تحریری اقرار نامہ دستخط کرنا ہوگا۔",
+          "پہلی قسط مقررہ تاریخ تک ادا کریں — اس پر کوئی مارک اپ نہیں لگتا۔",
+          "قسطوں کی آن لائن درخواست کا کوئی سرکاری طریقہ نہیں — دفتر جانا ضروری ہے۔",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "Electricity bill taxes, FCA & QTA explained", href: "/guides/electricity-bill-taxes-fca-qta-explained/" },
+          { label: "Correct a wrong meter reading or overbilling", href: "/guides/correct-wrong-meter-reading-overbilling/" },
+          { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "Estimate my bill", href: "/tools/electricity-bill-calculator/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I pay my LESCO bill in installments?",
+        a: "Yes, NEPRA's Consumer Service Manual (clause 6.8) lets distribution companies split a bill into installments, but it is a facility the company may allow, not a right — the company decides case by case. LESCO currently allows installments on previous dues (arrears) only, not on the current month's bill.",
+      },
+      {
+        q: "Can I split the current month's bill?",
+        a: "NEPRA's rule allows it: no markup and no late payment surcharge on the first installment if it is paid by the due date, and 14% per annum markup, pro-rata, on the remaining installments. But LESCO stopped current-bill installments in November 2026, so in practice ask your sub-division first.",
+      },
+      {
+        q: "How much extra does an installment plan cost?",
+        a: "For a current month's bill: nothing extra on the first installment if it is paid by the due date, then 14% per annum markup, pro-rata, on the rest. For arrears: interest at the prevailing bank rates — no figure is published, so ask the office for the rate before you sign.",
+      },
+      {
+        q: "How many installments can I get?",
+        a: "For arrears, at most 3 from the SDO or XEN, 4 from the SE and 6 from the CEO, depending on the amount owed. Six equal monthly installments is the most, and only the CEO can allow six. For the current month's bill, NEPRA's rule states no maximum number.",
+      },
+      {
+        q: "How do I apply for installments?",
+        a: "In person at your sub-division office or customer service centre, before the due date. Take the current bill, a copy of your CNIC and a short written request. For arrears you will sign a written undertaking. There is no official online application.",
+      },
+      {
+        q: "What happens if I miss an installment?",
+        a: "The undertaking you signed lets the company disconnect the supply — for reconnection cases the undertaking is on stamped paper and disconnection is immediate on non-payment. Pay each installment by its due date and keep every receipt.",
+      },
+    ],
+  },
+  {
+    path: "/guides/check-electricity-bill-by-cnic/",
+    cover: "/guides/cnic-check.svg",
+    source: { label: "Official bill portal (PITC)", href: "https://bill.pitc.com.pk" },
+    crumb: "Check Bill by CNIC",
+    title: "Check Electricity Bill by CNIC 2026 | MyBillPak",
+    description:
+      "You cannot check an electricity bill by CNIC — the portal needs a reference number or consumer ID. How to recover your number, and the IESCO batch change.",
+    heading: "Check Electricity Bill by CNIC",
+    intro:
+      "Many people search for a way to check their electricity bill with their CNIC. The honest answer is that there is no such lookup: Pakistan's official bill portal finds bills by the reference number or the consumer ID printed on the bill — not by CNIC, name, meter number or phone number. This guide explains why, and the real ways to get your reference number back when every old bill is gone.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "The short answer: no, not by CNIC" },
+      {
+        type: "paragraph",
+        text: "The official bill portal at bill.pitc.com.pk says it plainly: access your latest bill using your reference or consumer number. Open any company's page — for example the IESCO page — and the only search options are Reference No and Customer ID, plus a security code. There is no CNIC field, no name field and no meter-number field anywhere on the portal. No website, agent or app can check a PITC bill by CNIC, because the system itself has no such lookup.",
+      },
+      {
+        type: "paragraph",
+        text: "It is not 'reference number only' either: the consumer ID printed on your bill is a second, official lookup key on the same form. Use the number printed on your own bill — the length of the consumer ID differs between companies, so do not rely on a fixed digit count from a helper site.",
+      },
+      { type: "heading", level: 2, text: "Why there is no CNIC lookup" },
+      {
+        type: "paragraph",
+        text: "The billing system is keyed to the connection, not to the person. The reference number belongs to the premises — it stays the same even if the tenant or owner changes — and the portal looks the bill up by that number. Your CNIC is used for other things: registering as the occupant of a connection at mnr.pitc.com.pk, and cross-subsidy registration at css.pitc.com.pk. Both of those need the 14-digit reference number first, so they cannot help you find it. And the PITC complaint system, CCMS at ccms.pitc.com.pk, is for complaints only — it has no bill or connection lookup, despite what some helper sites claim.",
+      },
+      { type: "heading", level: 2, text: "How to get your reference number back" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Any old bill is the best route. The reference number is printed at the top of every bill and never changes for a connection — even a bill from a previous tenant works.",
+          "Check a past payment receipt. A bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app, may show the number. This is reported by helper guides, not confirmed on any official or wallet page, so treat it as worth checking, not guaranteed.",
+          "Visit the sub-division office or customer service centre with your CNIC and the address of the premises. Staff can find the account by CNIC, address or meter number and print a duplicate bill on the spot.",
+          "Call the electricity helpline 118 with your CNIC and address and ask for the number. 118 is the official helpline — the PITC complaint portal lists it alongside SMS 8118 — but no official page confirms that agents will read a reference number back, so ask rather than assuming it.",
+          "Do not try SMS 8118 for this. It needs the reference number itself — you text the reference number to 8118 — so it cannot help you recover it.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "Your number never changes: the reference number belongs to the connection, so any old bill for the same premises works — even one from a previous tenant. Once you have it, save it in your phone so you never have to hunt for it again.",
+      },
+      { type: "heading", level: 2, text: "The IESCO batch change (Rawalpindi, July 2026)" },
+      {
+        type: "paragraph",
+        text: "If you are in Rawalpindi City or Rawalpindi Cantt and your IESCO reference number seems to have changed, it is probably the July 2026 AMI smart-meter batch reorganisation. IESCO reorganised billing batch numbers for smart-meter consumers under a directive from the Chief Engineer (Commercial), Letter No. 4121-29 dated 1 July 2026, to make automated meter reading timely and accurate. Affected consumers get the new number from the Consumer ID printed on their bill or from the IESCO website.",
+      },
+      {
+        type: "table",
+        headers: ["Old batch", "New batch"],
+        rows: [
+          ["1–2", "17"],
+          ["3–4", "18"],
+          ["5–6", "19"],
+          ["7–8", "20"],
+          ["9–10", "21"],
+          ["11–12", "22"],
+          ["13–15", "23"],
+          ["24–25", "31"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "One myth to ignore: several helper sites report a new '17-digit reference number'. The reference number is still 14 digits — 17 is the new batch number, the first digits of the reference, not a longer number. Enter the 14 digits as printed on your latest bill.",
+      },
+      { type: "heading", level: 2, text: "What about checking by name or meter number?" },
+      {
+        type: "paragraph",
+        text: "The same answer applies: the portal has no name field and no meter-number field. The meter number is printed on the meter itself and on the bill, but it does not open a bill online. The only two keys are the reference number and the consumer ID, both printed on the bill.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "ریفرنس نمبر کیسے حاصل کریں",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "پرانا بل دیکھیں — ریفرنس نمبر ہر بل کے اوپر لکھا ہوتا ہے اور کبھی نہیں بدلتا۔",
+          "بینک، جاز کیش یا ایزی پیسہ کی پرانی رسید یا محفوظ شدہ بل چیک کریں۔",
+          "شناختی کارڈ اور پتہ لے کر سب ڈویژن آفس یا کسٹمر سروس سینٹر جائیں۔",
+          "118 پر کال کر کے شناختی کارڈ اور پتہ بتا کر نمبر پوچھیں۔",
+          "CNIC سے بل چیک کرنے کا کوئی سرکاری طریقہ نہیں — یہ بات ذہن میں رکھیں۔",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Find your reference number & consumer ID", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "IESCO Bill", href: "/iesco-bill/" },
+          { label: "Duplicate electricity bill download", href: "/guides/duplicate-electricity-bill-download/" },
+          { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I check my electricity bill with my CNIC?",
+        a: "No. The official PITC portal finds bills by the 14-digit reference number or the consumer ID printed on the bill, not by CNIC, name, address, meter number or phone number. There is no CNIC lookup anywhere in the system.",
+      },
+      {
+        q: "What numbers does the bill portal accept?",
+        a: "Two: the 14-digit reference number, or the consumer ID printed on the same bill, plus the security code. Use the number printed on your own bill — the consumer ID's length differs between companies.",
+      },
+      {
+        q: "I lost all my old bills. How do I get my reference number?",
+        a: "Check a past bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app. Otherwise visit the sub-division office or customer service centre with your CNIC and the address — staff can find the account and print a duplicate bill. You can also call 118 with your CNIC and address and ask.",
+      },
+      {
+        q: "Can I check my bill by meter number or by name?",
+        a: "No. The portal has no name field and no meter-number field. The meter number is printed on the meter and on the bill, but it does not open a bill online.",
+      },
+      {
+        q: "What is the 17-digit IESCO reference number I heard about?",
+        a: "It is a misunderstanding. IESCO reorganised billing batch numbers for smart-meter consumers in Rawalpindi City and Cantt in July 2026 — old batches 1–2 became batch 17, and so on. The reference number is still 14 digits; 17 is the new batch number, not a longer reference.",
+      },
+      {
+        q: "Can I look up my bill on CCMS with my CNIC?",
+        a: "No. CCMS at ccms.pitc.com.pk is the complaint management system — it handles complaints and lists helpline 118 and SMS 8118, but it has no bill or connection lookup. The CNIC-related PITC portals (occupant registration and cross-subsidy registration) both need the reference number first.",
+      },
+    ],
+  },
+  {
+    path: "/guides/suthra-punjab-fee-rates/",
+    cover: "/guides/suthra-fee.svg",
+    source: { label: "Suthra Punjab (official portal)", href: "https://suthra.punjab.gov.pk" },
+    crumb: "Suthra Punjab Fee Rates",
+    title: "Suthra Punjab Fee Rates 2026 | MyBillPak",
+    description:
+      "Suthra Punjab sanitation fee rates by property size and type, how to pay by 20-digit PSID, where to confirm your exact amount, and the 1139 helpline.",
+    heading: "Suthra Punjab Fee Rates",
+    intro:
+      "Suthra Punjab is the Punjab government's province-wide sanitation programme — door-to-door collection, street sweeping and drain cleaning — funded by a monthly sanitation fee charged to property owners. This guide gives the published fee rates by property size, explains where the fee appears (not on your electricity bill), how to check and pay it by PSID, and where to confirm your exact amount — including the two figures that published sources disagree on.",
+    published: "2026-12-06",
+    modified: "2026-12-06",
+    content: [
+      { type: "heading", level: 2, text: "What the Suthra Punjab fee is" },
+      {
+        type: "paragraph",
+        text: "Suthra Punjab is the Punjab government's province-wide sanitation and solid-waste programme: door-to-door collection, street sweeping, drain cleaning and waste disposal. It is funded by a monthly sanitation (cleanliness) fee charged to property owners, set by property size and type and by urban versus rural. Collection was assigned to the Excise, Taxation and Narcotics Control Department, Punjab, by a Local Government and Community Development Department notification effective 1 July 2026. The Suthra Punjab Authority and Excise signed a service-level agreement in September 2026 under which Excise handles surveys, bill printing and distribution, and complaints and corrections.",
+      },
+      { type: "heading", level: 2, text: "It is not on your electricity bill" },
+      {
+        type: "paragraph",
+        text: "The sanitation fee is a separate bill carrying a 20-digit PSID (Payment Slip ID). The official bill-check page says to enter the 20-digit PSID printed on your sanitation bill to view the latest bill amount, due date, arrears and payment status. From 2026-27 the Excise Department collects the fee along with property tax and may generate a combined annual bill for property tax and sanitation fee — so it sits with property tax, not with electricity, gas or water.",
+      },
+      { type: "heading", level: 2, text: "Urban fee rates" },
+      {
+        type: "paragraph",
+        text: "The urban residential rates below are agreed by the Tribune, The News, Business Recorder and ProPakistani. Urban commercial rates are agreed by the same sources.",
+      },
+      {
+        type: "table",
+        headers: ["Urban residential property", "Monthly fee"],
+        rows: [
+          ["Up to 5 marla", "Rs 300"],
+          ["5–10 marla", "Rs 500"],
+          ["10–20 marla", "Rs 1,000"],
+          ["20–40 marla", "Rs 2,000"],
+          ["Above 40 marla", "Rs 5,000 *"],
+        ],
+      },
+      {
+        type: "table",
+        headers: ["Urban commercial property", "Monthly fee"],
+        rows: [
+          ["Small", "Rs 500"],
+          ["Medium", "Rs 1,000"],
+          ["Large", "Rs 3,000"],
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "* One figure is disputed: most papers report Rs 5,000 a month for homes above 40 marla, but Dawn's 25 September 2026 report of the cabinet-approved figures says Rs 4,000. This guide does not pick a number — your bill is the final word for the top band.",
+      },
+      { type: "heading", level: 2, text: "Rural rates: not settled" },
+      {
+        type: "paragraph",
+        text: "Rural homes pay less than urban homes, but the published rural figures disagree. The programme site lists residential rural rates of Rs 200, 200, 400, 400 and 400 across the five size bands, while The News (30 August 2026, quoting the Suthra Punjab Authority's communications manager) reports Rs 200 up to 5 marla, Rs 400 for 5–10 marla and Rs 700 for 10–20 marla, scaling higher above. Because the two sources conflict on the middle bands, this guide does not list rural slabs as fact — confirm your amount on your bill or by calling 1139.",
+      },
+      { type: "heading", level: 2, text: "No district-wise list — the fee is uniform" },
+      {
+        type: "paragraph",
+        text: "There is no official district-wise fee list anywhere — not on either official site and not in the notification reporting. The fee is a uniform rate across urban Punjab, varying only by property size, property type and urban versus rural, never by district. Any website showing a 'district-wise Suthra fee list' is guessing. Cantonments, DHAs and private housing schemes are not covered — they run their own systems.",
+      },
+      { type: "heading", level: 2, text: "How to check and pay your bill" },
+      {
+        type: "paragraph",
+        text: "Enter the 20-digit PSID from your sanitation bill at suthra.punjab.gov.pk/bill-check.php — no login is needed — and it shows the amount, due date, arrears, fine, challan ID and payment status. Payment is digital and banking only; the programme site says no cash transactions. Wallet and bank-app payment steps are reported by helper sites but are not confirmed on any official or wallet page, so check the payment options printed on your own bill rather than following a helper site's instructions. If the PSID is not accepted, call helpline 1139 for billing assistance.",
+      },
+      { type: "heading", level: 2, text: "Helpline 1139" },
+      {
+        type: "paragraph",
+        text: "1139 is the official Suthra Punjab citizen helpline, listed on the portal homepage and on the bill-check page, for billing assistance and complaints. The portal also offers a Register Complaint form and Track Complaint (complaint ID plus mobile number), a Locate Us page to find a local Suthra office by district, tehsil or town, and the Suthra Punjab Shehri app. Whether the helpline is toll-free or round the clock is claimed only by helper sites, not on the official site, so this guide does not state it.",
+      },
+      { type: "heading", level: 2, text: "How to confirm your exact amount" },
+      {
+        type: "paragraph",
+        text: "Your printed bill is the final word — especially for rural properties and homes above 40 marla, where published sources disagree. Check the bill itself through the PSID lookup, call 1139, or visit the local Excise office, which handles billing and corrections.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "ستھرا پنجاب فیس کیسے ادا کریں",
+        lang: "ur",
+      },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنے سینیٹیشن بل پر چھپا 20 ہندسوں کا PSID دیکھیں۔",
+          "suthra.punjab.gov.pk/bill-check.php پر PSID لکھ کر رقم اور مقررہ تاریخ چیک کریں۔",
+          "ادائیگی ڈیجیٹل یا بینک کے ذریعے کریں — نقد ادائیگی نہیں ہوتی۔",
+          "PSID قبول نہ ہو تو ہیلپ لائن 1139 پر کال کریں۔",
+          "صحیح رقم کے لیے اپنا بل ہی حتمی ہے — خاص طور پر دیہی علاقوں اور 40 مرلہ سے بڑے گھروں کے لیے۔",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Suthra Punjab Bill", href: "/suthra-punjab-bill/" },
+          { label: "Suthra Punjab hub", href: "/suthra-punjab/" },
+          { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "How to check your electricity bill online", href: "/guides/check-electricity-bill-online-pakistan/" },
+          { label: "Help Center", href: "/help-center/" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is the Suthra fee on my electricity bill?",
+        a: "No. It is a separate sanitation bill carrying a 20-digit PSID (Payment Slip ID). From 2026-27 the Excise Department collects it along with property tax — it does not appear on electricity, gas or water bills.",
+      },
+      {
+        q: "How much is the Suthra fee for my house?",
+        a: "For urban homes: Rs 300 a month up to 5 marla, Rs 500 for 5–10 marla, Rs 1,000 for 10–20 marla, Rs 2,000 for 20–40 marla, and Rs 5,000 above 40 marla — though Dawn's report of the cabinet-approved figures says Rs 4,000 for the top band, so confirm on your bill. Urban commercial: Rs 500 small, Rs 1,000 medium, Rs 3,000 large. Rural rates are disputed between sources and are not listed here.",
+      },
+      {
+        q: "Is there a different rate for my district?",
+        a: "No. The fee is uniform across urban Punjab and varies only by property size, property type and urban versus rural — never by district. No official district-wise fee list exists, so any site showing one is guessing.",
+      },
+      {
+        q: "How do I pay the Suthra fee?",
+        a: "Check the amount with the 20-digit PSID at suthra.punjab.gov.pk/bill-check.php, then pay through digital or banking channels — the programme site says no cash transactions. Wallet and bank-app steps are reported by helper sites but not confirmed officially, so follow the payment options printed on your own bill.",
+      },
+      {
+        q: "What is the Suthra Punjab helpline?",
+        a: "1139, the official citizen helpline listed on the Suthra Punjab portal homepage and bill-check page, for billing assistance and complaints. The portal also has a complaint form, complaint tracking and a Locate Us page for local offices.",
+      },
+      {
+        q: "I did not receive my Suthra bill. What do I do?",
+        a: "Call helpline 1139 or visit the local Excise office — Excise handles billing and corrections under the 2026 system. You can also use the portal's Locate Us page to find the nearest Suthra office by district, tehsil or town.",
+      },
+    ],
+  },
 ];
 
 export const routes: RouteRecord[] = GUIDES.map((def) => makeGuide(def, GUIDES));

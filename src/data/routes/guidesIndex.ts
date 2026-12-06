@@ -64,6 +64,26 @@ const GUIDES: Array<{ href: string; title: string; text: string }> = [
     title: "SNGPL & SSGC Duplicate Gas Bill",
     text: "The 11-digit SNGPL consumer number and the 10-digit SSGC customer number, and the official portals to check them on.",
   },
+  {
+    href: "/guides/lesco-detection-bill/",
+    title: "LESCO Detection Bill",
+    text: "What a detection bill is, the October 2026 portal-only rule, how the units are worked out, and how to dispute it.",
+  },
+  {
+    href: "/guides/electricity-bill-installment-plan/",
+    title: "Electricity Bill Installment Plan",
+    text: "Pay your bill in installments: the NEPRA rule, who qualifies, the LESCO procedure, the 14% markup and who must approve it.",
+  },
+  {
+    href: "/guides/check-electricity-bill-by-cnic/",
+    title: "Check Electricity Bill by CNIC",
+    text: "You cannot check a bill by CNIC — the portal needs a reference number. How to recover your number, and the IESCO batch change.",
+  },
+  {
+    href: "/guides/suthra-punjab-fee-rates/",
+    title: "Suthra Punjab Fee Rates",
+    text: "Sanitation fee rates by property size, how to pay by 20-digit PSID, where to confirm your amount, and helpline 1139.",
+  },
 ];
 
 export const routes: RouteRecord[] = [
@@ -71,11 +91,11 @@ export const routes: RouteRecord[] = [
     path: "/guides/",
     title: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     description:
-      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
+      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, and Suthra fees.",
     canonical: `${SITE_URL}/guides/`,
     ogTitle: "Bill Guides 2026 — Read, Pay & Understand | MyBillPak",
     ogDescription:
-      "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
+      "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, and Suthra fees.",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -95,7 +115,7 @@ export const routes: RouteRecord[] = [
         "@type": "CollectionPage",
         name: "Bill Guides",
         description:
-          "Step-by-step guides to reading your electricity bill, protected vs unprotected slabs, FCA/QTA taxes, reference numbers, peak hours and helplines.",
+          "Step-by-step guides to reading your bill: slabs, FCA/QTA taxes, reference numbers, detection bills, installments, CNIC recovery, and Suthra fees.",
         hasPart: GUIDES.map((g) => ({
           "@type": "WebPage",
           "@id": `${SITE_URL}${g.href}`,

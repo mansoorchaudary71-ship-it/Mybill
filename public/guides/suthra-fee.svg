@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A green leaf with sparkles for a clean Punjab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FEE7"/>
+      <stop offset="0.55" stop-color="#ECFCCB"/>
+      <stop offset="1" stop-color="#E3F8C0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="94" cy="84" r="62" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="700" cy="388" r="56" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="130" cy="392" r="8" fill="#65A30D" opacity="0.2"/>
+  <circle cx="668" cy="76" r="6" fill="#84CC16" opacity="0.3"/>
+  <ellipse cx="400" cy="362" rx="140" ry="12" fill="#365314" opacity="0.07"/>
+  <path d="M400 110 C520 130 560 230 470 320 C380 330 320 240 400 110 Z" fill="#65A30D"/>
+  <path d="M400 110 C480 150 500 240 460 300 C420 250 400 180 400 110 Z" fill="#84CC16"/>
+  <path d="M400 320 L400 140" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M400 250 L340 220 M400 220 L452 190 M400 280 L348 258" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <g fill="#FFFFFF">
+    <path d="M250 150 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 Z"/>
+    <path d="M560 130 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6 Z"/>
+    <path d="M590 260 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z"/>
+    <path d="M220 280 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z"/>
+  </g>
+  <circle cx="150" y="150" r="10" fill="#84CC16" opacity="0.35"/>
+  <circle cx="636" y="140" r="8" fill="#65A30D" opacity="0.3"/>
+  <circle cx="620" y="330" r="6" fill="#84CC16" opacity="0.4"/>
+</svg>
