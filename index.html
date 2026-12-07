@@ -17,13 +17,13 @@
          - script 'self' + 'unsafe-inline': the Vite bundle (same
            origin) and the inline stale-chunk boot script below. The
            JSON-LD blocks are data, not scripts.
-         - style 'self' + 'unsafe-inline' + Google Fonts + PITC: the
-           app CSS, PITC's bill styles inside the srcDoc bill iframe
-           (which inherits this policy), and inline <style>/style=""
-           from the sanitized bill HTML.
-         - font 'self' + Google Fonts + cdnfonts + PITC: Inter /
-           JetBrains Mono, Jameel Noori Nastaleeq, and any font PITC's
-           bill CSS references.
+         - style 'self' + 'unsafe-inline' + PITC: the app CSS, PITC's
+           bill styles inside the srcDoc bill iframe (which inherits
+           this policy), and inline <style>/style="" from the sanitized
+           bill HTML.
+         - font 'self' + PITC: Inter / JetBrains Mono / Plus Jakarta
+           Sans / Noto Nastaliq Urdu are all self-hosted now
+           (public/fonts/); PITC covers any font the bill CSS references.
          - img 'self' + data: + blob: + PITC: logos, the captcha image
            (a base64 data URL from the Worker), and bill images inside
            the srcDoc iframe.
@@ -37,7 +37,7 @@
          via meta or on GitHub Pages — see the SEO-issues audit. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://bill.pitc.com.pk; font-src 'self' https://fonts.gstatic.com https://fonts.cdnfonts.com https://bill.pitc.com.pk data:; img-src 'self' data: blob: https://bill.pitc.com.pk; connect-src 'self' https://mybill-bill-api.mybill-pk.workers.dev; frame-src 'self' https://bill.pitc.com.pk; object-src 'none'; form-action 'self'"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://bill.pitc.com.pk; font-src 'self' https://bill.pitc.com.pk data:; img-src 'self' data: blob: https://bill.pitc.com.pk; connect-src 'self' https://mybill-bill-api.mybill-pk.workers.dev; frame-src 'self' https://bill.pitc.com.pk; object-src 'none'; form-action 'self'"
     />
     <!-- ROUTE_HEAD_START -->
     <!-- Route-specific head (title, meta, canonical, OG, JSON-LD). The
@@ -164,13 +164,19 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://mybill-bill-api.mybill-pk.workers.dev" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+    <!-- Plus Jakarta Sans is self-hosted now (public/fonts/, @font-face
+         in src/index.css) — no Google Fonts stylesheet, so no
+         fonts.googleapis.com / fonts.gstatic.com preconnects either.
+         The Worker preconnect was flagged unused by Lighthouse (no Worker
+         request happens until the visitor focuses the reference input),
+         so BillCheckerView injects it on first focus instead.
+         Preload the variable font: it paints the headings / LCP text. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/plus-jakarta-sans-latin.woff2"
     />
   </head>
   <body

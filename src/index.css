@@ -10,7 +10,8 @@
  * Typography: Plus Jakarta Sans for headings and UI labels (bold,
  * tight tracking), Inter for body and UI, JetBrains Mono for
  * reference numbers, amounts and data tables, Noto Nastaliq Urdu
- * (Jameel Noori Nastaleeq fallback) for Urdu.
+ * for Urdu (Jameel Noori Nastaleeq dropped 2026-12-07 — see the
+ * font-face note below).
  *
  * Page background is the subtle #F8FAFC canvas; cards are pure white
  * with a crisp slate border, so every provider logo pops. The accent
@@ -153,7 +154,7 @@
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -219,10 +220,10 @@
   line-height: 2.1;
 }
 
-/* Self-hosted fonts (public/fonts/ — live since 2026-12-05). Inter and
- * JetBrains Mono are variable fonts: one file per family covers all
- * weights the site uses. Plus Jakarta Sans still loads from Google
- * Fonts (see index.html) — it has no self-hosted file yet. */
+/* Self-hosted fonts (public/fonts/). Inter and JetBrains Mono are
+ * variable fonts: one file per family covers all weights the site uses.
+ * Plus Jakarta Sans is a variable font too — Google serves one latin
+ * file for the whole 200–800 axis, so one 27 KB file covers 600/700/800. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -238,6 +239,13 @@
   src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
 }
 @font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Noto Nastaliq Urdu';
   font-style: normal;
   font-weight: 400;
@@ -246,19 +254,15 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
 
-/* Jameel Noori Nastaleeq — primary Nastaliq face for the Urdu bill
- * guides. First source is the self-hosted copy in public/fonts/
- * (live since 2026-12-05, verified HTTP 200); second is the cdnfonts
- * copy as fallback. If both fail, Noto Nastaliq Urdu (self-hosted)
- * renders. font-display: swap so text never blocks on the ~6.9 MB file. */
-@font-face {
-  font-family: 'Jameel Noori Nastaleeq';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/jameel-noori-nastaleeq.woff') format('woff'),
-    url('https://fonts.cdnfonts.com/s/149204/JameelNooriNastaleeqRegular.woff') format('woff');
-}
+/* Noto Nastaliq Urdu is the site's Urdu face (it was the fallback).
+ * Jameel Noori Nastaleeq was dropped 2026-12-07: its 6.9 MB file was
+ * 87% of the home page's payload, and subsetting cannot shrink it —
+ * Nastaliq's ligature closure pulls in ~19,000 of its 19,658 glyphs
+ * (a 5.36 MB subset). A no-closure subset is 13 KB but renders
+ * disconnected, broken letters — verified by screenshot 2026-12-07.
+ * Noto renders the same hero line correctly at 159 KB and was already
+ * self-hosted. The old jameel-noori-nastaleeq.woff is now unreferenced;
+ * delete it from public/fonts/ to drop 6.9 MB of dead weight. */
 
 /* Urdu (RTL) content blocks: Nastaliq face at weight 400 (the face
  * ships one weight — the global h2/h3 600 would synthesize a fake
@@ -513,26 +517,42 @@ h3 {
     linear-gradient(135deg, #0284c7 0%, #0d9488 100%) border-box;
 }
 
-/* Live-chip pulsing dot. */
-@keyframes oneui-pulse {
+/* Live-chip pulsing dot — transform/opacity only, so the animation stays
+ * on the compositor (the old box-shadow pulse forced a paint every
+ * frame, which Lighthouse flagged as a non-composited animation). The
+ * ring inherits the dot's background colour (red in peak hours, green
+ * otherwise) and scales/fades out from the dot's own box. */
+@keyframes oneui-pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(47, 180, 87, 0.45);
+    transform: scale(1);
+    opacity: 0.7;
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(47, 180, 87, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(47, 180, 87, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 .live-dot {
-  animation: oneui-pulse 2s infinite;
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: inherit;
+  animation: oneui-pulse-ring 2s ease-out infinite;
 }
 
-/* Urdu headline under "Check your bill": fades + rises in on load, then a
- * slow brand-gradient shimmer flows across the text. Reduced-motion users
- * get the static line — the global prefers-reduced-motion rule kills the
- * animations and the gradient still paints. */
+/* Urdu headline under "Check your bill": fades + rises in on load over a
+ * static brand gradient. The old infinite background-position shimmer
+ * was a non-composited animation (forced a paint every frame), so it was
+ * removed — the gradient still paints, and reduced-motion users get the
+ * static line. The entrance is transform/opacity only (composited). */
 @keyframes urdu-headline-in {
   from {
     opacity: 0;
@@ -543,23 +563,13 @@ h3 {
     transform: translateY(0);
   }
 }
-@keyframes urdu-headline-shimmer {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 200% 50%;
-  }
-}
 .urdu-headline {
   background: linear-gradient(90deg, #2fb457, #00a99d, #0096d6, #2fb457);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation:
-    urdu-headline-in 0.7s ease-out both,
-    urdu-headline-shimmer 6s ease-in-out infinite alternate;
+  animation: urdu-headline-in 0.7s ease-out both;
 }
 
 /* Hero carousel title: the ONE explicit 700 exception to the airy-type

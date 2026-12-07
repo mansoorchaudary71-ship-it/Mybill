@@ -43,6 +43,7 @@ import { HeroShowcase } from "./HeroShowcase";
 import { FAQS } from "./GuidesView";
 import { FaqAccordion } from "./ContentBlocks";
 import { toHref, publicAsset } from "../router/router";
+import { ensureWorkerPreconnect } from "../config/billApi";
 
 interface HomeViewProps {
   onOpenProvider: (providerId: string, referenceNumber?: string) => void;
@@ -804,6 +805,7 @@ export function HomeView({
               inputMode="numeric"
               ref={lookupInputRef}
               value={lookupRef}
+              onFocus={ensureWorkerPreconnect}
               onChange={(e) => {
                 setLookupRef(e.target.value);
                 setLookupError(null);

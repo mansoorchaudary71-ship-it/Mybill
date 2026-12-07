@@ -135,7 +135,7 @@ export function CompanyIdentityCard({
         />
       </div>
       <div className="flex-1 px-2 py-2 sm:px-3 sm:py-3">
-        <div className="truncate font-display text-sm font-bold text-[#111827] dark:text-ink group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors sm:font-bold sm:text-ink">
+        <div className="truncate font-display text-sm font-bold text-[#111827] dark:text-ink group-hover:text-oneui-teal-text transition-colors sm:font-bold sm:text-ink">
           {provider.name}
         </div>
         {caption && (
@@ -143,7 +143,7 @@ export function CompanyIdentityCard({
             {caption}
           </div>
         )}
-        <div className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-teal-600 dark:text-teal-400 sm:text-[12.5px]">
+        <div className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-oneui-teal-text sm:text-[12.5px]">
           Check bill
           <ArrowRight
             className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"

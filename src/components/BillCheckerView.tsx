@@ -32,6 +32,7 @@ import { measureBillDocument, waitForBillAssets } from "../utils/billLayout";
 import { setChunkReloadSuppressed } from "../utils/chunkReload";
 import {
   BILL_API_CONFIGURED,
+  ensureWorkerPreconnect,
   warmChallenge,
   takeChallenge,
   checkBill,
@@ -925,9 +926,12 @@ export function BillCheckerView({
                     inputMode="numeric"
                     value={referenceInput}
                     onFocus={() => {
-                      // Start fetching the captcha challenge while the
-                      // visitor is still typing — it is usually ready by
-                      // the time Check Bill is pressed.
+                      // Warm the Worker connection on first intent (see
+                      // ensureWorkerPreconnect), then start fetching the
+                      // captcha challenge while the visitor is still
+                      // typing — it is usually ready by the time Check
+                      // Bill is pressed.
+                      ensureWorkerPreconnect();
                       warmChallenge(selectedProvider.id);
                     }}
                     onChange={(e) => {

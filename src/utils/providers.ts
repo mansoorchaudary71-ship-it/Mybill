@@ -448,7 +448,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://qesco.com.pk',
     identity: {
       scopeLabel: 'Quetta',
-      logoImage: '/logos/qesco-logo.svg',
+      logoImage: '/logos/qesco-logo.webp',
       brandColor: '#047857',
     },
   },
@@ -479,7 +479,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://tesco.gov.pk',
     identity: {
       scopeLabel: 'Multi-district service',
-      logoImage: '/logos/tesco-logo.svg',
+      logoImage: '/logos/tesco-logo.webp',
       brandColor: '#0F766E',
     },
   },
@@ -550,7 +550,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.sngpl.com.pk',
     identity: {
       scopeLabel: 'Punjab & KP',
-      logoImage: '/logos/sngpl-logo.svg',
+      logoImage: '/logos/sngpl-logo.webp',
       brandColor: '#1D4ED8',
     },
   },
@@ -581,7 +581,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.ssgc.com.pk',
     identity: {
       scopeLabel: 'Sindh & Balochistan',
-      logoImage: '/logos/ssgc-logo.svg',
+      logoImage: '/logos/ssgc-logo.webp',
       brandColor: '#0E7490',
     },
   },
@@ -614,7 +614,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasa.punjab.gov.pk',
     identity: {
       scopeLabel: 'Lahore',
-      logoImage: '/logos/wasa-lahore-logo.svg',
+      logoImage: '/logos/wasa-lahore-logo.webp',
       brandColor: '#0369A1',
     },
   },
@@ -645,7 +645,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasafaisalabad.gop.pk',
     identity: {
       scopeLabel: 'Faisalabad',
-      logoImage: '/logos/wasa-fsd-logo.svg',
+      logoImage: '/logos/wasa-fsd-logo.webp',
       brandColor: '#0284C7',
     },
   },
@@ -675,7 +675,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasarwp.gop.pk',
     identity: {
       scopeLabel: 'Rawalpindi',
-      logoImage: '/logos/wasa-rwp-logo.svg',
+      logoImage: '/logos/wasa-rwp-logo.webp',
       brandColor: '#155E75',
     },
   },
@@ -705,7 +705,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasamultan.gop.pk',
     identity: {
       scopeLabel: 'Multan',
-      logoImage: '/logos/wasa-multan-logo.svg',
+      logoImage: '/logos/wasa-multan-logo.webp',
       brandColor: '#4338CA',
     },
   },
@@ -736,7 +736,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wasagujranwala.gop.pk',
     identity: {
       scopeLabel: 'Gujranwala',
-      logoImage: '/logos/wasa-gujranwala-logo.svg',
+      logoImage: '/logos/wasa-gujranwala-logo.webp',
       brandColor: '#6D28D9',
     },
   },
@@ -766,7 +766,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.kwsc.gos.pk',
     identity: {
       scopeLabel: 'Karachi',
-      logoImage: '/logos/kwsc-logo.svg',
+      logoImage: '/logos/kwsc-logo.webp',
       brandColor: '#0891B2',
     },
   },
@@ -799,7 +799,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://suthra.punjab.gov.pk',
     identity: {
       scopeLabel: 'Punjab',
-      logoImage: '/logos/suthra-punjab-logo.svg',
+      logoImage: '/logos/suthra-punjab-logo.webp',
       brandColor: '#15803D',
     },
   },
@@ -839,7 +839,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.ptcl.com.pk',
     identity: {
       scopeLabel: 'Nationwide service',
-      logoImage: '/logos/ptcl-logo.svg',
+      logoImage: '/logos/ptcl-logo.webp',
       brandColor: '#1E40AF',
     },
   },
@@ -966,7 +966,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://www.worldcall.net.pk',
     identity: {
       scopeLabel: 'Lahore · Karachi · Islamabad',
-      logoImage: '/logos/worldcall-logo.svg',
+      logoImage: '/logos/worldcall-logo.webp',
       brandColor: '#991B1B',
     },
   },
@@ -1000,7 +1000,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://wi-tribe.pk',
     identity: {
       scopeLabel: 'Karachi · Lahore · Islamabad',
-      logoImage: '/logos/wi-tribe-logo.svg',
+      logoImage: '/logos/wi-tribe-logo.webp',
       brandColor: '#6D28D9',
     },
   },
@@ -1032,7 +1032,7 @@ export const PROVIDERS: ProviderInfo[] = [
     officialUrl: 'https://jazz.com.pk',
     identity: {
       scopeLabel: 'Nationwide service',
-      logoImage: '/logos/jazz-logo.svg',
+      logoImage: '/logos/jazz-logo.webp',
       brandColor: '#DC2626',
     },
   },

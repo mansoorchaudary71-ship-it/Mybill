@@ -26,6 +26,23 @@ export const WORKER_URL = 'https://mybill-bill-api.mybill-pk.workers.dev';
 
 export const BILL_API_CONFIGURED = WORKER_URL.length > 0;
 
+/* Worker preconnect on first intent, not on page load: no Worker request
+ * happens until the visitor focuses a reference input (the checker warms
+ * its captcha challenge there), so a static <link rel="preconnect"> in
+ * index.html was flagged by Lighthouse as unused. Call this once, on the
+ * first focus — it warms the connection while the visitor is still
+ * typing, so the challenge + bill requests reuse it. */
+let workerPreconnectAdded = false;
+export function ensureWorkerPreconnect(): void {
+  if (workerPreconnectAdded || typeof document === 'undefined') return;
+  workerPreconnectAdded = true;
+  const link = document.createElement('link');
+  link.rel = 'preconnect';
+  link.href = WORKER_URL;
+  link.crossOrigin = 'anonymous';
+  document.head.appendChild(link);
+}
+
 export type BillApiError =
   | 'not_configured'
   | 'invalid_company'

@@ -91,7 +91,7 @@ export function LogoLockup({
           <span className="text-[#2563EB]">B</span>
           <span className="text-[#F59E0B]">I</span>
           <span className="text-[#2563EB]">LL</span>
-          <span className="text-[#2FB457]">PAK</span>
+          <span className="text-oneui-green-text">PAK</span>
         </span>
       </span>
     </span>

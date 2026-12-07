@@ -62,8 +62,8 @@ export type ContentBlock =
       text: string;
       /**
        * lang "ur" = pure Urdu script: rendered right-to-left in the
-       * Nastaliq face (Jameel Noori Nastaleeq, Noto Nastaliq Urdu
-       * fallback), with Latin/digit runs isolated left-to-right.
+       * Nastaliq face (Noto Nastaliq Urdu), with Latin/digit runs
+       * isolated left-to-right.
        */
       lang?: "ur";
     }

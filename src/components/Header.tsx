@@ -228,17 +228,17 @@ export function SiteHeader({
   return (
     <>
       <header className="no-print glass-bar sticky top-0 z-40 border-b border-slate-200/60 dark:border-white/10">
-        <div className="mx-auto flex h-14 max-w-[1060px] items-center justify-between gap-2 px-3 md:h-16 md:px-[18px] md:gap-3">
+        <div className="mx-auto flex h-14 max-w-[1060px] items-center justify-between gap-2 px-2 max-[379px]:px-1.5 sm:px-3 md:h-16 md:px-[18px] md:gap-3">
           {/* Left: brand */}
           <button
             type="button"
             onClick={() => onNavigateTab("home")}
-            className="flex shrink-0 items-center gap-[11px] rounded-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+            className="flex shrink-0 items-center gap-[11px] max-[379px]:gap-2 rounded-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
             aria-label="MYBILLPAK — home"
           >
             <LogoLockup
-              iconClassName="h-8 w-8 md:h-10 md:w-10"
-              wordmarkClassName="text-[19px] md:text-[24px]"
+              iconClassName="h-8 w-8 max-[379px]:h-7 max-[379px]:w-7 md:h-10 md:w-10"
+              wordmarkClassName="text-[19px] max-[379px]:text-[15px] md:text-[24px]"
             />
           </button>
 
@@ -284,7 +284,7 @@ export function SiteHeader({
           </nav>
 
           {/* Right: search, saved, theme, hamburger */}
-          <div className="flex shrink-0 items-center gap-1.5 md:gap-2">
+          <div className="flex shrink-0 items-center gap-1 max-[379px]:gap-0.5 sm:gap-1.5 md:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -379,10 +379,14 @@ export function SiteHeader({
         </div>
       )}
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer — inert while closed so keyboard/screen-reader
+          users cannot reach the hidden Close menu / Check your bill /
+          Search buttons (Lighthouse: aria-hidden must not contain
+          focusable descendants). */}
       <div
         className={`fixed inset-0 z-[60] xl:hidden ${drawerOpen ? "" : "pointer-events-none"}`}
         aria-hidden={!drawerOpen}
+        inert={!drawerOpen}
       >
         <div
           className={`absolute inset-0 bg-slate-900/40 transition-opacity duration-200 ${drawerOpen ? "opacity-100" : "opacity-0"}`}
