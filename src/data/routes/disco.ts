@@ -7,10 +7,16 @@
  * invented: no rate, helpline, coverage area or portal URL appears here
  * that is not in one of those two sources.
  *
- * Each page carries 6 FAQs. The sets are built from the same verified
+ * Each page carries 6 FAQs (7 where a GSC query needed one more).
+ * The sets are built from the same verified
  * fact pool but each company mixes different angles (coverage, helpline,
  * lost bill, security code, late payment, SMS alerts, arrears, payment
  * status, duplicate-bill acceptance) so no two pages share a set.
+ *
+ * SEO overrides: a few pages need query wording the generated title /
+ * description cannot carry (QESCO = "Quetta electricity", IESCO =
+ * "Rawalpindi"). DISCO_SEO_OVERRIDES below holds them; everything else
+ * keeps the generated title/description.
  */
 
 import { createElement } from "react";
@@ -237,6 +243,10 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
   ],
   iesco: [
     {
+      q: "How do I check my IESCO bill for a previous month, like August 2026?",
+      a: "The checker shows the current bill for your reference number — the latest billing month the official portal returns. For an earlier month such as August 2026, use a past JazzCash, Easypaisa or bank payment receipt, which shows the reference number and the amount paid, or a saved copy of that month's bill. IESCO serves Islamabad, Rawalpindi, Attock, Chakwal and Jhelum.",
+    },
+    {
       q: "Where is the 14-digit reference number on an IESCO bill?",
       a: "Look at the top-left summary box on any previous IESCO bill, labelled Reference No. Enter 14 digits printed at top-left of your IESCO bill, without spaces or the trailing R/U letter.",
     },
@@ -445,6 +455,10 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
   ],
   qesco: [
     {
+      q: "How do I check my Quetta electricity bill online?",
+      a: "Open the QESCO bill page and enter the 14-digit reference number from the top-left box of any previous QESCO bill, then type the security code shown. Your real bill — amount, due date and units — appears from the official PITC portal, with a Download PDF button. QESCO serves Quetta, Gwadar, Turbat, Khuzdar and Sibi.",
+    },
+    {
       q: "Where is the 14-digit reference number on a QESCO bill?",
       a: "Look at the top-left summary box on any previous QESCO bill, labelled Reference No. Enter the 14-digit Reference No without spaces or the trailing R/U letter.",
     },
@@ -497,20 +511,44 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
   ],
 };
 
+/* Per-company SEO overrides (GSC query wording the generated
+ * title/description cannot carry). Title/description fall back to the
+ * generated values when a field is absent here. */
+const DISCO_SEO_OVERRIDES: Record<
+  string,
+  { title?: string; description?: string }
+> = {
+  qesco: {
+    title: "Quetta Electricity Bill Check Online 2026 | MyBillPak",
+    description:
+      "Check your Quetta electricity bill online — QESCO duplicate bill with the 14-digit reference no. Quetta and nearby areas, free, no sign-up.",
+  },
+  iesco: {
+    description:
+      "Check your IESCO bill online — 14-digit reference no. Islamabad, Rawalpindi and nearby areas, free, no sign-up; your real bill from the official portal.",
+  },
+};
+
 function buildDiscoRecord(p: ProviderInfo): RouteRecord {
   const faqs = DISCO_FAQS[p.id];
   // First city of the verified service region, for the meta description.
   const area = p.region.split(",")[0];
-  if (!faqs || faqs.length !== 6) {
-    throw new Error(`disco.ts: missing 6 FAQs for ${p.id}`);
+  if (!faqs || faqs.length < 6) {
+    throw new Error(`disco.ts: missing FAQs for ${p.id}`);
   }
+  const override = DISCO_SEO_OVERRIDES[p.id] ?? {};
+  const title =
+    override.title ?? `${p.name} Bill Check Online 2026 | MyBillPak`;
+  const description =
+    override.description ??
+    `Check your ${p.name} duplicate bill online — 14-digit reference no. ${area} and nearby areas, free, no sign-up; your real bill from the official portal.`;
   return {
     path: `/${p.id}-bill/`,
-    title: `${p.name} Bill Check Online 2026 | MyBillPak`,
-    description: `Check your ${p.name} duplicate bill online — 14-digit reference no. ${area} and nearby areas, free, no sign-up; your real bill from the official portal.`,
+    title,
+    description,
     canonical: `${SITE_URL}/${p.id}-bill/`,
-    ogTitle: `${p.name} Bill Check Online 2026 | MyBillPak`,
-    ogDescription: `Check your ${p.name} duplicate bill online — 14-digit reference no. ${area} and nearby areas, free, no sign-up; your real bill from the official portal.`,
+    ogTitle: title,
+    ogDescription: description,
     jsonLd: discoJsonLd(p, faqs),
     kind: "disco",
     component: (props) =>

@@ -635,6 +635,14 @@ const waterContent: ContentBlock[] = [
 
 const waterFaqs = [
   {
+    q: "How to check water bills online?",
+    a: "Open your city's official portal: the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill with the 8-digit account number from any old bill, the WASA Punjab portal for the other Punjab WASAs, or kwsc.gos.pk for Karachi with your 12-character consumer number. MyBillPak does not check water bills live.",
+  },
+  {
+    q: "What if I can't pay my water bill?",
+    a: "Call WASA on 1334 with your home address and CNIC ready, or visit your nearest WASA customer centre with your property papers and CNIC, and ask about your account. MyBillPak cannot arrange payment plans or extensions — only WASA can advise on your bill.",
+  },
+  {
     q: "Can MyBillPak check my WASA water bill?",
     a: "No — not yet. MyBillPak's live lookup covers the 11 electricity companies only. Check a water bill on your city's official portal: the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill for Lahore, the WASA Punjab portal for the other Punjab WASAs, or kwsc.gos.pk for Karachi.",
   },
@@ -1036,8 +1044,8 @@ export const routes: RouteRecord[] = [
   ),
   buildHubRecord(
     "/gas-bills/",
-    "Gas Bills in Pakistan 2026 — SNGPL & SSGC | MyBillPak",
-    "SNGPL and SSGC gas bills explained for 2026: who serves your area, the OGRA domestic tariff for 2026–27, helpline 1199, and where to check and pay.",
+    "Gas Bill Check Online 2026 — SNGPL & SSGC | MyBillPak",
+    "Gas bill check online 2026: SNGPL and SSGC — who serves your area, the OGRA domestic tariff for 2026–27, helpline 1199, and where to check and pay.",
     "Gas Bills",
     gasContent,
     gasFaqs,
@@ -1052,16 +1060,16 @@ export const routes: RouteRecord[] = [
   ),
   buildHubRecord(
     "/internet-bills/",
-    "Internet Bills 2026 — PTCL & Nayatel | MyBillPak",
-    "PTCL and Nayatel internet bills explained: coverage, helplines 1218 and 1441, what to check when your internet is down, and how to escalate to PTA.",
+    "Internet Bill Check Online 2026 | MyBillPak",
+    "Internet bill check online: PTCL and Nayatel — coverage, helplines 1218 and 1441, what to check when your internet is down, and how to escalate to PTA.",
     "Internet Bills",
     internetContent,
     internetFaqs,
   ),
   buildHubRecord(
     "/suthra-punjab/",
-    "Suthra Punjab Sanitation Fee 2026 | MyBillPak",
-    "Suthra Punjab sanitation fee explained: the monthly fee by property size, how to check your bill with the 20-digit PSID, helpline 1139, and how to pay.",
+    "Suthra Punjab Bill Check Online — Sanitation Fee 2026",
+    "Suthra Punjab bill check online: the sanitation fee by property size, checking with the 20-digit PSID, the fee challan, helpline 1139 and payment.",
     "Suthra Punjab",
     civicContent,
     civicFaqs,

@@ -45,6 +45,10 @@ export const BILL_CALCULATOR_FAQS = [
     q: "When does the 7.5% income tax apply?",
     a: "Only when the bill reaches Rs 25,000 and the consumer is not on the FBR Active Taxpayers List. Tick the filer box if you are a filer and it is left out.",
   },
+  {
+    q: "Can I estimate a 1600-unit electricity bill?",
+    a: "Yes — type any unit count, including 1600, and the calculator works it out from the February 2026 NEPRA tariff: the unprotected slab rate for the month's total, the fixed charge for your sanctioned load, FPA, QTA, FC surcharge and 18% GST. At 1600 units every unit is priced at the top unprotected slab rate, so check the slab bar to see where the month falls.",
+  },
 ];
 
 export function BillCalculatorTool() {

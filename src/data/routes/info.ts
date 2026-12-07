@@ -923,9 +923,9 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/suthra-punjab-bill/",
     label: "Suthra Punjab Bill",
-    title: "Suthra Punjab Bill Check Online 2026 | MyBillPak",
+    title: "Suthra Punjab Bill Check Online — Fee Challan 2026",
     description:
-      "How to check your Suthra Punjab sanitation bill online in 2026 with the 20-digit PSID on suthra.punjab.gov.pk, plus the fee table and helpline 1139.",
+      "Suthra Punjab bill check online: check your sanitation fee challan with the 20-digit PSID on suthra.punjab.gov.pk — fee table, due date and helpline 1139.",
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
@@ -952,6 +952,14 @@ export const routes: RouteRecord[] = [
       },
     ],
     faq: [
+      {
+        q: "How do I check my Suthra Punjab bill online?",
+        a: "Open the official Bill Check page at suthra.punjab.gov.pk/bill-check.php and enter the 20-digit PSID printed on your sanitation bill. The portal shows the billing month, amount due, due date and service category. MyBillPak does not check sanitation bills — the check happens on the official portal.",
+      },
+      {
+        q: "What is a Suthra Punjab sanitation fee challan?",
+        a: "The challan is your Suthra Punjab sanitation bill, identified by the 20-digit PSID (Payment Slip ID). Pay it through the ePay Punjab app or web portal using the PSID, or through JazzCash, Easypaisa or another wallet under Government Payments. Never pay cash to field staff — manual cash collection is prohibited.",
+      },
       {
         q: "What is the PSID on a Suthra Punjab bill?",
         a: "The PSID (Payment Slip ID) is a 20-digit number printed on your sanitation bill, in a field labelled PSID, Payment Slip ID or consumer reference. It is the only thing the official bill check asks for.",
@@ -1429,9 +1437,9 @@ export const routes: RouteRecord[] = [
   infoRoute({
     path: "/zong-bill/",
     label: "Zong Bill",
-    title: "Zong Postpaid Bill Check Online 2026 | MyBillPak",
+    title: "Zong Bill Check Online 2026 | MyBillPak",
     description:
-      "Check your Zong postpaid bill in 2026: use the My Zong app, dial *222# for your balance, or the postpaid page — plus helpline 310 and payment options.",
+      "Zong bill check online in 2026: use the My Zong app, dial *222# for your balance, or the postpaid page — plus helpline 310 and payment options.",
     hubLabel: "Help Center",
     hubHref: "/help-center/",
     siblings: CELLULAR_SIBLINGS,

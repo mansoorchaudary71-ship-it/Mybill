@@ -351,9 +351,10 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/taxes-fca-qta.svg",
     source: { label: "NEPRA uniform tariff S.R.O. 279(I)/2026", href: "https://www.nepra.org.pk" },
     crumb: "Bill Taxes, FCA & QTA",
-    title: "Electricity Bill Taxes, FCA & QTA 2026 | MyBillPak",
+    title: "Electricity Tax, FCA & QTA on Your Bill 2026 | MyBillPak",
     description:
-      "Every line on your electricity bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST and income tax — plus the PTV fee, removed in July 2025.",
+      "Electricity tax on your bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST and income tax — plus the PTV fee, removed in July 2025.",
+    modified: "2026-12-07",
     heading: "Electricity Bill Taxes, FCA & QTA Explained",
     intro:
       "The units you used are often less than half of what you pay. The rest is adjustments, surcharges and taxes — each with its own rule, and each changing on its own schedule. This guide goes through every line on a Pakistani electricity bill, with the current figures from the February 2026 NEPRA tariff and two worked examples.",
@@ -467,6 +468,10 @@ const GUIDES: GuideDef[] = [
       },
     ],
     faq: [
+      {
+        q: "What is electricity tax on my bill?",
+        a: "It is not one line — it is several: the fuel adjustment (FPA/FCA), the quarterly adjustment (QTA), the FC surcharge, the fixed charge, 18% GST on those lines, and income tax of 7.5% if the pre-tax bill reaches Rs 25,000 and you are a non-filer. The PTV fee and electricity duty were removed from most Punjab bills in July 2025, so neither should appear on a current bill.",
+      },
       {
         q: "What is FCA / FPA on an electricity bill?",
         a: "The Fuel Price Adjustment (also called FCA, fuel cost adjustment) is the monthly gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. NEPRA sets it every month. On November 2026 bills it is Rs 2.3673 per unit, for September 2026 consumption.",
@@ -772,9 +777,10 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/new-connection.svg",
     source: { label: "PITC ENC portal", href: "https://enc.com.pk" },
     crumb: "New Connection (ENC) Guide",
-    title: "New Electricity Connection (ENC) Guide 2026 | MyBillPak",
+    title: "ENC — New Electricity Connection Guide 2026 | MyBillPak",
     description:
-      "Apply for a new electricity connection online on PITC's ENC portal: which portal for your DISCO, the documents, the demand notice and the timelines.",
+      "ENC — apply for a new electricity connection online on PITC's ENC portal: which portal for your DISCO, the documents, the demand notice and the timelines.",
+    modified: "2026-12-07",
     heading: "New Electricity Connection (ENC) Guide",
     intro:
       "A new electricity connection for a home or shop is now applied for online, on PITC's Electricity New Connection (ENC) portal — no visit needed to start. This guide covers which portal serves your company, the five documents to upload, the demand notice, how to track the application, and how long the connection should take once you have paid.",
@@ -877,6 +883,10 @@ const GUIDES: GuideDef[] = [
     ],
     faq: [
       {
+        q: "What is ENC in electricity?",
+        a: "ENC is Electricity New Connection — PITC's online portal (enc.com.pk) for applying for a new electricity connection, tracking the application, printing the form and paying the demand notice. FESCO and IESCO have their own ENC portals; MEPCO uses its apps and facilitation centres, and Karachi applies to K-Electric.",
+      },
+      {
         q: "Which website do I use to apply for a new electricity connection?",
         a: "Use enc.com.pk for LESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, TESCO and HAZECO; fesco.enc.com.pk for FESCO; and iesco.enc.com.pk for IESCO. MEPCO customers use the MEPCO Smart App or PowerSmart app, or a Customer Facilitation Centre. Karachi customers apply to K-Electric directly.",
       },
@@ -907,9 +917,10 @@ const GUIDES: GuideDef[] = [
     cover: "/guides/helplines.svg",
     source: { label: "PITC complaint system", href: "https://ccms.pitc.com.pk/complaint" },
     crumb: "Utility Helplines",
-    title: "Utility Helplines & Complaint Numbers 2026 | MyBillPak",
+    title: "Utility Helpline Numbers 118, 1199, 1218, 1334 | MyBillPak",
     description:
-      "Every utility complaint number in one place for 2026: electricity 118, all 11 DISCO lines, gas 1199, PTCL 1218, WASA 1334, NEPRA and the Wafaqi Mohtasib.",
+      "Bijli vibhag ka helpline number is 118 — plus all 11 DISCO direct lines, gas 1199, SNGPL, PTCL 1218, WASA 1334, NEPRA and Wafaqi Mohtasib.",
+    modified: "2026-12-07",
     heading: "Utility Helplines & Complaint Numbers",
     intro:
       "One wrong number can waste an afternoon. This guide puts every utility complaint number in one place — electricity, gas, phone and internet, and water — with the direct line for each electricity company and the escalation route for when the company does not fix the problem. Every number below was checked against the company's own published listings or the regulator.",
@@ -1007,6 +1018,10 @@ const GUIDES: GuideDef[] = [
     ],
     faq: [
       {
+        q: "Bijli vibhag ka helpline number kya hai?",
+        a: "118 — the toll-free electricity helpline for all 11 DISCOs, 24 hours a day. For your company's direct line, call IESCO 051-9252933, LESCO 042-99204811, MEPCO 061-9220313, FESCO 041-9220229, GEPCO 055-9200516, PESCO 091-9212010, HESCO 022-9260161, HAZECO 0992-9310124, SEPCO 071-9310801, QESCO 081-9202211 or TESCO 091-9217065. For gas call 1199, for PTCL 1218, and for WASA water complaints 1334.",
+      },
+      {
         q: "What number do I call for any electricity complaint in Pakistan?",
         a: "Dial 118 — the universal, toll-free electricity helpline for all 11 distribution companies, available 24 hours a day. You can also complain by SMS to 8118 or online at ccms.pitc.com.pk. Always note the complaint reference number you are given.",
       },
@@ -1036,12 +1051,12 @@ const GUIDES: GuideDef[] = [
     path: "/guides/correct-wrong-meter-reading-overbilling/",
     cover: "/guides/wrong-reading.svg",
     published: "2026-12-03",
-    modified: "2026-12-03",
+    modified: "2026-12-07",
     source: { label: "PITC complaint system (CCMS)", href: "https://ccms.pitc.com.pk/complaint" },
     crumb: "Correct a Wrong Meter Reading",
-    title: "Correct a Wrong Meter Reading 2026 | MyBillPak",
+    title: "Wrong Meter Reading? Correct Your Bill 2026 | MyBillPak",
     description:
-      "Your bill shows more units than your meter? How to prove a wrong reading in 2026, complain on 118, SMS 8118 or CCMS, and what to take to the SDO office.",
+      "Wrong meter reading on your bill? How to prove it in 2026, complain on 118, SMS 8118 or CCMS, and what to take to the SDO office.",
     heading: "How to Correct a Wrong Meter Reading or Overbilling Complaint",
     intro:
       "A bill that is far higher than usual usually starts with one thing: the reading. Either the meter reader wrote down the wrong number, or the reading on the bill does not match the meter on your wall. This guide shows how to prove it with a photograph, where to complain — 118, SMS 8118, the CCMS portal or your sub-division office — and what happens next.",
@@ -1149,6 +1164,10 @@ const GUIDES: GuideDef[] = [
       {
         q: "My bill is estimated, not read — what do I do?",
         a: "If the reader could not reach the meter, the company may bill an estimated reading. Photograph your meter, complain on 118 or CCMS with the real reading, and the estimate is corrected when the real reading is taken.",
+      },
+      {
+        q: "How do I get a wrong meter reading corrected?",
+        a: "Photograph the reading on your meter, then complain on 118, by SMS to 8118, or online at ccms.pitc.com.pk with the bill reading and the meter reading. The company re-checks the reading — usually by sending a reader — and if the bill reading was wrong, the units are corrected and the extra amount is adjusted on the next bill. Billing complaints are normally resolved within about 3 days.",
       },
     ],
   },
@@ -1426,6 +1445,7 @@ const GUIDES: GuideDef[] = [
     title: "Duplicate Electricity Bill Download 2026 | MyBillPak",
     description:
       "Download a duplicate electricity bill for LESCO, MEPCO, IESCO and all 11 DISCOs — the real bill as a PDF, free, with the 14-digit reference number.",
+    modified: "2026-12-07",
     heading: "Duplicate Electricity Bill Download",
     intro:
       "A duplicate bill is your real bill, fetched again from the official portal — the same figures, the same due date, accepted for payment like the original. You need only the 14-digit reference number and the security code, and the download is free for LESCO, MEPCO, IESCO and all 11 DISCOs.",
@@ -1528,6 +1548,26 @@ const GUIDES: GuideDef[] = [
       {
         q: "Can I download a bill without the reference number?",
         a: "No. Find it on an old bill, on a past JazzCash, Easypaisa or bank payment receipt, or call 118, or visit your subdivision office with your CNIC and address.",
+      },
+      {
+        q: "How do I download a QESCO duplicate bill?",
+        a: "Open the QESCO bill page and enter the 14-digit reference number from any previous QESCO bill, then type the 6-character security code. Your real bill appears — tap Download PDF to save it. A duplicate bill is usually accepted for payment if it shows your reference number; confirm with your bank first if you are unsure.",
+      },
+      {
+        q: "How do I download a PESCO duplicate bill?",
+        a: "Open the PESCO bill page and enter the 14-digit reference number from any previous PESCO bill, then type the 6-character security code. Your real bill appears — tap Download PDF to save it. A duplicate bill is usually accepted for payment if it shows your reference number; confirm with your bank first if you are unsure.",
+      },
+      {
+        q: "How do I download a LESCO duplicate bill online?",
+        a: "Open the LESCO bill page and enter the 14-digit reference number from any previous LESCO bill, then type the 6-character security code. Your real bill appears — tap Download PDF to save it. A duplicate bill is usually accepted for payment if it shows your reference number; confirm with your bank first if you are unsure.",
+      },
+      {
+        q: "How do I download a duplicate WASA bill?",
+        a: "WASA bills are not checked on MyBillPak — use your city's official portal: the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill with the 8-digit account number from any old bill, the WASA Punjab portal for the other Punjab WASAs, or kwsc.gos.pk for Karachi. If you have lost every old bill, call 1334 with your home address and CNIC ready.",
+      },
+      {
+        q: "How do I check my previous electricity bill online?",
+        a: "Use the same steps as a duplicate bill: open your DISCO's page, enter the 14-digit reference number from any old bill and the 6-character security code, and the latest bill appears with Download PDF. The portal returns the current bill for your reference number — for an older month's bill, use a past JazzCash, Easypaisa or bank payment receipt, which shows the reference number and the amount paid, or a saved copy of that month's bill.",
       },
     ],
   },
