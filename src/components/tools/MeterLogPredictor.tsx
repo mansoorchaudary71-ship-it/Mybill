@@ -159,7 +159,7 @@ function PredictorInner({
         {addError && (
           <p
             role="alert"
-            className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
+            className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red-text font-semibold text-sm px-4 py-2 rounded-[14px]"
           >
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{addError}</span>
@@ -190,7 +190,7 @@ function PredictorInner({
                   onClick={() => log.deleteReading(r.date)}
                   aria-label={`Delete reading ${r.reading} on ${r.date}`}
                   data-testid={`${idPrefix}-delete-${r.date}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-ink-3 hover:text-oneui-red transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-ink-3 hover:text-oneui-red-text transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Delete</span>
@@ -203,7 +203,7 @@ function PredictorInner({
           <button
             type="button"
             onClick={log.clearAll}
-            className="text-xs font-medium text-ink-3 hover:text-oneui-red transition-colors"
+            className="text-xs font-medium text-ink-3 hover:text-oneui-red-text transition-colors"
           >
             Clear all readings
           </button>
@@ -288,7 +288,7 @@ function PredictorInner({
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
                 <dt className="text-ink-2">Estimated bill</dt>
-                <dd className="font-mono-tabular font-semibold text-oneui text-base">
+                <dd className="font-mono-tabular font-semibold text-oneui-text text-base">
                   about {formatPKR(forecast.result.estimatedBill)}
                   <span className="block text-xs font-medium text-ink-3">
                     {formatPKR(forecast.result.billLow)}–
@@ -301,8 +301,8 @@ function PredictorInner({
                 <dd
                   className={`font-semibold ${
                     forecast.result.protectedPace
-                      ? "text-oneui-green"
-                      : "text-oneui-amber"
+                      ? "text-oneui-green-text"
+                      : "text-oneui-amber-text"
                   }`}
                 >
                   {forecast.result.protectedPace
@@ -315,7 +315,7 @@ function PredictorInner({
             forecast.result.dailyBudget !== null ? (
               <p
                 role="alert"
-                className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber font-semibold text-sm px-4 py-3 rounded-2xl"
+                className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber-text font-semibold text-sm px-4 py-3 rounded-2xl"
               >
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
@@ -326,7 +326,7 @@ function PredictorInner({
                 </span>
               </p>
             ) : (
-              <p className="flex items-start gap-2 bg-oneui-green-soft text-oneui-green font-semibold text-sm px-4 py-3 rounded-2xl">
+              <p className="flex items-start gap-2 bg-oneui-green-soft text-oneui-green-text font-semibold text-sm px-4 py-3 rounded-2xl">
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   Your pace stays under your {targetUnits}-unit target. Keep
@@ -337,7 +337,7 @@ function PredictorInner({
             {forecast.result.cliffProtected200 !== null && (
               <p
                 role="alert"
-                className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber font-semibold text-sm px-4 py-3 rounded-2xl"
+                className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber-text font-semibold text-sm px-4 py-3 rounded-2xl"
               >
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>

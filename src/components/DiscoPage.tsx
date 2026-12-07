@@ -100,7 +100,7 @@ export function DiscoPage({
                 href={provider.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-oneui hover:underline"
+                className="font-medium text-oneui-text hover:underline"
               >
                 {provider.officialUrl.replace(/^https?:\/\//, "")}
               </a>

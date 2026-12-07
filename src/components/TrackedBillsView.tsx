@@ -142,7 +142,7 @@ export function TrackedBillsView({
       >
         <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1">
           <div className="text-xs font-medium text-ink-2">Tracked Accounts</div>
-          <div className="text-2xl font-semibold font-mono-tabular text-oneui">
+          <div className="text-2xl font-semibold font-mono-tabular text-oneui-text">
             {summary.totalTracked}
           </div>
           <div className="text-xs text-ink-2 font-medium">
@@ -293,7 +293,7 @@ export function TrackedBillsView({
             {formError && (
               <p
                 role="alert"
-                className="md:col-span-3 text-xs font-semibold text-oneui-red flex items-center gap-1.5"
+                className="md:col-span-3 text-xs font-semibold text-oneui-red-text flex items-center gap-1.5"
               >
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{formError}</span>
@@ -358,7 +358,7 @@ export function TrackedBillsView({
             <button
               type="button"
 
-              className="min-h-[40px] px-5 rounded-full bg-surface-2 text-sm font-semibold text-oneui"
+              className="min-h-[40px] px-5 rounded-full bg-surface-2 text-sm font-semibold text-oneui-text"
             >
               Show All Bills
             </button>
@@ -392,9 +392,9 @@ export function TrackedBillsView({
                       <span
                         className={
                           dueDays !== null && dueDays < 0
-                            ? "font-semibold text-oneui-red"
+                            ? "font-semibold text-oneui-red-text"
                             : dueDays !== null && dueDays <= 3
-                              ? "font-semibold text-oneui-amber"
+                              ? "font-semibold text-oneui-amber-text"
                               : undefined
                         }
                       >
@@ -426,7 +426,7 @@ export function TrackedBillsView({
                     type="button"
                     onClick={() => onDeleteBill(bill.id)}
                     aria-label={`Remove ${bill.nickname}`}
-                    className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full bg-surface-2 text-ink-2 hover:text-oneui-red hover:bg-oneui-red-soft transition-colors"
+                    className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full bg-surface-2 text-ink-2 hover:text-oneui-red-text hover:bg-oneui-red-soft transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

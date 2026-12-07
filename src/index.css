@@ -52,6 +52,19 @@
     --violet-soft: #efebff;
     --pink: #e93d82;
     --pink-soft: #fdebf2;
+    /* Darker text variants of the accent hues — the bright hues above are
+       for fills and large graphics only; small text in them fails WCAG AA
+       (green #2fb457 is 2.7:1, amber #f59e0b is 2.2:1). These pass 4.5:1
+       on white / on their *-soft backgrounds. */
+    --green-text: #166534;
+    --amber-text: #92400e;
+    --sky-text: #0369a1;
+    --teal-text: #0f766e;
+    --red-text: #b91c1c;
+    --violet-text: #6d28d9;
+    --orange-text: #c2410c;
+    --pink-text: #be185d;
+    --navy-text: #1b2a6b;
     --gradient: linear-gradient(135deg, #0284c7, #0d9488);
     --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     --shadow-lg: 0 16px 40px -16px rgba(15, 23, 42, 0.16);
@@ -83,6 +96,17 @@
     --red-soft: #3a1713;
     --violet-soft: #221a3d;
     --pink-soft: #3a1526;
+    /* Text variants stay light in dark mode (dark surfaces need the
+       brighter end of each hue to keep 4.5:1). */
+    --green-text: #4ade80;
+    --amber-text: #fbbf24;
+    --sky-text: #38bdf8;
+    --teal-text: #2dd4bf;
+    --red-text: #f87171;
+    --violet-text: #a78bfa;
+    --orange-text: #fb923c;
+    --pink-text: #f472b6;
+    --navy-text: #8ea2e8;
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
   }
@@ -104,7 +128,9 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--blue);
+    /* --green-dark (#259a45, 3.66:1 on white) — the bright --blue green
+       is 2.7:1, just below the 3:1 WCAG 2.2 focus-indicator minimum. */
+    outline: 3px solid var(--green-dark);
     outline-offset: 2px;
     border-radius: 8px;
   }
@@ -157,6 +183,17 @@
   --color-oneui-sky-soft: var(--sky-soft);
   --color-oneui-navy: var(--navy);
   --color-oneui-navy-soft: var(--navy-soft);
+  /* Text-safe variants of the accent hues (see the --*-text vars above). */
+  --color-oneui-text: var(--green-text);
+  --color-oneui-green-text: var(--green-text);
+  --color-oneui-amber-text: var(--amber-text);
+  --color-oneui-sky-text: var(--sky-text);
+  --color-oneui-teal-text: var(--teal-text);
+  --color-oneui-red-text: var(--red-text);
+  --color-oneui-violet-text: var(--violet-text);
+  --color-oneui-orange-text: var(--orange-text);
+  --color-oneui-pink-text: var(--pink-text);
+  --color-oneui-navy-text: var(--navy-text);
   --shadow-oneui: var(--shadow);
   --shadow-oneui-lg: var(--shadow-lg);
   --radius-2xl: 12px;

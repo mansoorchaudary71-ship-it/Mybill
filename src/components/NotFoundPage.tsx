@@ -31,7 +31,7 @@ export function NotFoundPage() {
   return (
     <div className="space-y-8">
       <section className="pt-2 space-y-3 text-center">
-        <p className="text-5xl font-semibold tracking-[-0.01em] text-oneui">404</p>
+        <p className="text-5xl font-semibold tracking-[-0.01em] text-oneui-text">404</p>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
           That page does not exist
         </h1>
@@ -42,7 +42,7 @@ export function NotFoundPage() {
         <div className="pt-2">
           <a
             href={toHref("/")}
-            className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-oneui px-5 py-2 text-sm font-medium text-white shadow-oneui transition-colors hover:bg-oneui/90"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#166534] px-5 py-2 text-sm font-medium text-white shadow-oneui transition-colors hover:bg-[#166534]/90"
           >
             Go to the home page
           </a>
@@ -58,7 +58,7 @@ export function NotFoundPage() {
             <a
               key={p.id}
               href={toHref(p.route)}
-              className="min-h-[36px] inline-flex items-center px-3.5 rounded-lg bg-surface border border-line text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+              className="min-h-[36px] inline-flex items-center px-3.5 rounded-lg bg-surface border border-line text-xs font-medium text-ink-2 hover:border-oneui hover:text-oneui-text transition-colors"
             >
               {p.name} Bill
             </a>

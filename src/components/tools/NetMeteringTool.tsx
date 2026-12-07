@@ -127,7 +127,7 @@ export function NetMeteringTool() {
         eyebrow="Solar Tool"
         title={
           <>
-            Net Metering <span className="text-oneui">Calculator</span>
+            Net Metering <span className="text-oneui-text">Calculator</span>
           </>
         }
         intro="Work out what a month of rooftop solar is worth: units imported from the grid, units exported to it, and the monthly credit or payable balance — under the net billing rules for new connections, or the old net metering terms for existing agreements."
@@ -340,14 +340,14 @@ export function NetMeteringTool() {
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Payable this month</dt>
-                    <dd className="font-mono-tabular font-semibold text-oneui text-base">
+                    <dd className="font-mono-tabular font-semibold text-oneui-text text-base">
                       {formatPKR(netBilling.netPayable)}
                     </dd>
                   </div>
                   {netBilling.surplusCredit > 0 && (
                     <div className="py-2.5 flex items-center justify-between gap-4">
                       <dt className="text-ink-2">Surplus credit carried forward</dt>
-                      <dd className="font-mono-tabular font-semibold text-oneui-green">
+                      <dd className="font-mono-tabular font-semibold text-oneui-green-text">
                         {formatPKR(netBilling.surplusCredit)}
                       </dd>
                     </div>
@@ -380,7 +380,7 @@ export function NetMeteringTool() {
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Estimated bill</dt>
-                    <dd className="font-mono-tabular font-semibold text-oneui text-base">
+                    <dd className="font-mono-tabular font-semibold text-oneui-text text-base">
                       {formatPKR(legacy.bill)}
                     </dd>
                   </div>
@@ -396,7 +396,7 @@ export function NetMeteringTool() {
                         <dt className="text-ink-2">
                           Surplus credit (Rs {exportRate}/unit)
                         </dt>
-                        <dd className="font-mono-tabular font-semibold text-oneui-green">
+                        <dd className="font-mono-tabular font-semibold text-oneui-green-text">
                           {formatPKR(legacy.surplusCredit)}
                         </dd>
                       </div>

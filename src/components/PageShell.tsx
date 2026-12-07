@@ -54,7 +54,7 @@ export function PageShell({
                 {crumb.href && !isLast ? (
                   <a
                     href={toHref(crumb.href)}
-                    className="font-medium text-oneui hover:underline"
+                    className="font-medium text-oneui-text hover:underline"
                   >
                     {crumb.label}
                   </a>
@@ -106,7 +106,7 @@ export function PageShell({
                   className={`${route.kind === "disco" ? "disco-card " : ""}min-h-[36px] inline-flex items-center px-3.5 rounded-full border text-xs font-medium transition-colors ${
                     active
                       ? "bg-white dark:bg-surface-2 text-ink border-oneui shadow-sm"
-                      : "bg-surface border-line text-ink-2 hover:border-oneui hover:text-oneui"
+                      : "bg-surface border-line text-ink-2 hover:border-oneui hover:text-oneui-text"
                   }`}
                 >
                   {s.label}

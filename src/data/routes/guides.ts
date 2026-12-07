@@ -87,7 +87,7 @@ function GuidePageView({ def }: { def: GuideDef }) {
             href: def.source.href,
             target: "_blank",
             rel: "noopener noreferrer",
-            className: "font-medium text-oneui hover:underline",
+            className: "font-medium text-oneui-text hover:underline",
           },
           def.source.label,
         ),

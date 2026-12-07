@@ -10,39 +10,39 @@ const CATEGORY_STYLES: Record<ProviderCategory, { bg: string; text: string }> =
   {
     electricity: {
       bg: "bg-oneui-amber-soft",
-      text: "text-oneui-amber",
+      text: "text-oneui-amber-text",
     },
     gas: {
       bg: "bg-oneui-orange-soft",
-      text: "text-oneui-orange",
+      text: "text-oneui-orange-text",
     },
     water: {
       bg: "bg-oneui-sky-soft",
-      text: "text-oneui-sky",
+      text: "text-oneui-sky-text",
     },
     internet: {
       bg: "bg-oneui-violet-soft",
-      text: "text-oneui-violet",
+      text: "text-oneui-violet-text",
     },
     cellular: {
       bg: "bg-oneui-green-soft",
-      text: "text-oneui-green",
+      text: "text-oneui-green-text",
     },
     sanitation: {
       bg: "bg-oneui-teal-soft",
-      text: "text-oneui-teal",
+      text: "text-oneui-teal-text",
     },
     vehicle: {
       bg: "bg-oneui-green-soft",
-      text: "text-oneui-green",
+      text: "text-oneui-green-text",
     },
     challan: {
       bg: "bg-oneui-sky-soft",
-      text: "text-oneui-sky",
+      text: "text-oneui-sky-text",
     },
     other: {
       bg: "bg-oneui-teal-soft",
-      text: "text-oneui-teal",
+      text: "text-oneui-teal-text",
     },
   };
 

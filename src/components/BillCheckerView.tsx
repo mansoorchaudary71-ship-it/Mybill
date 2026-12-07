@@ -7,7 +7,6 @@ import {
   Check,
   RotateCcw,
   ExternalLink,
-  ChevronRight,
   Info,
   Loader2,
   RefreshCw,
@@ -813,30 +812,6 @@ export function BillCheckerView({
 
   return (
     <div className="space-y-8">
-      {/* Breadcrumb bar */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs sm:text-sm text-ink-2 no-print"
-      >
-        <button
-          type="button"
-          onClick={() => onNavigateHome()}
-          className="hover:text-oneui font-medium transition-colors"
-        >
-          Home
-        </button>
-        <ChevronRight className="w-3.5 h-3.5 text-ink-3" aria-hidden="true" />
-        <button
-          type="button"
-          onClick={() => onNavigateHome()}
-          className="hover:text-oneui font-medium transition-colors"
-        >
-          {CATEGORY_LABELS[selectedProvider.category]}
-        </button>
-        <ChevronRight className="w-3.5 h-3.5 text-ink-3" aria-hidden="true" />
-        <span className="font-semibold text-ink">{selectedProvider.name}</span>
-      </nav>
-
       {/* Provider Hero Banner: brand-tinted logo banner */}
       <ProviderHeroBanner provider={selectedProvider} />
 
@@ -863,12 +838,12 @@ export function BillCheckerView({
             {/* Lookup progress: Reference → Security code → Your bill */}
             <ol
               aria-label="Bill check progress"
-              className="flex items-center gap-2 pt-1"
+              className="flex items-center gap-1 pt-1"
             >
               {lookupSteps.map((step, i) => (
                 <li
                   key={step.label}
-                  className="flex min-w-0 flex-1 items-center gap-2"
+                  className="flex min-w-0 flex-1 items-center gap-1"
                 >
                   <span
                     aria-current={step.state === "active" ? "step" : undefined}
@@ -887,7 +862,7 @@ export function BillCheckerView({
                     )}
                   </span>
                   <span
-                    className={`truncate text-xs font-semibold ${
+                    className={`min-w-0 text-[11px] sm:text-xs font-semibold leading-tight ${
                       step.state === "todo" ? "text-ink-3" : "text-ink"
                     }`}
                   >
@@ -896,7 +871,7 @@ export function BillCheckerView({
                   {i < lookupSteps.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="h-px flex-1 bg-line"
+                      className="hidden h-px flex-1 bg-line sm:block"
                     />
                   )}
                 </li>
@@ -994,7 +969,7 @@ export function BillCheckerView({
                   <p
                     id="reference-error"
                     role="alert"
-                    className="flex items-center gap-2 text-xs font-semibold text-oneui-red pt-1"
+                    className="flex items-center gap-2 text-xs font-semibold text-oneui-red-text pt-1"
                   >
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
@@ -1020,7 +995,7 @@ export function BillCheckerView({
                             handleSavedRefChip(saved.referenceNumber)
                           }
                           title={`Check bill for ${saved.referenceNumber}`}
-                          className="font-mono-tabular text-ink hover:text-oneui"
+                          className="font-mono-tabular text-ink hover:text-oneui-text"
                         >
                           {saved.referenceNumber}
                         </button>
@@ -1028,7 +1003,7 @@ export function BillCheckerView({
                           type="button"
                           onClick={() => handleDeleteSavedRef(saved)}
                           aria-label={`Delete saved number ${saved.referenceNumber}`}
-                          className="inline-flex items-center justify-center w-6 h-6 rounded-lg text-ink-3 hover:text-oneui-red hover:bg-surface-3"
+                          className="inline-flex items-center justify-center w-6 h-6 rounded-lg text-ink-3 hover:text-oneui-red-text hover:bg-surface-3"
                         >
                           <X className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -1066,7 +1041,7 @@ export function BillCheckerView({
                       <button
                         type="button"
                         onClick={() => handleForgetCachedBill(cachedMatch)}
-                        className="min-h-[38px] px-3 py-1.5 text-xs font-medium text-ink-3 hover:text-oneui-red"
+                        className="min-h-[38px] px-3 py-1.5 text-xs font-medium text-ink-3 hover:text-oneui-red-text"
                       >
                         Forget this saved bill
                       </button>
@@ -1146,7 +1121,7 @@ export function BillCheckerView({
                       {captchaError && (
                         <p
                           role="alert"
-                          className="flex items-center gap-2 text-xs font-semibold text-oneui-red pt-1"
+                          className="flex items-center gap-2 text-xs font-semibold text-oneui-red-text pt-1"
                         >
                           <AlertTriangle className="w-4 h-4 shrink-0" />
                           <span>{captchaError}</span>
@@ -1161,7 +1136,7 @@ export function BillCheckerView({
                 <button
                   type="submit"
                   disabled={busy}
-                  className={`flex-1 min-h-[42px] px-5 py-2 rounded-full disabled:opacity-60 text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                  className={`flex-1 min-h-[44px] px-5 py-2 rounded-full disabled:opacity-60 text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
                     showCaptcha
                       ? "bg-[#10B981] hover:bg-[#0B9E77]"
                       : "btn-gradient"
@@ -1185,7 +1160,7 @@ export function BillCheckerView({
                     setErrorMsg(null);
                   }}
                   aria-label="Clear reference number input"
-                  className="min-h-[42px] min-w-[42px] inline-flex items-center justify-center rounded-2xl bg-surface-2 text-ink-2 hover:bg-surface-3 transition-colors"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-2xl bg-surface-2 text-ink-2 hover:bg-surface-3 transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -1265,7 +1240,7 @@ export function BillCheckerView({
                     <button
                       type="button"
                       onClick={() => handleForgetCachedBill(viewingCached)}
-                      className="min-h-[38px] px-3 py-1.5 text-xs font-medium text-ink-3 hover:text-oneui-red"
+                      className="min-h-[38px] px-3 py-1.5 text-xs font-medium text-ink-3 hover:text-oneui-red-text"
                     >
                       Forget this saved bill
                     </button>
@@ -1274,7 +1249,7 @@ export function BillCheckerView({
               )}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-line">
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui">
+                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-oneui-text">
                     Duplicate Bill
                     {activeBill.billMonth ? ` · ${activeBill.billMonth}` : ""}
                   </div>
@@ -1320,10 +1295,10 @@ export function BillCheckerView({
                     <div
                       className={`text-xs font-semibold mt-1 ${
                         dueDays !== null && dueDays < 0
-                          ? "text-oneui-red"
+                          ? "text-oneui-red-text"
                           : dueDays !== null && dueDays <= 3
-                            ? "text-oneui-amber"
-                            : "text-oneui-green"
+                            ? "text-oneui-amber-text"
+                            : "text-oneui-green-text"
                       }`}
                     >
                       Due {activeBill.dueDate}
@@ -1370,7 +1345,7 @@ export function BillCheckerView({
                 </h3>
                 {detailGroups.map((group) => (
                   <div key={group.label} className="space-y-1">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-oneui">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-oneui-text">
                       {group.label}
                     </div>
                     <dl className="divide-y divide-line rounded-2xl border border-line overflow-hidden">
@@ -1524,7 +1499,7 @@ export function BillCheckerView({
                 >
                   {copiedRef ? (
                     <>
-                      <Check className="w-4 h-4 text-oneui-green" />
+                      <Check className="w-4 h-4 text-oneui-green-text" />
                       <span>Copied Ref</span>
                     </>
                   ) : (
@@ -1544,7 +1519,7 @@ export function BillCheckerView({
               {pdfError && (
                 <p
                   role="alert"
-                  className="flex items-start gap-2 text-xs font-semibold text-oneui-red pt-3"
+                  className="flex items-start gap-2 text-xs font-semibold text-oneui-red-text pt-3"
                 >
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-px" />
                   <span>{pdfError}</span>
@@ -1609,7 +1584,7 @@ export function BillCheckerView({
             className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-4"
           >
             <div className="flex items-center gap-2 text-base font-medium">
-              <Info className="w-4 h-4 text-oneui" aria-hidden="true" />
+              <Info className="w-4 h-4 text-oneui-text" aria-hidden="true" />
               <h2>Quick Info</h2>
             </div>
 
@@ -1639,7 +1614,7 @@ export function BillCheckerView({
                     href={selectedProvider.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-oneui font-medium hover:underline"
+                    className="inline-flex items-center gap-1 text-oneui-text font-medium hover:underline"
                   >
                     <span>
                       {selectedProvider.officialUrl.replace("https://", "")}

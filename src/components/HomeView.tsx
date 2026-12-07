@@ -77,7 +77,7 @@ const GUIDE_CARDS: Array<{
   {
     path: "/guides/protected-vs-unprotected-electricity-slabs/",
     pill: "Slabs",
-    pillClass: "bg-oneui-green-soft text-oneui-green",
+    pillClass: "bg-oneui-green-soft text-oneui-green-text",
     cover: "/guides/slabs.svg",
     title: "Protected vs Unprotected Electricity Slabs",
     excerpt:
@@ -86,7 +86,7 @@ const GUIDE_CARDS: Array<{
   {
     path: "/guides/electricity-bill-taxes-fca-qta-explained/",
     pill: "Taxes & FCA",
-    pillClass: "bg-oneui-amber-soft text-oneui-amber",
+    pillClass: "bg-oneui-amber-soft text-oneui-amber-text",
     cover: "/guides/taxes-fca-qta.svg",
     title: "Electricity Bill Taxes, FCA & QTA Explained",
     excerpt:
@@ -95,7 +95,7 @@ const GUIDE_CARDS: Array<{
   {
     path: "/guides/find-reference-number-consumer-id/",
     pill: "Reference No.",
-    pillClass: "bg-oneui-sky-soft text-oneui-sky",
+    pillClass: "bg-oneui-sky-soft text-oneui-sky-text",
     cover: "/guides/find-reference-number.svg",
     title: "Find Your Reference Number & Consumer ID",
     excerpt:
@@ -104,7 +104,7 @@ const GUIDE_CARDS: Array<{
   {
     path: "/guides/wapda-peak-hours-schedule/",
     pill: "Peak Hours",
-    pillClass: "bg-oneui-violet-soft text-oneui-violet",
+    pillClass: "bg-oneui-violet-soft text-oneui-violet-text",
     cover: "/guides/peak-hours.svg",
     title: "WAPDA Peak Hours Schedule 2026",
     excerpt:
@@ -113,7 +113,7 @@ const GUIDE_CARDS: Array<{
   {
     path: "/guides/new-electricity-connection-enc-guide/",
     pill: "New Connection",
-    pillClass: "bg-oneui-teal-soft text-oneui-teal",
+    pillClass: "bg-oneui-teal-soft text-oneui-teal-text",
     cover: "/guides/new-connection.svg",
     title: "New Electricity Connection (ENC) Guide",
     excerpt:
@@ -122,7 +122,7 @@ const GUIDE_CARDS: Array<{
   {
     path: "/guides/utility-helplines-complaint-numbers/",
     pill: "Helplines",
-    pillClass: "bg-oneui-red-soft text-oneui-red",
+    pillClass: "bg-oneui-red-soft text-oneui-red-text",
     cover: "/guides/helplines.svg",
     title: "Utility Helplines & Complaint Numbers",
     excerpt:
@@ -519,7 +519,7 @@ function SavedRefsBar({
       {error && (
         <p
           role="alert"
-          className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
+          className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red-text font-semibold text-sm px-4 py-2 rounded-[14px]"
         >
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
@@ -539,10 +539,10 @@ function SavedRefsBar({
                   onClick={() =>
                     onOpenProvider(chip.providerId, chip.referenceNumber)
                   }
-                  className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-oneui"
+                  className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-oneui-text"
                   aria-label={`Check ${chip.label} bill, ${p?.name ?? chip.providerId} ${chip.referenceNumber}`}
                 >
-                  <span className="text-oneui font-semibold">{chip.label}</span>
+                  <span className="text-oneui-text font-semibold">{chip.label}</span>
                   <span className="text-ink-2">{p?.name ?? chip.providerId}</span>
                   <span className="font-mono-tabular font-semibold">
                     {chip.referenceNumber}
@@ -553,7 +553,7 @@ function SavedRefsBar({
                     type="button"
                     onClick={() => removeSaved(chip)}
                     aria-label={`Remove saved number ${chip.label}`}
-                    className="w-6 h-6 inline-flex items-center justify-center rounded-full text-ink-3 hover:text-oneui-red hover:bg-oneui-red-soft text-sm leading-none"
+                    className="w-6 h-6 inline-flex items-center justify-center rounded-full text-ink-3 hover:text-oneui-red-text hover:bg-oneui-red-soft text-sm leading-none"
                   >
                     ×
                   </button>
@@ -712,7 +712,7 @@ export function HomeView({
   return (
     <div className="space-y-20 sm:space-y-24">
       {/* 1. Bill lookup — the hero: Ronin-style search card, visible on open */}
-      <section id="bill-checker" className="relative">
+      <section id="bill-checker" className="relative scroll-mt-20">
         <div
           aria-hidden="true"
           className="hero-glow pointer-events-none absolute -inset-x-4 -top-12 bottom-0"
@@ -748,7 +748,7 @@ export function HomeView({
             <div
               role="tablist"
               aria-labelledby="home-company-tabs-label"
-              className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_88%,transparent)]"
             >
               {FETCH_PROVIDERS.map((p) => {
                 const active = p.id === lookupProviderId;
@@ -771,7 +771,7 @@ export function HomeView({
                   >
                     {active && (
                       <span
-                        className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-oneui text-white"
+                        className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#166534] text-white"
                         aria-hidden="true"
                       >
                         <Check className="h-3 w-3" />
@@ -801,7 +801,7 @@ export function HomeView({
             />
             <input
               type="text"
-              inputMode="text"
+              inputMode="numeric"
               ref={lookupInputRef}
               value={lookupRef}
               onChange={(e) => {
@@ -834,7 +834,7 @@ export function HomeView({
           {lookupError ? (
             <p
               role="alert"
-              className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
+              className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red-text font-semibold text-sm px-4 py-2 rounded-[14px]"
             >
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{lookupError}</span>
@@ -852,7 +852,7 @@ export function HomeView({
       <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
 
       {/* 2. All providers — category filter tabs above the grid */}
-      <section id="providers" aria-label="All providers">
+      <section id="providers" aria-label="All providers" className="scroll-mt-20">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
@@ -923,11 +923,11 @@ export function HomeView({
               href={toHref(hub.href)}
               className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
             >
-              <h3 className="text-base font-semibold text-ink group-hover:text-oneui transition-colors">
+              <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
                 {hub.title}
               </h3>
               <p className="text-sm text-ink-2 leading-relaxed">{hub.text}</p>
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui pt-1">
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui-text pt-1">
                 Open hub
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
@@ -937,7 +937,7 @@ export function HomeView({
             href={toHref("/help-center/")}
             className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
           >
-            <h3 className="text-base font-semibold text-ink group-hover:text-oneui transition-colors">
+            <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
               Help Center
             </h3>
             <p className="text-sm text-ink-2 leading-relaxed">
@@ -945,7 +945,7 @@ export function HomeView({
               1199, 1218, 1334, 1139 and the regulators — in one searchable
               table.
             </p>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui pt-1">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui-text pt-1">
               Search helplines
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
@@ -972,7 +972,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onNavigateTab("status")}
-              className="min-h-[36px] px-3.5 rounded-full bg-oneui-soft text-oneui text-xs font-medium inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
+              className="min-h-[36px] px-3.5 rounded-full bg-oneui-soft text-oneui-text text-xs font-medium inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0"
             >
               <span>Manage All ({visibleTrackedBills.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -997,7 +997,7 @@ export function HomeView({
                         size={24}
                       />
                     )}
-                    <span className="text-xs font-medium text-oneui truncate">
+                    <span className="text-xs font-medium text-oneui-text truncate">
                       {bill.providerName}
                     </span>
                   </span>
@@ -1046,7 +1046,7 @@ export function HomeView({
           eyebrow="Daily Info"
           title={
             <>
-              Electricity Peak Hours <span className="text-oneui">Schedule</span>
+              Electricity Peak Hours <span className="text-oneui-text">Schedule</span>
             </>
           }
           intro="On time-of-use meters, units consumed during peak hours are billed at a higher rate. This block checks the clock for you — Pakistan time, updated live."
@@ -1090,14 +1090,14 @@ export function HomeView({
                   className="bg-surface-2 rounded-2xl border border-line p-5 space-y-2"
                 >
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="w-11 h-11 rounded-[12px] bg-oneui-amber-soft text-oneui-amber inline-flex items-center justify-center">
+                    <span className="w-11 h-11 rounded-[12px] bg-oneui-amber-soft text-oneui-amber-text inline-flex items-center justify-center">
                       <Clock className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="text-base font-medium text-ink">
                       {period.label}
                     </span>
                     {current && (
-                      <span className="ml-auto text-xs font-medium text-oneui bg-oneui-soft rounded-full px-3 py-1">
+                      <span className="ml-auto text-xs font-medium text-oneui-text bg-oneui-soft rounded-full px-3 py-1">
                         Current season
                       </span>
                     )}
@@ -1118,7 +1118,7 @@ export function HomeView({
             </h3>
             <ul className="space-y-3 text-sm text-ink-2">
               <li className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui-text" aria-hidden="true" />
                 <span>
                   <strong className="text-ink">Shift the heavy loads.</strong>{" "}
                   Run the washing machine, iron, water motor and dishwasher
@@ -1127,7 +1127,7 @@ export function HomeView({
                 </span>
               </li>
               <li className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui-text" aria-hidden="true" />
                 <span>
                   <strong className="text-ink">Choose inverter appliances.</strong>{" "}
                   Inverter ACs, fridges and fans sip power instead of gulping
@@ -1136,7 +1136,7 @@ export function HomeView({
                 </span>
               </li>
               <li className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui-text" aria-hidden="true" />
                 <span>
                   <strong className="text-ink">Pre-cool before peak.</strong>{" "}
                   Run the AC a little cooler in the late afternoon, then raise
@@ -1145,7 +1145,7 @@ export function HomeView({
                 </span>
               </li>
               <li className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui" aria-hidden="true" />
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-oneui-text" aria-hidden="true" />
                 <span>
                   <strong className="text-ink">Mind the silent draws.</strong>{" "}
                   Geysers, old freezers and rooms lit for nobody add up fastest
@@ -1189,7 +1189,7 @@ export function HomeView({
           eyebrow="Bill Guides"
           title={
             <>
-              Latest <span className="text-oneui">Bill Guides</span>
+              Latest <span className="text-oneui-text">Bill Guides</span>
             </>
           }
           intro="Six plain-language guides to reading your bill, staying protected and dealing with the companies."
@@ -1215,7 +1215,7 @@ export function HomeView({
                 >
                   {card.pill}
                 </span>
-                <h3 className="text-base font-semibold leading-snug tracking-[-0.01em] text-ink group-hover:text-oneui transition-colors">
+                <h3 className="text-base font-semibold leading-snug tracking-[-0.01em] text-ink group-hover:text-oneui-text transition-colors">
                   {card.title}
                 </h3>
                 <p className="text-sm text-ink-2 leading-relaxed line-clamp-2">
@@ -1230,7 +1230,7 @@ export function HomeView({
                   />
                   3 Dec 2026 · MyBillPakPak
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui">
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui-text">
                   Read the guide
                   <ArrowRight
                     className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
@@ -1244,7 +1244,7 @@ export function HomeView({
         <div className="text-center">
           <a
             href={toHref("/guides/")}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-lg border border-line bg-surface text-sm font-medium text-ink-2 hover:border-oneui hover:text-oneui transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-lg border border-line bg-surface text-sm font-medium text-ink-2 hover:border-oneui hover:text-oneui-text transition-colors"
           >
             Browse all bill guides
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

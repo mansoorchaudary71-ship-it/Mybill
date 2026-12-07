@@ -245,7 +245,7 @@ export function SiteHeader({
           {/* Center: desktop nav */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-0.5 lg:flex"
+            className="hidden items-center gap-0.5 xl:flex"
           >
             <NavDropdown label="Electricity">
               {FETCH_PROVIDERS.map((p) => (
@@ -289,10 +289,10 @@ export function SiteHeader({
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search provider or city"
-              className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-slate-200/80 bg-white/70 backdrop-blur px-2 md:min-h-[36px] md:px-2.5 text-sm text-ink-3 shadow-sm transition-colors hover:border-slate-300 hover:text-ink dark:bg-white/10 sm:px-3"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-full border border-slate-200/80 bg-white/70 backdrop-blur px-2 md:px-2.5 text-sm text-ink-3 shadow-sm transition-colors hover:border-slate-300 hover:text-ink dark:bg-white/10 sm:px-3"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden text-[13px] xl:inline">
+              <span className="hidden text-[13px] 2xl:inline">
                 Search provider or city...
               </span>
             </button>
@@ -301,7 +301,7 @@ export function SiteHeader({
               onClick={() => onNavigateTab("status")}
               aria-label={`Saved bills (${savedCount} saved)`}
               title="Saved Bills"
-              className="relative inline-flex min-h-[32px] min-w-[32px] md:min-h-[36px] md:min-w-[36px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10"
+              className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10"
             >
               <Bookmark className="h-5 w-5" aria-hidden="true" />
               {savedCount > 0 && (
@@ -317,7 +317,7 @@ export function SiteHeader({
                 theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
               }
               title={theme === "dark" ? "Light mode" : "Dark mode"}
-              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10"
             >
               {theme === "dark" ? (
                 <Sun className="h-5 w-5" aria-hidden="true" />
@@ -330,7 +330,7 @@ export function SiteHeader({
               onClick={() => setDrawerOpen(true)}
               aria-label="Open menu"
               aria-expanded={drawerOpen}
-              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 md:min-h-[36px] md:min-w-[36px] text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10 lg:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10 xl:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -381,7 +381,7 @@ export function SiteHeader({
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-[60] lg:hidden ${drawerOpen ? "" : "pointer-events-none"}`}
+        className={`fixed inset-0 z-[60] xl:hidden ${drawerOpen ? "" : "pointer-events-none"}`}
         aria-hidden={!drawerOpen}
       >
         <div

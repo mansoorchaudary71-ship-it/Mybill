@@ -213,7 +213,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
           : ["Enter your ID", "Save it", "One tap next month"]
         ).map((label, i, arr) => (
           <li key={label} className="flex items-center gap-1.5">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0D9488] dark:bg-white/10 dark:text-teal-300 text-[11px] font-bold">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#E0F2FE] text-teal-700 dark:bg-white/10 dark:text-teal-300 text-[11px] font-bold">
               {i + 1}
             </span>
             <span className="text-xs font-medium text-ink-2">{label}</span>
@@ -303,7 +303,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
         {error ? (
           <p
             role="alert"
-            className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
+            className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red-text font-semibold text-sm px-4 py-2 rounded-[14px]"
           >
             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{error}</span>
@@ -327,7 +327,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
                       setValue(r.referenceNumber);
                       setError(null);
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-2 hover:text-oneui"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-2 hover:text-oneui-text"
                     title={`Fill ${r.referenceNumber}`}
                   >
                     <span>{r.label}</span>
@@ -339,7 +339,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
                     type="button"
                     onClick={() => removeSaved(r.referenceNumber)}
                     aria-label={`Remove saved ID ${r.label}`}
-                    className="inline-flex items-center justify-center w-5 h-5 rounded-full text-ink-3 hover:text-oneui-red hover:bg-oneui-red-soft"
+                    className="inline-flex items-center justify-center w-5 h-5 rounded-full text-ink-3 hover:text-oneui-red-text hover:bg-oneui-red-soft"
                   >
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -419,7 +419,7 @@ export function PortalHandoff({ providerId }: { providerId: string }) {
             href={provider.portalUrl!}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-oneui hover:underline"
+            className="font-medium text-oneui-text hover:underline"
           >
             Open the portal without an ID →
           </a>

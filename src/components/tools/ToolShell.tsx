@@ -25,7 +25,7 @@ export function ToolHead({
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-xs font-semibold uppercase tracking-widest text-oneui">
+      <p className="text-xs font-semibold uppercase tracking-widest text-oneui-text">
         {eyebrow}
       </p>
       <h1 className="text-2xl sm:text-3xl font-semibold text-ink leading-[1.45]">
@@ -59,7 +59,7 @@ export function ToolFaq({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium text-ink hover:text-oneui transition-colors"
+                className="w-full flex items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium text-ink hover:text-oneui-text transition-colors"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -94,7 +94,7 @@ export function GuideLink({
       href={toHref(href)}
       className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-5 hover:border-oneui transition-colors"
     >
-      <BookOpen className="w-5 h-5 shrink-0 mt-0.5 text-oneui" aria-hidden="true" />
+      <BookOpen className="w-5 h-5 shrink-0 mt-0.5 text-oneui-text" aria-hidden="true" />
       <span>
         <span className="block text-sm font-medium text-ink">{title}</span>
         <span className="block text-sm text-ink-2 leading-relaxed mt-0.5">
@@ -108,7 +108,7 @@ export function GuideLink({
 export function ManualNotice({ text }: { text: string }) {
   return (
     <p className="flex items-start gap-2 rounded-2xl border border-line bg-surface-2 px-4 py-3 text-sm text-ink-2 leading-relaxed">
-      <Info className="w-4 h-4 shrink-0 mt-0.5 text-oneui" aria-hidden="true" />
+      <Info className="w-4 h-4 shrink-0 mt-0.5 text-oneui-text" aria-hidden="true" />
       <span>{text}</span>
     </p>
   );
@@ -118,7 +118,7 @@ export function WarningCallout({ text }: { text: string }) {
   return (
     <p
       role="alert"
-      className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber font-semibold text-sm px-4 py-3 rounded-2xl"
+      className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber-text font-semibold text-sm px-4 py-3 rounded-2xl"
     >
       <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
       <span>{text}</span>
@@ -128,7 +128,7 @@ export function WarningCallout({ text }: { text: string }) {
 
 export function OkCallout({ text }: { text: string }) {
   return (
-    <p className="flex items-start gap-2 bg-oneui-green-soft text-oneui-green font-semibold text-sm px-4 py-3 rounded-2xl">
+    <p className="flex items-start gap-2 bg-oneui-green-soft text-oneui-green-text font-semibold text-sm px-4 py-3 rounded-2xl">
       <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
       <span>{text}</span>
     </p>

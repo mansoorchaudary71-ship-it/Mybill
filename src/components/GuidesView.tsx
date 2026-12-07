@@ -59,7 +59,7 @@ export function GuidesView() {
         className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
       >
         <div className="lg:col-span-6 space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-oneui">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-oneui-text">
             <FileText className="w-4 h-4" aria-hidden="true" />
             <span>Reference Number Guide</span>
           </div>
@@ -101,7 +101,7 @@ export function GuidesView() {
 
             <div className="grid grid-cols-1 gap-3">
               <div className="p-3 rounded-xl border-2 border-oneui bg-oneui-soft">
-                <div className="text-[11px] font-medium text-oneui">
+                <div className="text-[11px] font-medium text-oneui-text">
                   1. REFERENCE NO (14 DIGITS)
                 </div>
                 <div className="text-sm font-mono-tabular font-semibold mt-1">
@@ -142,7 +142,7 @@ export function GuidesView() {
                   <span>{item.q}</span>
                   <span
                     aria-hidden="true"
-                    className="w-8 h-8 shrink-0 rounded-full bg-oneui text-white inline-flex items-center justify-center"
+                    className="w-8 h-8 shrink-0 rounded-full bg-[#166534] text-white inline-flex items-center justify-center"
                   >
                     <Plus
                       className={`w-4 h-4 transition-transform ${
@@ -194,7 +194,7 @@ export function GuidesView() {
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs font-medium">
                     <span className="inline-flex items-center gap-1.5 text-ink-2">
                       <PhoneCall
-                        className="w-3.5 h-3.5 text-oneui"
+                        className="w-3.5 h-3.5 text-oneui-text"
                         aria-hidden="true"
                       />
                       <span className="font-mono-tabular">
@@ -204,7 +204,7 @@ export function GuidesView() {
                     {provider.smsCode ? (
                       <span className="inline-flex items-center gap-1.5 text-ink-2">
                         <MessageSquare
-                          className="w-3.5 h-3.5 text-oneui"
+                          className="w-3.5 h-3.5 text-oneui-text"
                           aria-hidden="true"
                         />
                         <span>{provider.smsCode}</span>
@@ -218,10 +218,10 @@ export function GuidesView() {
                 type="button"
                 onClick={() => handleCopy(provider.id, provider.helpline)}
                 aria-label={`Copy ${provider.name} helpline`}
-                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full bg-surface border border-line text-ink-2 hover:text-oneui shrink-0"
+                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full bg-surface border border-line text-ink-2 hover:text-oneui-text shrink-0"
               >
                 {copiedId === provider.id ? (
-                  <Check className="w-4 h-4 text-oneui-green" />
+                  <Check className="w-4 h-4 text-oneui-green-text" />
                 ) : (
                   <Copy className="w-4 h-4" />
                 )}

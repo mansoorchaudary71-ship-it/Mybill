@@ -59,7 +59,7 @@ export function BillCalculatorTool() {
         title={
           <>
             Electricity Bill &amp;{" "}
-            <span className="text-oneui">Slab Calculator</span>
+            <span className="text-oneui-text">Slab Calculator</span>
           </>
         }
         intro="Type your units — or two meter readings — and see what the month should cost: energy, fixed charge, adjustments and taxes, line by line, on the current NEPRA tariff. The total updates as you type."

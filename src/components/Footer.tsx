@@ -101,12 +101,12 @@ export function SiteFooter({
                 Email:{" "}
                 <a
                   href="mailto:support@mybillpak.com"
-                  className="font-medium text-oneui"
+                  className="font-medium text-green-400"
                 >
                   support@mybillpak.com
                 </a>
                 {" · "}Electricity complaints:{" "}
-                <a href="tel:118" className="font-medium text-oneui">
+                <a href="tel:118" className="font-medium text-green-400">
                   118
                 </a>
               </p>

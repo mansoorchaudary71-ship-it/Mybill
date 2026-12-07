@@ -62,10 +62,10 @@ export function CompanyTabs({
               role="tab"
               aria-selected={selected}
               onClick={() => setActive(tab.id)}
-              className={`min-h-[40px] px-4 rounded-full text-sm font-medium transition-colors ${
+              className={`min-h-[44px] px-4 rounded-full text-sm font-medium transition-colors ${
                 selected
                   ? "banner-gradient text-white shadow-oneui"
-                  : "bg-white dark:bg-surface border border-slate-200/80 dark:border-line text-ink-2 hover:border-oneui hover:text-oneui"
+                  : "bg-white dark:bg-surface border border-slate-200/80 dark:border-line text-ink-2 hover:border-oneui hover:text-oneui-text"
               }`}
             >
               {tab.label}

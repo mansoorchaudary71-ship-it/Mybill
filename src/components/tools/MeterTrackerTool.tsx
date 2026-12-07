@@ -173,7 +173,7 @@ export function MeterTrackerTool() {
         title={
           <>
             Meter Reading Tracker &amp;{" "}
-            <span className="text-oneui">Bill Predictor</span>
+            <span className="text-oneui-text">Bill Predictor</span>
           </>
         }
         intro="Read your meter today and know where the month is heading: your pace so far, the units you are on track to finish with, and roughly what the bill will say — while there is still time to change it."
@@ -263,7 +263,7 @@ export function MeterTrackerTool() {
             {error && (
               <p
                 role="alert"
-                className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red font-semibold text-sm px-4 py-2 rounded-[14px]"
+                className="flex items-center gap-2 bg-oneui-red-soft text-oneui-red-text font-semibold text-sm px-4 py-2 rounded-[14px]"
               >
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
@@ -338,7 +338,7 @@ export function MeterTrackerTool() {
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-4">
                     <dt className="text-ink-2">Estimated bill</dt>
-                    <dd className="font-mono-tabular font-semibold text-oneui text-base">
+                    <dd className="font-mono-tabular font-semibold text-oneui-text text-base">
                       about {formatPKR(result.estimatedBill)}
                     </dd>
                   </div>
@@ -347,8 +347,8 @@ export function MeterTrackerTool() {
                     <dd
                       className={`font-semibold ${
                         result.protectedPace
-                          ? "text-oneui-green"
-                          : "text-oneui-amber"
+                          ? "text-oneui-green-text"
+                          : "text-oneui-amber-text"
                       }`}
                     >
                       {result.protectedPace
@@ -360,7 +360,7 @@ export function MeterTrackerTool() {
                 {result.overTarget && result.dailyBudget !== null && (
                   <p
                     role="alert"
-                    className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber font-semibold text-sm px-4 py-3 rounded-2xl"
+                    className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber-text font-semibold text-sm px-4 py-3 rounded-2xl"
                   >
                     <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>
@@ -372,7 +372,7 @@ export function MeterTrackerTool() {
                   </p>
                 )}
                 {!result.overTarget && (
-                  <p className="flex items-start gap-2 bg-oneui-green-soft text-oneui-green font-semibold text-sm px-4 py-3 rounded-2xl">
+                  <p className="flex items-start gap-2 bg-oneui-green-soft text-oneui-green-text font-semibold text-sm px-4 py-3 rounded-2xl">
                     <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>
                       Your pace stays under your {targetUnits}-unit target.
@@ -383,7 +383,7 @@ export function MeterTrackerTool() {
                 {result.cliffProtected200 !== null && (
                   <p
                     role="alert"
-                    className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber font-semibold text-sm px-4 py-3 rounded-2xl"
+                    className="flex items-start gap-2 bg-oneui-amber-soft text-oneui-amber-text font-semibold text-sm px-4 py-3 rounded-2xl"
                   >
                     <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>

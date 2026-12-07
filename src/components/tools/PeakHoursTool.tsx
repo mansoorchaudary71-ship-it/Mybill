@@ -120,7 +120,7 @@ export function PeakHoursTool() {
         eyebrow="Time-of-Use Tool"
         title={
           <>
-            Peak &amp; Off-Peak <span className="text-oneui">Hours</span>
+            Peak &amp; Off-Peak <span className="text-oneui-text">Hours</span>
           </>
         }
         intro="On a time-of-use meter, a unit used in the evening peak costs more than the same unit at noon — but only during the four peak hours, and the window moves with the seasons. This tool shows the current window live, the full seasonal timetable, and how to shift load out of the expensive hours."
@@ -190,7 +190,7 @@ export function PeakHoursTool() {
                       <td className="px-4 py-3 font-medium text-ink whitespace-nowrap">
                         {period.monthsLabel}
                         {current && (
-                          <span className="ml-2 text-xs font-medium text-oneui bg-oneui-soft rounded-full px-2.5 py-0.5">
+                          <span className="ml-2 text-xs font-medium text-oneui-text bg-oneui-soft rounded-full px-2.5 py-0.5">
                             Current season
                           </span>
                         )}
@@ -287,7 +287,7 @@ export function PeakHoursTool() {
             {TIPS.map((tip) => (
               <li key={tip.title} className="flex gap-3">
                 <CheckCircle2
-                  className="w-5 h-5 shrink-0 text-oneui"
+                  className="w-5 h-5 shrink-0 text-oneui-text"
                   aria-hidden="true"
                 />
                 <span>

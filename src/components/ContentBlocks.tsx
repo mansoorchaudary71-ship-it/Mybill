@@ -259,7 +259,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                   />
                 ) : (
                   <Info
-                    className="mt-0.5 h-5 w-5 shrink-0 text-oneui"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-oneui-text"
                     aria-hidden="true"
                   />
                 )}
@@ -283,7 +283,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                               target: "_blank",
                               rel: "noopener noreferrer",
                             })}
-                        className="font-medium text-oneui hover:underline"
+                        className="font-medium text-oneui-text hover:underline"
                       >
                         {item.label} →
                       </a>

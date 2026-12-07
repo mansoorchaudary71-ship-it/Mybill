@@ -250,7 +250,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
                 </div>
               </div>
               {readingsInvalid ? (
-                <p role="alert" className="text-xs font-semibold text-oneui-red">
+                <p role="alert" className="text-xs font-semibold text-oneui-red-text">
                   The current reading must be higher than the previous
                   reading.
                 </p>
@@ -322,7 +322,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
               className={inputClass}
             />
             {Number(load) >= 5 && (
-              <p className="text-xs font-semibold text-oneui-amber">
+              <p className="text-xs font-semibold text-oneui-amber-text">
                 5 kW or more is billed on time-of-use rates — this estimate
                 does not fit those connections.
               </p>
@@ -464,7 +464,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
           </div>
           <div
             data-testid={`${idPrefix}-total`}
-            className="text-3xl font-semibold font-mono-tabular text-oneui"
+            className="text-3xl font-semibold font-mono-tabular text-oneui-text"
           >
             {formatPKR(estimate.totalEstimatedBill)}
           </div>
@@ -550,7 +550,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
               href="https://www.nepra.org.pk"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-oneui hover:underline"
+              className="font-medium text-oneui-text hover:underline"
             >
               NEPRA
             </a>
@@ -610,7 +610,7 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
           <div className="mt-1.5 flex justify-between text-[11px] font-mono-tabular text-ink-3">
             <span>0</span>
             <span>100</span>
-            <span className="font-semibold text-oneui-amber">200 — cliff</span>
+            <span className="font-semibold text-oneui-amber-text">200 — cliff</span>
             <span>400</span>
             <span>700+</span>
           </div>
@@ -619,8 +619,8 @@ export function EstimatorPanel({ idPrefix }: { idPrefix: string }) {
           data-testid={`${idPrefix}-cliff`}
           className={`text-sm leading-relaxed px-4 py-3 rounded-2xl ${
             unitsNumber > CLIFF_UNITS
-              ? "bg-oneui-amber-soft text-oneui-amber font-semibold"
-              : "bg-oneui-green-soft text-oneui-green font-semibold"
+              ? "bg-oneui-amber-soft text-oneui-amber-text font-semibold"
+              : "bg-oneui-green-soft text-oneui-green-text font-semibold"
           }`}
         >
           {unitsNumber > CLIFF_UNITS ? (
