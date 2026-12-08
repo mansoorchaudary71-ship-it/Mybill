@@ -67,7 +67,12 @@ export type ContentBlock =
        */
       lang?: "ur";
     }
-  | { type: "paragraph"; text: string }
+  | {
+      type: "paragraph";
+      text: string;
+      /** lang "ur" — see the heading block. */
+      lang?: "ur";
+    }
   | {
       type: "list";
       items: string[];
@@ -76,12 +81,19 @@ export type ContentBlock =
       lang?: "ur";
     }
   | { type: "table"; headers: string[]; rows: string[][] }
-  | { type: "faq"; items: Array<{ q: string; a: string }> }
+  | {
+      type: "faq";
+      items: Array<{ q: string; a: string }>;
+      /** lang "ur" — see the heading block. */
+      lang?: "ur";
+    }
   | {
       type: "callout";
       tone: "info" | "warning";
       /** Short plain-text message (no HTML). */
       text: string;
+      /** lang "ur" — see the heading block. */
+      lang?: "ur";
     }
   | {
       type: "cta";
@@ -91,6 +103,8 @@ export type ContentBlock =
       label: string;
       /** Internal route path (e.g. '/lesco-bill/') or absolute URL. */
       href: string;
+      /** lang "ur" — see the heading block. */
+      lang?: "ur";
     }
   | {
       type: "image";
@@ -118,6 +132,8 @@ export type ContentBlock =
           (starting with "/") navigate through the router; absolute URLs
           open in a new tab. */
       items: Array<{ label: string; href: string }>;
+      /** lang "ur" — see the heading block. */
+      lang?: "ur";
     };
 
 export type RouteKind = "home" | "hub" | "disco" | "info" | "tool" | "guide";

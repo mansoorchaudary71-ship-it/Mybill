@@ -34,8 +34,12 @@ function CtaLink({ href, label }: { href: string; label: string }) {
  */
 export function FaqAccordion({
   items,
+  lang,
 }: {
   items: Array<{ q: string; a: ReactNode }>;
+  /** lang "ur" = pure Urdu script: questions and answers render
+      right-to-left in the Nastaliq face. */
+  lang?: "ur";
 }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -51,9 +55,15 @@ export function FaqAccordion({
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-3 text-left text-sm font-medium text-ink"
+              dir={lang === "ur" ? "rtl" : undefined}
+              lang={lang}
+              className={`flex w-full items-center justify-between gap-4 px-5 py-3 text-sm font-medium text-ink ${
+                lang === "ur" ? "text-right" : "text-left"
+              }`}
             >
-              <span>{item.q}</span>
+              <span className={lang === "ur" ? "urdu" : undefined}>
+                {lang === "ur" ? <UrduInline text={item.q} /> : item.q}
+              </span>
               <span
                 aria-hidden="true"
                 className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xl leading-none text-teal-600 dark:text-teal-400 transition-all duration-300 ${
@@ -74,8 +84,18 @@ export function FaqAccordion({
               }`}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="px-5 pb-5 text-sm leading-relaxed text-ink-2 space-y-2.5">
-                  {item.a}
+                <div
+                  dir={lang === "ur" ? "rtl" : undefined}
+                  lang={lang}
+                  className={`px-5 pb-5 text-sm leading-relaxed text-ink-2 space-y-2.5 ${
+                    lang === "ur" ? "urdu" : ""
+                  }`}
+                >
+                  {lang === "ur" && typeof item.a === "string" ? (
+                    <UrduInline text={item.a} />
+                  ) : (
+                    item.a
+                  )}
                 </div>
               </div>
             </div>
@@ -153,6 +173,18 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
               </h3>
             );
           case "paragraph":
+            if (block.lang === "ur") {
+              return (
+                <p
+                  key={i}
+                  dir="rtl"
+                  lang="ur"
+                  className="urdu text-[15px] text-ink-2"
+                >
+                  <UrduInline text={block.text} />
+                </p>
+              );
+            }
             return (
               <p key={i} className="text-[15px] leading-relaxed text-ink-2">
                 {block.text}
@@ -241,11 +273,15 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
               </div>
             );
           case "faq":
-            return <FaqAccordion key={i} items={block.items} />;
+            return (
+              <FaqAccordion key={i} items={block.items} lang={block.lang} />
+            );
           case "callout":
             return (
               <div
                 key={i}
+                dir={block.lang === "ur" ? "rtl" : undefined}
+                lang={block.lang}
                 className={`flex gap-3 rounded-2xl border p-4 text-sm leading-relaxed ${
                   block.tone === "warning"
                     ? "border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-800"
@@ -263,12 +299,25 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                     aria-hidden="true"
                   />
                 )}
-                <p>{block.text}</p>
+                {block.lang === "ur" ? (
+                  <p className="urdu">
+                    <UrduInline text={block.text} />
+                  </p>
+                ) : (
+                  <p>{block.text}</p>
+                )}
               </div>
             );
           case "links":
             return (
-              <ul key={i} className="space-y-2">
+              <ul
+                key={i}
+                dir={block.lang === "ur" ? "rtl" : undefined}
+                lang={block.lang}
+                className={
+                  block.lang === "ur" ? "urdu-list space-y-2" : "space-y-2"
+                }
+              >
                 {block.items.map((item, j) => {
                   const internal =
                     item.href.startsWith("/") &&
@@ -285,7 +334,13 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                             })}
                         className="font-medium text-oneui-text hover:underline"
                       >
-                        {item.label} →
+                        {block.lang === "ur" ? (
+                          <>
+                            <UrduInline text={item.label} /> ←
+                          </>
+                        ) : (
+                          <>{item.label} →</>
+                        )}
                       </a>
                     </li>
                   );
@@ -298,8 +353,21 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                 key={i}
                 className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 text-center space-y-2"
               >
-                <h3 className="text-lg font-semibold text-ink">{block.title}</h3>
-                <p className="text-sm text-ink-2">{block.text}</p>
+                {block.lang === "ur" ? (
+                  <>
+                    <h3 dir="rtl" lang="ur" className="urdu-heading text-lg text-ink">
+                      {block.title}
+                    </h3>
+                    <p dir="rtl" lang="ur" className="urdu text-sm text-ink-2">
+                      {block.text}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="text-lg font-semibold text-ink">{block.title}</h3>
+                    <p className="text-sm text-ink-2">{block.text}</p>
+                  </>
+                )}
                 <div className="pt-2">
                   <CtaLink href={block.href} label={block.label} />
                 </div>

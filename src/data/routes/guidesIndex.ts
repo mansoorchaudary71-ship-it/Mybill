@@ -8,7 +8,7 @@
 import type { RouteRecord } from "../../router/routes";
 import { SITE_URL } from "../../router/router";
 
-const GUIDES: Array<{ href: string; title: string; text: string }> = [
+const GUIDES: Array<{ href: string; title: string; text: string; lang?: "ur" }> = [
   {
     href: "/guides/protected-vs-unprotected-electricity-slabs/",
     title: "Protected vs Unprotected Electricity Slabs",
@@ -119,6 +119,12 @@ const GUIDES: Array<{ href: string; title: string; text: string }> = [
     title: "Bijli Ka Bill Check Karne Ka Tarika",
     text: "Roman Urdu mein: 14-digit reference number se LESCO, MEPCO, IESCO aur tamam DISCOs ka bill check karne ka tarika.",
   },
+  {
+    href: "/bijli-ka-bill-check-karne-ka-tariqa/",
+    title: "بجلی کا بل چیک کرنے کا طریقہ",
+    text: "اردو میں: 14 ہندسوں کے ریفرنس نمبر سے LESCO، MEPCO، IESCO اور تمام DISCOs کا بل چیک کرنے کا مکمل طریقہ۔",
+    lang: "ur",
+  },
 ];
 
 export const routes: RouteRecord[] = [
@@ -173,6 +179,7 @@ export const routes: RouteRecord[] = [
         text: g.text,
         label: "Read the guide",
         href: g.href,
+        lang: g.lang,
       })),
       {
         type: "cta",

@@ -41,6 +41,13 @@ interface GuideDef {
   description: string;
   heading: string;
   intro: string;
+  /**
+   * lang "ur" = the whole guide is Urdu script: H1, intro and the FAQ
+   * heading render right-to-left in the Nastaliq face, and every content
+   * block carries lang "ur" (see ContentBlocks). Title/meta are Urdu
+   * script too. Only set for a fully-Urdu guide.
+   */
+  lang?: "ur";
   /** Cover illustration (public/guides/*.svg) — also the Article image. */
   cover: string;
   /** First published date (defaults to 2026-12-02). */
@@ -74,7 +81,11 @@ function GuidePageView({ def }: { def: GuideDef }) {
         "h1",
         {
           className:
-            "text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink",
+            def.lang === "ur"
+              ? "urdu-heading text-2xl sm:text-3xl text-ink"
+              : "text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink",
+          dir: def.lang === "ur" ? "rtl" : undefined,
+          lang: def.lang,
         },
         def.heading,
       ),
@@ -82,7 +93,11 @@ function GuidePageView({ def }: { def: GuideDef }) {
         "p",
         {
           className:
-            "text-[15px] leading-relaxed text-ink-2 max-w-[68ch]",
+            def.lang === "ur"
+              ? "urdu text-[15px] text-ink-2 max-w-[68ch]"
+              : "text-[15px] leading-relaxed text-ink-2 max-w-[68ch]",
+          dir: def.lang === "ur" ? "rtl" : undefined,
+          lang: def.lang,
         },
         def.intro,
       ),
@@ -117,12 +132,19 @@ function GuidePageView({ def }: { def: GuideDef }) {
       createElement(
         "h2",
         {
-          className: "text-2xl font-semibold tracking-[-0.01em] text-ink",
+          className:
+            def.lang === "ur"
+              ? "urdu-heading text-2xl text-ink"
+              : "text-2xl font-semibold tracking-[-0.01em] text-ink",
+          dir: def.lang === "ur" ? "rtl" : undefined,
+          lang: def.lang,
         },
-        "Frequently asked questions",
+        def.lang === "ur"
+          ? "اکثر پوچھے جانے والے سوالات"
+          : "Frequently asked questions",
       ),
       createElement(ContentBlocks, {
-        blocks: [{ type: "faq", items: def.faq }],
+        blocks: [{ type: "faq", items: def.faq, lang: def.lang }],
       }),
     ),
   );
@@ -3424,6 +3446,199 @@ const GUIDES: GuideDef[] = [
       {
         q: "Bahir mulk se bijli ka bill kaise check karein?",
         a: "MyBillPak ka checker bahir mulk se bhi chal jata hai, kyun ke woh Pakistan ke andar se bill fetch karta hai. Wahi reference number aur wahi security code istemal hota hai.",
+      },
+    ],
+  },
+  {
+    // Urdu-script guide: the same how-to as the Roman-Urdu guide above,
+    // written fully in Urdu script. The re-score (2026-12-08) found only
+    // 3 results for بجلی کا بل چیک کرنے کا طریقہ, all small niche sites,
+    // so a dedicated Urdu page can plausibly take #1. Slug is flat (not
+    // /guides/...) because /guides/bijli-ka-bill-check-karne-ka-tarika/
+    // is already the Roman-Urdu guide; "tariqa" (ق) spelling further
+    // distinguishes it. URL is permanent once live.
+    path: "/bijli-ka-bill-check-karne-ka-tariqa/",
+    cover: "/guides/bijli-ka-bill-urdu.svg",
+    source: { label: "PITC official bill portal", href: "https://bill.pitc.com.pk" },
+    crumb: "بجلی کا بل چیک کرنے کا طریقہ",
+    title: "بجلی کا بل چیک کرنے کا طریقہ | MyBillPak",
+    description:
+      "بجلی کا بل چیک کرنے کا طریقہ: 14 ہندسوں کے ریفرنس نمبر سے LESCO، MEPCO، IESCO اور تمام DISCOs کا بل مفت چیک کریں — رقم، آخری تاریخ اور یونٹ جانیں۔",
+    heading: "بجلی کا بل چیک کرنے کا طریقہ",
+    lang: "ur",
+    intro:
+      "بجلی کا بل چیک کرنا بہت آسان ہے: پرانے بل سے 14 ہندسوں کا ریفرنس نمبر لیں، اپنی کمپنی کا صفحہ کھولیں، 6 حرفوں کا سیکیورٹی کوڈ لکھیں، اور آپ کا اصل بل — رقم، آخری تاریخ اور یونٹ — فوراً اسکرین پر آ جائے گا۔ یہ مفت ہے، اس کے لیے کوئی اکاؤنٹ یا لاگ ان نہیں چاہیے، اور یہ تمام 11 کمپنیوں کے لیے کام کرتا ہے۔",
+    published: "2026-12-08",
+    modified: "2026-12-08",
+    content: [
+      { type: "heading", level: 2, text: "مختصر جواب", lang: "ur" },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "آپ کو صرف ایک نمبر چاہیے: 14 ہندسوں کا ریفرنس نمبر، جو ہر پرانے بل کے اوپر لکھا ہوتا ہے اور کبھی نہیں بدلتا۔ MyBillPak پر اپنی بجلی کمپنی چنیں، ریفرنس نمبر لکھیں، سیکیورٹی کوڈ لکھیں، اور بل دیکھ لیں۔ کوئی ایپ ڈاؤن لوڈ کرنے کی ضرورت نہیں، کوئی پیسہ نہیں، اور کوئی لاگ ان نہیں۔",
+      },
+      { type: "heading", level: 2, text: "بل چیک کرنے کے لیے آپ کو کیا چاہیے", lang: "ur" },
+      {
+        type: "list",
+        lang: "ur",
+        items: [
+          "14 ہندسوں کا ریفرنس نمبر — کسی پرانے بل سے، یا پرانی ادائیگی کی رسید سے۔",
+          "اپنی بجلی کمپنی کا نام — بل کے اوپر کمپنی کا نام لکھا ہوتا ہے۔",
+          "فون یا کمپیوٹر اور انٹرنیٹ — بل چیک کرنے کے لیے کوئی ایپ نہیں چاہیے۔",
+          "اگر ریفرنس نمبر گم ہو گیا ہو تو شناختی کارڈ اور پتہ — نمبر واپس حاصل کرنے کے لیے۔",
+        ],
+      },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "ریفرنس نمبر بل کے اوپر بائیں جانب Consumer Detail والے خانے میں Reference No کے نیچے لکھا ہوتا ہے، اور بل کے نیچے ادائیگی والے حصے میں بارکوڈ کے پاس بھی چھپا ہوتا ہے۔ یہ نمبر کنکشن کا ہوتا ہے، اس لیے کرایہ دار یا مالک بدلنے پر بھی نہیں بدلتا — پرانے کرایہ دار کا بل بھی کام آ جاتا ہے۔ اس کے نیچے لکھا 10 ہندسوں کا کنزیومر آئی ڈی بھی بل کھول دیتا ہے۔",
+      },
+      { type: "heading", level: 2, text: "بل چیک کرنے کے مراحل", lang: "ur" },
+      {
+        type: "list",
+        ordered: true,
+        lang: "ur",
+        items: [
+          "اپنی بجلی کمپنی کا صفحہ کھولیں: بل کے اوپر کمپنی کا نام لکھا ہوتا ہے — LESCO لاہور کے لیے، MEPCO ملتان کے لیے، IESCO اسلام آباد اور راولپنڈی کے لیے، اور اسی طرح باقی۔",
+          "14 ہندسوں کا ریفرنس نمبر لکھیں: صرف ہندسے لکھیں، کوئی اسپیس، ڈیش یا حرف نہیں۔ نمبر کے بعد لکھا ہوا R یا U نہ لکھیں۔",
+          "6 حرفوں کا سیکیورٹی کوڈ لکھیں: اسکرین پر نظر آنے والا کوڈ ویسا ہی ٹائپ کریں جیسا نظر آ رہا ہے، پھر Check Bill دبائیں۔",
+          "بل پڑھیں: واجب الادا رقم، آخری تاریخ، استعمال شدہ یونٹ اور بل کا مہینہ دیکھیں۔",
+          "بل محفوظ کریں: Download PDF بٹن سے بل کی PDF ڈاؤن لوڈ کر لیں یا پرنٹ کر لیں۔",
+          "ریفرنس نمبر محفوظ کر لیں: نمبر اپنے فون میں لکھ لیں تاکہ اگلے مہینے دوبارہ نہ ڈھونڈنا پڑے۔",
+        ],
+      },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "بل سرکاری پورٹل bill.pitc.com.pk سے آتا ہے — وہی پورٹل جو بجلی کمپنیاں استعمال کرتی ہیں — اس لیے رقم اور آخری تاریخ اصل ہوتی ہے، اندازہ نہیں۔ MyBillPak کا چیکر پاکستان کے اندر سے بل لاتا ہے، اس لیے یہ بیرون ملک سے بھی چل جاتا ہے۔",
+      },
+      { type: "heading", level: 2, text: "بل پر لکھی معلومات کا مطلب", lang: "ur" },
+      {
+        type: "list",
+        lang: "ur",
+        items: [
+          "واجب الادا رقم — اس مہینے آپ کو کتنا ادا کرنا ہے۔",
+          "آخری تاریخ — اس تاریخ تک بل ادا کر دیں۔ تاخیر پر سرچارج لگتا ہے: 3 دن کے اندر 5 فیصد، چوتھے دن سے 10 فیصد۔",
+          "استعمال شدہ یونٹ — اس مہینے کتنی بجلی استعمال ہوئی۔ اگر پچھلے 6 مہینوں میں ہر مہینے 200 یونٹ یا اس سے کم استعمال ہوئے ہوں تو آپ پروٹیکٹڈ سلیب میں ہیں، جس کا ریٹ کم ہوتا ہے۔",
+          "ریفرنس نمبر اور کنزیومر آئی ڈی — بل چیک کرنے کی دونوں چابیاں، دونوں بل کے اوپر والے خانے میں لکھی ہوتی ہیں۔",
+          "FPA اور QTA — بل میں شامل چارجز، جن کی تفصیل ٹیکسوں والی گائیڈ میں دی گئی ہے۔",
+        ],
+      },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "ٹی وی فیس جولائی 2025 سے ختم کر دی گئی ہے، اس لیے نئے بلوں میں یہ لائن نہیں ہوتی۔ اگر کسی پرانے بل میں ٹی وی فیس نظر آئے تو وہ اسی پرانے مہینے کی ہے۔",
+      },
+      { type: "heading", level: 2, text: "تمام 11 کمپنیوں کے بل", lang: "ur" },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "پاکستان کی 11 بجلی کمپنیوں — LESCO، MEPCO، IESCO، FESCO، GEPCO، PESCO، HESCO، HAZECO، SEPCO، QESCO اور TESCO — کے بل اسی طریقے سے چیک ہوتے ہیں۔ LESCO لاہور، قصور، اوکاڑہ، شیخوپورہ اور ننکانہ صاحب کو بجلی دیتا ہے، MEPCO ملتان اور جنوبی پنجاب کو، اور IESCO اسلام آباد اور راولپنڈی کو۔ کراچی کے لیے LESCO نہیں — وہاں K-Electric ہے، جس کا بل 13 ہندسوں کے اکاؤنٹ نمبر سے چیک ہوتا ہے۔",
+      },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "اپنی کمپنی کا صفحہ نیچے دیے گئے لنکس سے کھولیں — ہر کمپنی کا اپنا صفحہ ہے، اور طریقہ سب کے لیے ایک جیسا ہے۔",
+      },
+      { type: "heading", level: 2, text: "اگر بل نہ ملے یا نمبر غلط ہو", lang: "ur" },
+      {
+        type: "list",
+        lang: "ur",
+        items: [
+          "نمبر دوبارہ چیک کریں: 14 ہندسے پورے ہونے چاہییں، کوئی اسپیس یا ڈیش نہیں، اور آخر میں لکھا R یا U نہ لکھیں۔",
+          "کمپنی درست چنیں: بل کے اوپر کمپنی کا نام دیکھیں — غلط کمپنی کا صفحہ آپ کا بل نہیں کھولے گا۔",
+          "سیکیورٹی کوڈ غلط ہو تو گھبرائیں نہیں: غلط کوڈ پر نیا کوڈ آ جاتا ہے، اسے دوبارہ لکھیں۔",
+          "راولپنڈی میں IESCO کا نمبر بدلا ہوا لگے تو: جولائی 2026 میں سمارٹ میٹر والے صارفین کے بیچ نمبر بدلے گئے تھے — 17 نیا بیچ نمبر ہے، ریفرنس نمبر اب بھی 14 ہندسوں کا ہے۔ نیا نمبر اپنے بل پر چھپے کنزیومر آئی ڈی سے یا IESCO کی ویب سائٹ سے حاصل کریں۔",
+          "نمبر گم ہو گیا ہو تو پرانی رسید دیکھیں، یا شناختی کارڈ اور پتہ لے کر سب ڈویژن آفس جائیں، یا 118 پر کال کر کے پوچھیں۔",
+        ],
+      },
+      { type: "heading", level: 2, text: "کیا CNIC سے بل چیک ہو سکتا ہے؟", lang: "ur" },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "نہیں۔ سرکاری پورٹل پر بل صرف ریفرنس نمبر یا کنزیومر آئی ڈی سے کھلتا ہے — CNIC، نام، پتہ، میٹر نمبر یا موبائل نمبر سے بل چیک کرنے کا کوئی طریقہ نہیں ہے۔ جو ویب سائٹ یا ایپ CNIC سے بل چیک کرنے کا دعویٰ کرے، وہ غلط کہہ رہی ہے۔ نمبر واپس حاصل کرنے کا مکمل طریقہ CNIC والی گائیڈ میں دیا گیا ہے۔",
+      },
+      { type: "heading", level: 2, text: "بل ادا کرنے کے طریقے", lang: "ur" },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "بل کسی بھی بینک کے کاؤنٹر پر چھپی ہوئی ڈپلیکیٹ کے ساتھ ادا کریں، یا جاز کیش، ایزی پیسہ یا اپنے بینک کی موبائل ایپ سے 14 ہندسوں کے ریفرنس نمبر سے ادا کریں۔ رسید اگلے بل تک سنبھال کر رکھیں — MyBillPak یہ تصدیق نہیں کر سکتا کہ بل ادا ہوا یا نہیں، اس لیے رسید یا 118 پر کال ہی ذریعہ ہے۔",
+      },
+      { type: "heading", level: 2, text: "شکایت درج کرانا", lang: "ur" },
+      {
+        type: "list",
+        lang: "ur",
+        items: [
+          "بجلی کی ہیلپ لائن 118 پر کال کریں — ٹول فری، 24 گھنٹے، اور کال خود بخود آپ کی کمپنی تک پہنچ جاتی ہے۔ شکایت کا ریفرنس نمبر لکھ لیں۔",
+          "آن لائن شکایت CCMS پر درج کرائیں: ccms.pitc.com.pk، یا ای میل کریں ccms@pitc.com.pk۔",
+          "سب ڈویژن آفس جائیں: شناختی کارڈ، بل اور پتہ ساتھ لے جائیں — دفتر آپ کا اکاؤنٹ تلاش کر کے ڈپلیکیٹ بل بھی دے سکتا ہے۔",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        lang: "ur",
+        text: "کسی کو پیسے نہ دیں جو CNIC سے بل چیک کرنے کا دعویٰ کرے، اور اپنا CNIC کسی اجنبی یا غیر سرکاری ایپ کو نہ دیں۔ ایسا کوئی سرکاری طریقہ موجود نہیں، اس لیے جو بھی اس کے پیسے مانگے وہ دھوکہ دے رہا ہے۔ MyBillPak بل چیک کرنے کے لیے کبھی CNIC، پاس ورڈ یا بینک کی تفصیلات نہیں مانگتا۔",
+      },
+      {
+        type: "links",
+        lang: "ur",
+        items: [
+          { label: "CNIC سے بل چیک کرنے کا طریقہ", href: "/guides/check-electricity-bill-by-cnic/" },
+          { label: "ریفرنس نمبر اور کنزیومر آئی ڈی کہاں سے ملے گا", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "LESCO بل", href: "/lesco-bill/" },
+          { label: "MEPCO بل", href: "/mepco-bill/" },
+          { label: "IESCO بل", href: "/iesco-bill/" },
+          { label: "FESCO بل", href: "/fesco-bill/" },
+          { label: "GEPCO بل", href: "/gepco-bill/" },
+          { label: "PESCO بل", href: "/pesco-bill/" },
+          { label: "HESCO بل", href: "/hesco-bill/" },
+          { label: "HAZECO بل", href: "/hazeco-bill/" },
+          { label: "SEPCO بل", href: "/sepco-bill/" },
+          { label: "QESCO بل", href: "/qesco-bill/" },
+          { label: "TESCO بل", href: "/tesco-bill/" },
+          { label: "بل ڈاؤن لوڈ کرنے کا طریقہ", href: "/guides/duplicate-electricity-bill-download/" },
+          { label: "ہیلپ لائن نمبر", href: "/guides/utility-helplines-complaint-numbers/" },
+          { label: "بل کے ٹیکس — FCA اور QTA", href: "/guides/electricity-bill-taxes-fca-qta-explained/" },
+          { label: "انگریزی میں مکمل گائیڈ", href: "/guides/check-electricity-bill-online-pakistan/" },
+        ],
+      },
+    ],
+    howTo: {
+      name: "بل چیک کرنے کے مراحل",
+      steps: [
+        "اپنی بجلی کمپنی کا صفحہ کھولیں: بل کے اوپر کمپنی کا نام لکھا ہوتا ہے — LESCO لاہور کے لیے، MEPCO ملتان کے لیے، IESCO اسلام آباد اور راولپنڈی کے لیے، اور اسی طرح باقی۔",
+        "14 ہندسوں کا ریفرنس نمبر لکھیں: صرف ہندسے لکھیں، کوئی اسپیس، ڈیش یا حرف نہیں۔ نمبر کے بعد لکھا ہوا R یا U نہ لکھیں۔",
+        "6 حرفوں کا سیکیورٹی کوڈ لکھیں: اسکرین پر نظر آنے والا کوڈ ویسا ہی ٹائپ کریں جیسا نظر آ رہا ہے، پھر Check Bill دبائیں۔",
+        "بل پڑھیں: واجب الادا رقم، آخری تاریخ، استعمال شدہ یونٹ اور بل کا مہینہ دیکھیں۔",
+        "بل محفوظ کریں: Download PDF بٹن سے بل کی PDF ڈاؤن لوڈ کر لیں یا پرنٹ کر لیں۔",
+        "ریفرنس نمبر محفوظ کر لیں: نمبر اپنے فون میں لکھ لیں تاکہ اگلے مہینے دوبارہ نہ ڈھونڈنا پڑے۔",
+      ],
+    },
+    faq: [
+      {
+        q: "بجلی کا بل آن لائن کیسے چیک کریں؟",
+        a: "پرانے بل سے 14 ہندسوں کا ریفرنس نمبر لیں، MyBillPak پر اپنی کمپنی کا صفحہ کھولیں، نمبر اور 6 حرفوں کا سیکیورٹی کوڈ لکھیں — بل فوراً آ جائے گا۔ یہ مفت ہے اور اس کے لیے کوئی لاگ ان نہیں چاہیے۔",
+      },
+      {
+        q: "ریفرنس نمبر کہاں لکھا ہوتا ہے؟",
+        a: "بل کے اوپر بائیں جانب Consumer Detail والے خانے میں Reference No کے نیچے — 14 ہندسے۔ اس کے نیچے 10 ہندسوں کا کنزیومر آئی ڈی لکھا ہوتا ہے، اس سے بھی بل کھل جاتا ہے۔ یہ نمبر کبھی نہیں بدلتا۔",
+      },
+      {
+        q: "کیا CNIC سے بجلی کا بل چیک ہو سکتا ہے؟",
+        a: "نہیں۔ سرکاری پورٹل پر بل صرف ریفرنس نمبر یا کنزیومر آئی ڈی سے کھلتا ہے۔ CNIC، نام یا موبائل نمبر سے بل چیک کرنے کا کوئی طریقہ نہیں ہے۔",
+      },
+      {
+        q: "سیکیورٹی کوڈ کیا ہے؟ اگر غلط لکھ دیا جائے تو کیا ہوگا؟",
+        a: "چیکر پر 6 حرفوں کا کوڈ نظر آتا ہے، اسے ویسا ہی لکھنا ہوتا ہے۔ غلط کوڈ پر نیا کوڈ آ جاتا ہے، دوبارہ کوشش کریں۔ کوڈ کے بغیر بل نہیں کھلتا، اور اس کا کوئی متبادل طریقہ نہیں ہے۔",
+      },
+      {
+        q: "ریفرنس نمبر گم ہو گیا ہو تو کیا کریں؟",
+        a: "پرانی بینک، جاز کیش یا ایزی پیسہ کی رسید دیکھیں، یا شناختی کارڈ اور پتہ لے کر سب ڈویژن آفس جائیں، یا 118 پر کال کر کے پوچھیں۔",
+      },
+      {
+        q: "بل ڈاؤن لوڈ یا پرنٹ کیسے کریں؟",
+        a: "بل کھلنے کے بعد Download PDF بٹن دبائیں۔ یا براؤزر سے پرنٹ کریں: کمپیوٹر پر Ctrl+P دبائیں، فون پر Share پھر Print چنیں اور Save as PDF منتخب کریں۔",
       },
     ],
   },

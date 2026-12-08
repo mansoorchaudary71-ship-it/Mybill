@@ -212,6 +212,7 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
         { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
         { label: "Pay your bill in installments", href: "/guides/electricity-bill-installment-plan/" },
         { label: "Check your bill by CNIC", href: "/guides/check-electricity-bill-by-cnic/" },
+        { label: "Bijli ka bill check karne ka tarika (Urdu guide)", href: "/bijli-ka-bill-check-karne-ka-tariqa/" },
         ...(p.id === "lesco"
           ? [
               { label: "LESCO detection bill — extra units explained", href: "/guides/lesco-detection-bill/" },
