@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import {
   INITIAL_TRACKED_BILLS,
   TrackedBill,
@@ -7,8 +7,20 @@ import {
 import { PROVIDERS, getProviderById } from "./utils/providers";
 import { HomeView } from "./components/HomeView";
 import { BillCheckerView } from "./components/BillCheckerView";
-import { TrackedBillsView } from "./components/TrackedBillsView";
-import { GuidesView } from "./components/GuidesView";
+// Tab-only panels, lazy-loaded to keep the main entry chunk small:
+// neither renders during the prerender (the home page prerenders with
+// the "home" tab active) nor on any route's initial render — they only
+// mount when the visitor opens the Saved Bills / Help tab, so the chunk
+// loads on demand behind a Suspense fallback. BillCheckerView stays
+// static: the 11 DISCO pages render it in their initial tree.
+const TrackedBillsView = lazy(() =>
+  import("./components/TrackedBillsView").then((m) => ({
+    default: m.TrackedBillsView,
+  })),
+);
+const GuidesView = lazy(() =>
+  import("./components/GuidesView").then((m) => ({ default: m.GuidesView })),
+);
 import { SiteHeader } from "./components/Header";
 import { SiteFooter } from "./components/Footer";
 import { PageShell } from "./components/PageShell";
@@ -262,17 +274,35 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               )}
 
               {activeTab === "status" && (
-                <TrackedBillsView
-                  bills={trackedBills}
-                  onDeleteBill={handleDeleteBill}
-                  onAddBill={handleSaveBill}
-                  onOpenInChecker={(provId, refNo) =>
-                    handleOpenProvider(provId, refNo)
+                <Suspense
+                  fallback={
+                    <p className="text-sm text-ink-2 py-8 text-center">
+                      Loading saved bills…
+                    </p>
                   }
-                />
+                >
+                  <TrackedBillsView
+                    bills={trackedBills}
+                    onDeleteBill={handleDeleteBill}
+                    onAddBill={handleSaveBill}
+                    onOpenInChecker={(provId, refNo) =>
+                      handleOpenProvider(provId, refNo)
+                    }
+                  />
+                </Suspense>
               )}
 
-              {activeTab === "help" && <GuidesView />}
+              {activeTab === "help" && (
+                <Suspense
+                  fallback={
+                    <p className="text-sm text-ink-2 py-8 text-center">
+                      Loading help center…
+                    </p>
+                  }
+                >
+                  <GuidesView />
+                </Suspense>
+              )}
             </>
           ) : route && RouteComponent ? (
             <PageShell route={route}>

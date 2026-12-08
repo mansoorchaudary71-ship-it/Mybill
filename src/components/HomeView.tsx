@@ -40,7 +40,7 @@ import {
 } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { HeroShowcase } from "./HeroShowcase";
-import { FAQS } from "./GuidesView";
+import { FAQS } from "../data/homeFaqs";
 import { FaqAccordion } from "./ContentBlocks";
 import { toHref, publicAsset } from "../router/router";
 import { ensureWorkerPreconnect } from "../config/billApi";

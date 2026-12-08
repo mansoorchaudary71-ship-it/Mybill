@@ -25,7 +25,7 @@
  */
 
 import type { ComponentType } from "react";
-import { FAQS } from "../components/GuidesView";
+import { FAQS } from "../data/homeFaqs";
 import type { TrackedBill } from "../utils/billStorage";
 import { SITE_URL, normalizePath } from "./router";
 

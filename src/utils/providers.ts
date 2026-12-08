@@ -140,22 +140,27 @@ export interface ProviderInfo {
   route: string;
 }
 
+/** Shared input spec for the 11 PITC DISCOs: all take the same 14-digit
+ * reference number. One constant so the 11 entries stay identical; the
+ * spec is only ever read (validation + form labels), never mutated. */
+const DISCO_INPUT: ProviderInputSpec = {
+  primary: {
+    kind: 'digits',
+    label: '14-digit Reference Number',
+    placeholder: '14-digit reference number',
+    example: 'XXXXXXXXXXXXXX',
+    length: 14,
+    hint: 'Printed at the top of your bill, top-left.',
+  },
+};
+
 export const PROVIDERS: ProviderInfo[] = [
   // Electricity — the 11 PITC DISCOs (mode 'fetch': live in-site lookup)
   {
     id: 'iesco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/iesco-bill/',
     name: 'IESCO',
     fullName: 'Islamabad Electric Supply Company',
@@ -177,16 +182,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'lesco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/lesco-bill/',
     name: 'LESCO',
     fullName: 'Lahore Electric Supply Company',
@@ -208,16 +204,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'mepco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/mepco-bill/',
     name: 'MEPCO',
     fullName: 'Multan Electric Power Company',
@@ -239,16 +226,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'fesco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/fesco-bill/',
     name: 'FESCO',
     fullName: 'Faisalabad Electric Supply Company',
@@ -270,16 +248,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'gepco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/gepco-bill/',
     name: 'GEPCO',
     fullName: 'Gujranwala Electric Power Company',
@@ -301,16 +270,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'pesco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/pesco-bill/',
     name: 'PESCO',
     fullName: 'Peshawar Electric Supply Company',
@@ -332,16 +292,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'hesco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/hesco-bill/',
     name: 'HESCO',
     fullName: 'Hyderabad Electric Supply Company',
@@ -363,16 +314,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'hazeco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/hazeco-bill/',
     name: 'HAZECO',
     fullName: 'Hazara Electric Supply Company',
@@ -394,16 +336,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'sepco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/sepco-bill/',
     name: 'SEPCO',
     fullName: 'Sukkur Electric Power Company',
@@ -425,16 +358,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'qesco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/qesco-bill/',
     name: 'QESCO',
     fullName: 'Quetta Electric Supply Company',
@@ -456,16 +380,7 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'tesco',
     mode: 'fetch',
     portalUrl: 'https://bill.pitc.com.pk',
-    input: {
-      primary: {
-        kind: 'digits',
-        label: '14-digit Reference Number',
-        placeholder: '14-digit reference number',
-        example: 'XXXXXXXXXXXXXX',
-        length: 14,
-        hint: 'Printed at the top of your bill, top-left.',
-      },
-    },
+    input: DISCO_INPUT,
     route: '/tesco-bill/',
     name: 'TESCO',
     fullName: 'Tribal Areas Electric Supply Company',

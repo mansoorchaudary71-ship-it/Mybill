@@ -5,7 +5,7 @@
  * direct tsx run, where import.meta.glob does not exist).
  */
 
-import { FAQS } from "../../components/GuidesView";
+import { FAQS } from "../homeFaqs";
 import type { RouteRecord } from "../../router/routes";
 import { SITE_URL } from "../../router/router";
 
