@@ -934,10 +934,43 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "suthra-punjab",
       },
+      { type: "heading", level: 2, text: "How to check your Suthra Punjab bill, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find the 20-digit PSID on your printed sanitation bill — in the field labelled PSID, Payment Slip ID or consumer reference.",
+          "Open the official Bill Check page at suthra.punjab.gov.pk/bill-check.php.",
+          "Enter all 20 digits exactly as printed and submit.",
+          "The portal shows the billing month, the amount due, the due date and your service category. A 10% surcharge applies after the due date.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Monthly fee by property size (urban homes)" },
+      {
+        type: "table",
+        headers: ["Property size", "Monthly fee"],
+        rows: [
+          ["Up to 5 marla", "Rs 300"],
+          ["Above 5 to 10 marla", "Rs 500"],
+          ["Above 10 to 20 marla", "Rs 1,000"],
+          ["Above 20 to 40 marla", "Rs 2,000"],
+          ["Above 40 marla", "Rs 5,000"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Rural rates are lower, and commercial rates depend on the type and scale of the business. The fee is charged monthly for door-to-door waste collection, street sweeping, drain cleaning and waste disposal, and it has been billed separately since 1 July 2025. Your printed bill is the final word — rates can be revised.",
+      },
+      { type: "heading", level: 2, text: "The Suthra fee is not your WASA bill" },
+      {
+        type: "paragraph",
+        text: "The sanitation fee is not added to your electricity, gas or water bill — it is a separate bill with its own PSID. Water supply, sewerage and drainage are still your city's WASA (helpline 1334), while missed rubbish collection and other sanitation complaints go to Suthra Punjab on 1139.",
+      },
       {
         type: "links",
         items: [
           { label: "Suthra Punjab — Sanitation Fee", href: "/suthra-punjab/" },
+          { label: "Suthra Punjab fee rates by property size", href: "/guides/suthra-punjab-fee-rates/" },
           { label: "WASA Lahore Bill", href: "/wasa-lahore-bill/" },
           { label: "KWSC Karachi Bill", href: "/kwsc-karachi-bill/" },
           { label: "WASA Multan Bill", href: "/wasa-multan-bill/" },
@@ -967,6 +1000,10 @@ export const routes: RouteRecord[] = [
       {
         q: "What is the Suthra Punjab fee?",
         a: "A monthly sanitation fee for door-to-door waste collection, street sweeping, drain cleaning and waste disposal, charged since 1 July 2025. It is billed separately — it is not added to your electricity, gas or water bill.",
+      },
+      {
+        q: "Is the Suthra fee the same as the WASA bill?",
+        a: "No. The Suthra Punjab sanitation fee is a separate monthly bill for waste collection, street sweeping and drain cleaning, checked with a 20-digit PSID on suthra.punjab.gov.pk. WASA bills cover water supply, sewerage and drainage and are checked on your city's WASA portal — the two bills are different, with different numbers and different helplines (1139 for Suthra, 1334 for WASA).",
       },
       {
         q: "How much is the Suthra Punjab fee for my house?",
@@ -1448,6 +1485,28 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "zong",
       },
+      { type: "heading", level: 2, text: "How to check your Zong bill, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the My Zong app and sign in with your 11-digit Zong number — the current bill, due date and usage are on the home screen.",
+          "No app? Dial *222# from your Zong number for your balance.",
+          "In a browser, open zong.com.pk/postpaid and check the bill there.",
+          "Zong also sends a bill SMS every month to the registered number — if it does not arrive, the app still shows the bill.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Balance codes and helplines — all four networks" },
+      {
+        type: "table",
+        headers: ["Network", "Bill / balance check", "Helpline"],
+        rows: [
+          ["Zong", "*222#", "310"],
+          ["Jazz", "*1111# (free SMS) or Jazz World app", "111"],
+          ["Telenor", "*444#", "345"],
+          ["Ufone", "*124#", "333"],
+        ],
+      },
       {
         type: "links",
         items: [
@@ -1472,6 +1531,10 @@ export const routes: RouteRecord[] = [
       {
         q: "What is the Zong balance check code?",
         a: "*222#. Dial it from your Zong number to check your balance.",
+      },
+      {
+        q: "What is the Zong helpline number?",
+        a: "310. Call it if the My Zong app does not show your bill or the bill SMS never arrives. For the balance, dial *222# from your Zong number.",
       },
       {
         q: "Can I check my Zong bill online?",

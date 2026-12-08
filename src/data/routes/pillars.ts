@@ -535,6 +535,16 @@ const gasContent: ContentBlock[] = [
     type: "paragraph",
     text: "Fixed charges are Rs 600 a month for protected consumers and Rs 1,500 a month for non-protected consumers using up to 1.5 hm³, rising to Rs 3,000 above 1.5 hm³. Meter rent is Rs 40 a month. GST applies on top, as on your bill.",
   },
+  { type: "heading", level: 2, text: "Worked example: a 1 hm³ non-protected home" },
+  {
+    type: "paragraph",
+    text: "Take a non-protected home that used 100 cubic metres (1 hm³) in the month. The energy works out to about 3.34 MMBTU, charged across two slabs — the first 0.6 hm³ at Rs 850 per MMBTU and the remaining 0.4 hm³ at Rs 1,250 — a gas charge of about Rs 3,377. Add the Rs 1,500 fixed charge and Rs 40 meter rent: about Rs 4,917 before GST, or about Rs 5,802 once 18% GST is added. The full step-by-step, including how the cubic metres turn into MMBTU, is in the SNGPL tariff guide.",
+  },
+  { type: "heading", level: 2, text: "Are you protected? Work out your winter average" },
+  {
+    type: "paragraph",
+    text: "A protected consumer is a home whose average use over the four winter months — November, December, January and February — is 0.9 hm³ or less. Add the four months' use from your bills and divide by four: if the average is 0.9 hm³ or less, you get the cheaper protected slabs (Rs 200–350 per MMBTU and a Rs 600 fixed charge); above it, you pay non-protected rates. Winter is when it matters most — heating pushes use up, and the winter average is what decides protected status.",
+  },
   { type: "heading", level: 2, text: "Gas safety" },
   {
     type: "callout",
@@ -545,6 +555,14 @@ const gasContent: ContentBlock[] = [
     type: "callout",
     tone: "info",
     text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by SNGPL, SSGC, OGRA or any government body. Gas bills are issued by your gas company and checked on its own website.",
+  },
+  {
+    type: "links",
+    items: [
+      { label: "SNGPL gas tariff rates — full guide", href: "/guides/sngpl-gas-tariff-rates/" },
+      { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+      { label: "SNGPL bill", href: "/sngpl-bill/" },
+    ],
   },
   {
     type: "cta",
@@ -567,6 +585,10 @@ const gasFaqs = [
   {
     q: "What are the current domestic gas rates?",
     a: "Protected homes pay Rs 200 to Rs 350 per MMBTU across four slabs, plus a Rs 600 monthly fixed charge. Non-protected homes pay Rs 500 to Rs 4,200 per MMBTU across eight slabs, plus Rs 1,500 (or Rs 3,000 above 1.5 hm³). These are the OGRA rates effective 1 July 2025, unchanged for FY2026-27.",
+  },
+  {
+    q: "How much is a 1 hm³ gas bill?",
+    a: "For a non-protected home, about Rs 5,802 including 18% GST: a gas charge of about Rs 3,377 across the two slabs, plus the Rs 1,500 fixed charge and Rs 40 meter rent. A protected home pays less — the protected slabs are Rs 200 to Rs 350 per MMBTU with a Rs 600 fixed charge.",
   },
   {
     q: "What is a protected gas consumer?",
@@ -698,6 +720,15 @@ const internetContent: ContentBlock[] = [
       "If the fault drags on, escalate to the Pakistan Telecommunication Authority (PTA) on 0800-55055 or at complaint.pta.gov.pk, with your complaint number and dates.",
     ],
   },
+  { type: "heading", level: 2, text: "How to check your internet bill" },
+  {
+    type: "list",
+    items: [
+      "PTCL: open DBill at dbill.ptcl.net.pk with your phone number (without the area code) and your 10-digit Account ID for a printable duplicate bill — or use Bill Inquiry on ptcl.com.pk for the amount due.",
+      "Nayatel: sign in to the Customer Portal with your User ID and NTL number.",
+      "StormFiber: sign in at my.stormfiber.com with your registered mobile number to view invoices.",
+    ],
+  },
   { type: "heading", level: 2, text: "Paying your internet bill" },
   {
     type: "paragraph",
@@ -707,6 +738,15 @@ const internetContent: ContentBlock[] = [
     type: "callout",
     tone: "info",
     text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by PTCL, Nayatel, PTA or any government body. Internet bills are issued by your provider and checked on its own app or website.",
+  },
+  {
+    type: "links",
+    items: [
+      { label: "PTCL bill", href: "/ptcl-bill/" },
+      { label: "Nayatel bill", href: "/nayatel-bill/" },
+      { label: "StormFiber bill", href: "/stormfiber-bill/" },
+      { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+    ],
   },
   {
     type: "cta",
@@ -729,6 +769,10 @@ const internetFaqs = [
   {
     q: "What is the Nayatel helpline?",
     a: "1441, then press 1 for technical support, which runs 24 hours. Nayatel also takes queries on WhatsApp at +92 51 111 11 44 44 and by SMS on 8116, and faults can be reported in the My Nayatel app.",
+  },
+  {
+    q: "How do I check my Nayatel bill?",
+    a: "Sign in to the Nayatel Customer Portal with your User ID and NTL number. For help with the portal or the bill, call the helpline on 1441 and press 1 for technical support.",
   },
   {
     q: "My internet is down — what do I check first?",
@@ -805,6 +849,11 @@ const civicContent: ContentBlock[] = [
       ["Above 40 marla (2+ kanal)", "Rs 5,000"],
     ],
   },
+  { type: "heading", level: 2, text: "Which slab is my house in?" },
+  {
+    type: "paragraph",
+    text: "The slab is set by the property size on your bill, and the boundary sizes sit in the lower slab: a 5-marla house pays Rs 300, a 10-marla house Rs 500, a 20-marla house Rs 1,000 and a 40-marla house Rs 2,000 — the higher rate starts only above the boundary. If the size on your bill looks wrong, that is what to question on 1139, because the size decides the fee.",
+  },
   { type: "heading", level: 2, text: "How to pay a Suthra Punjab bill" },
   {
     type: "paragraph",
@@ -819,6 +868,14 @@ const civicContent: ContentBlock[] = [
     type: "callout",
     tone: "info",
     text: "MyBillPak is an independent helper site. It is not affiliated with, authorised or endorsed by Suthra Punjab, the Punjab government or any government body. Sanitation bills are issued by the Suthra Punjab programme and checked on its own portal.",
+  },
+  {
+    type: "links",
+    items: [
+      { label: "Suthra Punjab fee rates by property size", href: "/guides/suthra-punjab-fee-rates/" },
+      { label: "Suthra Punjab bill check", href: "/suthra-punjab-bill/" },
+      { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+    ],
   },
   {
     type: "cta",
@@ -845,6 +902,10 @@ const civicFaqs = [
   {
     q: "How much is the Suthra Punjab fee for my house?",
     a: "For urban homes: Rs 300 a month up to 5 marla, Rs 500 above 5 to 10 marla, Rs 1,000 above 10 to 20 marla, Rs 2,000 above 20 to 40 marla, and Rs 5,000 above 40 marla. Rural rates are lower. Your printed bill is the final word — rates can be revised.",
+  },
+  {
+    q: "Do I pay the Suthra fee every month?",
+    a: "Yes — it is a monthly fee, charged since 1 July 2025 for door-to-door waste collection, street sweeping, drain cleaning and waste disposal. A 10% surcharge applies after the due date, so pay before the date printed on the bill.",
   },
   {
     q: "How do I pay my Suthra Punjab bill?",

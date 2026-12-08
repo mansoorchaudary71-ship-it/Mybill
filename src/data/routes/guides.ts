@@ -354,7 +354,7 @@ const GUIDES: GuideDef[] = [
     title: "Electricity Tax, FCA & QTA on Your Bill 2026 | MyBillPak",
     description:
       "Electricity tax on your bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST and income tax — plus the PTV fee, removed in July 2025.",
-    modified: "2026-12-07",
+    modified: "2026-12-08",
     heading: "Electricity Bill Taxes, FCA & QTA Explained",
     intro:
       "The units you used are often less than half of what you pay. The rest is adjustments, surcharges and taxes — each with its own rule, and each changing on its own schedule. This guide goes through every line on a Pakistani electricity bill, with the current figures from the February 2026 NEPRA tariff and two worked examples.",
@@ -421,6 +421,24 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "Both examples use the November 2026 FPA and the September–November 2026 QTA, no electricity duty, and a filer (no income tax). Your own bill will differ when the FPA or QTA changes — that is expected, and it is why the estimator on this site lets you overwrite both rates from your bill.",
       },
+      { type: "heading", level: 2, text: "The 200-unit cliff: 200 protected vs 201 unprotected" },
+      {
+        type: "paragraph",
+        text: "One extra unit can nearly triple a bill. A protected home using 200 units on a 1 kW load pays about Rs 3,915; the same home using 201 units pays about Rs 9,714 — because crossing 200 units loses protected status, and almost every line on the bill jumps at once: the slab rate, the fixed charge per kW and the FC surcharge (Rs 0.43 a unit protected, Rs 3.23 unprotected).",
+      },
+      {
+        type: "table",
+        headers: ["", "200 units, protected, 1 kW", "201 units, unprotected, 1 kW"],
+        rows: [
+          ["Total bill", "About Rs 3,915", "About Rs 9,714"],
+          ["Slab rate", "Rs 10.54 / 13.01 per unit", "Rs 33.10 per unit (201–300 slab)"],
+          ["FC surcharge", "Rs 0.43 per unit", "Rs 3.23 per unit"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Protected means using 200 units or fewer in each of the previous six months — one month above 200 and the protection is gone, and the next bills are worked out at unprotected rates until six straight months stay at or below 200 again. That is why a bill that jumps from 199 to 201 units hurts far more than a jump from 250 to 252. If your bill crossed the line, the fastest fix is the months ahead: keep each month at or below 200 units and the protection comes back.",
+      },
       { type: "heading", level: 2, text: "Electricity duty — mostly gone" },
       {
         type: "paragraph",
@@ -450,6 +468,14 @@ const GUIDES: GuideDef[] = [
           "Look for a PTV fee or electricity duty line: on a current Punjab bill neither should be there.",
           "If the bill is Rs 25,000 or more and you are a filer, check that no income tax was charged — and keep your filer status updated with the company.",
           "Compare the units on the bill with your own meter reading; a wrong reading makes every tax line wrong too.",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Protected vs unprotected slabs", href: "/guides/protected-vs-unprotected-electricity-slabs/" },
+          { label: "Wrong meter reading? Correct your bill", href: "/guides/correct-wrong-meter-reading-overbilling/" },
+          { label: "Electricity bill estimator", href: "/tools/electricity-bill-calculator/" },
         ],
       },
       {
@@ -495,6 +521,10 @@ const GUIDES: GuideDef[] = [
       {
         q: "When is income tax charged on an electricity bill?",
         a: "Under Section 236, a 7.5% advance income tax is charged when the pre-tax bill reaches Rs 25,000 and the consumer is a non-filer. Filers do not pay it, and it is adjustable against the income tax owed for the year. Most home bills never reach Rs 25,000.",
+      },
+      {
+        q: "Why did my bill double when I used only one more unit?",
+        a: "Because crossing 200 units loses protected status. A protected home on 200 units and a 1 kW load pays about Rs 3,915; the same home on 201 units pays about Rs 9,714 — the slab rate, the fixed charge and the FC surcharge (Rs 0.43 to Rs 3.23 a unit) all jump at once. Protection comes back only after six straight months at or below 200 units.",
       },
     ],
   },
@@ -780,7 +810,7 @@ const GUIDES: GuideDef[] = [
     title: "ENC — New Electricity Connection Guide 2026 | MyBillPak",
     description:
       "ENC — apply for a new electricity connection online on PITC's ENC portal: which portal for your DISCO, the documents, the demand notice and the timelines.",
-    modified: "2026-12-07",
+    modified: "2026-12-08",
     heading: "New Electricity Connection (ENC) Guide",
     intro:
       "A new electricity connection for a home or shop is now applied for online, on PITC's Electricity New Connection (ENC) portal — no visit needed to start. This guide covers which portal serves your company, the five documents to upload, the demand notice, how to track the application, and how long the connection should take once you have paid.",
@@ -815,6 +845,18 @@ const GUIDES: GuideDef[] = [
           "A neighbour's electricity bill — a recent bill from the house next door. If there is already a connection at your premises, give that reference number instead.",
           "Wiring test report from a licensed electrical contractor, confirming the house wiring is safe.",
           "Wiring must be complete before you apply — the connection cannot be energised on unfinished wiring.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Before you apply — a checklist" },
+      {
+        type: "list",
+        items: [
+          "Wiring is complete — the connection cannot be energised on unfinished wiring.",
+          "Property document in the applicant's name, or the owner's NOC if you are a tenant.",
+          "Attested CNIC copies of the applicant and one witness.",
+          "A neighbour's recent electricity bill, or the reference number of an existing connection at the premises.",
+          "Wiring test report from a licensed electrical contractor.",
+          "Every file as a JPG or PDF under 300 KB — compress phone photos before uploading.",
         ],
       },
       { type: "heading", level: 2, text: "How to apply, step by step" },
@@ -867,6 +909,14 @@ const GUIDES: GuideDef[] = [
         text: "Never pay cash to anyone who promises a faster connection. The official route gives you a demand notice and a bank challan — if someone asks for cash in hand, it is not the official process.",
       },
       {
+        type: "links",
+        items: [
+          { label: "Electricity meter name change", href: "/guides/electricity-meter-name-change/" },
+          { label: "Find your reference number & consumer ID", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Electricity bill estimator", href: "/tools/electricity-bill-calculator/" },
+        ],
+      },
+      {
         type: "cta",
         title: "Meter installed? Check your first bill",
         text: "Once supply is on, your first bill arrives with your new 14-digit reference number — check it here from the official portal.",
@@ -885,6 +935,10 @@ const GUIDES: GuideDef[] = [
       {
         q: "What is ENC in electricity?",
         a: "ENC is Electricity New Connection — PITC's online portal (enc.com.pk) for applying for a new electricity connection, tracking the application, printing the form and paying the demand notice. FESCO and IESCO have their own ENC portals; MEPCO uses its apps and facilitation centres, and Karachi applies to K-Electric.",
+      },
+      {
+        q: "Can I apply for a new connection online without visiting the office?",
+        a: "Yes — the application itself is online on your company's ENC portal, and you track it there with your Tracking ID. Company staff still visit for the site inspection, and a representative may collect hard copies of your documents during the survey. The meter is installed only after you pay the demand notice.",
       },
       {
         q: "Which website do I use to apply for a new electricity connection?",
@@ -920,7 +974,7 @@ const GUIDES: GuideDef[] = [
     title: "Utility Helpline Numbers 118, 1199, 1218, 1334 | MyBillPak",
     description:
       "Bijli vibhag ka helpline number is 118 — plus all 11 DISCO direct lines, gas 1199, SNGPL, PTCL 1218, WASA 1334, NEPRA and Wafaqi Mohtasib.",
-    modified: "2026-12-07",
+    modified: "2026-12-08",
     heading: "Utility Helplines & Complaint Numbers",
     intro:
       "One wrong number can waste an afternoon. This guide puts every utility complaint number in one place — electricity, gas, phone and internet, and water — with the direct line for each electricity company and the escalation route for when the company does not fix the problem. Every number below was checked against the company's own published listings or the regulator.",
@@ -972,6 +1026,11 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "For water supply, sewerage and drainage complaints in the Punjab WASA cities — Lahore, Rawalpindi, Faisalabad, Multan and Gujranwala — call 1334, which runs 24 hours. Use it for no water, low pressure, dirty water, a blocked sewer, an overflowing drain or a missing manhole cover, and for billing questions; keep your account number and address ready and note the complaint number. In Lahore, complaints are also taken on WhatsApp at 0334-1334470, and the Central Complaint Center at the Gulberg II head office is (042) 99268439. Karachi's water utility, KW&SC, also lists 1334.",
       },
+      { type: "heading", level: 2, text: "How to track your complaint" },
+      {
+        type: "paragraph",
+        text: "Every complaint route gives you a reference number — write it down the moment you get it, because nothing else tracks the complaint. For electricity, check the status on the PITC complaint system at ccms.pitc.com.pk with the complaint number, or call 118 again and quote it. For PTCL, check Complaint Status on ptcl.com.pk, or WhatsApp 0331-2181218 (send Hi, type 6). For gas, use the Track Your Complaint page on sngpl.com.pk or the SSGC complaint form. Electricity billing complaints are normally fixed within about 3 days under NEPRA's Consumer Service Manual — if yours is still open after that, escalate with the complaint number and the date you first complained.",
+      },
       { type: "heading", level: 2, text: "If nobody fixes it — escalate" },
       {
         type: "list",
@@ -993,6 +1052,14 @@ const GUIDES: GuideDef[] = [
         type: "callout",
         tone: "warning",
         text: "Numbers change. If a number here does not connect, check the company's own website before trusting any other list — and never pay anyone who calls you claiming to be from a helpline and asking for a fee to fix your complaint. Complaints are free.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Correct a wrong meter reading or overbilling", href: "/guides/correct-wrong-meter-reading-overbilling/" },
+          { label: "Find your reference number & consumer ID", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Electricity bill taxes, FCA & QTA explained", href: "/guides/electricity-bill-taxes-fca-qta-explained/" },
+        ],
       },
       {
         type: "cta",
@@ -1030,6 +1097,10 @@ const GUIDES: GuideDef[] = [
         a: "Escalate to NEPRA, the regulator, on 051-2013200 or through the complaint system at nepra.org.pk (the NEPRA Asaan Approach app gives a tracking ID). If it is maladministration — delay, neglect or unfair treatment — you can also go to the Wafaqi Mohtasib on 1055 or mohtasib.gov.pk, free and within 3 months of the problem.",
       },
       {
+        q: "How do I check the status of my electricity complaint?",
+        a: "Use the complaint reference number you were given when you first complained. Check the status on the PITC complaint system at ccms.pitc.com.pk, or call 118 and quote the number. Electricity billing complaints are normally fixed within about 3 days — if yours is still open, escalate to NEPRA with the complaint number and the date you complained.",
+      },
+      {
         q: "Who do I call for a gas leak?",
         a: "Call 1199 at once from outside the house — the helpline for both SNGPL and SSGC. Do not touch electric switches or use a phone inside the room, and get everyone out first. For a gas fire, call Rescue 1122.",
       },
@@ -1051,7 +1122,7 @@ const GUIDES: GuideDef[] = [
     path: "/guides/correct-wrong-meter-reading-overbilling/",
     cover: "/guides/wrong-reading.svg",
     published: "2026-12-03",
-    modified: "2026-12-07",
+    modified: "2026-12-08",
     source: { label: "PITC complaint system (CCMS)", href: "https://ccms.pitc.com.pk/complaint" },
     crumb: "Correct a Wrong Meter Reading",
     title: "Wrong Meter Reading? Correct Your Bill 2026 | MyBillPak",
@@ -1103,6 +1174,11 @@ const GUIDES: GuideDef[] = [
           "Your complaint reference number from 118, SMS 8118 or CCMS, if you already complained.",
         ],
       },
+      { type: "heading", level: 2, text: "What a wrong reading costs" },
+      {
+        type: "paragraph",
+        text: "A reading error is charged at your slab rate, so a small mistake becomes a big bill. Take a home on the 201–300 unit slab, where the rate is Rs 33.10 a unit: if the bill's current reading is 260 units higher than the meter shows today, the energy charge alone is Rs 8,606 too high (260 × 33.10) — and the fuel adjustment, quarterly adjustment, FC surcharge and 18% GST are all charged on those phantom units too, so the real overcharge is larger still. That is why the photograph matters: one picture of the meter is worth more than a phone call arguing about the total.",
+      },
       { type: "heading", level: 2, text: "What happens after you complain?" },
       {
         type: "paragraph",
@@ -1139,6 +1215,13 @@ const GUIDES: GuideDef[] = [
         label: "Open the bill estimator",
         href: "/tools/electricity-bill-calculator/",
       },
+      {
+        type: "cta",
+        title: "Stop the next wrong reading before it happens",
+        text: "Record your meter reading every month in the tracker — a sudden jump shows up at once, and you have the photo and the numbers ready.",
+        label: "Open the meter tracker",
+        href: "/tools/meter-reading-tracker/",
+      },
     ],
     faq: [
       {
@@ -1168,6 +1251,10 @@ const GUIDES: GuideDef[] = [
       {
         q: "How do I get a wrong meter reading corrected?",
         a: "Photograph the reading on your meter, then complain on 118, by SMS to 8118, or online at ccms.pitc.com.pk with the bill reading and the meter reading. The company re-checks the reading — usually by sending a reader — and if the bill reading was wrong, the units are corrected and the extra amount is adjusted on the next bill. Billing complaints are normally resolved within about 3 days.",
+      },
+      {
+        q: "How much extra could a wrong reading cost me?",
+        a: "It depends on your slab. On the 201–300 unit slab the rate is Rs 33.10 a unit, so a reading 260 units too high adds Rs 8,606 to the energy charge alone — before the fuel adjustment, quarterly adjustment, FC surcharge and 18% GST, which are all charged on the extra units too. Photograph your meter and complain on 118, SMS 8118 or CCMS.",
       },
     ],
   },
