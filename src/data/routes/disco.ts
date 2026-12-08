@@ -193,6 +193,14 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
       items: [
         ...siblingLinks,
         { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+        { label: "Pay your bill in installments", href: "/guides/electricity-bill-installment-plan/" },
+        { label: "Check your bill by CNIC", href: "/guides/check-electricity-bill-by-cnic/" },
+        ...(p.id === "lesco"
+          ? [
+              { label: "LESCO detection bill — extra units explained", href: "/guides/lesco-detection-bill/" },
+              { label: "Apply for net metering with LESCO", href: "/guides/net-metering-apply-lesco/" },
+            ]
+          : []),
       ],
     },
     {

@@ -475,6 +475,7 @@ const GUIDES: GuideDef[] = [
         items: [
           { label: "Protected vs unprotected slabs", href: "/guides/protected-vs-unprotected-electricity-slabs/" },
           { label: "Wrong meter reading? Correct your bill", href: "/guides/correct-wrong-meter-reading-overbilling/" },
+          { label: "Pay your bill in installments", href: "/guides/electricity-bill-installment-plan/" },
           { label: "Electricity bill estimator", href: "/tools/electricity-bill-calculator/" },
         ],
       },
@@ -599,6 +600,14 @@ const GUIDES: GuideDef[] = [
         type: "callout",
         tone: "warning",
         text: "Never share your reference number publicly or with strangers — anyone who has it can view your bill and its payment history. MyBillPak never asks for your CNIC, password or bank details to check a bill.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Check electricity bill by CNIC", href: "/guides/check-electricity-bill-by-cnic/" },
+          { label: "Electricity meter name change", href: "/guides/electricity-meter-name-change/" },
+          { label: "Bill check karne ka tarika (Roman Urdu)", href: "/guides/bijli-ka-bill-check-karne-ka-tarika/" },
+        ],
       },
       {
         type: "cta",
@@ -759,6 +768,13 @@ const GUIDES: GuideDef[] = [
         text: "Heater and geyser load, the 200-unit protected line, and seven ways to keep the winter bill down.",
         label: "Read the winter tips",
         href: "/guides/winter-electricity-bill-tips/",
+      },
+      {
+        type: "cta",
+        title: "How to reduce your electricity bill",
+        text: "Timing heavy appliances off-peak is one way to bring the bill down — the full guide covers the others.",
+        label: "Read the reduce-bill guide",
+        href: "/guides/how-to-reduce-electricity-bill/",
       },
       {
         type: "cta",
@@ -1195,6 +1211,13 @@ const GUIDES: GuideDef[] = [
         text: "The due date still stands while a complaint is being checked, and the surcharge is added automatically if the bill is not paid in full by the due date. If the bill arrived late, the Consumer Service Manual says it must reach you at least 7 clear days before the due date — ask your sub-divisional officer for a date extension before the due date passes.",
       },
       {
+        type: "links",
+        items: [
+          { label: "LESCO detection bill — extra units explained", href: "/guides/lesco-detection-bill/" },
+          { label: "Check electricity bill by CNIC", href: "/guides/check-electricity-bill-by-cnic/" },
+        ],
+      },
+      {
         type: "cta",
         title: "Check the bill you are complaining about",
         text: "Have the amount, due date and units in front of you before you call — it makes the complaint much faster.",
@@ -1493,6 +1516,8 @@ const GUIDES: GuideDef[] = [
           { label: "Find your reference number", href: "/guides/find-reference-number-consumer-id/" },
           { label: "Duplicate bill download guide", href: "/guides/duplicate-electricity-bill-download/" },
           { label: "Protected vs unprotected slabs", href: "/guides/protected-vs-unprotected-electricity-slabs/" },
+          { label: "Bill check karne ka tarika (Roman Urdu)", href: "/guides/bijli-ka-bill-check-karne-ka-tarika/" },
+          { label: "Check your electricity bill from abroad", href: "/guides/check-electricity-bill-from-abroad/" },
           { label: "Electricity bill calculator", href: "/tools/electricity-bill-calculator/" },
         ],
       },
@@ -1611,6 +1636,8 @@ const GUIDES: GuideDef[] = [
           { label: "Download IESCO duplicate bill", href: "/iesco-bill/" },
           { label: "How to check your bill online", href: "/guides/check-electricity-bill-online-pakistan/" },
           { label: "Find your reference number", href: "/guides/find-reference-number-consumer-id/" },
+          { label: "Check electricity bill by CNIC", href: "/guides/check-electricity-bill-by-cnic/" },
+          { label: "Electricity meter name change", href: "/guides/electricity-meter-name-change/" },
           { label: "Help Center", href: "/help-center/" },
         ],
       },

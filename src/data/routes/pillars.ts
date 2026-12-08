@@ -242,6 +242,11 @@ const HUB_LINKS: Record<string, HubLink[]> = {
       note: "Every utility helpline, SMS code and complaint portal.",
       href: "/help-center/",
     },
+    {
+      label: "Suthra Punjab fee rates",
+      note: "Sanitation fee by property size — houses, shops and plots.",
+      href: "/guides/suthra-punjab-fee-rates/",
+    },
   ],
   "/vehicle-challan/": [
     {
@@ -442,6 +447,17 @@ const electricityContent: ContentBlock[] = [
   {
     type: "paragraph",
     text: "The site carries an electricity bill calculator (units, consumer type and sanctioned load in, estimated bill out), a meter reading tracker that projects your month's usage from weekly readings, and a saved-bills view where saved bills keep their due dates. The guides linked above explain protected vs unprotected slabs, the tax lines on your bill, and where the reference number sits.",
+  },
+  {
+    type: "links",
+    items: [
+      { label: "LESCO detection bill — extra units explained", href: "/guides/lesco-detection-bill/" },
+      { label: "Pay your electricity bill in installments", href: "/guides/electricity-bill-installment-plan/" },
+      { label: "Check your electricity bill from abroad", href: "/guides/check-electricity-bill-from-abroad/" },
+      { label: "How to reduce your electricity bill", href: "/guides/how-to-reduce-electricity-bill/" },
+      { label: "Bill check karne ka tarika (Roman Urdu)", href: "/guides/bijli-ka-bill-check-karne-ka-tarika/" },
+      { label: "Apply for net metering with LESCO", href: "/guides/net-metering-apply-lesco/" },
+    ],
   },
   {
     type: "callout",

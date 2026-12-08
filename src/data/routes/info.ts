@@ -426,6 +426,7 @@ export const routes: RouteRecord[] = [
         type: "links",
         items: [
           { label: "SSGC Bill", href: "/ssgc-bill/" },
+          { label: "SNGPL gas tariff rates — full guide", href: "/guides/sngpl-gas-tariff-rates/" },
           { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
           { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
