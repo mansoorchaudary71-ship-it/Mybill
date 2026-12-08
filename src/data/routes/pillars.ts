@@ -410,7 +410,7 @@ const electricityContent: ContentBlock[] = [
   {
     type: "heading",
     level: 2,
-    text: "How electricity tariffs work (February 2026)",
+    text: "How electricity bills and tariffs work in Pakistan",
   },
   {
     type: "paragraph",
@@ -457,6 +457,7 @@ const electricityContent: ContentBlock[] = [
       { label: "How to reduce your electricity bill", href: "/guides/how-to-reduce-electricity-bill/" },
       { label: "Bill check karne ka tarika (Roman Urdu)", href: "/guides/bijli-ka-bill-check-karne-ka-tarika/" },
       { label: "Apply for net metering with LESCO", href: "/guides/net-metering-apply-lesco/" },
+      { label: "Check a bill on the official PITC portal", href: "https://bill.pitc.com.pk" },
     ],
   },
   {
@@ -643,7 +644,7 @@ const waterContent: ContentBlock[] = [
       ["Suthra Punjab", "Punjab (sanitation)", "1139"],
     ],
   },
-  { type: "heading", level: 2, text: "How to check your water bill" },
+  { type: "heading", level: 2, text: "How to check your water bill in Pakistan" },
   {
     type: "paragraph",
     text: "For Lahore, use the WASA Lahore bill search at cms.wasalhr.pk/DuplicateBill/searchBill and enter the 8-digit account number from any old bill. For the other Punjab WASAs, open the WASA Punjab portal (wasa.punjab.gov.pk), go to Billing and then Duplicate Bills, and enter the account number from any old bill. For Karachi, open the KWSC website (kwsc.gos.pk) and enter your 12-character consumer number, which starts with a letter. If you have lost every old bill, call 1334 with your home address and CNIC ready, or visit your nearest WASA customer centre with your property papers and CNIC.",
@@ -891,6 +892,7 @@ const civicContent: ContentBlock[] = [
       { label: "Suthra Punjab fee rates by property size", href: "/guides/suthra-punjab-fee-rates/" },
       { label: "Suthra Punjab bill check", href: "/suthra-punjab-bill/" },
       { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+      { label: "Check your Suthra Punjab bill on the official portal", href: "https://suthra.punjab.gov.pk/bill-check.php" },
     ],
   },
   {
@@ -1051,6 +1053,12 @@ const vehicleContent: ContentBlock[] = [
     label: "Check Punjab e-Challan",
     href: "/punjab-e-challan/",
   },
+  {
+    type: "links",
+    items: [
+      { label: "Punjab e-Challan portal (PSCA)", href: "https://echallan.psca.gop.pk" },
+    ],
+  },
 ];
 
 const vehicleFaqs = [
@@ -1115,7 +1123,7 @@ export const routes: RouteRecord[] = [
     "/electricity-bills/",
     "Electricity Bills in Pakistan 2026 | MyBillPak",
     "Check electricity bills for all 11 DISCOs — IESCO, LESCO, MEPCO, FESCO, GEPCO and more — free, no sign-up. Plus the Feb 2026 NEPRA tariff and slab guide.",
-    "Electricity Bills",
+    "Electricity Bills in Pakistan",
     electricityContent,
     electricityFaqs,
   ),
@@ -1123,7 +1131,7 @@ export const routes: RouteRecord[] = [
     "/gas-bills/",
     "Gas Bill Check Online 2026 — SNGPL & SSGC | MyBillPak",
     "Gas bill check online 2026: SNGPL and SSGC — who serves your area, the OGRA domestic tariff for 2026–27, helpline 1199, and where to check and pay.",
-    "Gas Bills",
+    "Gas Bills — SNGPL & SSGC",
     gasContent,
     gasFaqs,
   ),
@@ -1131,7 +1139,7 @@ export const routes: RouteRecord[] = [
     "/water-bills/",
     "Water Bills in Pakistan 2026 — WASA & KWSC | MyBillPak",
     "WASA and KWSC water bills explained for 2026: which agency serves your city, helpline 1334, how to check your bill on the official portal, and how to pay.",
-    "Water Bills",
+    "Water Bills in Pakistan",
     waterContent,
     waterFaqs,
   ),

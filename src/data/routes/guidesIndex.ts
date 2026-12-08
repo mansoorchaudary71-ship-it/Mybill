@@ -181,6 +181,12 @@ export const routes: RouteRecord[] = [
         label: "Estimate my bill",
         href: "/tools/electricity-bill-calculator/",
       },
+      {
+        type: "links",
+        items: [
+          { label: "Check a bill on the official PITC portal", href: "https://bill.pitc.com.pk" },
+        ],
+      },
     ],
     lookup: "informational",
   },

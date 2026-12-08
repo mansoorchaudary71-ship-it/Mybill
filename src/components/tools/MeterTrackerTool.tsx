@@ -176,7 +176,7 @@ export function MeterTrackerTool() {
             <span className="text-oneui-text">Bill Predictor</span>
           </>
         }
-        intro="Read your meter today and know where the month is heading: your pace so far, the units you are on track to finish with, and roughly what the bill will say — while there is still time to change it."
+        intro="Read your meter today with this meter reading tracker and know where the month is heading: your pace so far, the units you are on track to finish with, and roughly what the bill will say — the bill predictor updates as you add readings, while there is still time to change it."
       />
 
       <div className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
@@ -413,6 +413,18 @@ export function MeterTrackerTool() {
           November 2026 fuel adjustment (Rs {CURRENT_FPA_RATE}/unit) and the
           September–November 2026 quarterly adjustment (Rs {CURRENT_QTA_RATE}
           /unit). Arrears on a real bill are not included.
+        </p>
+        <p className="text-xs text-ink-3 mt-2">
+          Source:{" "}
+          <a
+            href="https://nepra.org.pk/Legislation/7-Manuals/Amendment%20in%20Consumer%20Service%20Mannual%20CSM-2021%2014-05-2025.PDF"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-oneui-text hover:underline"
+          >
+            NEPRA Consumer Service Manual — the meter-reading rules
+          </a>
+          .
         </p>
       </div>
 

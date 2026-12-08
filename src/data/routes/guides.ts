@@ -51,6 +51,11 @@ interface GuideDef {
   source: { label: string; href: string };
   content: ContentBlock[];
   faq: Array<{ q: string; a: string }>;
+  /**
+   * Optional HowTo schema: steps must match a visible ordered list on
+   * the page (the guide's step-by-step list), transcribed verbatim.
+   */
+  howTo?: { name: string; steps: string[] };
 }
 
 /** H1 + intro + content blocks + FAQ accordion, mirroring DiscoPage. */
@@ -148,6 +153,20 @@ function guideJsonLd(def: GuideDef): Array<Record<string, unknown>> {
       author: { "@type": "Organization", name: "MyBillPak" },
       publisher: { "@type": "Organization", name: "MyBillPak" },
     },
+    ...(def.howTo
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: def.howTo.name,
+            step: def.howTo.steps.map((text, i) => ({
+              "@type": "HowToStep",
+              position: i + 1,
+              text,
+            })),
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -875,7 +894,7 @@ const GUIDES: GuideDef[] = [
           "Every file as a JPG or PDF under 300 KB — compress phone photos before uploading.",
         ],
       },
-      { type: "heading", level: 2, text: "How to apply, step by step" },
+      { type: "heading", level: 2, text: "How to apply for a new electricity connection, step by step" },
       {
         type: "list",
         ordered: true,
@@ -947,6 +966,20 @@ const GUIDES: GuideDef[] = [
         href: "/tools/electricity-bill-calculator/",
       },
     ],
+    howTo: {
+      name: "How to apply for a new electricity connection, step by step",
+      steps: [
+        "Open your company's ENC portal and choose Apply. FESCO and IESCO customers use their own portals listed above.",
+        "Select your distribution company and sub-division, then the category and load. Most homes need Load up to 15 kW.",
+        "Enter the neighbour's reference number (or your existing connection's reference number), the connection type (domestic, commercial and so on), your details and the premises address in English.",
+        "Enter the covered area in square feet and add your appliances — type, quantity and watts. This decides your sanctioned load, so list what you will actually run.",
+        "Upload the five documents, accept the terms and submit.",
+        "Save the Tracking ID you are given, and print the application form from Print Form.",
+        "Site inspection: company staff visit and inspect the site. A company representative may collect hard copies of your documents during the survey.",
+        "Demand notice: once the application is approved, print the demand notice with Print DN and pay it — through Pay DN on the portal, or at a bank.",
+        "Meter installation: the meter is installed after the payment is confirmed, and supply is switched on.",
+      ],
+    },
     faq: [
       {
         q: "What is ENC in electricity?",
@@ -993,9 +1026,9 @@ const GUIDES: GuideDef[] = [
     modified: "2026-12-08",
     heading: "Utility Helplines & Complaint Numbers",
     intro:
-      "One wrong number can waste an afternoon. This guide puts every utility complaint number in one place — electricity, gas, phone and internet, and water — with the direct line for each electricity company and the escalation route for when the company does not fix the problem. Every number below was checked against the company's own published listings or the regulator.",
+      "One wrong number can waste an afternoon. This guide puts every utility helpline number in one place — 118 for electricity, 1199 for gas, 1218 for PTCL and 1334 for WASA — with the direct line for each electricity company and the escalation route for when the company does not fix the problem. Every number below was checked against the company's own published listings or the regulator.",
     content: [
-      { type: "heading", level: 2, text: "Start here: 118 for any electricity complaint" },
+      { type: "heading", level: 2, text: "Utility helpline numbers — start with 118 for any electricity complaint" },
       {
         type: "paragraph",
         text: "One number reaches every distribution company in Pakistan: dial 118, toll-free from any mobile or landline, 24 hours a day, 7 days a week. It covers billing errors, power cuts, meter faults, transformer failures and new connection delays. Always ask for — and write down — the complaint reference number you are given; every later step, including escalation, needs it. You can also complain by SMS to 8118, online at the PITC complaint system (ccms.pitc.com.pk), or by email to ccms@pitc.com.pk.",
@@ -1099,6 +1132,16 @@ const GUIDES: GuideDef[] = [
         href: "/tools/electricity-bill-calculator/",
       },
     ],
+    howTo: {
+      name: "If nobody fixes it — escalate",
+      steps: [
+        "Complain to your company first — 118 or its own helpline for electricity, 1199 for gas, 1218 for PTCL, 1334 for water — and keep the complaint number and the date.",
+        "Electricity: if the company does not resolve it, file with NEPRA, the regulator, on 051-2013200 or through the complaint system at nepra.org.pk (the NEPRA Asaan Approach app gives you a tracking ID). NEPRA can order refunds and penalties.",
+        "Gas: escalate to OGRA at complaint.ogra.org.pk within 90 days of the company's reply.",
+        "Telecom: escalate to PTA on 0800-55055 or complaint.pta.gov.pk with your PTCL complaint number.",
+        "Last step for federal agencies: the Wafaqi Mohtasib (Federal Ombudsman) on 1055, online at mohtasib.gov.pk, or by email to complaints@mohtasib.gov.pk. It is free, needs no lawyer, and complaints should be filed within 3 months of the problem. It covers maladministration — delay, neglect or unfair treatment — by federal bodies including the DISCOs, SNGPL and SSGC. K-Electric is private, so the Mohtasib route does not apply to it; use NEPRA instead.",
+      ],
+    },
     faq: [
       {
         q: "Bijli vibhag ka helpline number kya hai?",
@@ -1190,7 +1233,7 @@ const GUIDES: GuideDef[] = [
           "Your complaint reference number from 118, SMS 8118 or CCMS, if you already complained.",
         ],
       },
-      { type: "heading", level: 2, text: "What a wrong reading costs" },
+      { type: "heading", level: 2, text: "What a wrong meter reading costs on your bill" },
       {
         type: "paragraph",
         text: "A reading error is charged at your slab rate, so a small mistake becomes a big bill. Take a home on the 201–300 unit slab, where the rate is Rs 33.10 a unit: if the bill's current reading is 260 units higher than the meter shows today, the energy charge alone is Rs 8,606 too high (260 × 33.10) — and the fuel adjustment, quarterly adjustment, FC surcharge and 18% GST are all charged on those phantom units too, so the real overcharge is larger still. That is why the photograph matters: one picture of the meter is worth more than a phone call arguing about the total.",
@@ -1295,7 +1338,7 @@ const GUIDES: GuideDef[] = [
     intro:
       "A home with rooftop solar has a bidirectional meter: it counts the units you take from the grid (import) and the units your panels send back (export) separately. How those two numbers are turned into a bill changed in 2026. This guide shows how to read the import and export readings on your bill, and which rules apply to you.",
     content: [
-      { type: "heading", level: 2, text: "Import and export: the two readings on your bill" },
+      { type: "heading", level: 2, text: "Net metering import and export: the two solar readings on your bill" },
       {
         type: "paragraph",
         text: "Your bidirectional meter keeps two counts. Import is the electricity you took from the grid — at night, or when your panels were not producing enough. Export is the electricity your solar system sent to the grid — on sunny afternoons when your panels produced more than the house used. Your bill lists both: the import units, the export units, and how they were combined into the amount you pay.",
@@ -1379,6 +1422,16 @@ const GUIDES: GuideDef[] = [
         href: "/tools/electricity-bill-calculator/",
       },
     ],
+    howTo: {
+      name: "How to read the import/export lines on your bill",
+      steps: [
+        "Find the import units: the units taken from the grid, billed at your normal tariff.",
+        "Find the export units: the units sent to the grid, credited at the export rate for your agreement.",
+        "Under net billing, the export credit is set against the import bill — the two are priced separately, so the credit is smaller than the import cost for the same number of units.",
+        "Under old net metering, the export units are subtracted from the import units first, and only the net units are billed; a surplus is credited at Rs 25.32 per unit.",
+        "If the export credit is bigger than the import bill, the surplus credit is carried forward to the next bill or paid out each quarter.",
+      ],
+    },
     faq: [
       {
         q: "What is the difference between import and export units on a solar bill?",
@@ -1434,7 +1487,7 @@ const GUIDES: GuideDef[] = [
           ["Sign-up or fee", "None — checking is free"],
         ],
       },
-      { type: "heading", level: 2, text: "How to check your bill, step by step" },
+      { type: "heading", level: 2, text: "How to check your electricity bill in Pakistan, step by step" },
       {
         type: "list",
         ordered: true,
@@ -1522,6 +1575,15 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "How to check your electricity bill in Pakistan, step by step",
+      steps: [
+        "Find your 14-digit reference number in the top-left box of any previous bill, labelled Reference No.",
+        "Open your DISCO's page and enter the 14 digits — no spaces, no dashes, and leave off the trailing R or U letter printed after the number.",
+        "Type the 6-character security code shown by the checker, exactly as it appears. A wrong code gives you a fresh one to try.",
+        "Your real bill appears on the page, with the payable amount, the due date, the units used and a Download PDF button.",
+      ],
+    },
     faq: [
       {
         q: "Can I check my electricity bill online without a reference number?",
@@ -1642,6 +1704,15 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "Download a duplicate bill in 4 steps",
+      steps: [
+        "Open your DISCO's page and enter the 14-digit reference number from the top-left box of any previous bill.",
+        "Type the 6-character security code shown by the checker.",
+        "Your real bill appears on the page — check that the name, address and amount are yours.",
+        "Tap Download PDF to save it, or PRINT BILL to print it. In the print dialog, choose Save as PDF for a copy with selectable text.",
+      ],
+    },
     faq: [
       {
         q: "Is a duplicate bill accepted at banks?",
@@ -1930,6 +2001,16 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "How to dispute a detection bill",
+      steps: [
+        "Reply in writing within seven days of the notice or the bill, and keep a received copy stamped by the office.",
+        "Complain at the sub-division office or customer service centre — detection-bill complaints must be settled within 15 days.",
+        "Ask for a review committee hearing. The committee hears objections and you have the right to a personal hearing.",
+        "Take evidence with you: your bills for the past year, photos of the meter and its seals, the notice, check-meter readings, and a list of your appliances.",
+        "If the bill was not issued through the PITC portal, say so in writing — manual detection bills have been banned since October 2026.",
+      ],
+    },
     faq: [
       {
         q: "What is a detection bill?",
@@ -2108,7 +2189,7 @@ const GUIDES: GuideDef[] = [
     published: "2026-12-06",
     modified: "2026-12-06",
     content: [
-      { type: "heading", level: 2, text: "The short answer: no, not by CNIC" },
+      { type: "heading", level: 2, text: "The short answer: no — you cannot check your electricity bill by CNIC" },
       {
         type: "paragraph",
         text: "The official bill portal at bill.pitc.com.pk says it plainly: access your latest bill using your reference or consumer number. Open any company's page — for example the IESCO page — and the only search options are Reference No and Customer ID, plus a security code. There is no CNIC field, no name field and no meter-number field anywhere on the portal. No website, agent or app can check a PITC bill by CNIC, because the system itself has no such lookup.",
@@ -2197,6 +2278,16 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "How to get your reference number back",
+      steps: [
+        "Any old bill is the best route. The reference number is printed at the top of every bill and never changes for a connection — even a bill from a previous tenant works.",
+        "Check a past payment receipt. A bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app, may show the number. This is reported by helper guides, not confirmed on any official or wallet page, so treat it as worth checking, not guaranteed.",
+        "Visit the sub-division office or customer service centre with your CNIC and the address of the premises. Staff can find the account by CNIC, address or meter number and print a duplicate bill on the spot.",
+        "Call the electricity helpline 118 with your CNIC and address and ask for the number. 118 is the official helpline — the PITC complaint portal lists it alongside SMS 8118 — but no official page confirms that agents will read a reference number back, so ask rather than assuming it.",
+        "Do not try SMS 8118 for this. It needs the reference number itself — you text the reference number to 8118 — so it cannot help you recover it.",
+      ],
+    },
     faq: [
       {
         q: "Can I check my electricity bill with my CNIC?",
@@ -2393,7 +2484,7 @@ const GUIDES: GuideDef[] = [
         tone: "info",
         text: "Net metering is the old name. Since 9 February 2026, new connections are on net billing under NEPRA's (Prosumer) Regulations, 2026 (SRO 251(I)/2026): exports are credited at the national average energy purchase price — Rs 8.13 per unit by default — instead of cancelling imports one for one. The application steps are the same either way.",
       },
-      { type: "heading", level: 2, text: "How to apply, step by step" },
+      { type: "heading", level: 2, text: "How to apply for net metering with LESCO, step by step" },
       {
         type: "list",
         ordered: true,
@@ -2463,6 +2554,18 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "How to apply for net metering with LESCO, step by step",
+      steps: [
+        "Engage an AEDB-certified installer and sign a customer agreement with them before work starts. The installer must be registered on the portal — you will need their portal password to verify them in the form.",
+        "Open nmp.pitc.com.pk and click “Apply For Net Billing (By Consumer)”. Your installer can apply for you with the installer button instead.",
+        "Pick the case: “Convert to Net Meter” for an existing connection, “Connection Applied in ENC” for a new connection still in process, or “New Net Meter Connection”.",
+        "Enter your 14-digit LESCO reference number (or the 10-digit consumer ID), choose LESCO, and click “Check Eligibility for net metering”.",
+        "Verify the installer: the installer types its portal password and you click “Verify Installer”.",
+        "Fill in your details in English, your system size in kW, and the feeder and tariff shown on your bill, plus your CNIC, email, two mobile numbers and two witnesses' CNICs.",
+        "Add the inverter and panel details, upload the documents as JPG, JPEG or PDF, and submit. Save the tracking ID — it is how you follow the application.",
+      ],
+    },
     faq: [
       {
         q: "Where do I apply for net metering with LESCO?",
@@ -2588,6 +2691,18 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "How to apply for a meter name change at the office",
+      steps: [
+        "Clear the bill. Pay off any arrears, installments or deferred amounts first — the last bill must have nothing pending.",
+        "Get the forms. Pick up the application form (Annex-I) and the power supply contract free from your sub-division, division or circle office, or download them from your company's website.",
+        "Fill in the form. Tick “Change of Name” under Purpose of application and fill in the details. The sub-division's one-window desk or customer service centre can help.",
+        "Attach the documents. Ownership proof, the last paid bill, an attested CNIC copy and the power supply contract — plus the succession certificate if you are an heir.",
+        "Submit and get a receipt. Hand the file in at your area's sub-division office and keep the stamped receipt.",
+        "Pay the security deposit difference. A change of name updates the security deposit to current rates, after adjusting what was already paid — the office issues a demand notice for the difference, payable only through official banking channels.",
+        "Check the next bill. The name should change within 10 days of meeting all requirements.",
+      ],
+    },
     faq: [
       {
         q: "How do I change the name on my electricity bill in Pakistan?",
@@ -2639,7 +2754,7 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "A home is protected when its average gas use over the last four winter months — November to February — is 0.9 hm3 or less a month. One hm3 is a hundred cubic metres, so the limit is 90 cubic metres a month on average. Every other home is non-protected. The category is decided by your past winter readings, not chosen by you each month, and it is printed on your bill — so one heavy winter can move your home to non-protected rates for the following billing year, even if your use later drops. That is why winter gas use matters twice: it raises this winter's bill and it can raise next year's rates.",
       },
-      { type: "heading", level: 2, text: "Domestic gas tariff: protected homes" },
+      { type: "heading", level: 2, text: "SNGPL gas tariff rates: protected homes" },
       {
         type: "table",
         headers: ["Monthly use", "Rate (Rs per MMBTU)"],
@@ -2866,7 +2981,7 @@ const GUIDES: GuideDef[] = [
     published: "2026-12-06",
     modified: "2026-12-06",
     content: [
-      { type: "heading", level: 2, text: "The short answer: three levers, in order" },
+      { type: "heading", level: 2, text: "How to reduce your electricity bill: three levers, in order" },
       {
         type: "list",
         ordered: true,

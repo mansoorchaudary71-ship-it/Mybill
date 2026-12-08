@@ -34,6 +34,18 @@ function discoSiblings(selfId: string) {
   }));
 }
 
+/** The 4 steps under "How to check your {name} bill" — shared by the
+ * visible ordered list in discoContent and the HowTo JSON-LD below, so
+ * the schema always matches the visible steps verbatim. */
+function discoCheckSteps(p: ProviderInfo): string[] {
+  return [
+    `Find your 14-digit reference number in the top-left box of any previous ${p.name} bill.`,
+    "Enter the 14 digits in the checker above — no spaces, no dashes, no trailing R/U letter.",
+    "Type the security code shown by the checker, exactly as it appears.",
+    "Your real bill appears on this page, with the amount, due date and a Download PDF button.",
+  ];
+}
+
 function discoJsonLd(p: ProviderInfo, faqs: Array<{ q: string; a: string }>) {
   return [
     {
@@ -77,6 +89,15 @@ function discoJsonLd(p: ProviderInfo, faqs: Array<{ q: string; a: string }>) {
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: `How to check your ${p.name} bill`,
+      step: discoCheckSteps(p).map((text) => ({
+        "@type": "HowToStep",
+        text,
+      })),
+    },
   ];
 }
 
@@ -94,12 +115,7 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
     {
       type: "list",
       ordered: true,
-      items: [
-        `Find your 14-digit reference number in the top-left box of any previous ${p.name} bill.`,
-        "Enter the 14 digits in the checker above — no spaces, no dashes, no trailing R/U letter.",
-        "Type the security code shown by the checker, exactly as it appears.",
-        "Your real bill appears on this page, with the amount, due date and a Download PDF button.",
-      ],
+      items: discoCheckSteps(p),
     },
     {
       type: "heading",
@@ -130,7 +146,7 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
     {
       type: "image",
       src: "/guides/sample-bill-reference.svg",
-      alt: "Sample electricity bill with an arrow pointing to the Reference No. box in the top-left corner",
+      alt: `Sample ${p.name} electricity bill with an arrow pointing to the Reference No. box in the top-left corner`,
       width: 800,
       height: 520,
       caption:
@@ -524,10 +540,11 @@ const DISCO_FAQS: Record<string, Array<{ q: string; a: string }>> = {
  * generated values when a field is absent here. */
 const DISCO_SEO_OVERRIDES: Record<
   string,
-  { title?: string; description?: string }
+  { title?: string; description?: string; heading?: string }
 > = {
   qesco: {
     title: "Quetta Electricity Bill Check Online 2026 | MyBillPak",
+    heading: "Quetta Electricity Bill (QESCO) — Check Duplicate Bill Online",
     description:
       "Check your Quetta electricity bill online — QESCO duplicate bill with the 14-digit reference no. Quetta and nearby areas, free, no sign-up.",
   },
@@ -554,6 +571,7 @@ function buildDiscoRecord(p: ProviderInfo): RouteRecord {
     path: `/${p.id}-bill/`,
     title,
     description,
+    heading: override.heading,
     canonical: `${SITE_URL}/${p.id}-bill/`,
     ogTitle: title,
     ogDescription: description,

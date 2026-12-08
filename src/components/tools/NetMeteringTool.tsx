@@ -416,6 +416,18 @@ export function NetMeteringTool() {
               September–November 2026 quarterly adjustment (Rs {CURRENT_QTA_RATE}
               /unit). Estimate only — your official bill is the amount to pay.
             </p>
+            <p className="text-xs text-ink-3">
+              Source:{" "}
+              <a
+                href="https://nmp.pitc.com.pk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-oneui-text hover:underline"
+              >
+                PITC net billing portal — apply for net billing
+              </a>
+              .
+            </p>
           </div>
         </div>
       </div>

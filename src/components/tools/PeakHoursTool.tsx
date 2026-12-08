@@ -306,6 +306,18 @@ export function PeakHoursTool() {
           this page follows the single schedule in the site&apos;s peak-hours
           data.
         </p>
+        <p className="text-xs text-ink-3">
+          Source:{" "}
+          <a
+            href="https://www.nepra.org.pk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-oneui-text hover:underline"
+          >
+            NEPRA — the regulator that sets the tariff
+          </a>
+          .
+        </p>
       </div>
 
       <GuideLink

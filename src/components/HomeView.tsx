@@ -724,12 +724,12 @@ export function HomeView({
         >
           <div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-              Check your bill
+              Check your duplicate electricity bill
             </h1>
             <p className="text-sm text-ink-2 mt-1">
               Pick your company, type the reference number from an old bill,
-              and your real bill opens here — you type the official
-              portal&apos;s security code once.
+              and your real duplicate electricity bill opens here — you type
+              the official portal&apos;s security code once.
             </p>
             <p
               className="urdu urdu-headline text-3xl sm:text-4xl leading-[1.8] font-semibold text-center mt-3"

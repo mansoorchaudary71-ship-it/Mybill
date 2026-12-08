@@ -73,10 +73,10 @@ export function DiscoPage({
       {/* Page header — company facts come only from providers.ts. */}
       <section className="pt-2 space-y-3">
         <p className="text-sm font-medium text-ink-2">
-          {provider.fullName} · {provider.region}
+          {provider.name} bill — {provider.fullName} · {provider.region}
         </p>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink">
-          {provider.name} Bill — Check Duplicate Bill Online
+          {route?.heading ?? `${provider.name} Bill — Check Duplicate Bill Online`}
         </h1>
         <p className="text-[15px] leading-relaxed text-ink-2 max-w-[68ch]">
           Check your {provider.name} electricity bill with your 14-digit

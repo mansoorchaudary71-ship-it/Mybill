@@ -1366,6 +1366,10 @@ export const routes: RouteRecord[] = [
           { label: "Nayatel Bill", href: "/nayatel-bill/" },
           { label: "StormFiber Bill", href: "/stormfiber-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          {
+            label: "PTA — Pakistan Telecommunication Authority (the regulator that revoked Wi-Tribe's licence)",
+            href: "https://www.pta.gov.pk",
+          },
         ],
       },
     ],

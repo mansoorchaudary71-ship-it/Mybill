@@ -329,6 +329,20 @@ export function HelpCenter() {
           never pay anyone who calls claiming to be from a helpline and
           asking for a fee to fix your complaint. Complaints are free.
         </p>
+        <p className="text-xs text-ink-3">
+          Complaint still open? Track it on the{" "}
+          <a
+            href="https://ccms.pitc.com.pk/complaint"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-oneui-text hover:underline"
+          >
+            PITC complaint system
+          </a>{" "}
+          with your complaint number — electricity complaints are normally
+          fixed within about 3 days under NEPRA&apos;s Consumer Service
+          Manual.
+        </p>
       </section>
 
       <section

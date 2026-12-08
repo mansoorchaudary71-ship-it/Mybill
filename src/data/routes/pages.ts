@@ -368,6 +368,10 @@ export const routes: RouteRecord[] = [
           { label: "Privacy Policy", href: "/privacy-policy/" },
           { label: "Terms of Use", href: "/terms/" },
           { label: "Cookie Policy", href: "/cookie-policy/" },
+          {
+            label: "Bills are fetched from the official PITC portal",
+            href: "https://bill.pitc.com.pk",
+          },
         ],
       },
     ],
@@ -378,9 +382,15 @@ export const routes: RouteRecord[] = [
     heading: "Contact MyBillPak",
     title: "Contact MyBillPak 2026 — Get in Touch | MyBillPak",
     description:
-      "How to reach the person behind MyBillPak — email support@mybillpak.com for site questions. For bill problems, use the helpline numbers listed here.",
+      "How to contact MyBillPak — email support@mybillpak.com for site questions. For bill problems, use the helpline numbers listed here.",
     pageType: "ContactPage",
     siblingHeading: "More bills in this category — Contact MyBillPak",
+    faq: [
+      {
+        q: "When will you hear back?",
+        a: "Every email is read and answered as soon as possible. There is one person behind this site, so there is no fixed response-time promise — but no email goes unread. If your problem is urgent, such as a wrong bill or a disconnection, do not wait for an email reply: call helpline 118.",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -461,7 +471,7 @@ export const routes: RouteRecord[] = [
     heading: "Privacy Policy",
     title: "Privacy Policy 2026 | MyBillPak",
     description:
-      "MyBillPak stores your saved bills and reference numbers only in your browser — every key listed. No accounts, no database, no tracking cookies.",
+      "This Privacy Policy explains what MyBillPak stores: your saved bills and reference numbers live only in your browser — every key listed. No accounts, no database, no tracking cookies.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "Privacy at a glance" },
@@ -607,6 +617,10 @@ export const routes: RouteRecord[] = [
           { label: "Disclaimer", href: "/disclaimer/" },
           { label: "Cookie Policy", href: "/cookie-policy/" },
           { label: "Contact MyBillPak", href: "/contact/" },
+          {
+            label: "NEPRA Consumer Service Manual — the rules these terms refer to",
+            href: "https://nepra.org.pk/Legislation/7-Manuals/Amendment%20in%20Consumer%20Service%20Mannual%20CSM-2021%2014-05-2025.PDF",
+          },
         ],
       },
     ],
@@ -656,6 +670,23 @@ export const routes: RouteRecord[] = [
         text: "This disclaimer was last updated on 5 Dec 2026.",
       },
       {
+        type: "faq",
+        items: [
+          {
+            q: "Is MyBillPak an official government website?",
+            a: "No. MyBillPak is an independent tool run by Muhammad Mansoor Haidar. Bills are fetched live from the official PITC portal at bill.pitc.com.pk — MyBillPak itself issues no bill and is not affiliated with PITC, WAPDA, or any DISCO.",
+          },
+          {
+            q: "Can I rely on the bill amount shown here to pay?",
+            a: "The amount shown is the bill exactly as the official portal returns it, but MyBillPak does not guarantee any figure. If a figure looks wrong, confirm it with your distribution company or on the official portal before paying.",
+          },
+          {
+            q: "Are the calculator and estimator results my real bill?",
+            a: "No — they are estimates from the published NEPRA tariff and your own readings. Fuel and quarterly adjustments, surcharges, taxes and the actual meter reading can move the real total. Your bill is always the final word.",
+          },
+        ],
+      },
+      {
         type: "links",
         items: [
           { label: "About MyBillPak", href: "/about/" },
@@ -663,6 +694,10 @@ export const routes: RouteRecord[] = [
           { label: "Privacy Policy", href: "/privacy-policy/" },
           { label: "Cookie Policy", href: "/cookie-policy/" },
           { label: "Contact MyBillPak", href: "/contact/" },
+          {
+            label: "Check a bill on the official PITC portal",
+            href: "https://bill.pitc.com.pk",
+          },
         ],
       },
     ],
