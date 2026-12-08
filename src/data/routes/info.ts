@@ -213,6 +213,15 @@ export const routes: RouteRecord[] = [
     hubHref: "/electricity-bills/",
     siblings: ELECTRICITY_SIBLINGS,
     usesUrdu: true,
+    howTo: {
+      name: "How to check your AJK bill on the official portal",
+      steps: [
+        "Open the official PITC AJK bill page (link below).",
+        "Enter your 18-digit reference number, or your 10-digit Customer ID.",
+        "Type the security code shown on the page, exactly as it appears.",
+        "Your current bill opens on screen, with the billing month, units, amount payable and due date. Use your browser's print option to save it as a PDF.",
+      ],
+    },
     content: [
       {
         type: "paragraph",
@@ -930,6 +939,15 @@ export const routes: RouteRecord[] = [
     hubLabel: "Water Bills",
     hubHref: "/water-bills/",
     siblings: WATER_SIBLINGS,
+    howTo: {
+      name: "How to check your Suthra Punjab bill, step by step",
+      steps: [
+        "Find the 20-digit PSID on your printed sanitation bill — in the field labelled PSID, Payment Slip ID or consumer reference.",
+        "Open the official Bill Check page at suthra.punjab.gov.pk/bill-check.php.",
+        "Enter all 20 digits exactly as printed and submit.",
+        "The portal shows the billing month, the amount due, the due date and your service category. A 10% surcharge applies after the due date.",
+      ],
+    },
     content: [
       {
         type: "handoff",
@@ -1485,6 +1503,15 @@ export const routes: RouteRecord[] = [
     hubLabel: "Help Center",
     hubHref: "/help-center/",
     siblings: CELLULAR_SIBLINGS,
+    howTo: {
+      name: "How to check your Zong bill, step by step",
+      steps: [
+        "Open the My Zong app and sign in with your 11-digit Zong number — the current bill, due date and usage are on the home screen.",
+        "No app? Dial *222# from your Zong number for your balance.",
+        "In a browser, open zong.com.pk/postpaid and check the bill there.",
+        "Zong also sends a bill SMS every month to the registered number — if it does not arrive, the app still shows the bill.",
+      ],
+    },
     content: [
       {
         type: "handoff",
@@ -1999,9 +2026,10 @@ export const routes: RouteRecord[] = [
     howTo: {
       name: "How to verify a Punjab vehicle",
       steps: [
-        "Open the MTMIS portal at mtmis.excise.punjab.gov.pk and enter the registration number.",
-        "Enter the registration date from the book or smart card — the form will not search without it.",
-        "Complete the security code and read the record — owner, chassis, engine and token tax paid up to.",
+        "Check the MTMIS record — owner, chassis, engine and token tax paid up to.",
+        "Match the chassis number stamped on the body and the engine number on the block against the book.",
+        "Check the vehicle has no unpaid e-challans — in Punjab, unpaid challans block the ownership transfer.",
+        "Deal only with the registered owner, or someone with a valid transfer letter in the owner's name.",
       ],
     },
     content: [

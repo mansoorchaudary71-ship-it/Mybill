@@ -96,6 +96,11 @@ interface PageSpec {
   content: ContentBlock[];
   /** Optional FAQs — rendered by the page component and as FAQPage JSON-LD. */
   faq?: Array<{ q: string; a: string }>;
+  /**
+   * Optional HowTo schema: steps must match a visible ordered list on
+   * the page, transcribed verbatim — the same rule as GuideDef.howTo.
+   */
+  howTo?: { name: string; steps: string[] };
   /** Optional override for the sibling-pills section heading. */
   siblingHeading?: string;
 }
@@ -204,6 +209,20 @@ function pageRoute(spec: PageSpec): RouteRecord {
         url: `${SITE_URL}${spec.path}`,
         description: spec.description,
       },
+      ...(spec.howTo
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "HowTo",
+              name: spec.howTo.name,
+              step: spec.howTo.steps.map((text, i) => ({
+                "@type": "HowToStep",
+                position: i + 1,
+                text,
+              })),
+            },
+          ]
+        : []),
       ...(spec.faq
         ? [
             {
@@ -310,6 +329,16 @@ export const routes: RouteRecord[] = [
     description:
       "MyBillPak is a free, independent bill checker for 35 Pakistani utilities and vehicle checks, run by Muhammad Mansoor Haidar. No sign-up, no account.",
     pageType: "AboutPage",
+    howTo: {
+      name: "How a DISCO bill check works, step by step",
+      steps: [
+        "Pick your electricity company from the list on the home page.",
+        "Enter the 14-digit reference number from any previous bill.",
+        "Read the 6-character security code shown by the official PITC portal and type it in yourself.",
+        "Your live bill appears on this site — the same bill the portal returns.",
+        "Download it as a PDF, print it, or save the reference number for next month.",
+      ],
+    },
     content: [
       { type: "heading", level: 2, text: "What MyBillPak is" },
       {

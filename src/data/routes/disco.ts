@@ -93,8 +93,9 @@ function discoJsonLd(p: ProviderInfo, faqs: Array<{ q: string; a: string }>) {
       "@context": "https://schema.org",
       "@type": "HowTo",
       name: `How to check your ${p.name} bill`,
-      step: discoCheckSteps(p).map((text) => ({
+      step: discoCheckSteps(p).map((text, i) => ({
         "@type": "HowToStep",
+        position: i + 1,
         text,
       })),
     },

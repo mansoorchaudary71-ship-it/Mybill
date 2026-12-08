@@ -54,8 +54,12 @@ interface GuideDef {
   /**
    * Optional HowTo schema: steps must match a visible ordered list on
    * the page (the guide's step-by-step list), transcribed verbatim.
+   * An array covers guides with two separate procedures (the SNGPL /
+   * SSGC guide has one per company) — one HowTo block each.
    */
-  howTo?: { name: string; steps: string[] };
+  howTo?:
+    | { name: string; steps: string[] }
+    | Array<{ name: string; steps: string[] }>;
 }
 
 /** H1 + intro + content blocks + FAQ accordion, mirroring DiscoPage. */
@@ -154,18 +158,16 @@ function guideJsonLd(def: GuideDef): Array<Record<string, unknown>> {
       publisher: { "@type": "Organization", name: "MyBillPak" },
     },
     ...(def.howTo
-      ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            name: def.howTo.name,
-            step: def.howTo.steps.map((text, i) => ({
-              "@type": "HowToStep",
-              position: i + 1,
-              text,
-            })),
-          },
-        ]
+      ? (Array.isArray(def.howTo) ? def.howTo : [def.howTo]).map((h) => ({
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: h.name,
+          step: h.steps.map((text, i) => ({
+            "@type": "HowToStep",
+            position: i + 1,
+            text,
+          })),
+        }))
       : []),
     {
       "@context": "https://schema.org",
@@ -650,6 +652,15 @@ const GUIDES: GuideDef[] = [
         href: "/tools/electricity-bill-calculator/",
       },
     ],
+    howTo: {
+      name: "Where to find the 14-digit reference number",
+      steps: [
+        "Copy all 14 digits, with no spaces and no dashes.",
+        "Leave off the letter printed after the digits — U for urban or R for rural. The checker only needs the digits; the portal may ask you to pick U or R separately.",
+        "Enter the digits exactly as printed. One wrong digit opens someone else's bill or no bill at all.",
+        "Save the number in your phone. It belongs to the connection, not to you, so it stays the same every month, even if the tenant or owner changes.",
+      ],
+    },
     faq: [
       {
         q: "Where exactly is the reference number on my electricity bill?",
@@ -1856,6 +1867,26 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: [
+      {
+        name: "SNGPL duplicate bill — step by step",
+        steps: [
+          "Find the 11-digit consumer number in the top part of any old SNGPL bill, near your name and address. Some bills label it Account ID or Consumer No.",
+          "Open sngpl.com.pk and choose Customer Services, then Get Your Gas Bill. The form is titled Consumer Bill.",
+          "Type the 11 digits, no spaces or dashes, then type the letters and numbers shown in the captcha image. If it is hard to read, press the refresh button beside it.",
+          "Press Submit. The bill opens in a new window — print it or save it as a PDF. If nothing happens, your browser has probably blocked the pop-up; allow pop-ups for sngpl.com.pk and try again.",
+        ],
+      },
+      {
+        name: "SSGC duplicate bill — step by step",
+        steps: [
+          "Find the 10-digit customer number in the top section of any old SSGC bill, above the billing period. Do not use the meter serial number — the portal rejects it.",
+          "Open viewbill.ssgc.com.pk — from SSGC's main site, the same page sits under Customer Management, then View Bill.",
+          "Type the 10-digit customer number in the box and submit.",
+          "Check that the name and address on the bill are yours, then download the bill or print it. A printed duplicate is valid for payment at any bank or franchise.",
+        ],
+      },
+    ],
     faq: [
       {
         q: "Can I check a gas bill on MyBillPak?",
@@ -2148,6 +2179,16 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "How to apply, step by step",
+      steps: [
+        "Go to your sub-division office or customer service centre — the sub-division is printed on your bill. Apply before the due date: the no-markup benefit on the first installment depends on paying it by the due date.",
+        "Take your current bill (for the reference number), a copy of your CNIC, and a short written request stating your reference number, the amount, the reason and how many installments you want.",
+        "For arrears, sign the written undertaking the office gives you — you promise to pay the installment bills along with the current consumption bills regularly, and not to ask for further installments on those dues.",
+        "Once approved, the company must issue a computerised bill showing the installment. Pay the first installment by its due date.",
+        "Each later installment is shown on the bill under 'Installments' and is paid together with the current month's charges.",
+      ],
+    },
     faq: [
       {
         q: "Can I pay my LESCO bill in installments?",
@@ -2423,6 +2464,16 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "ستھرا پنجاب فیس کیسے ادا کریں",
+      steps: [
+        "اپنے سینیٹیشن بل پر چھپا 20 ہندسوں کا PSID دیکھیں۔",
+        "suthra.punjab.gov.pk/bill-check.php پر PSID لکھ کر رقم اور مقررہ تاریخ چیک کریں۔",
+        "ادائیگی ڈیجیٹل یا بینک کے ذریعے کریں — نقد ادائیگی نہیں ہوتی۔",
+        "PSID قبول نہ ہو تو ہیلپ لائن 1139 پر کال کریں۔",
+        "صحیح رقم کے لیے اپنا بل ہی حتمی ہے — خاص طور پر دیہی علاقوں اور 40 مرلہ سے بڑے گھروں کے لیے۔",
+      ],
+    },
     faq: [
       {
         q: "Is the Suthra fee on my electricity bill?",
@@ -2940,6 +2991,15 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "Check the bill from abroad, step by step",
+      steps: [
+        "Get the 14-digit reference number. It never changes for a connection, so one old bill is enough — ask family at home to photograph the top of any old bill, or find the number in a saved bill-payee entry in your bank or wallet app, or on a past payment receipt.",
+        "Open the checker for your company on MyBillPak — LESCO, MEPCO, IESCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO or TESCO — and enter the 14 digits, with no spaces, dashes or letters.",
+        "Type the 6-character security code shown, and your real bill appears: amount, due date and units, straight from the official PITC system.",
+        "Download the PDF or save the bill, and save the reference number in your phone so next month is a single tap.",
+      ],
+    },
     faq: [
       {
         q: "Can I check my electricity bill from abroad?",
@@ -3063,6 +3123,14 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "How to reduce your electricity bill: three levers, in order",
+      steps: [
+        "Stay at or below 200 units in every month. That keeps protected status — the cheapest rates — and one month over 200 breaks it for the next six months.",
+        "Cut the heaviest appliances first. A heater and a geyser can add more units than everything else in the house combined.",
+        "If you are on a time-of-use meter (sanctioned load 5 kW or more), move heavy loads out of the four peak hours — each shifted unit saves Rs 12.32.",
+      ],
+    },
     faq: [
       {
         q: "What is the best way to reduce my electricity bill in Pakistan?",
@@ -3277,6 +3345,15 @@ const GUIDES: GuideDef[] = [
         ],
       },
     ],
+    howTo: {
+      name: "Bill check karne ke steps",
+      steps: [
+        "Apni company chunein: bill ke upar company ka naam likha hota hai — LESCO Lahore ke liye, MEPCO Multan ke liye, IESCO Islamabad aur Rawalpindi ke liye, aur isi tarah baqi.",
+        "14-digit reference number likhein: sirf digits likhein, koi space, dash ya harf nahi. Agar number ke baad U ya R likha ho to sirf 14 digits likhein.",
+        "Security code likhein: screen par 6 characters ka code nazar aayega, wahi likh kar Check Bill dabayein.",
+        "Bill dekhein aur save karein: raqam, due date aur units nazar aayenge. PDF download kar lein ya print kar lein, aur reference number phone mein save kar lein taake agle mahine dobara na dhoondna pare.",
+      ],
+    },
     faq: [
       {
         q: "Bijli ka bill online check karne ka tarika kya hai?",

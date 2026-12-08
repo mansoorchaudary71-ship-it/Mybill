@@ -53,11 +53,17 @@ function hubSiblings(selfPath: string) {
   }));
 }
 
+/**
+ * Optional HowTo schema (5th argument): steps must match a visible
+ * ordered list on the hub page, transcribed verbatim — the same rule
+ * as GuideDef.howTo / InfoSpec.howTo.
+ */
 function hubJsonLd(
   path: string,
   name: string,
   description: string,
   faqs: Array<{ q: string; a: string }>,
+  howTo?: { name: string; steps: string[] },
 ) {
   return [
     {
@@ -84,6 +90,20 @@ function hubJsonLd(
       name: `${name} — MyBillPak`,
       description,
     },
+    ...(howTo
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: howTo.name,
+            step: howTo.steps.map((text, i) => ({
+              "@type": "HowToStep",
+              position: i + 1,
+              text,
+            })),
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -1099,6 +1119,7 @@ function buildHubRecord(
   label: string,
   content: ContentBlock[],
   faqs: Array<{ q: string; a: string }>,
+  howTo?: { name: string; steps: string[] },
 ): RouteRecord {
   return {
     path,
@@ -1107,7 +1128,7 @@ function buildHubRecord(
     canonical: `${SITE_URL}${path}`,
     ogTitle: title,
     ogDescription: description,
-    jsonLd: hubJsonLd(path, label, description, faqs),
+    jsonLd: hubJsonLd(path, label, description, faqs, howTo),
     kind: "hub",
     component: HubPage,
     breadcrumbs: [{ label: "Home", href: "/" }, { label }],
@@ -1150,6 +1171,16 @@ export const routes: RouteRecord[] = [
     "Internet Bills",
     internetContent,
     internetFaqs,
+    {
+      name: "If your internet is down",
+      steps: [
+        "Check whether mobile data still works on your phone — if it does, the fault is with your home line, not the whole network.",
+        "Look at the lights on your router and restart it once.",
+        "Ask neighbours on the same company whether they are offline too — if they are, it is a street or area fault.",
+        "Call your provider: PTCL on 1218, Nayatel on 1441 (press 1 for technical support). Note the complaint number they give you.",
+        "If the fault drags on, escalate to the Pakistan Telecommunication Authority (PTA) on 0800-55055 or at complaint.pta.gov.pk, with your complaint number and dates.",
+      ],
+    },
   ),
   buildHubRecord(
     "/suthra-punjab/",
@@ -1158,6 +1189,15 @@ export const routes: RouteRecord[] = [
     "Suthra Punjab",
     civicContent,
     civicFaqs,
+    {
+      name: "How to check your Suthra Punjab bill",
+      steps: [
+        "Keep your printed Suthra Punjab bill (or a clear photo of it) in front of you and find the 20-digit PSID — the Payment Slip ID, printed in a field labelled PSID, Payment Slip ID or consumer reference.",
+        "Open the official Bill Check page at suthra.punjab.gov.pk/bill-check.php.",
+        "Enter the 20-digit PSID exactly as printed — all 20 digits — and submit.",
+        "The portal shows the billing month, the amount due, the due date and your service category (residential or commercial, and the property size). A 10% surcharge applies after the due date.",
+      ],
+    },
   ),
   buildHubRecord(
     "/vehicle-challan/",
@@ -1166,5 +1206,15 @@ export const routes: RouteRecord[] = [
     "Vehicle & Challan Checks",
     vehicleContent,
     vehicleFaqs,
+    {
+      name: "Before you buy a used vehicle",
+      steps: [
+        "Check the MTMIS or Excise record — owner, chassis, engine and token tax paid up to.",
+        "Match the chassis number stamped on the body and the engine number on the block against the registration book.",
+        "Check for unpaid e-challans — in Punjab they block the ownership transfer.",
+        "In Sindh, run the CPLC stolen-vehicle check on 1102 with the registration, engine and chassis numbers — and remember the plate may stay with the seller, so trust the chassis number.",
+        "Deal only with the registered owner, or someone with a valid transfer letter in the owner's name.",
+      ],
+    },
   ),
 ];
