@@ -4,10 +4,12 @@
  * router context, so SSR prerender and client agree.
  *
  * Records WITH a Mode B handoff block (the 24 providers that redirect
- * to their own portal) render as three tabs — Check Bill (the handoff
- * form, open by default), Find your ID (the record's condensed findId
- * lines) and FAQs — with the record's article content (any blocks other
- * than `handoff` and `links`) and the related-links row below the tabs.
+ * to their own portal) render as two tabs — Check Bill (the handoff
+ * form, open by default) and Find your ID (the record's condensed
+ * findId lines) — with the record's article content (any blocks other
+ * than `handoff` and `links`), the related-links row, and the FAQs
+ * section at the bottom of the page (same accordion, same FAQPage
+ * JSON-LD — no FAQs tab, matching the DISCO pages).
  * Vehicle/challan pages use the same tabs with a different first-tab
  * label ("Check Challan" / "Check Record") and a WhatsApp page-share
  * row, and their headings drop the word "bill".
@@ -69,12 +71,6 @@ export function InfoPage(): ReactElement {
         <CompanyTabs
           checkBill={<PortalHandoff providerId={handoff.provider} />}
           findId={route?.findId ?? []}
-          faq={faq}
-          faqHeading={
-            isBill
-              ? `Frequently asked questions about ${providerName} bills`
-              : `Frequently asked questions about ${providerName}`
-          }
           checkLabel={checkLabel}
         />
         {shareable ? (
@@ -105,6 +101,16 @@ export function InfoPage(): ReactElement {
                 : `Related ${providerName} checks and tools`}
             </h2>
             <ContentBlocks blocks={[links]} />
+          </section>
+        ) : null}
+        {faq.length > 0 ? (
+          <section className="space-y-4">
+            <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+              {isBill
+                ? `Frequently asked questions about ${providerName} bills`
+                : `Frequently asked questions about ${providerName}`}
+            </h2>
+            <ContentBlocks blocks={[{ type: "faq", items: faq }]} />
           </section>
         ) : null}
       </div>
