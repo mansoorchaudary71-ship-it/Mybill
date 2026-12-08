@@ -2228,7 +2228,7 @@ const GUIDES: GuideDef[] = [
     intro:
       "Many people search for a way to check their electricity bill with their CNIC. The honest answer is that there is no such lookup: Pakistan's official bill portal finds bills by the reference number or the consumer ID printed on the bill — not by CNIC, name, meter number or phone number. This guide explains why, and the real ways to get your reference number back when every old bill is gone.",
     published: "2026-12-06",
-    modified: "2026-12-06",
+    modified: "2026-12-08",
     content: [
       { type: "heading", level: 2, text: "The short answer: no — you cannot check your electricity bill by CNIC" },
       {
@@ -2244,15 +2244,30 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "The billing system is keyed to the connection, not to the person. The reference number belongs to the premises — it stays the same even if the tenant or owner changes — and the portal looks the bill up by that number. Your CNIC is used for other things: registering as the occupant of a connection at mnr.pitc.com.pk, and cross-subsidy registration at css.pitc.com.pk. Both of those need the 14-digit reference number first, so they cannot help you find it. And the PITC complaint system, CCMS at ccms.pitc.com.pk, is for complaints only — it has no bill or connection lookup, despite what some helper sites claim.",
       },
+      { type: "heading", level: 2, text: "The MEPCO-app claim is wrong" },
+      {
+        type: "paragraph",
+        text: "One claim you will see on helper sites is that a MEPCO app can check a bill by CNIC — type in the CNIC and the bill appears. That is not how the system works. The bill lookup behind every DISCO app and the PITC portal is the same one, and it takes a reference number or a consumer ID. There is no CNIC field in the app or on the portal, so no app can do what the claim promises.",
+      },
+      {
+        type: "paragraph",
+        text: "If an app or an agent asks for your CNIC, it is not checking a bill. CNIC is used to register yourself as the occupant of a connection, or for cross-subsidy registration — and both of those need the 14-digit reference number first. A bill check by CNIC does not exist in any official channel, so any site or app advertising one is describing something the system cannot do.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Do not pay anyone who offers to check your bill by CNIC, and do not hand your CNIC copy to a stranger or an unofficial app for this. There is no such lookup to sell — anyone charging for it is selling something that cannot work. MyBillPak never asks for your CNIC, password or bank details to check a bill.",
+      },
       { type: "heading", level: 2, text: "How to get your reference number back" },
       {
         type: "list",
         ordered: true,
         items: [
-          "Any old bill is the best route. The reference number is printed at the top of every bill and never changes for a connection — even a bill from a previous tenant works.",
-          "Check a past payment receipt. A bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app, may show the number. This is reported by helper guides, not confirmed on any official or wallet page, so treat it as worth checking, not guaranteed.",
-          "Visit the sub-division office or customer service centre with your CNIC and the address of the premises. Staff can find the account by CNIC, address or meter number and print a duplicate bill on the spot.",
-          "Call the electricity helpline 118 with your CNIC and address and ask for the number. 118 is the official helpline — the PITC complaint portal lists it alongside SMS 8118 — but no official page confirms that agents will read a reference number back, so ask rather than assuming it.",
+          "Any old bill is the best route. The reference number is printed at the top of every bill — in the Consumer Detail box at the top left, under the heading Reference No — and again in the payment block at the foot of the bill, beside the barcode. It never changes for a connection, so even a bill from a previous tenant works.",
+          "If the reference number is faded, torn or smudged, use the 10-digit consumer ID printed directly below it in the same top-left box. The portal accepts it instead of the reference number, and it opens the same bill.",
+          "Check a past payment receipt. A bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app, may show the number — though a receipt may store only one of the two numbers. This is reported by helper guides, not confirmed on any official or wallet page, so treat it as worth checking, not guaranteed.",
+          "Visit the sub-division office or customer service centre with your CNIC and the address of the premises. Staff can find the account by CNIC, address or meter number and print a duplicate bill on the spot. If you do not know which sub-division serves your street, a neighbour's bill will show the company and sub-division — a neighbour's reference number will not open your bill, so do not use it for the check itself.",
+          "Call the electricity helpline 118 with your CNIC and address and ask for the number. 118 is toll-free, 24 hours a day, and routes automatically to your company. No official page confirms that agents will read a reference number back, so ask rather than assuming it — and write down any complaint reference number you are given.",
           "Do not try SMS 8118 for this. It needs the reference number itself — you text the reference number to 8118 — so it cannot help you recover it.",
         ],
       },
@@ -2260,6 +2275,27 @@ const GUIDES: GuideDef[] = [
         type: "callout",
         tone: "info",
         text: "Your number never changes: the reference number belongs to the connection, so any old bill for the same premises works — even one from a previous tenant. Once you have it, save it in your phone so you never have to hunt for it again.",
+      },
+      { type: "heading", level: 2, text: "Each way to get the number back, in detail" },
+      {
+        type: "paragraph",
+        text: "An old bill is the fastest route, and it does not have to be recent. The reference number is in the Consumer Detail box at the top left of any bill, under the heading Reference No, and printed again in the payment block at the foot of the bill, beside the barcode. A bill from any month works, and so does a bill from a previous tenant — the number belongs to the connection, not to the person who paid it.",
+      },
+      {
+        type: "paragraph",
+        text: "If the reference number itself is unreadable, do not give up on the bill: the 10-digit consumer ID is printed directly below the reference number in the same top-left box, and again in the payment block at the foot of the bill, directly above the reference number. The official portal accepts the consumer ID instead of the reference number, so either number opens the same bill.",
+      },
+      {
+        type: "paragraph",
+        text: "At the sub-division office or customer service centre, take your CNIC and the full address of the premises. The meter number — printed on the meter itself — also helps staff find the account. Staff can look the connection up by CNIC, address or meter number and print a duplicate bill on the spot. If you do not know which sub-division serves your street, a neighbour's bill will show the company and sub-division; the neighbour's reference number itself is useless to you, since it opens only their bill.",
+      },
+      {
+        type: "paragraph",
+        text: "On helpline 118, have your CNIC and address ready before you dial. The call is toll-free, 24 hours a day, and routes automatically to your distribution company. Ask directly for your reference number, and if the agent cannot give it, ask what to do next — and write down any complaint reference number you are given, because every later step, including escalation, needs it. If the office cannot find your account either, raise it as a complaint on CCMS at ccms.pitc.com.pk or by email to ccms@pitc.com.pk, and keep the complaint reference number.",
+      },
+      {
+        type: "paragraph",
+        text: "A past payment receipt is worth checking before you travel anywhere: look in your bank app, JazzCash or Easypaisa transaction history, or a saved bill-payee entry in your wallet app. The receipt may show only one of the two numbers — the reference number or the consumer ID — but either one opens the bill. This is reported by helper guides, not confirmed on any official or wallet page, so treat it as a quick check, not a guarantee.",
       },
       { type: "heading", level: 2, text: "The IESCO batch change (Rawalpindi, July 2026)" },
       {
@@ -2301,6 +2337,7 @@ const GUIDES: GuideDef[] = [
         lang: "ur",
         items: [
           "پرانا بل دیکھیں — ریفرنس نمبر ہر بل کے اوپر لکھا ہوتا ہے اور کبھی نہیں بدلتا۔",
+          "اگر ریفرنس نمبر دھندلا ہو تو اس کے نیچے لکھا 10 ہندسوں کا کنزیومر آئی ڈی استعمال کریں — اس سے بھی وہی بل کھلتا ہے۔",
           "بینک، جاز کیش یا ایزی پیسہ کی پرانی رسید یا محفوظ شدہ بل چیک کریں۔",
           "شناختی کارڈ اور پتہ لے کر سب ڈویژن آفس یا کسٹمر سروس سینٹر جائیں۔",
           "118 پر کال کر کے شناختی کارڈ اور پتہ بتا کر نمبر پوچھیں۔",
@@ -2322,10 +2359,11 @@ const GUIDES: GuideDef[] = [
     howTo: {
       name: "How to get your reference number back",
       steps: [
-        "Any old bill is the best route. The reference number is printed at the top of every bill and never changes for a connection — even a bill from a previous tenant works.",
-        "Check a past payment receipt. A bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app, may show the number. This is reported by helper guides, not confirmed on any official or wallet page, so treat it as worth checking, not guaranteed.",
-        "Visit the sub-division office or customer service centre with your CNIC and the address of the premises. Staff can find the account by CNIC, address or meter number and print a duplicate bill on the spot.",
-        "Call the electricity helpline 118 with your CNIC and address and ask for the number. 118 is the official helpline — the PITC complaint portal lists it alongside SMS 8118 — but no official page confirms that agents will read a reference number back, so ask rather than assuming it.",
+        "Any old bill is the best route. The reference number is printed at the top of every bill — in the Consumer Detail box at the top left, under the heading Reference No — and again in the payment block at the foot of the bill, beside the barcode. It never changes for a connection, so even a bill from a previous tenant works.",
+        "If the reference number is faded, torn or smudged, use the 10-digit consumer ID printed directly below it in the same top-left box. The portal accepts it instead of the reference number, and it opens the same bill.",
+        "Check a past payment receipt. A bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app, may show the number — though a receipt may store only one of the two numbers. This is reported by helper guides, not confirmed on any official or wallet page, so treat it as worth checking, not guaranteed.",
+        "Visit the sub-division office or customer service centre with your CNIC and the address of the premises. Staff can find the account by CNIC, address or meter number and print a duplicate bill on the spot. If you do not know which sub-division serves your street, a neighbour's bill will show the company and sub-division — a neighbour's reference number will not open your bill, so do not use it for the check itself.",
+        "Call the electricity helpline 118 with your CNIC and address and ask for the number. 118 is toll-free, 24 hours a day, and routes automatically to your company. No official page confirms that agents will read a reference number back, so ask rather than assuming it — and write down any complaint reference number you are given.",
         "Do not try SMS 8118 for this. It needs the reference number itself — you text the reference number to 8118 — so it cannot help you recover it.",
       ],
     },
@@ -2335,12 +2373,20 @@ const GUIDES: GuideDef[] = [
         a: "No. The official PITC portal finds bills by the 14-digit reference number or the consumer ID printed on the bill, not by CNIC, name, address, meter number or phone number. There is no CNIC lookup anywhere in the system.",
       },
       {
+        q: "Can I check my bill by CNIC through the MEPCO app?",
+        a: "No. The bill lookup behind every DISCO app and the PITC portal is the same one, and it takes a reference number or a consumer ID — there is no CNIC field in the app or on the portal. If an app asks for your CNIC, it is for registering yourself as the occupant of a connection, not for finding a bill, and even that needs the reference number first.",
+      },
+      {
         q: "What numbers does the bill portal accept?",
         a: "Two: the 14-digit reference number, or the consumer ID printed on the same bill, plus the security code. Use the number printed on your own bill — the consumer ID's length differs between companies.",
       },
       {
         q: "I lost all my old bills. How do I get my reference number?",
-        a: "Check a past bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app. Otherwise visit the sub-division office or customer service centre with your CNIC and the address — staff can find the account and print a duplicate bill. You can also call 118 with your CNIC and address and ask.",
+        a: "Check a past bank, JazzCash or Easypaisa payment receipt, or a saved bill-payee entry in your wallet app. If the reference number on an old bill is faded, use the 10-digit consumer ID printed directly below it — it opens the same bill. Otherwise visit the sub-division office or customer service centre with your CNIC and the address — staff can find the account and print a duplicate bill. You can also call 118 with your CNIC and address and ask.",
+      },
+      {
+        q: "What should I take to the sub-division office?",
+        a: "Your CNIC and the full address of the premises. The meter number, printed on the meter itself, also helps staff find the account. If you do not know which sub-division serves your street, a neighbour's bill will show the company and sub-division.",
       },
       {
         q: "Can I check my bill by meter number or by name?",
