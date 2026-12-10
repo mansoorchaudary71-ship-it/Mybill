@@ -35,7 +35,7 @@ import {
   RouteContext,
   ROUTE_CHANGE_EVENT,
 } from "./router/router";
-import { getRoute } from "./router/routes";
+import { getRoute, isHubPath, ensureHubRoutes } from "./router/routes";
 import { useSeo } from "./router/useSeo";
 
 type ActiveTab = "home" | "check" | "status" | "help";
@@ -104,6 +104,29 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
 
   const route = getRoute(location.path);
   useSeo(route);
+
+  // Hub routes (5 portals + 81 institution pages) load on demand: their
+  // data lives in per-portal lazy chunks, not in the main bundle. When
+  // the visitor lands on (or navigates to) a hub path with no record
+  // yet, fetch its portal chunk, register the records, and re-render.
+  // Direct loads are preloaded before hydration in main.tsx, so this
+  // branch normally only flashes on client-side navigation.
+  const [, setHubTick] = useState(0);
+  useEffect(() => {
+    if (route || !isHubPath(location.path)) return;
+    let alive = true;
+    ensureHubRoutes(location.path)
+      .then(() => {
+        if (alive) setHubTick((t) => t + 1);
+      })
+      .catch(() => {
+        // Keep the loading state; the chunk-reload handler covers
+        // stale chunks after a deploy.
+      });
+    return () => {
+      alive = false;
+    };
+  }, [location.path, route]);
 
   const [trackedBills, setTrackedBills] = useState<TrackedBill[]>(() => {
     try {
@@ -318,6 +341,12 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             <PageShell route={route}>
               <GenericRoutePage route={route} />
             </PageShell>
+          ) : isHubPath(location.path) ? (
+            // Hub path whose portal chunk is still loading (see the
+            // ensureHubRoutes effect above) — not a 404.
+            <p className="text-sm text-ink-2 py-8 text-center" role="status">
+              Loading government portal…
+            </p>
           ) : (
             <NotFoundPage />
           )}

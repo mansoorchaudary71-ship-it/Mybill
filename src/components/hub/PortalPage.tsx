@@ -1,0 +1,242 @@
+/**
+ * PortalPage — renderer for one of the 5 hub portal (pillar) pages.
+ * Reads the current route record via the router context (same pattern as
+ * InfoPage). The record's `hubData` carries the portal meta + every
+ * institution card (new hub pages + already-live pages, linked — never
+ * rebuilt).
+ *
+ * Interactive: the 7 category filter tabs + a live search that filters
+ * the portal's own cards instantly (client-side, no network). The
+ * homepage HubSearch covers the all-portal global search.
+ */
+
+import { useMemo, useState, type ReactElement } from "react";
+import { Search, X } from "lucide-react";
+import { FaqAccordion } from "../ContentBlocks";
+import { getRoute } from "../../router/routes";
+import { useRouteLocation, toHref } from "../../router/router";
+import {
+  HUB_CATEGORIES,
+  HUB_DISCLAIMER,
+  categoryLabel,
+  type HubCard,
+  type HubCategory,
+} from "../../data/hub/hubTypes";
+
+const H1_CLASS =
+  "text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink";
+
+function ModeBadge({ mode }: { mode: "A" | "B" }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${
+        mode === "A"
+          ? "bg-oneui-green-soft text-oneui-green-text"
+          : "bg-oneui-teal-soft text-oneui-teal-text"
+      }`}
+    >
+      {mode === "A" ? "Instant Check" : "Official Portal"}
+    </span>
+  );
+}
+
+function InstitutionCard({ card }: { card: HubCard }) {
+  return (
+    <a
+      href={toHref(card.path)}
+      className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-2 text-left flex flex-col"
+    >
+      <span className="flex flex-wrap items-start justify-between gap-2">
+        <span className="min-w-0 text-[15px] font-semibold leading-snug text-ink group-hover:text-oneui-text transition-colors">
+          {card.shortName}
+        </span>
+        <ModeBadge mode={card.mode} />
+      </span>
+      <span className="text-xs font-medium text-ink-3">{card.dept}</span>
+      <span className="text-sm text-ink-2 leading-relaxed line-clamp-3">
+        {card.blurb}
+      </span>
+      <span className="mt-auto flex items-center gap-2 pt-1 text-xs">
+        <span className="font-medium text-oneui-text">
+          {categoryLabel(card.category)}
+        </span>
+        {card.isNew ? (
+          <span className="inline-flex items-center rounded-full bg-oneui-amber-soft px-2 py-0.5 text-[11px] font-bold text-oneui-amber-text">
+            New
+          </span>
+        ) : null}
+        <span className="ml-auto inline-flex items-center gap-0.5 font-medium text-ink-3 group-hover:text-oneui-text">
+          Open →
+        </span>
+      </span>
+    </a>
+  );
+}
+
+export function PortalPage(): ReactElement {
+  const { path } = useRouteLocation();
+  const route = getRoute(path);
+  const data = route?.hubData;
+  const [tab, setTab] = useState<HubCategory | "all">("all");
+  const [query, setQuery] = useState("");
+
+  if (!data || data.kind !== "portal") {
+    return (
+      <div className="space-y-3 pt-2">
+        <h1 className={H1_CLASS}>Portal not found</h1>
+        <p className="text-[15px] text-ink-2">
+          This portal page could not be loaded. Please go back home and try
+          again.
+        </p>
+      </div>
+    );
+  }
+  const { portal, cards } = data;
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return cards.filter((c) => {
+      if (tab !== "all" && c.category !== tab) return false;
+      if (!q) return true;
+      const hay = `${c.name} ${c.shortName} ${c.dept} ${c.blurb} ${c.keywords}`.toLowerCase();
+      return q.split(/\s+/).every((tok) => hay.includes(tok));
+    });
+  }, [cards, tab, query]);
+
+  const tabCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const c of cards) counts.set(c.category, (counts.get(c.category) ?? 0) + 1);
+    return counts;
+  }, [cards]);
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <section className="pt-2 space-y-3">
+        <h1 className={H1_CLASS}>{portal.name}</h1>
+        <p className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch]">
+          {portal.intro[0]}
+        </p>
+        <p className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch]">
+          {portal.intro[1]}
+        </p>
+        <p className="text-sm font-medium text-ink-3">
+          {cards.length} institutions ·{" "}
+          {cards.filter((c) => c.mode === "A").length} instant checks ·{" "}
+          {cards.filter((c) => c.mode === "B").length} official portals
+        </p>
+      </section>
+
+      {/* Live search (this portal) */}
+      <div className="search-bar flex min-w-0 items-center gap-2.5 rounded-full px-4 py-1.5 transition-shadow">
+        <Search
+          className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
+          aria-hidden="true"
+        />
+        <label className="sr-only" htmlFor="portal-search">
+          Search {portal.short} institutions
+        </label>
+        <input
+          id="portal-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={`Search ${portal.short} — try "Fard", "Vehicle", "e-Stamp"…`}
+          className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] font-semibold text-ink placeholder:font-medium placeholder:text-ink-3 focus:outline-none"
+        />
+        {query.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 shadow-sm ring-1 ring-teal-100 dark:ring-teal-500/30 transition-colors hover:bg-teal-100 dark:hover:bg-teal-500/25"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      {/* Category filter tabs */}
+      <div
+        role="tablist"
+        aria-label="Filter institutions by category"
+        className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {HUB_CATEGORIES.map((cat) => {
+          const active = tab === cat.id;
+          const count =
+            cat.id === "all" ? cards.length : (tabCounts.get(cat.id) ?? 0);
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(cat.id)}
+              className={`flex-none inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
+                active
+                  ? "banner-gradient text-white shadow-sm"
+                  : "text-ink-2 hover:text-ink hover:bg-white dark:hover:bg-surface-2"
+              }`}
+            >
+              {cat.short}
+              <span
+                className={`text-[11px] font-bold ${active ? "text-white/85" : "text-ink-3"}`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Cards */}
+      {visible.length > 0 ? (
+        <>
+          <p className="text-sm text-ink-3 -mt-4" role="status">
+            Showing {visible.length} of {cards.length} institutions
+            {query ? ` for “${query.trim()}”` : ""}
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {visible.map((card) => (
+              <InstitutionCard key={card.path} card={card} />
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="rounded-2xl border border-line bg-surface p-6 text-center space-y-2">
+          <p className="text-[15px] font-medium text-ink">
+            No institutions match that search in {portal.short}.
+          </p>
+          <p className="text-sm text-ink-2">
+            Try a different word — or search all 109 institutions from the
+            home page.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setTab("all");
+            }}
+            className="btn-gradient min-h-[40px] px-5 rounded-full text-sm font-medium inline-flex items-center justify-center"
+          >
+            Show all {portal.short} institutions
+          </button>
+        </div>
+      )}
+
+      {/* Portal FAQs */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+          Frequently asked questions about {portal.short} services
+        </h2>
+        <FaqAccordion items={portal.faqs} />
+      </section>
+
+      {/* Independent-directory disclaimer */}
+      <p className="text-xs leading-relaxed text-ink-3 border-t border-line pt-4">
+        {HUB_DISCLAIMER}
+      </p>
+    </div>
+  );
+}

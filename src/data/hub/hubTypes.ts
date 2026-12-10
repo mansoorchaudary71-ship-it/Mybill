@@ -1,0 +1,589 @@
+/**
+ * MyBillPak Government & Citizen Services Hub — shared types + builders.
+ *
+ * VERIFY-FIRST (user rule, 2026-12-10): every fact in the data files that
+ * import this module traces to the Phase 1 verification files:
+ *   - ~/workspace/mybill-delivery/hub-verify-pak-punjab-2026-12-10.md
+ *   - ~/workspace/mybill-delivery/hub-verify-sindh-kpk-balochistan-2026-12-10.md
+ * Nothing unverified is staged. Anything the verification files did not
+ * confirm is omitted from the data (see the per-file OMITTED notes) and
+ * listed in the build report — never papered over with invented detail.
+ *
+ * BUNDLE NOTE: this module (and the components it references) is only
+ * ever reached through dynamic import() — the hub data files are loaded
+ * on demand by `ensureHubRoutes` (src/router/routes.ts) and, in the SSR
+ * bundle only, by src/data/hub/hubSsr.ts. Nothing here is statically
+ * imported by App/HomeView, so none of it lands in the client main
+ * chunk. The only hub code in the main chunk is the tiny loader in
+ * routes.ts + the App/main.tsx wiring.
+ *
+ * VISUAL LANGUAGE (user override, 2026-12-10 22:15 PKT): the hub reuses
+ * the EXISTING MyBillPak UI — HeroShowcase banner language (white ->
+ * sky -> teal gradient, pill badges, bold display type) and the tokens
+ * already in src/index.css. No new fonts, no new look. The fonts in
+ * this repo (Plus Jakarta Sans / Inter / JetBrains Mono, all self-hosted
+ * and tracked in remote HEAD) are the hub's fonts too.
+ */
+
+import type { ContentBlock, RouteRecord } from "../../router/routes";
+import { SITE_URL } from "../../router/router";
+import { InstitutionPage } from "../../components/hub/InstitutionPage";
+import { PortalPage } from "../../components/hub/PortalPage";
+
+/* ------------------------------------------------------------------ */
+/* Portals + categories                                                */
+/* ------------------------------------------------------------------ */
+
+export type HubPortalId = "pak" | "punjab" | "sindh" | "kpk" | "balochistan";
+
+export interface HubPortalMeta {
+  id: HubPortalId;
+  /** Portal name, e.g. "Pakistan — Federal & Nationwide". */
+  name: string;
+  /** Short label for cards/tabs, e.g. "Pakistan". */
+  short: string;
+  /** Portal route path. */
+  path: string;
+  /** <title> (unique, under ~60 chars). */
+  title: string;
+  /** meta description (unique, under ~160 chars). */
+  description: string;
+  /** Portal intro paragraphs (verified facts only). */
+  intro: string[];
+  /** Portal FAQs (only questions the verified facts can answer). */
+  faqs: Array<{ q: string; a: string }>;
+}
+
+export const HUB_PORTALS: HubPortalMeta[] = [
+  {
+    id: "pak",
+    name: "Pakistan — Federal & Nationwide",
+    short: "Pakistan",
+    path: "/pak-portal/",
+    title: "Pakistan Government Services Portal — MyBillPak",
+    description:
+      "Federal and nationwide government services in one place: FBR filer check, PTA IMEI check, BISP 8171, HEC attestation and more — official portals only.",
+    intro: [
+      "This portal lists the federal and nationwide government services that people in Pakistan use most — tax and filer checks, professional licence verification, jobs and results, welfare eligibility and complaint portals. Every entry links to the service's own official website.",
+      "MyBillPak does not run any of these services and does not fetch your record for you. Each institution page explains what the official portal asks for, how to use it step by step, and what to watch out for — then sends you to the official portal to do the check yourself.",
+    ],
+    faqs: [
+      {
+        q: "Is MyBillPak a government website?",
+        a: "No. MyBillPak is an independent information and utility platform. It is not affiliated with any federal or provincial government department. Every link on this portal goes to the relevant department's own official website.",
+      },
+      {
+        q: "Can I check my record directly on MyBillPak?",
+        a: "No — except for the 11 electricity DISCO bills, which MyBillPak fetches in-site through the official PITC portal. Every service on this portal is an official-portal handoff: the institution page explains the steps, and you complete the check on the department's own website.",
+      },
+      {
+        q: "Why do some pages say the online check is not available?",
+        a: "Because no public online check exists for that service. For example, the National Highways & Motorway Police has no public online challan lookup, and RAAST has no login portal — it lives inside your bank or wallet app. Those pages say so plainly instead of pretending a check exists.",
+      },
+      {
+        q: "How do I know a link is the real official portal?",
+        a: "Every official URL on this portal was verified on 10 December 2026 against the department's own site or multiple independent guides that read the live site. The institution page names the department and shows the exact address. Never trust a forwarded link or a lookalike site — type the address or use the link here.",
+      },
+      {
+        q: "What should I never pay for on these portals?",
+        a: "Checking your own record on an official government portal is free. Never pay anyone who offers to check a result, a licence or a bill for you by Easypaisa or JazzCash, and never share your CNIC, password or OTP with a stranger claiming to be from a department.",
+      },
+    ],
+  },
+  {
+    id: "punjab",
+    name: "Punjab Government Services",
+    short: "Punjab",
+    path: "/punjab-portal/",
+    title: "Punjab Government Services Portal — MyBillPak",
+    description:
+      "Punjab government services in one place: PLRA land record and Fard, e-Stamping, LESCO and other DISCO bills, DLIMS licence, Dastak, PPSC and BISE results.",
+    intro: [
+      "This portal lists Punjab's government services — land record and Fard through PLRA, e-Stamping, development-authority scheme lists, driving licences, domicile and Dastak doorstep services, PPSC jobs and all nine BISE result boards — alongside the electricity, gas, water and sanitation bills Punjab already checks on MyBillPak.",
+      "MyBillPak does not run any of these services. Each institution page explains what the official portal asks for and how to use it, then sends you to the official portal. The five Punjab DISCO bills (LESCO, MEPCO, FESCO, GEPCO, IESCO) are the exception: those are checked live on this site through the official PITC system.",
+    ],
+    faqs: [
+      {
+        q: "Is MyBillPak a government website?",
+        a: "No. MyBillPak is an independent information and utility platform. It is not affiliated with any federal or provincial government department. Every link on this portal goes to the relevant department's own official website.",
+      },
+      {
+        q: "Which Punjab bills can I check directly on MyBillPak?",
+        a: "The five Punjab DISCO electricity bills — LESCO, MEPCO, FESCO, GEPCO and IESCO — are checked live on this site with your 14-digit reference number and the official portal's security code. Gas (SNGPL), water (WASA) and every other service on this portal open on the provider's own official portal.",
+      },
+      {
+        q: "Where do I check my land record (Fard) in Punjab?",
+        a: "On the Punjab Land Records Authority portals — the Online Fard portal and the PLRA website — or in person at an Arazi Record Center. The PLRA page on this portal explains both routes and what each one needs.",
+      },
+      {
+        q: "I need a domicile certificate. Where do I start?",
+        a: "At an e-Khidmat Markaz, or through the Dastak portal where the service has rolled out. The domicile page on this portal explains the documents and how to track an application. The fee is not listed here because published sources disagree on the amount — check the official portal for the current fee.",
+      },
+      {
+        q: "How do I know a link is the real official portal?",
+        a: "Every official URL on this portal was verified on 10 December 2026 against the department's own site or multiple independent guides that read the live site. The institution page names the department and shows the exact address. Never trust a forwarded link or a lookalike site.",
+      },
+    ],
+  },
+  {
+    id: "sindh",
+    name: "Sindh Government Services",
+    short: "Sindh",
+    path: "/sindh-portal/",
+    title: "Sindh Government Services Portal — MyBillPak",
+    description:
+      "Sindh government services in one place: Sindh Zameen land record, e-Stamping, TRACS e-challan, driving licence, SPSC jobs and BISE results.",
+    intro: [
+      "This portal lists Sindh's government services — the Sindh Zameen land record, e-Stamping, vehicle verification and token tax, the TRACS e-challan system, driving licence verification, e-Pay Sindh payments, SPSC jobs and the five BISE result boards — alongside the K-Electric, HESCO, SEPCO, SSGC and KWSC bills Sindh already checks on MyBillPak.",
+      "MyBillPak does not run any of these services. Each institution page explains what the official portal asks for and how to use it, then sends you to the official portal. HESCO and SEPCO electricity bills are the exception: those are checked live on this site through the official PITC system.",
+    ],
+    faqs: [
+      {
+        q: "Is MyBillPak a government website?",
+        a: "No. MyBillPak is an independent information and utility platform. It is not affiliated with any federal or provincial government department. Every link on this portal goes to the relevant department's own official website.",
+      },
+      {
+        q: "Which Sindh bills can I check directly on MyBillPak?",
+        a: "The HESCO and SEPCO electricity bills are checked live on this site with your 14-digit reference number and the official portal's security code. K-Electric, SSGC gas and KWSC water open on the provider's own official portal from their pages.",
+      },
+      {
+        q: "Where do I check a Karachi traffic challan?",
+        a: "On TRACS — the Traffic Regulation & Citation System at tracs.sindhpolice.gov.pk — with your CNIC, the mobile number registered to the vehicle and the vehicle number. TRACS replaced the old CTPL portal in October 2025; do not use CTPL links.",
+      },
+      {
+        q: "Is there one BISE for Karachi?",
+        a: "No — Karachi has two boards. The Board of Intermediate Education Karachi (BIEK) covers Intermediate (11th and 12th), and the Board of Secondary Education Karachi (BSEK) covers Matric. This portal has a separate page for each.",
+      },
+      {
+        q: "How do I know a link is the real official portal?",
+        a: "Every official URL on this portal was verified on 10 December 2026 against the department's own site or multiple independent guides that read the live site. The institution page names the department and shows the exact address. Never trust a forwarded link or a lookalike site.",
+      },
+    ],
+  },
+  {
+    id: "kpk",
+    name: "Khyber Pakhtunkhwa Government Services",
+    short: "Khyber Pakhtunkhwa",
+    path: "/kpk-portal/",
+    title: "Khyber Pakhtunkhwa Government Services — MyBillPak",
+    description:
+      "Khyber Pakhtunkhwa government services in one place: eFard land record, Zama KP tax app, e-challan, driving licence, KPPSC jobs and BISE results.",
+    intro: [
+      "This portal lists Khyber Pakhtunkhwa's government services — the eFard land record, the Zama KP excise tax app, vehicle verification and token tax, the Peshawar Traffic Police e-challan and licence checks, KPPSC jobs and all eight BISE result boards — alongside the PESCO, TESCO and SNGPL bills the province already checks on MyBillPak.",
+      "MyBillPak does not run any of these services. Each institution page explains what the official portal or app asks for and how to use it, then sends you there. PESCO and TESCO electricity bills are the exception: those are checked live on this site through the official PITC system.",
+    ],
+    faqs: [
+      {
+        q: "Is MyBillPak a government website?",
+        a: "No. MyBillPak is an independent information and utility platform. It is not affiliated with any federal or provincial government department. Every link on this portal goes to the relevant department's own official website or app.",
+      },
+      {
+        q: "Which KP bills can I check directly on MyBillPak?",
+        a: "The PESCO and TESCO electricity bills are checked live on this site with your 14-digit reference number and the official portal's security code. SNGPL gas and WSSP Peshawar water open on the provider's own official portal from their pages.",
+      },
+      {
+        q: "Is Zama KP a website I can open in my browser?",
+        a: "No. Zama KP is a mobile app from the Excise, Taxation & Narcotics Control Department for token tax, vehicle verification and property tax. There is no Zama KP website. The Zama KP page on this portal explains how to get and use the app.",
+      },
+      {
+        q: "Can I check someone else's land on the eFard portal?",
+        a: "No. eFard finds records linked to your own CNIC only — a buyer cannot check someone else's land from home. The land-record page explains the eFard flow and the in-person route through a Service Delivery Centre.",
+      },
+      {
+        q: "How do I know a link is the real official portal?",
+        a: "Every official URL on this portal was verified on 10 December 2026 against the department's own site or multiple independent guides that read the live site. The institution page names the department and shows the exact address. Never trust a forwarded link or a lookalike site.",
+      },
+    ],
+  },
+  {
+    id: "balochistan",
+    name: "Balochistan Government Services",
+    short: "Balochistan",
+    path: "/balochistan-portal/",
+    title: "Balochistan Government Services Portal — MyBillPak",
+    description:
+      "Balochistan government services in one place: Q-WASA water bills, land record guide, excise vehicle verification, driving licence, BPSC and BBISE results.",
+    intro: [
+      "This portal lists Balochistan's government services — the Q-WASA water bill, the land-record guide, excise vehicle verification and token tax, the Quetta Traffic Police driving licence check, BPSC jobs and the BBISE result board — alongside the QESCO electricity and SSGC gas bills the province already checks on MyBillPak.",
+      "MyBillPak does not run any of these services. Each institution page explains what the official portal asks for and how to use it, then sends you to the official portal. The QESCO electricity bill is the exception: it is checked live on this site through the official PITC system. Two honest limits apply in Balochistan: there is no public online land-record search, and Quetta has no online e-challan check — the relevant pages say so plainly.",
+    ],
+    faqs: [
+      {
+        q: "Is MyBillPak a government website?",
+        a: "No. MyBillPak is an independent information and utility platform. It is not affiliated with any federal or provincial government department. Every link on this portal goes to the relevant department's own official website.",
+      },
+      {
+        q: "Which Balochistan bills can I check directly on MyBillPak?",
+        a: "The QESCO electricity bill is checked live on this site with your 14-digit reference number and the official portal's security code. SSGC gas and Q-WASA water open on the provider's own official portal from their pages.",
+      },
+      {
+        q: "Can I check my Balochistan land record (Fard) online?",
+        a: "No — there is no public online land search in Balochistan. A Fard is issued in person at an Arazi Record Centre with your CNIC and plot or owner identification. The land-record page on this portal explains the in-person process step by step.",
+      },
+      {
+        q: "Can I check a Quetta traffic challan online?",
+        a: "No — Quetta has no official online e-challan check portal. Keep the paper slip and pay at the challan counters as the slip directs. This portal has no challan-check page for Quetta, because no such portal exists.",
+      },
+      {
+        q: "How do I know a link is the real official portal?",
+        a: "Every official URL on this portal was verified on 10 December 2026 against the department's own site or multiple independent guides that read the live site. The institution page names the department and shows the exact address. Never trust a forwarded link or a lookalike site.",
+      },
+    ],
+  },
+];
+
+export function getPortalMeta(id: HubPortalId): HubPortalMeta {
+  return HUB_PORTALS.find((p) => p.id === id) as HubPortalMeta;
+}
+
+/* ------------------------------------------------------------------ */
+/* Categories (the 7 filter tabs)                                      */
+/* ------------------------------------------------------------------ */
+
+export type HubCategory =
+  | "utilities"
+  | "land"
+  | "excise"
+  | "tax"
+  | "jobs"
+  | "municipal";
+
+export const HUB_CATEGORIES: Array<{
+  id: HubCategory | "all";
+  label: string;
+  short: string;
+}> = [
+  { id: "all", label: "All Institutions", short: "All" },
+  { id: "utilities", label: "Electricity, Gas & Water", short: "Utilities" },
+  { id: "land", label: "Land & Revenue (Fard / e-Stamp)", short: "Land & Revenue" },
+  { id: "excise", label: "Excise, Vehicle & e-Challan", short: "Vehicle & Challan" },
+  { id: "tax", label: "Tax, FBR & Corporate", short: "Tax & Corporate" },
+  { id: "jobs", label: "Jobs, PPSC / FPSC & Boards", short: "Jobs & Boards" },
+  { id: "municipal", label: "Municipal & Citizen Portals", short: "Citizen Portals" },
+];
+
+export function categoryLabel(id: HubCategory): string {
+  return HUB_CATEGORIES.find((c) => c.id === id)?.label ?? id;
+}
+
+/* ------------------------------------------------------------------ */
+/* Institution data                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * One card on a portal page. Already-live pages (the 28 existing bill /
+ * vehicle pages) are cards only — their pages are NOT rebuilt; the card
+ * links to the existing route.
+ */
+export interface HubCard {
+  /** Display name, e.g. "PTA DIRBS — IMEI Check". */
+  name: string;
+  /** Short name for compact cards, e.g. "PTA DIRBS". */
+  shortName: string;
+  /** Owning department / company. */
+  dept: string;
+  category: HubCategory;
+  /** "A" = Instant Check (the 10 verified DISCO pages only). "B" = Official Portal. */
+  mode: "A" | "B";
+  /** Internal route path (trailing slash). */
+  path: string;
+  /** One-line verified blurb for the card. */
+  blurb: string;
+  /** Search keywords (name, acronym, task words). */
+  keywords: string;
+  /** True when this card's page is newly built by the hub (vs already live). */
+  isNew?: boolean;
+}
+
+/** A new institution page: a HubCard plus the verified page content. */
+export interface HubInstitution extends HubCard {
+  /** URL slug (no slashes), e.g. "pta-dirbs-imei-check". */
+  slug: string;
+  portal: HubPortalId;
+  /** Official portal URL (verified 10 Dec 2026). Omitted only for
+   * app-only services, which have no website (Zama KP). */
+  officialUrl?: string;
+  /** Short official host label for the CTA, e.g. "dirbs.pta.gov.pk". */
+  officialLabel?: string;
+  /**
+   * Internal CTA instead of an external portal link — for guide pages
+   * whose useful next step is another page on this site (e.g. the WSSC
+   * hub page routes to the WSSP Peshawar bill page). When set, the
+   * external CTA is not rendered.
+   */
+  ctaInternal?: { label: string; href: string };
+  /** App-only service (no website) — Zama KP. */
+  isAppOnly?: boolean;
+  /** Guide-only page: no online lookup exists (Balochistan land, WSSC hub). */
+  isGuideOnly?: boolean;
+  /** Information-only page: no check portal exists (NHMP, RAAST, BoR Punjab). */
+  isInfoOnly?: boolean;
+  /**
+   * Index-verified only: the official address is confirmed by indexed
+   * official pages / recent guides; the direct fetch failed from the
+   * research network (NOT proof of absence). Flagged on the page; a
+   * live-browser re-check is recommended before push.
+   */
+  indexVerified?: boolean;
+  /** <title> (unique, under ~60 chars). */
+  title: string;
+  /** meta description (unique, under ~160 chars). */
+  description: string;
+  /** Verified overview paragraphs (2–4). */
+  intro: string[];
+  /** Verified how-to steps, English. Empty when no steps exist. */
+  stepsEn: string[];
+  /** Same steps in Roman Urdu. Empty when no steps exist. */
+  stepsUr: string[];
+  /** Verified required inputs / documents checklist. */
+  inputs: string[];
+  /** Verified warnings / caveats (scams, limits, conflicts). */
+  warnings: string[];
+  /** Verified helpline, e.g. "0800-55055". */
+  helpline?: string;
+  /** FAQs — only questions the verified facts can answer. */
+  faqs: Array<{ q: string; a: string }>;
+  /** Related institution slugs in the same portal (internal links). */
+  related: string[];
+  /** Verification evidence: file + row, e.g. "hub-verify-pak-punjab-2026-12-10.md, PAK table, PTA DIRBS row". */
+  evidence: string;
+}
+
+/** What a route record carries for a hub page (read by the components). */
+export type HubData =
+  | { kind: "institution"; institution: HubInstitution }
+  | { kind: "portal"; portal: HubPortalMeta; cards: HubCard[] };
+
+/** The independent-directory disclaimer, shown in the footer and on
+ * every institution (handoff) page. */
+export const HUB_DISCLAIMER =
+  "MyBillPak is an independent information & utility platform. It is not affiliated with any federal or provincial government department, and it does not act on behalf of any department. Official portals open on the department's own website — always check the address before entering personal information.";
+
+/* ------------------------------------------------------------------ */
+/* Content + JSON-LD builders                                          */
+/* ------------------------------------------------------------------ */
+
+/** Article body for an institution page, as ContentBlocks. */
+export function buildInstitutionBlocks(inst: HubInstitution): ContentBlock[] {
+  const blocks: ContentBlock[] = [];
+  for (const p of inst.intro) blocks.push({ type: "paragraph", text: p });
+  if (inst.indexVerified) {
+    blocks.push({
+      type: "callout",
+      tone: "info",
+      text: "Verification note: this portal's address is confirmed by the department's own indexed pages and by recent guides that read the live site. Our research network could not open the portal directly, so the address is published as verified-by-index — please check it opens for you on the official portal.",
+    });
+  }
+  if (inst.isInfoOnly) {
+    blocks.push({
+      type: "callout",
+      tone: "info",
+      text: "This is an information page only. There is no public online check portal for this service — the page explains what exists, what does not, and where to go instead.",
+    });
+  }
+  if (inst.isGuideOnly) {
+    blocks.push({
+      type: "callout",
+      tone: "info",
+      text: "This is a guide page. There is no public online lookup for this service — the page explains the in-person or alternative route step by step.",
+    });
+  }
+  if (inst.isAppOnly) {
+    blocks.push({
+      type: "callout",
+      tone: "info",
+      text: "This service has no website. It is a mobile app — the page explains how to get the app and use it. Do not trust any website claiming to be this service.",
+    });
+  }
+  if (inst.inputs.length > 0) {
+    blocks.push({ type: "heading", level: 2, text: "What you need" });
+    blocks.push({ type: "list", items: inst.inputs });
+  }
+  if (inst.stepsEn.length > 0) {
+    blocks.push({
+      type: "heading",
+      level: 2,
+      text: `How to use the official ${inst.shortName} portal`,
+    });
+    blocks.push({ type: "list", ordered: true, items: inst.stepsEn });
+  }
+  if (inst.stepsUr.length > 0) {
+    blocks.push({
+      type: "heading",
+      level: 2,
+      text: "Tariqa — Roman Urdu mein",
+    });
+    blocks.push({ type: "list", ordered: true, items: inst.stepsUr });
+  }
+  for (const w of inst.warnings) {
+    blocks.push({ type: "callout", tone: "warning", text: w });
+  }
+  if (inst.helpline) {
+    blocks.push({
+      type: "paragraph",
+      text: `Helpline: ${inst.helpline}. Helplines are published by the department — never share passwords or OTPs with anyone who calls you claiming to be from the department.`,
+    });
+  }
+  return blocks;
+}
+
+/** BreadcrumbList + HowTo (where steps exist) + FAQPage JSON-LD. */
+export function buildInstitutionJsonLd(
+  inst: HubInstitution,
+  portal: HubPortalMeta,
+): Array<Record<string, unknown>> {
+  const out: Array<Record<string, unknown>> = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: portal.name,
+          item: `${SITE_URL}${portal.path}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: inst.name,
+          item: `${SITE_URL}${inst.path}`,
+        },
+      ],
+    },
+  ];
+  if (inst.stepsEn.length > 0) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: `How to use the official ${inst.shortName} portal`,
+      step: inst.stepsEn.map((text, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        text,
+      })),
+    });
+  }
+  if (inst.faqs.length > 0) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: inst.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+  return out;
+}
+
+/**
+ * Full RouteRecord for one institution page. `cardsByPath` resolves the
+ * `related` slugs to sibling pills (same portal, internal links).
+ */
+export function buildInstitutionRecord(
+  inst: HubInstitution,
+  portal: HubPortalMeta,
+  cardsByPath: Map<string, HubCard>,
+): RouteRecord {
+  const siblings = inst.related
+    .map(
+      (slug) =>
+        // New hub pages live under /institution/<slug>/; already-live
+        // pages keep their own path (/<slug>/), e.g. the Sindh vehicle
+        // verification page. Try the hub path first, then the live path.
+        cardsByPath.get(`/institution/${slug}/`) ??
+        cardsByPath.get(`/${slug}/`),
+    )
+    .filter((c): c is HubCard => Boolean(c))
+    .map((c) => ({ label: c.shortName, href: c.path }));
+  return {
+    path: inst.path,
+    title: inst.title,
+    description: inst.description,
+    canonical: `${SITE_URL}${inst.path}`,
+    ogTitle: inst.title,
+    ogDescription: inst.description,
+    jsonLd: buildInstitutionJsonLd(inst, portal),
+    kind: "hub",
+    component: InstitutionPage,
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: portal.short, href: portal.path },
+      { label: inst.shortName },
+    ],
+    siblings: siblings.length > 0 ? siblings : undefined,
+    siblingHeading: `More ${portal.short} services`,
+    heading: inst.name,
+    content: buildInstitutionBlocks(inst),
+    faq: inst.faqs,
+    lookup: "informational",
+    hubData: { kind: "institution", institution: inst },
+  };
+}
+
+/** Full RouteRecord for one portal (pillar) page. */
+export function buildPortalRecord(
+  portal: HubPortalMeta,
+  cards: HubCard[],
+): RouteRecord {
+  return {
+    path: portal.path,
+    title: portal.title,
+    description: portal.description,
+    canonical: `${SITE_URL}${portal.path}`,
+    ogTitle: portal.title,
+    ogDescription: portal.description,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: portal.name,
+            item: `${SITE_URL}${portal.path}`,
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: portal.name,
+        itemListElement: cards.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.name,
+          url: `${SITE_URL}${c.path}`,
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: portal.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+    kind: "hub",
+    component: PortalPage,
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: portal.name },
+    ],
+    siblings: HUB_PORTALS.filter((p) => p.id !== portal.id).map((p) => ({
+      label: `${p.short} Portal`,
+      href: p.path,
+    })),
+    siblingHeading: "Other government portals",
+    heading: portal.name,
+    lookup: "informational",
+    hubData: { kind: "portal", portal, cards },
+  };
+}

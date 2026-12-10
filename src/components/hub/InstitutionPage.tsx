@@ -1,0 +1,167 @@
+/**
+ * InstitutionPage — renderer for one hub institution page.
+ * Reads the current route record via the router context (same pattern as
+ * InfoPage), so SSR prerender and client agree. The record's `hubData`
+ * carries the verified institution data; the article body comes from
+ * the record's `content` blocks and the FAQs from `faq`.
+ *
+ * Mode B honesty: the primary CTA opens the VERIFIED official portal in
+ * a new tab (target="_blank" rel="nofollow noopener noreferrer"). It
+ * never implies MyBillPak performs the check — except for the 10 DISCO
+ * pages (which are not hub pages and are not rendered here).
+ */
+
+import type { ReactElement } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { ContentBlocks } from "../ContentBlocks";
+import { getRoute } from "../../router/routes";
+import { useRouteLocation } from "../../router/router";
+import { HUB_DISCLAIMER, categoryLabel } from "../../data/hub/hubTypes";
+
+const H1_CLASS =
+  "text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink";
+
+export function InstitutionPage(): ReactElement {
+  const { path } = useRouteLocation();
+  const route = getRoute(path);
+  const data = route?.hubData;
+  if (!data || data.kind !== "institution") {
+    return (
+      <div className="space-y-3 pt-2">
+        <h1 className={H1_CLASS}>Service not found</h1>
+        <p className="text-[15px] text-ink-2">
+          This service page could not be loaded. Please go back to the portal
+          and try again.
+        </p>
+      </div>
+    );
+  }
+  const inst = data.institution;
+  const content = route.content ?? [];
+  const faq = route.faq ?? [];
+  const isAppOnly = Boolean(inst.isAppOnly);
+
+  return (
+    <div className="space-y-8">
+      {/* Header: H1 + badges + owning department */}
+      <section className="pt-2 space-y-3">
+        <h1 className={H1_CLASS}>{inst.name}</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${
+              inst.mode === "A"
+                ? "bg-oneui-green-soft text-oneui-green-text"
+                : "bg-oneui-teal-soft text-oneui-teal-text"
+            }`}
+          >
+            {inst.mode === "A" ? "Instant Check" : "Official Portal"}
+          </span>
+          <span className="inline-flex items-center rounded-full bg-oneui-sky-soft px-3 py-1 text-xs font-semibold text-oneui-sky-text">
+            {categoryLabel(inst.category)}
+          </span>
+          <span className="inline-flex items-center rounded-full bg-surface-2 border border-line px-3 py-1 text-xs font-medium text-ink-2">
+            {inst.dept}
+          </span>
+        </div>
+        <p className="text-[15px] leading-relaxed text-ink-2 max-w-[68ch]">
+          {inst.blurb}
+        </p>
+      </section>
+
+      {/* Verified article body */}
+      {content.length > 0 && (
+        <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
+          <ContentBlocks blocks={content} />
+        </section>
+      )}
+
+      {/* Primary CTA — the verified official portal (or the app, where
+          the service has no website, or an internal next step where the
+          page is a guide hub). Never a MyBillPak-hosted check. */}
+      {isAppOnly ? (
+        <section
+          aria-label="Get the official app"
+          className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 text-center space-y-2"
+        >
+          <h2 className="text-lg font-semibold text-ink">
+            Get the official {inst.shortName} app
+          </h2>
+          <p className="text-sm text-ink-2 max-w-[60ch] mx-auto">
+            {inst.shortName} has no website. Get the app from Google Play or
+            the App Store — the publisher is the {inst.dept}. Do not trust
+            any website claiming to be {inst.shortName}.
+          </p>
+        </section>
+      ) : inst.ctaInternal ? (
+        <section
+          aria-label="Next step on MyBillPak"
+          className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 text-center space-y-2"
+        >
+          <h2 className="text-lg font-semibold text-ink">Next step</h2>
+          <p className="text-sm text-ink-2 max-w-[60ch] mx-auto">
+            This is a guide page with no single official portal — the next
+            step is on MyBillPak itself.
+          </p>
+          <div className="pt-2">
+            <a
+              href={inst.ctaInternal.href}
+              className="btn-gradient inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2 text-sm font-semibold text-white shadow-oneui transition-all hover:brightness-[1.06]"
+            >
+              <span>{inst.ctaInternal.label}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      ) : inst.officialUrl ? (
+        <section
+          aria-label="Official portal"
+          className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 text-center space-y-2"
+        >
+          <h2 className="text-lg font-semibold text-ink">
+            {inst.isInfoOnly || inst.isGuideOnly
+              ? `Visit the official ${inst.shortName} website`
+              : `Proceed to the official ${inst.shortName} portal`}
+          </h2>
+          <p className="text-sm text-ink-2 max-w-[60ch] mx-auto">
+            {inst.isInfoOnly || inst.isGuideOnly
+              ? "The check itself happens on the department's own website — MyBillPak only explains how to use it."
+              : "You will leave MyBillPak and open the department's own official portal in a new tab."}
+          </p>
+          <div className="pt-2">
+            <a
+              href={inst.officialUrl}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="btn-gradient inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2 text-sm font-semibold text-white shadow-oneui transition-all hover:brightness-[1.06]"
+            >
+              <span>
+                {inst.isInfoOnly || inst.isGuideOnly
+                  ? `Visit Official ${inst.shortName} Website`
+                  : `Proceed to Official ${inst.shortName} Portal`}
+              </span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+          <p className="text-xs text-ink-3 font-mono-tabular break-all">
+            {inst.officialUrl}
+          </p>
+        </section>
+      ) : null}
+
+      {/* FAQs */}
+      {faq.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+            Frequently asked questions about {inst.shortName}
+          </h2>
+          <ContentBlocks blocks={[{ type: "faq", items: faq }]} />
+        </section>
+      )}
+
+      {/* Independent-directory disclaimer (every handoff page). */}
+      <p className="text-xs leading-relaxed text-ink-3 border-t border-line pt-4">
+        {HUB_DISCLAIMER}
+      </p>
+    </div>
+  );
+}

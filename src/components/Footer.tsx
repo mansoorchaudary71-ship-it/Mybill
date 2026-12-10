@@ -27,6 +27,14 @@ const GUIDE_LINKS = [
   { label: "Help Center", href: "/help-center/" },
 ];
 
+const PORTAL_LINKS = [
+  { label: "Pakistan Portal", href: "/pak-portal/" },
+  { label: "Punjab Portal", href: "/punjab-portal/" },
+  { label: "Sindh Portal", href: "/sindh-portal/" },
+  { label: "Khyber Pakhtunkhwa Portal", href: "/kpk-portal/" },
+  { label: "Balochistan Portal", href: "/balochistan-portal/" },
+];
+
 const LEGAL_LINKS = [
   { label: "About MyBillPak", href: "/about/" },
   { label: "Contact", href: "/contact/" },
@@ -125,6 +133,12 @@ export function SiteFooter({
                 ))}
               </FooterColumn>
 
+              <FooterColumn title="Government Portals">
+                {PORTAL_LINKS.map((link) => (
+                  <FooterLink key={link.href} href={link.href} label={link.label} />
+                ))}
+              </FooterColumn>
+
               <FooterColumn
                 title="Company"
                 className="col-span-2"
@@ -158,8 +172,10 @@ export function SiteFooter({
               bill.
             </p>
             <p>
-              Independent helper — not affiliated with any electricity company,
-              PITC, NEPRA or any government body.
+              Independent directory — MyBillPak is an independent
+              information &amp; utility platform, not affiliated with any
+              federal or provincial government department, electricity
+              company, PITC or NEPRA.
             </p>
           </div>
         </div>

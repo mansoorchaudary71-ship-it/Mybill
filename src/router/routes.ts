@@ -28,6 +28,10 @@ import type { ComponentType } from "react";
 import { FAQS } from "../data/homeFaqs";
 import type { TrackedBill } from "../utils/billStorage";
 import { SITE_URL, normalizePath } from "./router";
+/** Type-only: the hub data payload carried by hub route records. The
+ * hub data files (and their components) are lazy chunks — this import
+ * is erased at compile time, so it adds nothing to the client bundle. */
+import type { HubData } from "../data/hub/hubTypes";
 
 /**
  * Props App passes to every route component. Content pages (info/guide/
@@ -205,6 +209,12 @@ export interface RouteRecord {
    * emitted only for these routes, so other pages never download it.
    */
   usesUrdu?: boolean;
+  /**
+   * Hub pages only (kind 'hub'): the verified institution / portal data
+   * the hub components render from. Populated by the hub loader
+   * (ensureHubRoutes / hubSsr) — never hand-written in a record.
+   */
+  hubData?: HubData;
 }
 
 /* ------------------------------------------------------------------ */
@@ -337,4 +347,93 @@ export function getRoute(rawPath: string): RouteRecord | undefined {
 /** Every route, for the prerender + sitemap. */
 export function getAllRoutes(): RouteRecord[] {
   return ROUTES;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hub routes — lazy registry (bundle guard)                           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Hub routes (the 5 portals + 81 institution pages) are NOT in the
+ * eager `import.meta.glob` registry: their data would add ~hundreds of
+ * KB to the client main chunk, which is already at 910,241 / 921,600
+ * bytes. Instead each portal's data file is a separate chunk, loaded on
+ * demand here (client) and up-front in the SSR bundle only
+ * (src/data/hub/hubSsr.ts, imported by entry-server.tsx — never by the
+ * client). `registerRoutes` upserts by path, so loading a portal twice
+ * (e.g. preload + navigation) is a no-op.
+ */
+
+/** Add (or replace, by path) records in the live registry. */
+export function registerRoutes(records: RouteRecord[]): void {
+  for (const rec of records) {
+    const p = normalizePath(rec.path);
+    const i = ROUTES.findIndex((r) => normalizePath(r.path) === p);
+    if (i >= 0) ROUTES[i] = rec;
+    else ROUTES.push(rec);
+  }
+}
+
+const HUB_PORTAL_BY_PATH: Record<string, string> = {
+  "/pak-portal": "pak",
+  "/punjab-portal": "punjab",
+  "/sindh-portal": "sindh",
+  "/kpk-portal": "kpk",
+  "/balochistan-portal": "balochistan",
+};
+
+/** True for the 5 portal paths and every /institution/<slug>/ path. */
+export function isHubPath(rawPath: string): boolean {
+  const p = normalizePath(rawPath);
+  return p in HUB_PORTAL_BY_PATH || p.startsWith("/institution/");
+}
+
+type HubRecordsModule = {
+  buildHubRecords: () => RouteRecord[];
+};
+
+/**
+ * Load the portal chunk that owns `rawPath`, register its records, and
+ * return the record for `rawPath` (or undefined when the path is not a
+ * hub route). Results are cached in the registry — a second call for
+ * the same portal returns the already-registered record without a
+ * second chunk fetch (the module itself is also cached by the loader).
+ */
+export async function ensureHubRoutes(
+  rawPath: string,
+): Promise<RouteRecord | undefined> {
+  const path = normalizePath(rawPath);
+  const existing = getRoute(path);
+  if (existing) return existing;
+
+  let portalId: string | undefined = HUB_PORTAL_BY_PATH[path];
+  if (!portalId && path.startsWith("/institution/")) {
+    // Resolve slug -> portal from the light search index (its own
+    // small lazy chunk), not from a static map in the main chunk.
+    const { SEARCH_INDEX } = await import("../data/hub/search-index");
+    portalId = SEARCH_INDEX.find(
+      (e) => normalizePath(e.path) === path,
+    )?.portal;
+  }
+  if (!portalId) return undefined;
+
+  // Vite splits this into one chunk per portal data file.
+  const mod = (await import(
+    `../data/hub/hub-${portalId}.ts`,
+  )) as HubRecordsModule;
+  registerRoutes(mod.buildHubRecords());
+  return getRoute(path);
+}
+
+/**
+ * Preload the hub chunk for the current path (no-op off hub paths).
+ * main.tsx awaits this (with a timeout race) before hydration so a
+ * directly-loaded hub page hydrates against its prerendered HTML
+ * instead of flashing a loading state.
+ */
+export function preloadHubForPath(
+  rawPath: string,
+): Promise<RouteRecord | undefined> {
+  if (!isHubPath(rawPath)) return Promise.resolve(undefined);
+  return ensureHubRoutes(rawPath);
 }

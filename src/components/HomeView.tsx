@@ -2,6 +2,8 @@ import {
   useState,
   useEffect,
   useRef,
+  lazy,
+  Suspense,
   FormEvent,
   ReactNode,
 } from "react";
@@ -40,6 +42,12 @@ import {
 } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
 import { HeroShowcase } from "./HeroShowcase";
+// HubSearch is lazy: its code (and the search index it loads on first
+// use) stays out of the client main chunk. The Suspense fallback mirrors
+// the search bar, so the prerendered home page still shows it.
+const HubSearch = lazy(() =>
+  import("./hub/HubSearch").then((m) => ({ default: m.HubSearch })),
+);
 import { FAQS } from "../data/homeFaqs";
 import { FaqAccordion } from "./ContentBlocks";
 import { toHref, publicAsset } from "../router/router";
@@ -602,6 +610,48 @@ const HUB_CARDS: Array<{ href: string; title: string; text: string }> = [
   },
 ];
 
+/** The 5 government & citizen services portals (the hub). Counts are
+ * the verified institution counts per portal (10 Dec 2026): 22 + 42 +
+ * 18 + 19 + 8 = 109 institutions (107 unique pages — SNGPL and SSGC
+ * each appear on two portals). */
+const PORTAL_CARDS: Array<{
+  href: string;
+  title: string;
+  text: string;
+  count: number;
+}> = [
+  {
+    href: "/pak-portal/",
+    title: "Pakistan",
+    text: "Federal & nationwide — FBR filer check, PTA IMEI, BISP 8171, HEC attestation, FPSC and more.",
+    count: 22,
+  },
+  {
+    href: "/punjab-portal/",
+    title: "Punjab",
+    text: "PLRA land record & Fard, e-Stamping, DLIMS licence, Dastak, PPSC and all 9 BISE boards.",
+    count: 42,
+  },
+  {
+    href: "/sindh-portal/",
+    title: "Sindh",
+    text: "Sindh Zameen land record, TRACS e-challan, driving licence, SPSC and the 5 BISE boards.",
+    count: 18,
+  },
+  {
+    href: "/kpk-portal/",
+    title: "Khyber Pakhtunkhwa",
+    text: "eFard land record, Zama KP tax app, e-challan, driving licence, KPPSC and 8 BISE boards.",
+    count: 19,
+  },
+  {
+    href: "/balochistan-portal/",
+    title: "Balochistan",
+    text: "Q-WASA water, land record guide, excise vehicle verification, BPSC and BBISE results.",
+    count: 8,
+  },
+];
+
 export function HomeView({
   onOpenProvider,
   onNavigateTab,
@@ -949,6 +999,91 @@ export function HomeView({
             </p>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui-text pt-1">
               Search helplines
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </a>
+        </div>
+      </section>
+
+      {/* Government & citizen services — the 5-portal hub: live search
+          across all 109 institutions, then one card per portal. */}
+      <section aria-label="Government and citizen services" className="space-y-8">
+        <SectionHead
+          eyebrow="Government Services"
+          title={
+            <>
+              Government &amp; Citizen Services,{" "}
+              <span className="text-teal-600 dark:text-teal-400">
+                All of Pakistan
+              </span>
+            </>
+          }
+          intro="Federal and provincial services in one place — land record, licences, results, jobs and welfare. Every page links to the department's own official portal; MyBillPak runs none of these services."
+        />
+        <Suspense
+          fallback={
+            <div className="space-y-3">
+              <div className="search-bar flex min-w-0 items-center gap-2.5 rounded-full px-4 py-1.5">
+                <Search
+                  className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  disabled
+                  placeholder='Search all services — try "Fard", "Vehicle", "e-Stamp", "LESCO", "PPSC", "e-Pay", "IMEI"…'
+                  aria-label="Search all government services"
+                  className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] font-semibold text-ink placeholder:font-medium placeholder:text-ink-3 focus:outline-none"
+                />
+              </div>
+              <p className="text-sm text-ink-3">
+                Search 109 government services across Pakistan — by name,
+                acronym or task.
+              </p>
+            </div>
+          }
+        >
+          <HubSearch />
+        </Suspense>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {PORTAL_CARDS.map((portal) => (
+            <a
+              key={portal.href}
+              href={toHref(portal.href)}
+              className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
+            >
+              <span className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
+                  {portal.title}
+                </h3>
+                <span className="banner-gradient inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  {portal.count} institutions
+                </span>
+              </span>
+              <p className="text-sm text-ink-2 leading-relaxed">
+                {portal.text}
+              </p>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui-text pt-1">
+                Open portal
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+          <a
+            href={toHref("/disclaimer/")}
+            className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
+          >
+            <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
+              Independent directory
+            </h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              MyBillPak is an independent information &amp; utility platform —
+              not affiliated with any federal or provincial government
+              department. Every portal link opens the department&apos;s own
+              official website.
+            </p>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui-text pt-1">
+              Read the disclaimer
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
           </a>
