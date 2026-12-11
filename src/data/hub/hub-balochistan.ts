@@ -22,6 +22,7 @@ import {
   type HubCard,
   type HubInstitution,
 } from "./hubTypes";
+import { V2_INSTITUTIONS } from "./hub-balochistan-v2";
 
 const EVIDENCE =
   "hub-verify-sindh-kpk-balochistan-2026-12-10.md, Balochistan table";
@@ -121,7 +122,7 @@ const INSTITUTIONS: HubInstitution[] = [
     description:
       "Balochistan land record: no online Fard search exists. Get the Fard in person at the Arazi Record Centre — CNIC, Rs 500, 1 day.",
     intro: [
-      "There is no public online land search in Balochistan. The Board of Revenue's portal, bor.balochistan.gov.pk, was reviewed on 1 October 2026: it publishes the property registry procedure, a tax calculator, a complaint form and an e-stamping link — but no land search. The Fard is issued in person at the Arazi Record Centre.",
+      "There is no public online land search in Balochistan. The Board of Revenue's portal, bor.balochistan.gov.pk, was reviewed on 1 October 2026: it publishes the property registry procedure, a tax calculator, a complaint form and an e-stamping link — but no land search. The Board of Revenue's property registry portal, balochistan-zameen.gob.pk, is the same registry service — it also has no land search. The Fard is issued in person at the Arazi Record Centre.",
       "Take your CNIC (NADRA-verified at the counter) and plot or owner identification, pay a fee of Rs 500, and the Fard is issued in 1 day. Digitisation is phased: Phase 1 covers Quetta, Gwadar, Jaffarabad, Pishin, Hub, Kech/Turbat, Usta Muhammad, Khanozai and Ormara; Phase 2 covers Khuzdar, Lasbela, Sibi, Sohbatpur, Loralai, Mastung and Kharan; the rest is still patwari paper. Anyone selling an \"online Balochistan fard\" is not official. The evidenced address is bor.balochistan.gov.pk — bor.gob.pk also circulates, but the Balochistan address is the evidenced one.",
     ],
     stepsEn: [
@@ -129,14 +130,14 @@ const INSTITUTIONS: HubInstitution[] = [
       "Your CNIC is NADRA-verified at the counter.",
       "Pay the Rs 500 fee.",
       "The Fard is issued within 1 day.",
-      "For the registry procedure, tax calculator, complaint form or e-stamping link, use the Board of Revenue portal at bor.balochistan.gov.pk — it has no land search.",
+      "For the registry procedure, tax calculator, complaint form or e-stamping link, use the Board of Revenue portals at bor.balochistan.gov.pk or balochistan-zameen.gob.pk — neither has a land search.",
     ],
     stepsUr: [
       "Arazi Record Centre jayein — apna CNIC aur plot ya owner ki pehchan le kar.",
       "Counter par aapka CNIC NADRA se verify kiya jaye ga.",
       "Rs 500 fee ada karein.",
       "Fard 1 din mein jari ho jaye ga.",
-      "Registry procedure, tax calculator, complaint form ya e-stamping link ke liye Board of Revenue portal bor.balochistan.gov.pk istemal karein — is par land search nahi hai.",
+      "Registry procedure, tax calculator, complaint form ya e-stamping link ke liye Board of Revenue portals bor.balochistan.gov.pk ya balochistan-zameen.gob.pk istemal karein — in mein se kisi par bhi land search nahi hai.",
     ],
     inputs: [
       "CNIC (NADRA-verified at the counter)",
@@ -148,7 +149,6 @@ const INSTITUTIONS: HubInstitution[] = [
       "There is NO public online land search in Balochistan. Anyone selling an \"online Balochistan fard\" is not official.",
       "Digitisation is phased (Phase 1: Quetta, Gwadar, Jaffarabad, Pishin, Hub, Kech/Turbat, Usta Muhammad, Khanozai, Ormara; Phase 2: Khuzdar, Lasbela, Sibi, Sohbatpur, Loralai, Mastung, Kharan). The rest is still patwari paper.",
       "bor.gob.pk also circulates — bor.balochistan.gov.pk is the evidenced address.",
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     helpline: "081 111 11 22 33",
     faqs: [
@@ -170,7 +170,7 @@ const INSTITUTIONS: HubInstitution[] = [
       },
       {
         q: "What is the Board of Revenue portal for then?",
-        a: "bor.balochistan.gov.pk publishes the property registry procedure, a tax calculator, a complaint form and an e-stamping link — but no land search.",
+        a: "bor.balochistan.gov.pk — and the property registry portal balochistan-zameen.gob.pk — publish the property registry procedure, a tax calculator, a complaint form and an e-stamping link — but no land search.",
       },
     ],
     related: [
@@ -360,7 +360,7 @@ const INSTITUTIONS: HubInstitution[] = [
     ],
     inputs: [
       "Candidate account: CNIC login",
-      "Per advertisement: education and domicile details",
+      "Education and domicile details, as the BPSC advertisement states",
       "Fee: online via 1Link/1Bill (PSID) since 5 May 2026 (old green challan gone)",
     ],
     warnings: [
@@ -440,7 +440,6 @@ const INSTITUTIONS: HubInstitution[] = [
     warnings: [
       "The old site bbiseqta.edu.pk redirects to the new site — use bbise.edu.pk.",
       "No SMS result service is listed for this board.",
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -501,11 +500,11 @@ const LIVE_CARDS: HubCard[] = [
 
 export function buildHubRecords(): RouteRecord[] {
   const portal = getPortalMeta("balochistan");
-  const all: HubCard[] = [...INSTITUTIONS, ...LIVE_CARDS];
+  const all: HubCard[] = [...INSTITUTIONS, ...V2_INSTITUTIONS, ...LIVE_CARDS];
   const cardsByPath = new Map(all.map((c) => [c.path, c]));
   return [
     buildPortalRecord(portal, all),
-    ...INSTITUTIONS.map((inst) =>
+    ...[...INSTITUTIONS, ...V2_INSTITUTIONS].map((inst) =>
       buildInstitutionRecord(inst, portal, cardsByPath),
     ),
   ];

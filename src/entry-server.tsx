@@ -23,7 +23,7 @@ import { renderToString } from "react-dom/server";
 import App from "./App";
 import { getAllRoutes, getRoute } from "./router/routes";
 import type { RouteRecord } from "./router/routes";
-// SSR-only: registers the hub routes (5 portals + 81 institution
+// SSR-only: registers the hub routes (5 portals + 149 institution
 // pages) into the registry at module load, so the prerender loop and
 // the sitemap see them. This module is never imported by the client
 // bundle — the client loads hub data on demand via ensureHubRoutes.

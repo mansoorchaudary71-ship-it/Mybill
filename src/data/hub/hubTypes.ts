@@ -44,6 +44,15 @@ export interface HubPortalMeta {
   short: string;
   /** Portal route path. */
   path: string;
+  /**
+   * Original state/provincial emblem image (verified SVG in
+   * public/emblems/, Wikimedia Commons originals — see
+   * ~/workspace/mybill-delivery/hub-v2-emblems-reference-2026-12-10.md).
+   * Referenced at /emblems/<name>.svg — never hotlinked, never
+   * recoloured or cropped. Shown on a white/light badge only (the art
+   * is dark green and vanishes on a dark-green chip).
+   */
+  emblem: string;
   /** <title> (unique, under ~60 chars). */
   title: string;
   /** meta description (unique, under ~160 chars). */
@@ -57,6 +66,7 @@ export interface HubPortalMeta {
 export const HUB_PORTALS: HubPortalMeta[] = [
   {
     id: "pak",
+    emblem: "/emblems/pakistan.svg",
     name: "Pakistan — Federal & Nationwide",
     short: "Pakistan",
     path: "/pak-portal/",
@@ -92,6 +102,7 @@ export const HUB_PORTALS: HubPortalMeta[] = [
   },
   {
     id: "punjab",
+    emblem: "/emblems/punjab.svg",
     name: "Punjab Government Services",
     short: "Punjab",
     path: "/punjab-portal/",
@@ -127,6 +138,7 @@ export const HUB_PORTALS: HubPortalMeta[] = [
   },
   {
     id: "sindh",
+    emblem: "/emblems/sindh.svg",
     name: "Sindh Government Services",
     short: "Sindh",
     path: "/sindh-portal/",
@@ -162,6 +174,7 @@ export const HUB_PORTALS: HubPortalMeta[] = [
   },
   {
     id: "kpk",
+    emblem: "/emblems/khyber-pakhtunkhwa.svg",
     name: "Khyber Pakhtunkhwa Government Services",
     short: "Khyber Pakhtunkhwa",
     path: "/kpk-portal/",
@@ -197,6 +210,7 @@ export const HUB_PORTALS: HubPortalMeta[] = [
   },
   {
     id: "balochistan",
+    emblem: "/emblems/balochistan.svg",
     name: "Balochistan Government Services",
     short: "Balochistan",
     path: "/balochistan-portal/",
@@ -247,6 +261,22 @@ export type HubCategory =
   | "tax"
   | "jobs"
   | "municipal";
+
+/** In-content schematic diagram ids (inline SVG, src/data/hub/diagrams.ts).
+ * One per institution page at most, only where it helps the user find the
+ * input the official portal asks for. All diagrams are schematic only,
+ * with fictitious numbers, captioned as samples — never a real document. */
+export type DiagramId =
+  | "bill-reference"
+  | "roll-number-slip"
+  | "challan-psid"
+  | "cnic-card"
+  | "health-card"
+  | "land-fard"
+  | "licence-card"
+  | "tax-form"
+  | "loan-form"
+  | "scholarship-form";
 
 export const HUB_CATEGORIES: Array<{
   id: HubCategory | "all";
@@ -345,6 +375,9 @@ export interface HubInstitution extends HubCard {
   faqs: Array<{ q: string; a: string }>;
   /** Related institution slugs in the same portal (internal links). */
   related: string[];
+  /** In-content schematic diagram (inline SVG from diagrams.ts), shown
+   * where it helps the user find the input the portal asks for. */
+  diagram?: DiagramId;
   /** Verification evidence: file + row, e.g. "hub-verify-pak-punjab-2026-12-10.md, PAK table, PTA DIRBS row". */
   evidence: string;
 }

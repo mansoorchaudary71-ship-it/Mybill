@@ -249,6 +249,18 @@ export const HOME_RECORD: RouteRecord = {
     },
     {
       "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_URL}/`,
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "Organization",
       name: "MyBillPak",
       url: `${SITE_URL}/`,
@@ -354,9 +366,9 @@ export function getAllRoutes(): RouteRecord[] {
 /* ------------------------------------------------------------------ */
 
 /**
- * Hub routes (the 5 portals + 81 institution pages) are NOT in the
+ * Hub routes (the 5 portals + 149 institution pages) are NOT in the
  * eager `import.meta.glob` registry: their data would add ~hundreds of
- * KB to the client main chunk, which is already at 910,241 / 921,600
+ * KB to the client main chunk, which is already at 918,390 / 921,600
  * bytes. Instead each portal's data file is a separate chunk, loaded on
  * demand here (client) and up-front in the SSR bundle only
  * (src/data/hub/hubSsr.ts, imported by entry-server.tsx — never by the

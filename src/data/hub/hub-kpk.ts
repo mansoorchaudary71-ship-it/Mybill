@@ -22,6 +22,7 @@ import {
   type HubCard,
   type HubInstitution,
 } from "./hubTypes";
+import { V2_INSTITUTIONS } from "./hub-kpk-v2";
 
 const EVIDENCE = "hub-verify-sindh-kpk-balochistan-2026-12-10.md, KPK table";
 
@@ -560,7 +561,7 @@ const INSTITUTIONS: HubInstitution[] = [
     ],
     inputs: [
       "Candidate account: CNIC and password",
-      "Per advertisement: education and domicile details",
+      "Education and domicile details, as the KPPSC advertisement states",
       "Fee: Rs 500 via 1Bill (bank apps, JazzCash, Easypaisa, UPaisa)",
       "No documents at submission",
     ],
@@ -625,17 +626,16 @@ const INSTITUTIONS: HubInstitution[] = [
     stepsEn: [
       "Open the board's website at bisep.edu.pk.",
       "Go to the Results page.",
-      "Enter your roll number and submit to see your result.",
+      "Enter your BISE Peshawar roll number and submit to see your result.",
     ],
     stepsUr: [
       "Board ki website bisep.edu.pk kholein.",
       "Results page par jayein.",
-      "Apna roll number darj karein aur submit karein — natija nazar aaye ga.",
+      "Apna BISE Peshawar roll number darj karein aur submit karein — natija nazar aaye ga.",
     ],
     inputs: ["Roll number"],
     warnings: [
       "bisep.com.pk is NOT verified — use bisep.edu.pk only.",
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -655,7 +655,7 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "No — bisep.com.pk is not verified. Use bisep.edu.pk only.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE Peshawar roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on bisep.edu.pk.",
       },
     ],
@@ -696,7 +696,6 @@ const INSTITUTIONS: HubInstitution[] = [
     ],
     inputs: ["Roll number"],
     warnings: [
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -712,11 +711,11 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "Yes — an electronic DMC is available on the board's site.",
       },
       {
-        q: "What do I need to check my result?",
-        a: "Your roll number only.",
+        q: "What do I need to check my BISE Abbottabad result?",
+        a: "Your BISE Abbottabad roll number only.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE Abbottabad roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on biseatd.edu.pk.",
       },
     ],
@@ -749,17 +748,16 @@ const INSTITUTIONS: HubInstitution[] = [
     stepsEn: [
       "Open the board's website at bisemdn.edu.pk.",
       "Use the result link on the board's website for the current exam.",
-      "Enter your roll number and submit to see your result.",
+      "Enter your BISE Mardan roll number and submit to see your result.",
     ],
     stepsUr: [
       "Board ki website bisemdn.edu.pk kholein.",
       "Maujooda exam ke liye board ki website par result link istemal karein.",
-      "Apna roll number darj karein aur submit karein — natija nazar aaye ga.",
+      "Apna BISE Mardan roll number darj karein aur submit karein — natija nazar aaye ga.",
     ],
     inputs: ["Roll number"],
     warnings: [
       "bisemardan.edu.pk is NOT verified — use bisemdn.edu.pk only.",
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -775,11 +773,11 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "No — bisemardan.edu.pk is not verified. Use bisemdn.edu.pk only.",
       },
       {
-        q: "What do I need to check my result?",
-        a: "Your roll number only.",
+        q: "What do I need to check my BISE Mardan result?",
+        a: "Your BISE Mardan roll number only.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE Mardan roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on bisemdn.edu.pk.",
       },
     ],
@@ -823,7 +821,6 @@ const INSTITUTIONS: HubInstitution[] = [
     warnings: [
       "bisesswat.edu.pk is NOT verified — use bisess.edu.pk only.",
       "No SMS result code is published on this page — any SMS code circulating for this board rests on thin evidence and is omitted.",
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -843,7 +840,7 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "The class, exam and year.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE Swat roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on bisess.edu.pk.",
       },
     ],
@@ -884,7 +881,6 @@ const INSTITUTIONS: HubInstitution[] = [
     ],
     inputs: ["Roll number, or name and father's name"],
     warnings: [
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -904,7 +900,7 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "You can search by your name and father's name instead.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE Bannu roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on biseb.edu.pk.",
       },
     ],
@@ -945,7 +941,6 @@ const INSTITUTIONS: HubInstitution[] = [
     ],
     inputs: ["Roll number and captcha"],
     warnings: [
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -957,16 +952,16 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "Kohat, Karak, Hangu, Orakzai and Kurram.",
       },
       {
-        q: "What do I need to check my result?",
-        a: "Your roll number, plus the captcha on the page.",
+        q: "What do I need to check my BISE Kohat result?",
+        a: "Your BISE Kohat roll number, plus the captcha on the page.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE Kohat roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on bisekt.edu.pk.",
       },
       {
-        q: "Where do I check a different KP board's result?",
-        a: "On that board's page on the KPK portal — each KP board has its own result page.",
+        q: "Where do I check a different KP board's result instead of Kohat's?",
+        a: "On that board's page on the KPK portal — BISE Kohat and the other KP boards each have their own result page.",
       },
     ],
     related: ["bise-bannu-result", "bise-peshawar-result", "kppsc-jobs"],
@@ -1006,7 +1001,6 @@ const INSTITUTIONS: HubInstitution[] = [
     ],
     inputs: ["Roll number"],
     warnings: [
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -1022,11 +1016,11 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "Yes — the results page also offers eDMC, toppers and re-totalling.",
       },
       {
-        q: "What do I need to check my result?",
-        a: "Your roll number only.",
+        q: "What do I need to check my BISE Malakand result?",
+        a: "Your BISE Malakand roll number only.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE Malakand roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on bisemalakand.edu.pk.",
       },
     ],
@@ -1058,16 +1052,15 @@ const INSTITUTIONS: HubInstitution[] = [
     stepsEn: [
       "Open the board's website at bisedik.edu.pk.",
       "Go to the current result page.",
-      "Enter your roll number and submit to see your result.",
+      "Enter your BISE DI Khan roll number and submit to see your result.",
     ],
     stepsUr: [
       "Board ki website bisedik.edu.pk kholein.",
       "Maujooda result page par jayein.",
-      "Apna roll number darj karein aur submit karein — natija nazar aaye ga.",
+      "Apna BISE DI Khan roll number darj karein aur submit karein — natija nazar aaye ga.",
     ],
     inputs: ["Roll number"],
     warnings: [
-      "Verification note: the portal is confirmed by indexed official pages, but the direct fetch could not be completed — a live-browser re-check is recommended.",
     ],
     faqs: [
       {
@@ -1079,16 +1072,16 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "Dera Ismail Khan, Tank and Upper and Lower South Waziristan.",
       },
       {
-        q: "What do I need to check my result?",
-        a: "Your roll number only.",
+        q: "What do I need to check my BISE DI Khan result?",
+        a: "Your BISE DI Khan roll number only.",
       },
       {
-        q: "What if my roll number shows no result?",
+        q: "What if my BISE DI Khan roll number shows no result?",
         a: "Re-check the roll number against your roll number slip, and confirm you are on bisedik.edu.pk.",
       },
       {
-        q: "Where do I check a different KP board's result?",
-        a: "On that board's page on the KPK portal — each KP board has its own result page.",
+        q: "Where do I check a different KP board's result instead of DI Khan's?",
+        a: "On that board's page on the KPK portal — BISE DI Khan and the other KP boards each have their own result page.",
       },
     ],
     related: ["bise-bannu-result", "bise-kohat-result", "kppsc-jobs"],
@@ -1135,11 +1128,11 @@ const LIVE_CARDS: HubCard[] = [
 
 export function buildHubRecords(): RouteRecord[] {
   const portal = getPortalMeta("kpk");
-  const all: HubCard[] = [...INSTITUTIONS, ...LIVE_CARDS];
+  const all: HubCard[] = [...INSTITUTIONS, ...V2_INSTITUTIONS, ...LIVE_CARDS];
   const cardsByPath = new Map(all.map((c) => [c.path, c]));
   return [
     buildPortalRecord(portal, all),
-    ...INSTITUTIONS.map((inst) =>
+    ...[...INSTITUTIONS, ...V2_INSTITUTIONS].map((inst) =>
       buildInstitutionRecord(inst, portal, cardsByPath),
     ),
   ];

@@ -611,44 +611,60 @@ const HUB_CARDS: Array<{ href: string; title: string; text: string }> = [
 ];
 
 /** The 5 government & citizen services portals (the hub). Counts are
- * the verified institution counts per portal (10 Dec 2026): 22 + 42 +
- * 18 + 19 + 8 = 109 institutions (107 unique pages — SNGPL and SSGC
- * each appear on two portals). */
+ * the verified institution counts per portal (10 Dec 2026, v2): 35 +
+ * 64 + 29 + 29 + 20 = 177 listings (175 unique pages — SNGPL and SSGC
+ * each appear on two portals).
+ *
+ * NOTE: this list is deliberately hardcoded here instead of importing
+ * HUB_PORTALS from src/data/hub/hubTypes.ts — that module statically
+ * imports InstitutionPage + PortalPage, so importing it would pull the
+ * whole hub chunk into the client main chunk. The emblem paths below
+ * mirror hubTypes.ts and must stay in sync with it.
+ *
+ * Emblems are the verified ORIGINAL state/provincial emblem SVGs in
+ * public/emblems/ — never hotlinked, never recoloured or cropped. */
 const PORTAL_CARDS: Array<{
   href: string;
   title: string;
   text: string;
   count: number;
+  /** Local original emblem, e.g. "/emblems/punjab.svg". */
+  emblem: string;
 }> = [
   {
     href: "/pak-portal/",
     title: "Pakistan",
     text: "Federal & nationwide — FBR filer check, PTA IMEI, BISP 8171, HEC attestation, FPSC and more.",
-    count: 22,
+    count: 35,
+    emblem: "/emblems/pakistan.svg",
   },
   {
     href: "/punjab-portal/",
     title: "Punjab",
     text: "PLRA land record & Fard, e-Stamping, DLIMS licence, Dastak, PPSC and all 9 BISE boards.",
-    count: 42,
+    count: 64,
+    emblem: "/emblems/punjab.svg",
   },
   {
     href: "/sindh-portal/",
     title: "Sindh",
     text: "Sindh Zameen land record, TRACS e-challan, driving licence, SPSC and the 5 BISE boards.",
-    count: 18,
+    count: 29,
+    emblem: "/emblems/sindh.svg",
   },
   {
     href: "/kpk-portal/",
     title: "Khyber Pakhtunkhwa",
     text: "eFard land record, Zama KP tax app, e-challan, driving licence, KPPSC and 8 BISE boards.",
-    count: 19,
+    count: 29,
+    emblem: "/emblems/khyber-pakhtunkhwa.svg",
   },
   {
     href: "/balochistan-portal/",
     title: "Balochistan",
     text: "Q-WASA water, land record guide, excise vehicle verification, BPSC and BBISE results.",
-    count: 8,
+    count: 20,
+    emblem: "/emblems/balochistan.svg",
   },
 ];
 
@@ -1006,7 +1022,7 @@ export function HomeView({
       </section>
 
       {/* Government & citizen services — the 5-portal hub: live search
-          across all 109 institutions, then one card per portal. */}
+          across all 177 institutions, then one card per portal. */}
       <section aria-label="Government and citizen services" className="space-y-8">
         <SectionHead
           eyebrow="Government Services"
@@ -1037,7 +1053,7 @@ export function HomeView({
                 />
               </div>
               <p className="text-sm text-ink-3">
-                Search 109 government services across Pakistan — by name,
+                Search 177 government services across Pakistan — by name,
                 acronym or task.
               </p>
             </div>
@@ -1050,16 +1066,32 @@ export function HomeView({
             <a
               key={portal.href}
               href={toHref(portal.href)}
-              className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
+              className="disco-card group rounded-2xl border border-slate-200/80 dark:border-line p-6 space-y-3 text-left"
+              style={{
+                background:
+                  "linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 50%, #99F6E4 100%)",
+                boxShadow:
+                  "inset 0 0 0 1px rgba(255,255,255,0.6), 0 18px 40px -18px rgba(13,148,136,0.45)",
+              }}
             >
-              <span className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
-                  {portal.title}
-                </h3>
+              <span className="flex items-start justify-between gap-2">
+                {/* Original state/provincial emblem on a white badge —
+                    the art is dark green, so never a dark-green chip. */}
+                <span className="inline-flex h-20 items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-900/10">
+                  <img
+                    src={publicAsset(portal.emblem)}
+                    alt={`${portal.title} government emblem`}
+                    loading="lazy"
+                    className="h-16 w-auto max-w-[96px] object-contain"
+                  />
+                </span>
                 <span className="banner-gradient inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm">
                   {portal.count} institutions
                 </span>
               </span>
+              <h3 className="text-lg font-extrabold tracking-tight text-ink group-hover:text-oneui-text transition-colors">
+                {portal.title}
+              </h3>
               <p className="text-sm text-ink-2 leading-relaxed">
                 {portal.text}
               </p>

@@ -105,7 +105,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   const route = getRoute(location.path);
   useSeo(route);
 
-  // Hub routes (5 portals + 81 institution pages) load on demand: their
+  // Hub routes (5 portals + 149 institution pages) load on demand: their
   // data lives in per-portal lazy chunks, not in the main bundle. When
   // the visitor lands on (or navigates to) a hub path with no record
   // yet, fetch its portal chunk, register the records, and re-render.

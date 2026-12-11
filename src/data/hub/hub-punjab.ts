@@ -23,6 +23,7 @@ import {
   type HubCard,
   type HubInstitution,
 } from "./hubTypes";
+import { V2_INSTITUTIONS } from "./hub-punjab-v2";
 
 const EVIDENCE = "hub-verify-pak-punjab-2026-12-10.md, Punjab table";
 
@@ -336,23 +337,23 @@ const INSTITUTIONS: HubInstitution[] = [
     description:
       "LDA Lahore scheme check: 403 approved and 382 illegal schemes listed (1 Dec 2026). Check by society name on lda.gop.pk — no login.",
     intro: [
-      "The Lahore Development Authority publishes lists of approved and illegal housing schemes on lda.gop.pk. As of 1 December 2026 the lists showed 403 approved and 382 illegal schemes. Checking a scheme needs only the society name — no login.",
+      "The Lahore Development Authority publishes lists of approved and illegal housing schemes on lda.gop.pk. As of 1 December 2026 the lists showed 403 approved and 382 illegal schemes. Checking a Lahore scheme needs only the society name — the LDA lists ask for no login.",
       "The LDA One Window status page tracks an application with the Application Status Number from your receipt. Building-plan approval itself routes to eBiz Punjab — see the eBiz page on this portal.",
     ],
     stepsEn: [
       "Open the LDA website at lda.gop.pk.",
-      "Open the approved schemes list or the illegal schemes list.",
-      "Search the list by the society name to see whether it is approved or illegal.",
+      "Open the LDA approved schemes list or the LDA illegal schemes list.",
+      "Search the LDA list by the society name to see whether it is approved or illegal.",
       "To track an LDA application, use the One Window status page with the Application Status Number from your receipt.",
     ],
     stepsUr: [
       "LDA ki website lda.gop.pk kholein.",
-      "Approved schemes ki list ya illegal schemes ki list kholein.",
-      "Society ke naam se list mein talash karein ke woh approved hai ya illegal.",
+      "LDA ki approved schemes ki list ya illegal schemes ki list kholein.",
+      "Society ke naam se LDA ki list mein talash karein ke woh approved hai ya illegal.",
       "LDA darkhwast track karne ke liye One Window status page par apni receipt ka Application Status Number istemal karein.",
     ],
     inputs: [
-      "Scheme lists: society name only — no login",
+      "LDA scheme lists: society name only — no login",
       "One Window status: Application Status Number from the receipt",
     ],
     warnings: [
@@ -367,7 +368,7 @@ const INSTITUTIONS: HubInstitution[] = [
       },
       {
         q: "Do I need an account to check an LDA scheme?",
-        a: "No — the scheme lists need only the society name, with no login.",
+        a: "No — the LDA scheme lists need only the society name, with no login.",
       },
       {
         q: "How do I track an LDA application?",
@@ -408,7 +409,7 @@ const INSTITUTIONS: HubInstitution[] = [
     description:
       "FDA Faisalabad scheme check: 197 approved, 367 illegal and 229 under process (Oct 2026). Check by society name on fda.gov.pk — no login.",
     intro: [
-      "The Faisalabad Development Authority publishes lists of approved, under-process and illegal housing schemes on fda.gov.pk. As of October 2026 the lists showed 197 approved, 367 illegal and 229 under-process schemes. Checking a scheme needs only the society name — no login.",
+      "The Faisalabad Development Authority publishes lists of approved, under-process and illegal housing schemes on fda.gov.pk. As of October 2026 the lists showed 197 approved, 367 illegal and 229 under-process schemes. Checking a Faisalabad scheme needs only the society name — the FDA lists ask for no login.",
       "The FDA gives no utilities in illegal or under-process schemes — one more reason to check the list before buying.",
     ],
     stepsEn: [
@@ -421,7 +422,7 @@ const INSTITUTIONS: HubInstitution[] = [
       "Approved, under-process ya illegal schemes ki list kholein.",
       "Society ke naam se list mein talash karein ke uski status kya hai.",
     ],
-    inputs: ["Scheme lists: society name only — no login"],
+    inputs: ["FDA scheme lists: society name only — no login"],
     warnings: [
       "The FDA gives no utilities in illegal or under-process schemes. Check the society name on fda.gov.pk before paying anything.",
     ],
@@ -432,14 +433,14 @@ const INSTITUTIONS: HubInstitution[] = [
       },
       {
         q: "Do I need an account to check an FDA scheme?",
-        a: "No — the scheme lists need only the society name, with no login.",
+        a: "No — the FDA scheme lists need only the society name, with no login.",
       },
       {
         q: "What happens if a scheme is illegal or under process?",
         a: "The FDA gives no utilities in illegal or under-process schemes — check the list before buying a plot.",
       },
       {
-        q: "Where do I check a Lahore scheme instead?",
+        q: "Where do I check a Lahore scheme instead of a Faisalabad one?",
         a: "On the LDA page on this portal — LDA covers Lahore; FDA covers Faisalabad.",
       },
       {
@@ -473,23 +474,23 @@ const INSTITUTIONS: HubInstitution[] = [
     description:
       "RDA Rawalpindi scheme check: 78 approved and 610 illegal schemes listed (29 Nov 2026). Check by society name on rda.gop.pk — no login.",
     intro: [
-      "The Rawalpindi Development Authority publishes approved and illegal housing-scheme lists on rda.gop.pk. As of 29 November 2026 the lists showed 78 approved and 610 illegal schemes. Checking a scheme needs only the society name — no login.",
+      "The Rawalpindi Development Authority publishes approved and illegal housing-scheme lists on rda.gop.pk. As of 29 November 2026 the lists showed 78 approved and 610 illegal schemes. Checking a Rawalpindi scheme needs only the society name — the RDA lists ask for no login.",
       "Online complaints to the RDA are taken at cms.rda.gop.pk.",
     ],
     stepsEn: [
       "Open the RDA website at rda.gop.pk.",
-      "Open the approved schemes list or the illegal schemes list.",
-      "Search the list by the society name to see whether it is approved or illegal.",
+      "Open the RDA approved schemes list or the RDA illegal schemes list.",
+      "Search the RDA list by the society name to see whether it is approved or illegal.",
       "To complain to the RDA, use the online complaints page at cms.rda.gop.pk.",
     ],
     stepsUr: [
       "RDA ki website rda.gop.pk kholein.",
-      "Approved schemes ki list ya illegal schemes ki list kholein.",
-      "Society ke naam se list mein talash karein ke woh approved hai ya illegal.",
+      "RDA ki approved schemes ki list ya illegal schemes ki list kholein.",
+      "Society ke naam se RDA ki list mein talash karein ke woh approved hai ya illegal.",
       "RDA ko shikayat ke liye cms.rda.gop.pk par online complaints page istemal karein.",
     ],
     inputs: [
-      "Scheme lists: society name only — no login",
+      "RDA scheme lists: society name only — no login",
       "Online complaints: cms.rda.gop.pk",
     ],
     warnings: [
@@ -502,14 +503,14 @@ const INSTITUTIONS: HubInstitution[] = [
       },
       {
         q: "Do I need an account to check an RDA scheme?",
-        a: "No — the scheme lists need only the society name, with no login.",
+        a: "No — the RDA scheme lists need only the society name, with no login.",
       },
       {
         q: "How do I complain to the RDA?",
         a: "Online complaints are taken at cms.rda.gop.pk.",
       },
       {
-        q: "Where do I check a Lahore scheme instead?",
+        q: "Where do I check a Lahore scheme instead of a Rawalpindi one?",
         a: "On the LDA page on this portal — LDA covers Lahore; RDA covers Rawalpindi.",
       },
       {
@@ -543,7 +544,7 @@ const INSTITUTIONS: HubInstitution[] = [
     description:
       "MDA Multan scheme check: 184 illegal schemes and land sub-divisions listed (Sep 2025). Check by society name on mda.punjab.gov.pk.",
     intro: [
-      "The Multan Development Authority publishes approved, illegal and under-approval housing-scheme lists on mda.punjab.gov.pk. The September 2025 lists showed 184 illegal schemes plus land sub-divisions. Checking a scheme needs only the society name — no login.",
+      "The Multan Development Authority publishes approved, illegal and under-approval housing-scheme lists on mda.punjab.gov.pk. The September 2025 lists showed 184 illegal schemes plus land sub-divisions. Checking a Multan scheme needs only the society name — the MDA lists ask for no login.",
       "The MDA lists are published as scanned Urdu lists, so the check is reading the list for your society name rather than typing it into a search box.",
     ],
     stepsEn: [
@@ -556,7 +557,7 @@ const INSTITUTIONS: HubInstitution[] = [
       "Approved, illegal ya under-approval schemes ki list kholein.",
       "Apni society ka naam list mein talash karein.",
     ],
-    inputs: ["Scheme lists: society name only — no login"],
+    inputs: ["MDA scheme lists: society name only — no login"],
     warnings: [
       "The MDA lists are scanned Urdu lists — read the list for your society name rather than expecting a search box.",
       "Check the society name on mda.punjab.gov.pk before paying anything for a plot in Multan.",
@@ -568,14 +569,14 @@ const INSTITUTIONS: HubInstitution[] = [
       },
       {
         q: "Do I need an account to check an MDA scheme?",
-        a: "No — the scheme lists need only the society name, with no login.",
+        a: "No — the MDA scheme lists need only the society name, with no login.",
       },
       {
         q: "Why can't I search the MDA list by typing?",
         a: "The MDA lists are published as scanned Urdu lists — you read the list for your society name.",
       },
       {
-        q: "Where do I check a Lahore scheme instead?",
+        q: "Where do I check a Lahore scheme instead of a Multan one?",
         a: "On the LDA page on this portal — LDA covers Lahore; MDA covers Multan.",
       },
       {
@@ -609,20 +610,20 @@ const INSTITUTIONS: HubInstitution[] = [
     description:
       "GDA Gujranwala scheme check: 60 approved and 191 illegal schemes listed (Nov 2026). Check by society name on gda.punjab.gov.pk.",
     intro: [
-      "The Gujranwala Development Authority publishes approved and illegal housing-scheme lists on gda.punjab.gov.pk. As of November 2026 the lists showed 60 approved and 191 illegal schemes. Checking a scheme needs only the society name — no login.",
+      "The Gujranwala Development Authority publishes approved and illegal housing-scheme lists on gda.punjab.gov.pk. As of November 2026 the lists showed 60 approved and 191 illegal schemes. Checking a Gujranwala scheme needs only the society name — the GDA lists ask for no login.",
       "The GDA covers Gujranwala and Wazirabad.",
     ],
     stepsEn: [
       "Open the GDA website at gda.punjab.gov.pk.",
-      "Open the approved schemes list or the illegal schemes list.",
-      "Search the list by the society name to see whether it is approved or illegal.",
+      "Open the GDA approved schemes list or the GDA illegal schemes list.",
+      "Search the GDA list by the society name to see whether it is approved or illegal.",
     ],
     stepsUr: [
       "GDA ki website gda.punjab.gov.pk kholein.",
-      "Approved schemes ki list ya illegal schemes ki list kholein.",
-      "Society ke naam se list mein talash karein ke woh approved hai ya illegal.",
+      "GDA ki approved schemes ki list ya illegal schemes ki list kholein.",
+      "Society ke naam se GDA ki list mein talash karein ke woh approved hai ya illegal.",
     ],
-    inputs: ["Scheme lists: society name only — no login"],
+    inputs: ["GDA scheme lists: society name only — no login"],
     warnings: [
       "Check the society name on gda.punjab.gov.pk before paying anything for a plot in Gujranwala or Wazirabad.",
     ],
@@ -637,10 +638,10 @@ const INSTITUTIONS: HubInstitution[] = [
       },
       {
         q: "Do I need an account to check a GDA scheme?",
-        a: "No — the scheme lists need only the society name, with no login.",
+        a: "No — the GDA scheme lists need only the society name, with no login.",
       },
       {
-        q: "Where do I check a Lahore scheme instead?",
+        q: "Where do I check a Lahore scheme instead of a Gujranwala one?",
         a: "On the LDA page on this portal — LDA covers Lahore; GDA covers Gujranwala and Wazirabad.",
       },
       {
@@ -859,7 +860,7 @@ INSTITUTIONS.push(
       },
       {
         q: "Where do I apply for a new licence or renewal now?",
-        a: "On Dastak at dastak.punjab.gov.pk — new applications, renewals and duplicates moved there in September 2026. Verification and the e-License stay on DLIMS.",
+        a: "On Dastak at dastak.punjab.gov.pk — new applications, renewals and duplicates moved there in September 2026. Licence verification and the e-License remain on the DLIMS portal.",
       },
       {
         q: "How do I download my e-License?",
@@ -1090,7 +1091,7 @@ INSTITUTIONS.push(
       },
       {
         q: "Can I apply for a driving licence on Dastak?",
-        a: "Yes — new licence applications, renewals and duplicates moved to Dastak from DLIMS in September 2026. Verification and the e-License stay on DLIMS.",
+        a: "Yes — new licence applications, renewals and duplicates moved to Dastak from DLIMS in September 2026. Licence verification and the e-License are still done on DLIMS, not on Dastak.",
       },
       {
         q: "Is Dastak a cash or loan scheme?",
@@ -1142,7 +1143,7 @@ INSTITUTIONS.push(
     ],
     warnings: [
       "This is the Punjab Public Service Commission at ppsc.gop.pk — not the Indian PPSC at ppsc.gov.in.",
-      "Never pay anyone who promises a PPSC job or a place on a merit list. Recruitment is by test and merit only.",
+      "Never pay anyone who promises a PPSC job or a place on a merit list. PPSC recruitment is by test and merit only.",
     ],
     faqs: [
       {
@@ -1208,13 +1209,13 @@ INSTITUTIONS.push(
       "Muthbadil ke tor par apna roll number SMS karke 800291 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Lahore roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800291",
       "Slips: slips.biselahore.com; result cards: resultcards.biselahore.com",
     ],
     warnings: [
       "For the 2nd Annual result, use the 2nd-annual roll number — not the annual one.",
-      "Only use biselahore.com and its official subdomains. Other result websites are not the board.",
+      "Only use biselahore.com and its official subdomains. Any other result website claiming BISE Lahore results is not the board.",
     ],
     faqs: [
       {
@@ -1234,7 +1235,7 @@ INSTITUTIONS.push(
         a: "On 8 December 2026 — 29,521 of 63,645 candidates passed.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Lahore result by SMS?",
         a: "Yes — send your roll number by SMS to 800291.",
       },
     ],
@@ -1269,22 +1270,22 @@ INSTITUTIONS.push(
     ],
     stepsEn: [
       "Open the official BISE Rawalpindi website at biserawalpindi.edu.pk.",
-      "Go to the result section and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "On biserawalpindi.edu.pk, go to the result section and select the exam and session.",
+      "Enter your BISE Rawalpindi roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800296.",
     ],
     stepsUr: [
       "Official BISE Rawalpindi website biserawalpindi.edu.pk kholein.",
-      "Result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "BISE Rawalpindi ki website par result section mein exam aur session muntakhib karein.",
+      "Apna BISE Rawalpindi roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800296 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Rawalpindi roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800296",
     ],
     warnings: [
-      "Only use biserawalpindi.edu.pk. Other result websites are not the board.",
+      "Only use biserawalpindi.edu.pk. Any other result website claiming BISE Rawalpindi results is not the board.",
     ],
     faqs: [
       {
@@ -1292,20 +1293,20 @@ INSTITUTIONS.push(
         a: "On biserawalpindi.edu.pk: select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800296.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Rawalpindi result by SMS?",
         a: "Yes — send your roll number by SMS to 800296.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE Rawalpindi roll number do I use?",
+        a: "Use the roll number printed on your BISE Rawalpindi roll number slip for the exam and session you sat.",
       },
       {
-        q: "Where do I check a Lahore result instead?",
-        a: "On the BISE Lahore page on this portal — each board has its own website and result portal.",
+        q: "Where do I check a Lahore result instead of a Rawalpindi one?",
+        a: "On the BISE Lahore page on this portal — BISE Rawalpindi and BISE Lahore each have their own website and result portal.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800296. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE Rawalpindi roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800296. If it still shows nothing, contact the BISE Rawalpindi office through biserawalpindi.edu.pk.",
       },
     ],
     related: [
@@ -1334,23 +1335,23 @@ INSTITUTIONS.push(
     description:
       "BISE Multan result: enter your roll number on bisemultan.edu.pk, or SMS the roll number to 800293. Main domain only — subdomains differ.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Multan publishes Matric and Intermediate results on bisemultan.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session.",
+      "The Board of Intermediate & Secondary Education, Multan publishes Matric and Intermediate results on bisemultan.edu.pk. On bisemultan.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800293. This page links only the main board domain: the result subdomain is cited two ways in published sources (results.bisemultan.edu.pk and web.bisemultan.edu.pk), so no subdomain is linked until a live check confirms it — use the result link on the board's own website.",
     ],
     stepsEn: [
       "Open the official BISE Multan website at bisemultan.edu.pk.",
-      "Go to the result section on the board's own website and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "Go to the result section on bisemultan.edu.pk and select the exam and session.",
+      "Enter your BISE Multan roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800293.",
     ],
     stepsUr: [
       "Official BISE Multan website bisemultan.edu.pk kholein.",
-      "Board ki apni website par result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "bisemultan.edu.pk par result section mein exam aur session muntakhib karein.",
+      "Apna BISE Multan roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800293 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Multan roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800293",
     ],
     warnings: [
@@ -1362,20 +1363,20 @@ INSTITUTIONS.push(
         a: "On bisemultan.edu.pk: use the result link on the board's own website, select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800293.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Multan result by SMS?",
         a: "Yes — send your roll number by SMS to 800293.",
       },
       {
-        q: "Why is there no direct result-subdomain link here?",
+        q: "Why is there no direct BISE Multan result-subdomain link here?",
         a: "The result subdomain is cited two ways in published sources (results.bisemultan.edu.pk and web.bisemultan.edu.pk). This page links only the main domain until a live check confirms the subdomain.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE Multan roll number do I use?",
+        a: "Use the roll number printed on your BISE Multan roll number slip for the exam and session you sat.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800293. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE Multan roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800293. If it still shows nothing, contact the BISE Multan office through bisemultan.edu.pk.",
       },
     ],
     related: [
@@ -1404,27 +1405,27 @@ INSTITUTIONS.push(
     description:
       "BISE Faisalabad result: enter your roll number on bisefsd.edu.pk, or SMS the roll number to 800240.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Faisalabad publishes Matric and Intermediate results on bisefsd.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session.",
+      "The Board of Intermediate & Secondary Education, Faisalabad publishes Matric and Intermediate results on bisefsd.edu.pk. On bisefsd.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800240.",
     ],
     stepsEn: [
       "Open the official BISE Faisalabad website at bisefsd.edu.pk.",
-      "Go to the result section and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "On bisefsd.edu.pk, go to the result section and select the exam and session.",
+      "Enter your BISE Faisalabad roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800240.",
     ],
     stepsUr: [
       "Official BISE Faisalabad website bisefsd.edu.pk kholein.",
-      "Result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "BISE Faisalabad ki website par result section mein exam aur session muntakhib karein.",
+      "Apna BISE Faisalabad roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800240 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Faisalabad roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800240",
     ],
     warnings: [
-      "Only use bisefsd.edu.pk. Other result websites are not the board.",
+      "Only use bisefsd.edu.pk. Any other result website claiming BISE Faisalabad results is not the board.",
     ],
     faqs: [
       {
@@ -1432,20 +1433,20 @@ INSTITUTIONS.push(
         a: "On bisefsd.edu.pk: select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800240.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Faisalabad result by SMS?",
         a: "Yes — send your roll number by SMS to 800240.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE Faisalabad roll number do I use?",
+        a: "Use the roll number printed on your BISE Faisalabad roll number slip for the exam and session you sat.",
       },
       {
-        q: "Where do I check a Lahore result instead?",
-        a: "On the BISE Lahore page on this portal — each board has its own website and result portal.",
+        q: "Where do I check a Lahore result instead of a Faisalabad one?",
+        a: "On the BISE Lahore page on this portal — BISE Faisalabad and BISE Lahore each have their own website and result portal.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800240. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE Faisalabad roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800240. If it still shows nothing, contact the BISE Faisalabad office through bisefsd.edu.pk.",
       },
     ],
     related: [
@@ -1477,27 +1478,27 @@ INSTITUTIONS.push(
     description:
       "BISE Gujranwala result: enter your roll number on bisegrw.edu.pk, or SMS the roll number to 800299.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Gujranwala publishes Matric and Intermediate results on bisegrw.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session. Matric 2nd Annual 2026 saw 20,649 of 42,014 candidates pass (49.15%).",
+      "The Board of Intermediate & Secondary Education, Gujranwala publishes Matric and Intermediate results on bisegrw.edu.pk. On bisegrw.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session. Matric 2nd Annual 2026 saw 20,649 of 42,014 candidates pass (49.15%).",
       "You can also check by SMS: send your roll number to 800299.",
     ],
     stepsEn: [
       "Open the official BISE Gujranwala website at bisegrw.edu.pk.",
-      "Go to the result section and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "On bisegrw.edu.pk, go to the result section and select the exam and session.",
+      "Enter your BISE Gujranwala roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800299.",
     ],
     stepsUr: [
       "Official BISE Gujranwala website bisegrw.edu.pk kholein.",
-      "Result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "BISE Gujranwala ki website par result section mein exam aur session muntakhib karein.",
+      "Apna BISE Gujranwala roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800299 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Gujranwala roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800299",
     ],
     warnings: [
-      "Only use bisegrw.edu.pk. Other result websites are not the board.",
+      "Only use bisegrw.edu.pk. Any other result website claiming BISE Gujranwala results is not the board.",
     ],
     faqs: [
       {
@@ -1505,7 +1506,7 @@ INSTITUTIONS.push(
         a: "On bisegrw.edu.pk: select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800299.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Gujranwala result by SMS?",
         a: "Yes — send your roll number by SMS to 800299.",
       },
       {
@@ -1513,12 +1514,12 @@ INSTITUTIONS.push(
         a: "20,649 of 42,014 candidates passed (49.15%).",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE Gujranwala roll number do I use?",
+        a: "Use the roll number printed on your BISE Gujranwala roll number slip for the exam and session you sat.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800299. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE Gujranwala roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800299. If it still shows nothing, contact the BISE Gujranwala office through bisegrw.edu.pk.",
       },
     ],
     related: [
@@ -1547,27 +1548,27 @@ INSTITUTIONS.push(
     description:
       "BISE Bahawalpur result: enter your roll number on bisebwp.edu.pk, or SMS the roll number to 800298.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Bahawalpur publishes Matric and Intermediate results on bisebwp.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session.",
+      "The Board of Intermediate & Secondary Education, Bahawalpur publishes Matric and Intermediate results on bisebwp.edu.pk. On bisebwp.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800298.",
     ],
     stepsEn: [
       "Open the official BISE Bahawalpur website at bisebwp.edu.pk.",
-      "Go to the result section and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "On bisebwp.edu.pk, go to the result section and select the exam and session.",
+      "Enter your BISE Bahawalpur roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800298.",
     ],
     stepsUr: [
       "Official BISE Bahawalpur website bisebwp.edu.pk kholein.",
-      "Result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "BISE Bahawalpur ki website par result section mein exam aur session muntakhib karein.",
+      "Apna BISE Bahawalpur roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800298 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Bahawalpur roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800298",
     ],
     warnings: [
-      "Only use bisebwp.edu.pk. Other result websites are not the board.",
+      "Only use bisebwp.edu.pk. Any other result website claiming BISE Bahawalpur results is not the board.",
     ],
     faqs: [
       {
@@ -1575,20 +1576,20 @@ INSTITUTIONS.push(
         a: "On bisebwp.edu.pk: select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800298.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Bahawalpur result by SMS?",
         a: "Yes — send your roll number by SMS to 800298.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE Bahawalpur roll number do I use?",
+        a: "Use the roll number printed on your BISE Bahawalpur roll number slip for the exam and session you sat.",
       },
       {
-        q: "Where do I check a Multan result instead?",
-        a: "On the BISE Multan page on this portal — each board has its own website and result portal.",
+        q: "Where do I check a Multan result instead of a Bahawalpur one?",
+        a: "On the BISE Multan page on this portal — BISE Bahawalpur and BISE Multan each have their own website and result portal.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800298. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE Bahawalpur roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800298. If it still shows nothing, contact the BISE Bahawalpur office through bisebwp.edu.pk.",
       },
     ],
     related: [
@@ -1617,23 +1618,23 @@ INSTITUTIONS.push(
     description:
       "BISE Sargodha result: enter your roll number on bisesargodha.edu.pk, or SMS the roll number to 800290. Main domain only — subdomains differ.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Sargodha publishes Matric and Intermediate results on bisesargodha.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session.",
+      "The Board of Intermediate & Secondary Education, Sargodha publishes Matric and Intermediate results on bisesargodha.edu.pk. On bisesargodha.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800290. This page links only the main board domain: the result subdomain is cited as results.bisesargodha.edu.pk in the verification sources without an independent confirmation, so use the result link on the board's own website.",
     ],
     stepsEn: [
       "Open the official BISE Sargodha website at bisesargodha.edu.pk.",
-      "Go to the result section on the board's own website and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "Go to the result section on bisesargodha.edu.pk and select the exam and session.",
+      "Enter your BISE Sargodha roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800290.",
     ],
     stepsUr: [
       "Official BISE Sargodha website bisesargodha.edu.pk kholein.",
-      "Board ki apni website par result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "bisesargodha.edu.pk par result section mein exam aur session muntakhib karein.",
+      "Apna BISE Sargodha roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800290 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Sargodha roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800290",
     ],
     warnings: [
@@ -1645,20 +1646,20 @@ INSTITUTIONS.push(
         a: "On bisesargodha.edu.pk: use the result link on the board's own website, select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800290.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Sargodha result by SMS?",
         a: "Yes — send your roll number by SMS to 800290.",
       },
       {
-        q: "Why is there no direct result-subdomain link here?",
+        q: "Why is there no direct BISE Sargodha result-subdomain link here?",
         a: "The result subdomain is cited in published sources without an independent confirmation in verification, so this page links only the main domain — use the result link on the board's own website.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE Sargodha roll number do I use?",
+        a: "Use the roll number printed on your BISE Sargodha roll number slip for the exam and session you sat.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800290. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE Sargodha roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800290. If it still shows nothing, contact the BISE Sargodha office through bisesargodha.edu.pk.",
       },
     ],
     related: [
@@ -1687,27 +1688,27 @@ INSTITUTIONS.push(
     description:
       "BISE Sahiwal result: enter your roll number on bisesahiwal.edu.pk, or SMS the roll number to 800292.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Sahiwal publishes Matric and Intermediate results on bisesahiwal.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session.",
+      "The Board of Intermediate & Secondary Education, Sahiwal publishes Matric and Intermediate results on bisesahiwal.edu.pk. On bisesahiwal.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800292.",
     ],
     stepsEn: [
       "Open the official BISE Sahiwal website at bisesahiwal.edu.pk.",
-      "Go to the result section and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "On bisesahiwal.edu.pk, go to the result section and select the exam and session.",
+      "Enter your BISE Sahiwal roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800292.",
     ],
     stepsUr: [
       "Official BISE Sahiwal website bisesahiwal.edu.pk kholein.",
-      "Result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "BISE Sahiwal ki website par result section mein exam aur session muntakhib karein.",
+      "Apna BISE Sahiwal roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800292 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE Sahiwal roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800292",
     ],
     warnings: [
-      "Only use bisesahiwal.edu.pk. Other result websites are not the board.",
+      "Only use bisesahiwal.edu.pk. Any other result website claiming BISE Sahiwal results is not the board.",
     ],
     faqs: [
       {
@@ -1715,20 +1716,20 @@ INSTITUTIONS.push(
         a: "On bisesahiwal.edu.pk: select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800292.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE Sahiwal result by SMS?",
         a: "Yes — send your roll number by SMS to 800292.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE Sahiwal roll number do I use?",
+        a: "Use the roll number printed on your BISE Sahiwal roll number slip for the exam and session you sat.",
       },
       {
-        q: "Where do I check a Multan result instead?",
-        a: "On the BISE Multan page on this portal — each board has its own website and result portal.",
+        q: "Where do I check a Multan result instead of a Sahiwal one?",
+        a: "On the BISE Multan page on this portal — BISE Sahiwal and BISE Multan each have their own website and result portal.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800292. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE Sahiwal roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800292. If it still shows nothing, contact the BISE Sahiwal office through bisesahiwal.edu.pk.",
       },
     ],
     related: [
@@ -1757,27 +1758,27 @@ INSTITUTIONS.push(
     description:
       "BISE DG Khan result: enter your roll number on bisedgkhan.edu.pk, or SMS the roll number to 800295.",
     intro: [
-      "The Board of Intermediate & Secondary Education, DG Khan publishes Matric and Intermediate results on bisedgkhan.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session.",
+      "The Board of Intermediate & Secondary Education, DG Khan publishes Matric and Intermediate results on bisedgkhan.edu.pk. On bisedgkhan.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800295.",
     ],
     stepsEn: [
       "Open the official BISE DG Khan website at bisedgkhan.edu.pk.",
-      "Go to the result section and select the exam and session.",
-      "Enter your roll number and the captcha, then submit to see your result.",
+      "On bisedgkhan.edu.pk, go to the result section and select the exam and session.",
+      "Enter your BISE DG Khan roll number and the captcha, then submit to see your result.",
       "Alternatively, send your roll number by SMS to 800295.",
     ],
     stepsUr: [
       "Official BISE DG Khan website bisedgkhan.edu.pk kholein.",
-      "Result section mein exam aur session muntakhib karein.",
-      "Roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
+      "BISE DG Khan ki website par result section mein exam aur session muntakhib karein.",
+      "Apna BISE DG Khan roll number aur captcha darj karke submit karein — natija nazar aaye ga.",
       "Muthbadil ke tor par apna roll number SMS karke 800295 par bhej dein.",
     ],
     inputs: [
-      "Roll number, plus captcha (select exam and session)",
+      "BISE DG Khan roll number, plus captcha (select exam and session)",
       "SMS: roll number to 800295",
     ],
     warnings: [
-      "Only use bisedgkhan.edu.pk. Other result websites are not the board.",
+      "Only use bisedgkhan.edu.pk. Any other result website claiming BISE DG Khan results is not the board.",
     ],
     faqs: [
       {
@@ -1785,20 +1786,20 @@ INSTITUTIONS.push(
         a: "On bisedgkhan.edu.pk: select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800295.",
       },
       {
-        q: "Can I check the result by SMS?",
+        q: "Can I check my BISE DG Khan result by SMS?",
         a: "Yes — send your roll number by SMS to 800295.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BISE DG Khan roll number do I use?",
+        a: "Use the roll number printed on your BISE DG Khan roll number slip for the exam and session you sat.",
       },
       {
-        q: "Where do I check a Multan result instead?",
-        a: "On the BISE Multan page on this portal — each board has its own website and result portal.",
+        q: "Where do I check a Multan result instead of a DG Khan one?",
+        a: "On the BISE Multan page on this portal — BISE DG Khan and BISE Multan each have their own website and result portal.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800295. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BISE DG Khan roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again, then try the SMS route to 800295. If it still shows nothing, contact the BISE DG Khan office through bisedgkhan.edu.pk.",
       },
     ],
     related: [
@@ -2188,11 +2189,11 @@ const LIVE_CARDS: HubCard[] = [
 
 export function buildHubRecords(): RouteRecord[] {
   const portal = getPortalMeta("punjab");
-  const all: HubCard[] = [...INSTITUTIONS, ...LIVE_CARDS];
+  const all: HubCard[] = [...INSTITUTIONS, ...V2_INSTITUTIONS, ...LIVE_CARDS];
   const cardsByPath = new Map(all.map((c) => [c.path, c]));
   return [
     buildPortalRecord(portal, all),
-    ...INSTITUTIONS.map((inst) =>
+    ...[...INSTITUTIONS, ...V2_INSTITUTIONS].map((inst) =>
       buildInstitutionRecord(inst, portal, cardsByPath),
     ),
   ];

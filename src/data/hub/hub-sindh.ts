@@ -25,6 +25,7 @@ import {
   type HubCard,
   type HubInstitution,
 } from "./hubTypes";
+import { V2_INSTITUTIONS } from "./hub-sindh-v2";
 
 const EVIDENCE = "hub-verify-sindh-kpk-balochistan-2026-12-10.md, Sindh table";
 
@@ -225,6 +226,7 @@ const INSTITUTIONS: HubInstitution[] = [
     warnings: [
       "TRACS replaced the old CTPL portal in October 2025 — do not use CTPL links.",
       "TRACS covers the camera cities Karachi, Hyderabad and Sukkur.",
+      "One later guide cites challan.sindhpolice.gov.pk as the TRACS e-ticket address instead of tracs.sindhpolice.gov.pk — the two addresses conflict and neither has been confirmed live from our research network, so use the link above first; a live-browser re-check is still owed.",
       "Verification note: this portal's address is confirmed by guides that read the live portal, but the direct fetch failed from the research network — a live-browser re-check is recommended.",
     ],
     helpline: "1915",
@@ -445,12 +447,12 @@ const INSTITUTIONS: HubInstitution[] = [
     ],
     inputs: [
       "Candidate account: CNIC, mobile number, email",
-      "Per advertisement: education and domicile details",
+      "Education and domicile details, as the SPSC advertisement states",
       "Fee: Rs 500 per post via PSID/1Bill (Ad 07/2026)",
     ],
     warnings: [
       "The mirror spsc.gos.pk serves the same site as spsc.gov.pk — it is not a different body.",
-      "Never pay anyone who promises an SPSC job or a guaranteed result. Recruitment is by test and merit only.",
+      "Never pay anyone who promises an SPSC job or a guaranteed result. SPSC recruitment is by test and merit only.",
     ],
     helpline: "022-9200694",
     faqs: [
@@ -510,13 +512,13 @@ INSTITUTIONS.push(
     stepsEn: [
       "Open the official BIEK website at biek.edu.pk.",
       "Go to Result Declaration and choose your class, group and year to open the gazette PDF.",
-      "Find your seat (roll) number in the gazette.",
+      "Find your seat (roll) number in the BIEK gazette.",
       "Alternatively, use the online-result portal with your roll number, name, mobile number and the maths check.",
     ],
     stepsUr: [
       "Official BIEK website biek.edu.pk kholein.",
       "Result Declaration mein apni class, group aur year muntakhib karke gazette PDF kholein.",
-      "Gazette mein apna seat (roll) number talash karein.",
+      "BIEK ki gazette mein apna seat (roll) number talash karein.",
       "Muthbadil ke tor par online-result portal par roll number, naam, mobile number aur maths check se natija dekhein.",
     ],
     inputs: [
@@ -582,7 +584,7 @@ INSTITUTIONS.push(
     stepsEn: [
       "Open the official BSEK website at bsek.edu.pk.",
       "Go to the result section on the board's own website and select the exam (Matric) and session.",
-      "Enter your roll number and submit to see your result.",
+      "Enter your BSEK roll number and submit to see your Matric result.",
     ],
     stepsUr: [
       "Official BSEK website bsek.edu.pk kholein.",
@@ -610,12 +612,12 @@ INSTITUTIONS.push(
         a: "\"BISE Karachi\" is two boards: BIEK (Intermediate, biek.edu.pk) and BSEK (Matric, bsek.edu.pk). Check the board for your class.",
       },
       {
-        q: "Which roll number do I use?",
-        a: "The roll number for the exam and session you sat — the same roll number printed on your roll number slip for that exam.",
+        q: "Which BSEK Karachi roll number do I use?",
+        a: "Use the roll number printed on your BSEK Karachi roll number slip for the Matric exam and session you sat.",
       },
       {
-        q: "What if my roll number shows no result?",
-        a: "Check the roll number and the exam/session selection again. If it still shows nothing, contact the board office through the official website.",
+        q: "What if my BSEK Karachi roll number shows no result?",
+        a: "Check the roll number and the exam/session selection again. If it still shows nothing, contact the BSEK Karachi office through bsek.edu.pk.",
       },
     ],
     related: [
@@ -679,8 +681,8 @@ INSTITUTIONS.push(
         a: "The SSC-I Science gazette was announced on the BISE Hyderabad homepage on 9 December 2026.",
       },
       {
-        q: "What if my seat number is not in the gazette?",
-        a: "Check the number and the exam link again — gazettes are per exam. If it is still missing, contact the board office through the official website.",
+        q: "What if my BISE Hyderabad seat number is not in the gazette?",
+        a: "Check the number and the exam link again — gazettes are per exam. If it is still missing, contact the BISE Hyderabad board office through biseh.edu.pk.",
       },
     ],
     related: [
@@ -715,12 +717,12 @@ INSTITUTIONS.push(
     stepsEn: [
       "Open the official BISE Sukkur website at bisesuksindh.edu.pk.",
       "Open the result gazette PDF for your exam (also split by district).",
-      "Find your seat (roll) number in the gazette.",
+      "Find your seat (roll) number in the BISE Sukkur gazette.",
     ],
     stepsUr: [
       "Official BISE Sukkur website bisesuksindh.edu.pk kholein.",
       "Apne exam ki result gazette PDF kholein (zila ke hisab se bhi taqseem hai).",
-      "Gazette mein apna seat (roll) number talash karein.",
+      "BISE Sukkur ki gazette mein apna seat (roll) number talash karein.",
     ],
     inputs: ["Seat (roll) number — result is a gazette PDF (also split by district)"],
     warnings: [
@@ -740,8 +742,8 @@ INSTITUTIONS.push(
         a: "No — bisesukkur.edu.pk appears in one guide but is not the verified address. Use bisesuksindh.edu.pk.",
       },
       {
-        q: "What if my seat number is not in the gazette?",
-        a: "Check the number and the exam gazette again — gazettes are per exam and split by district. If it is still missing, contact the board office through the official website.",
+        q: "What if my BISE Sukkur seat number is not in the gazette?",
+        a: "Check the number and the exam gazette again — gazettes are per exam and split by district. If it is still missing, contact the BISE Sukkur board office through bisesuksindh.edu.pk.",
       },
       {
         q: "Where do I check a Hyderabad result instead?",
@@ -774,20 +776,20 @@ INSTITUTIONS.push(
     description:
       "BISE Larkana result: enter your seat (roll) number on biselrk.edu.pk. Covers Larkana, Qambar Shahdadkot, Shikarpur, Jacobabad, Kashmore.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Larkana publishes results on biselrk.edu.pk. Check with your seat (roll) number through the result search form, as the board's guides describe. The board covers Larkana, Qambar Shahdadkot, Shikarpur, Jacobabad, Kashmore and two Dadu talukas.",
+      "The Board of Intermediate & Secondary Education, Larkana publishes results on biselrk.edu.pk. Check with your seat (roll) number through the result search form on biselrk.edu.pk, as the board's guides describe. The board covers Larkana, Qambar Shahdadkot, Shikarpur, Jacobabad, Kashmore and two Dadu talukas.",
       "The address biselrk.com appears in two directories — it is not the verified address; use biselrk.edu.pk. The board's own site spells the city \"Larkano\".",
     ],
     stepsEn: [
       "Open the official BISE Larkana website at biselrk.edu.pk.",
-      "Go to the result search form.",
-      "Enter your seat (roll) number and submit to see your result.",
+      "Go to the result search form on biselrk.edu.pk.",
+      "Enter your seat (roll) number on the BISE Larkana form and submit to see your result.",
     ],
     stepsUr: [
       "Official BISE Larkana website biselrk.edu.pk kholein.",
-      "Result search form par jayein.",
-      "Apna seat (roll) number darj karke submit karein — natija nazar aaye ga.",
+      "biselrk.edu.pk par result search form par jayein.",
+      "Apna BISE Larkana seat (roll) number darj karke submit karein — natija nazar aaye ga.",
     ],
-    inputs: ["Seat (roll) number, via the result search form"],
+    inputs: ["Seat (roll) number, via the BISE Larkana result search form"],
     warnings: [
       "Use biselrk.edu.pk only — biselrk.com appears in two directories but is not the verified address.",
     ],
@@ -809,8 +811,8 @@ INSTITUTIONS.push(
         a: "That is how the board's own site spells the city name.",
       },
       {
-        q: "What if my seat number shows no result?",
-        a: "Check the number again, then contact the board office through the official website.",
+        q: "What if my BISE Larkana seat number shows no result?",
+        a: "Check the number again, then contact the BISE Larkana board office through biselrk.edu.pk.",
       },
     ],
     related: [
@@ -839,20 +841,20 @@ INSTITUTIONS.push(
     description:
       "BISE Mirpurkhas result: enter your seat (roll) number on bisempk.edu.pk. Covers Mirpurkhas, Umerkot, Tharparkar.",
     intro: [
-      "The Board of Intermediate & Secondary Education, Mirpurkhas publishes results on bisempk.edu.pk. Check with your seat (roll) number through the result search form, as the board's guides describe. Online enrolment runs at online.bisempk.edu.pk.",
+      "The Board of Intermediate & Secondary Education, Mirpurkhas publishes results on bisempk.edu.pk. Check with your seat (roll) number through the result search form on bisempk.edu.pk, as the board's guides describe. Online enrolment runs at online.bisempk.edu.pk.",
       "The board covers Mirpurkhas, Umerkot and Tharparkar. The address bisemirpurkhas.edu.pk appears in two directories — it is not the verified address; use bisempk.edu.pk.",
     ],
     stepsEn: [
       "Open the official BISE Mirpurkhas website at bisempk.edu.pk.",
-      "Go to the result search form.",
-      "Enter your seat (roll) number and submit to see your result.",
+      "Go to the result search form on bisempk.edu.pk.",
+      "Enter your seat (roll) number on the BISE Mirpurkhas form and submit to see your result.",
     ],
     stepsUr: [
       "Official BISE Mirpurkhas website bisempk.edu.pk kholein.",
-      "Result search form par jayein.",
-      "Apna seat (roll) number darj karke submit karein — natija nazar aaye ga.",
+      "bisempk.edu.pk par result search form par jayein.",
+      "Apna BISE Mirpurkhas seat (roll) number darj karke submit karein — natija nazar aaye ga.",
     ],
-    inputs: ["Seat (roll) number, via the result search form"],
+    inputs: ["Seat (roll) number, via the BISE Mirpurkhas result search form"],
     warnings: [
       "Use bisempk.edu.pk only — bisemirpurkhas.edu.pk appears in two directories but is not the verified address.",
     ],
@@ -874,8 +876,8 @@ INSTITUTIONS.push(
         a: "At online.bisempk.edu.pk.",
       },
       {
-        q: "What if my seat number shows no result?",
-        a: "Check the number again, then contact the board office through the official website.",
+        q: "What if my BISE Mirpurkhas seat number shows no result?",
+        a: "Check the number again, then contact the BISE Mirpurkhas board office through bisempk.edu.pk.",
       },
     ],
     related: [
@@ -960,11 +962,11 @@ const LIVE_CARDS: HubCard[] = [
 
 export function buildHubRecords(): RouteRecord[] {
   const portal = getPortalMeta("sindh");
-  const all: HubCard[] = [...INSTITUTIONS, ...LIVE_CARDS];
+  const all: HubCard[] = [...INSTITUTIONS, ...V2_INSTITUTIONS, ...LIVE_CARDS];
   const cardsByPath = new Map(all.map((c) => [c.path, c]));
   return [
     buildPortalRecord(portal, all),
-    ...INSTITUTIONS.map((inst) =>
+    ...[...INSTITUTIONS, ...V2_INSTITUTIONS].map((inst) =>
       buildInstitutionRecord(inst, portal, cardsByPath),
     ),
   ];

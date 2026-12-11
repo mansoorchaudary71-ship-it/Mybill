@@ -11,12 +11,44 @@
  * pages (which are not hub pages and are not rendered here).
  */
 
-import type { ReactElement } from "react";
+import { lazy, Suspense, type ReactElement } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ContentBlocks } from "../ContentBlocks";
 import { getRoute } from "../../router/routes";
 import { useRouteLocation } from "../../router/router";
-import { HUB_DISCLAIMER, categoryLabel } from "../../data/hub/hubTypes";
+import {
+  HUB_DISCLAIMER,
+  categoryLabel,
+  type DiagramId,
+} from "../../data/hub/hubTypes";
+
+/**
+ * In-content schematic diagram (src/data/hub/diagrams.ts), loaded
+ * LAZILY: diagrams.ts is its own chunk, fetched only on institution
+ * pages that set `diagram`. InstitutionPage itself already lives in
+ * the lazy hub chunk (hubTypes is only ever reached through
+ * ensureHubRoutes' dynamic import in routes.ts), so diagrams.ts never
+ * enters the client main chunk either way — the lazy import is belt
+ * and braces, and keeps the hub chunk itself lean.
+ */
+const DiagramFigure = lazy(() =>
+  import("../../data/hub/diagrams").then((mod) => ({
+    default: function DiagramFigureInner({ id }: { id: DiagramId }) {
+      const d = mod.DIAGRAMS[id];
+      return (
+        <figure className="space-y-2">
+          <div
+            className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-line bg-surface shadow-sm [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+            dangerouslySetInnerHTML={{ __html: d.svg }}
+          />
+          <figcaption className="text-center text-xs leading-relaxed text-ink-3">
+            {d.caption}
+          </figcaption>
+        </figure>
+      );
+    },
+  })),
+);
 
 const H1_CLASS =
   "text-2xl sm:text-3xl font-semibold tracking-[-0.01em] text-ink";
@@ -74,6 +106,15 @@ export function InstitutionPage(): ReactElement {
           <ContentBlocks blocks={content} />
         </section>
       )}
+
+      {/* In-content schematic diagram — sample only, fictitious
+          numbers. Shown where it helps the user find the input the
+          official portal asks for. */}
+      {inst.diagram ? (
+        <Suspense fallback={null}>
+          <DiagramFigure id={inst.diagram} />
+        </Suspense>
+      ) : null}
 
       {/* Primary CTA — the verified official portal (or the app, where
           the service has no website, or an internal next step where the

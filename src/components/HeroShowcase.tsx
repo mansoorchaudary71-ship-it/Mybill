@@ -224,6 +224,9 @@ export function HeroShowcase() {
         {/* Right: pile of bills, overlapping the card's top edge on desktop */}
         <div className="relative -mt-2 lg:-mt-10 lg:-mb-2">
           <BillPileSvg className="h-auto w-full max-w-[520px] mx-auto drop-shadow-sm" />
+          <p className="mt-1 text-center text-xs text-slate-600">
+            Sample bills shown — illustration only, not real bills.
+          </p>
         </div>
       </div>
     </section>

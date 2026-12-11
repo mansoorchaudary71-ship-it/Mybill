@@ -31,6 +31,18 @@ export const routes: RouteRecord[] = [
       },
       {
         "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
         "@type": "Organization",
         name: "MyBillPak",
         url: `${SITE_URL}/`,

@@ -14,7 +14,7 @@ import { useMemo, useState, type ReactElement } from "react";
 import { Search, X } from "lucide-react";
 import { FaqAccordion } from "../ContentBlocks";
 import { getRoute } from "../../router/routes";
-import { useRouteLocation, toHref } from "../../router/router";
+import { useRouteLocation, toHref, publicAsset } from "../../router/router";
 import {
   HUB_CATEGORIES,
   HUB_DISCLAIMER,
@@ -111,16 +111,39 @@ export function PortalPage(): ReactElement {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <section className="pt-2 space-y-3">
-        <h1 className={H1_CLASS}>{portal.name}</h1>
-        <p className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch]">
-          {portal.intro[0]}
-        </p>
-        <p className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch]">
+      {/* Header — HeroShowcase gradient panel with the portal's
+          original emblem on a white badge (the art is dark green, so
+          never a dark-green chip) and the name in bold display type. */}
+      <section
+        className="rounded-[28px] p-6 sm:p-8"
+        style={{
+          background:
+            "linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 45%, #0D9488 100%)",
+          boxShadow:
+            "inset 0 0 0 1px rgba(255,255,255,0.6), 0 18px 40px -18px rgba(13,148,136,0.45)",
+        }}
+      >
+        <div className="flex items-start gap-4 sm:gap-5">
+          <span className="inline-flex h-20 sm:h-24 shrink-0 items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-900/10">
+            <img
+              src={publicAsset(portal.emblem)}
+              alt={`${portal.short} government emblem`}
+              className="h-16 sm:h-20 w-auto max-w-[104px] object-contain"
+            />
+          </span>
+          <div className="min-w-0 space-y-3">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-slate-900">
+              {portal.name}
+            </h1>
+            <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch]">
+              {portal.intro[0]}
+            </p>
+          </div>
+        </div>
+        <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3">
           {portal.intro[1]}
         </p>
-        <p className="text-sm font-medium text-ink-3">
+        <p className="text-sm font-medium text-slate-600 mt-3">
           {cards.length} institutions ·{" "}
           {cards.filter((c) => c.mode === "A").length} instant checks ·{" "}
           {cards.filter((c) => c.mode === "B").length} official portals
@@ -209,7 +232,7 @@ export function PortalPage(): ReactElement {
             No institutions match that search in {portal.short}.
           </p>
           <p className="text-sm text-ink-2">
-            Try a different word — or search all 109 institutions from the
+            Try a different word — or search all 177 institutions from the
             home page.
           </p>
           <button

@@ -500,7 +500,7 @@ export const routes: RouteRecord[] = [
     heading: "Privacy Policy",
     title: "Privacy Policy 2026 | MyBillPak",
     description:
-      "This Privacy Policy explains what MyBillPak stores: your saved bills and reference numbers live only in your browser — every key listed. No accounts, no database, no tracking cookies.",
+      "Privacy Policy: what MyBillPak stores — saved bills and reference numbers live only in your browser. No accounts, no database, no tracking cookies.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "Privacy at a glance" },

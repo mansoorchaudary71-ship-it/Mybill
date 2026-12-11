@@ -144,7 +144,7 @@ export function HubSearch(): ReactElement {
       ) : null}
       {showHint ? (
         <p className="text-sm text-ink-3">
-          Search 109 government services across Pakistan — by name, acronym
+          Search 177 government services across Pakistan — by name, acronym
           or task. Results link to the service&apos;s own page on this site.
         </p>
       ) : null}

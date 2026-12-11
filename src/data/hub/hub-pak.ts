@@ -19,6 +19,7 @@ import {
   type HubCard,
   type HubInstitution,
 } from "./hubTypes";
+import { V2_INSTITUTIONS } from "./hub-pak-v2";
 
 const EVIDENCE = "hub-verify-pak-punjab-2026-12-10.md, PAK table";
 
@@ -149,7 +150,7 @@ const INSTITUTIONS: HubInstitution[] = [
         a: "Yes. The portal covers federal and provincial departments — you choose the department when you file the complaint.",
       },
       {
-        q: "What do I need to register?",
+        q: "What do I need to register on the Pakistan Citizen Portal?",
         a: "Your CNIC and a mobile number you can receive an SMS OTP on. Registration works on the app and on the web at web.citizenportal.gov.pk.",
       },
       {
@@ -1466,11 +1467,11 @@ const LIVE_CARDS: HubCard[] = [
 
 export function buildHubRecords(): RouteRecord[] {
   const portal = getPortalMeta("pak");
-  const all: HubCard[] = [...INSTITUTIONS, ...LIVE_CARDS];
+  const all: HubCard[] = [...INSTITUTIONS, ...V2_INSTITUTIONS, ...LIVE_CARDS];
   const cardsByPath = new Map(all.map((c) => [c.path, c]));
   return [
     buildPortalRecord(portal, all),
-    ...INSTITUTIONS.map((inst) =>
+    ...[...INSTITUTIONS, ...V2_INSTITUTIONS].map((inst) =>
       buildInstitutionRecord(inst, portal, cardsByPath),
     ),
   ];
