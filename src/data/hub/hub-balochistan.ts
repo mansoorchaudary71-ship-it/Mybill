@@ -30,6 +30,7 @@ const EVIDENCE =
 const INSTITUTIONS: HubInstitution[] = [
   {
     slug: "qwasa-quetta-bill",
+    diagram: "bill-water",
     path: "/institution/qwasa-quetta-bill/",
     portal: "balochistan",
     name: "Q-WASA Quetta — Water Bill",
@@ -104,6 +105,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "balochistan-land-record",
+    diagram: "fard-balochistan",
     path: "/institution/balochistan-land-record/",
     portal: "balochistan",
     name: "Balochistan Land Record — Fard (Guide)",
@@ -183,6 +185,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "balochistan-vehicle-verification",
+    diagram: "vehicle-reg-balochistan",
     path: "/institution/balochistan-vehicle-verification/",
     portal: "balochistan",
     name: "Balochistan Excise — Vehicle Verification & Tax",
@@ -257,6 +260,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "quetta-driving-licence-verification",
+    diagram: "licence-quetta",
     path: "/institution/quetta-driving-licence-verification/",
     portal: "balochistan",
     name: "Quetta Traffic Police — Driving Licence Verification",
@@ -325,6 +329,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bpsc-jobs",
+    diagram: "psid-bpsc",
     path: "/institution/bpsc-jobs/",
     portal: "balochistan",
     name: "BPSC — Jobs, Apply & Results",
@@ -399,6 +404,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bbise-quetta-result",
+    diagram: "roll-bbise-quetta",
     path: "/institution/bbise-quetta-result/",
     portal: "balochistan",
     name: "BBISE Quetta — Result",

@@ -87,7 +87,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "SBTE Karachi result roll number DAE DIT diploma technical board",
     evidence: `${EVIDENCE}, S1 SBTE row`,
-    diagram: "roll-number-slip",
+    diagram: "roll-sbte-karachi",
   },
   {
     slug: "sindh-trade-testing-board-result",
@@ -162,7 +162,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "Sindh Trade Testing Board result gazette STEVTA admission centre trade",
     evidence: `${EVIDENCE}, S2 Sindh Trade Testing Board row`,
-    diagram: "roll-number-slip",
+    diagram: "roll-sindh-ttb",
   },
   {
     slug: "sef-sindh-scholarship",
@@ -234,7 +234,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "SEF Sindh scholarship SSESP apply Sindh Education Foundation",
     evidence: `${EVIDENCE}, S3 SEF Scholarship row`,
-    diagram: "scholarship-form",
+    diagram: "scholarship-sef",
   },
   {
     slug: "sindh-zakat-guzara-allowance",
@@ -523,7 +523,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "SRB Sindh sales tax e-filing SST-03 PSID NTN",
     evidence: `${EVIDENCE}, S7 SRB e-Filing row`,
-    diagram: "tax-form",
+    diagram: "tax-sst03",
   },
   {
     slug: "kda-karachi-complaint",

@@ -92,7 +92,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "KPBTE Peshawar result roll number DAE technical board Hayatabad",
     evidence: `${EVIDENCE}, K1 KPBTE row`,
-    diagram: "roll-number-slip",
+    diagram: "roll-kpbte",
   },
   {
     slug: "kp-trade-testing-board-result",
@@ -164,7 +164,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "KP Trade Testing Board result gazette institute DIT KPTTB",
     evidence: `${EVIDENCE}, K2 KP Trade Testing Board row`,
-    diagram: "roll-number-slip",
+    diagram: "roll-kpttb",
   },
   {
     slug: "kp-retp-youth-grant",
@@ -381,7 +381,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "KP Sehat Card Plus eligibility CNIC SMS 8500 9780 health card",
     evidence: `${EVIDENCE}, K5 KP Sehat Card Plus row`,
-    diagram: "health-card",
+    diagram: "cnic-card",
   },
   {
     slug: "kp-e-stamping-eregistry",
@@ -458,7 +458,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "KP e-Stamping e-Registry Challan 32-A stamp verification Bank of Khyber",
     evidence: `${EVIDENCE}, K6 KP e-Stamping + e-Registry row`,
-    diagram: "challan-psid",
+    diagram: "challan-32a-kp",
   },
   {
     slug: "kp-ehsaas-naujawan-loan",
@@ -533,7 +533,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "KP Ehsaas Naujawan loan interest-free youth Bank of Khyber Akhuwat",
     evidence: `${EVIDENCE}, K7 KP Ehsaas Naujawan Programme row`,
-    diagram: "loan-form",
+    diagram: "loan-business-ehsaas",
   },
   {
     slug: "dastak-kp-citizen-portal",
@@ -610,7 +610,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "Dastak KP citizen portal ecitizen learner permit licence renewal duplicate",
     evidence: `${EVIDENCE}, K8 Dastak KP Citizen Portal row`,
-    diagram: "licence-card",
+    diagram: "cnic-card",
   },
   {
     slug: "pda-peshawar-housing-schemes",
@@ -758,6 +758,6 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "KPRA sales tax e-filing KST-03 PSID NTN KNTN taxpayer search",
     evidence: `${EVIDENCE}, K10 KPRA e-Filing row`,
-    diagram: "tax-form",
+    diagram: "tax-kst03",
   },
 ];

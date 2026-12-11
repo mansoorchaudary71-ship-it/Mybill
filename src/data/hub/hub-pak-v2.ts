@@ -94,7 +94,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords:
       "PM Youth Business Loan PMYB&ALS Digital Youth Hub pmyp business loan agriculture loan",
-    diagram: "loan-form",
+    diagram: "loan-business-pmyb",
     evidence: `${EVIDENCE}, P1 PMYB&ALS row`,
   },
   {
@@ -172,7 +172,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "bisp-8171-eligibility",
     ],
     keywords: "Akhuwat interest free loan Qarz-e-Hasna branch guarantor",
-    diagram: "loan-form",
+    diagram: "loan-akhuwat",
     evidence: `${EVIDENCE}, P2 Akhuwat row`,
   },
   {
@@ -248,7 +248,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "bisp-8171-eligibility",
     ],
     keywords: "EOBI pension check insured person contribution claim status",
-    diagram: "cnic-card",
+    diagram: "eobi-card",
     evidence: `${EVIDENCE}, P3 EOBI row`,
   },
   {
@@ -482,7 +482,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "digiskills-free-courses",
     ],
     keywords: "HEC scholarships eportal overseas MS PhD Commonwealth need based",
-    diagram: "scholarship-form",
+    diagram: "scholarship-hec",
     evidence: `${EVIDENCE}, P6 HEC Scholarships row`,
   },
   {
@@ -706,7 +706,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "pta-dirbs-imei-check",
     ],
     keywords: "Pakistan Post tracking EMTTS parcel article number ep.gov.pk",
-    diagram: "bill-reference",
+    diagram: "parcel-receipt",
     evidence: `${EVIDENCE}, P9 Pakistan Post row`,
   },
   {
@@ -786,7 +786,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "pakistan-citizen-portal",
     ],
     keywords: "NEPRA electricity complaint DISCO 15 working days consumer affairs",
-    diagram: "bill-reference",
+    diagram: "bill-electric",
     evidence: `${EVIDENCE}, P10 NEPRA row`,
   },
   {
@@ -866,7 +866,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "pakistan-citizen-portal",
     ],
     keywords: "OGRA gas complaint SNGPL SSGC tracking ID 90 days",
-    diagram: "bill-reference",
+    diagram: "bill-gas",
     evidence: `${EVIDENCE}, P11 OGRA row`,
   },
   {
@@ -943,7 +943,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "bisp-8171-eligibility",
     ],
     keywords: "Workers Welfare Fund scholarship WWF children EOBI stipend",
-    diagram: "scholarship-form",
+    diagram: "scholarship-wwf",
     evidence: `${EVIDENCE}, P12 WWF scholarship row`,
   },
   {
@@ -1020,7 +1020,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "national-savings-digital",
     ],
     keywords: "Apna Ghar housing loan first time homeowner 5 percent 10 million",
-    diagram: "loan-form",
+    diagram: "loan-housing",
     evidence: `${EVIDENCE}, P13 Apna Ghar row`,
   },
 ];

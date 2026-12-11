@@ -11,7 +11,17 @@
  */
 
 import { useMemo, useState, type ReactElement } from "react";
-import { Search, X } from "lucide-react";
+import {
+  Briefcase,
+  Building2,
+  Car,
+  Landmark,
+  Receipt,
+  Search,
+  X,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { FaqAccordion } from "../ContentBlocks";
 import { getRoute } from "../../router/routes";
 import { useRouteLocation, toHref, publicAsset } from "../../router/router";
@@ -40,33 +50,94 @@ function ModeBadge({ mode }: { mode: "A" | "B" }) {
   );
 }
 
+/**
+ * SESSI-inspired card accent per category, rendered in MyBillPak's own
+ * tokens (no SESSI branding or colours wholesale): a solid top accent
+ * bar + a soft-tinted icon tile + the category label in the same text
+ * colour. Static literal classes only — Tailwind v4 scans source, so
+ * no dynamic `bg-${...}` construction.
+ */
+const CATEGORY_STYLE: Record<
+  HubCategory,
+  { bar: string; tile: string; label: string; icon: LucideIcon }
+> = {
+  utilities: {
+    bar: "bg-oneui-amber",
+    tile: "bg-oneui-amber-soft text-oneui-amber-text",
+    label: "text-oneui-amber-text",
+    icon: Zap,
+  },
+  land: {
+    bar: "bg-oneui-green",
+    tile: "bg-oneui-green-soft text-oneui-green-text",
+    label: "text-oneui-green-text",
+    icon: Landmark,
+  },
+  excise: {
+    bar: "bg-oneui-sky",
+    tile: "bg-oneui-sky-soft text-oneui-sky-text",
+    label: "text-oneui-sky-text",
+    icon: Car,
+  },
+  tax: {
+    bar: "bg-oneui-navy",
+    tile: "bg-oneui-navy-soft text-oneui-navy-text",
+    label: "text-oneui-navy-text",
+    icon: Receipt,
+  },
+  jobs: {
+    bar: "bg-oneui-violet",
+    tile: "bg-oneui-violet-soft text-oneui-violet-text",
+    label: "text-oneui-violet-text",
+    icon: Briefcase,
+  },
+  municipal: {
+    bar: "bg-oneui-teal",
+    tile: "bg-oneui-teal-soft text-oneui-teal-text",
+    label: "text-oneui-teal-text",
+    icon: Building2,
+  },
+};
+
 function InstitutionCard({ card }: { card: HubCard }) {
+  const style = CATEGORY_STYLE[card.category];
+  const Icon = style.icon;
   return (
     <a
       href={toHref(card.path)}
-      className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-2 text-left flex flex-col"
+      className="disco-card group overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm text-left flex flex-col dark:border-line"
     >
-      <span className="flex flex-wrap items-start justify-between gap-2">
-        <span className="min-w-0 text-[15px] font-semibold leading-snug text-ink group-hover:text-oneui-text transition-colors">
+      {/* Coloured top accent bar (SESSI structure, category colour). */}
+      <span aria-hidden="true" className={`block h-1.5 w-full shrink-0 ${style.bar}`} />
+      <span className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
+        <span className="flex items-start justify-between gap-3">
+          <span
+            className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${style.tile}`}
+          >
+            <Icon className="h-7 w-7" aria-hidden="true" />
+          </span>
+          <ModeBadge mode={card.mode} />
+        </span>
+        <span className="text-lg font-extrabold leading-snug tracking-[-0.01em] text-ink group-hover:text-oneui-text transition-colors">
           {card.shortName}
         </span>
-        <ModeBadge mode={card.mode} />
-      </span>
-      <span className="text-xs font-medium text-ink-3">{card.dept}</span>
-      <span className="text-sm text-ink-2 leading-relaxed line-clamp-3">
-        {card.blurb}
-      </span>
-      <span className="mt-auto flex items-center gap-2 pt-1 text-xs">
-        <span className="font-medium text-oneui-text">
-          {categoryLabel(card.category)}
-        </span>
-        {card.isNew ? (
-          <span className="inline-flex items-center rounded-full bg-oneui-amber-soft px-2 py-0.5 text-[11px] font-bold text-oneui-amber-text">
-            New
+        <span className="text-xs font-medium text-ink-3">{card.dept}</span>
+        {/* Full blurb — no line-clamp: the mobile "..." truncation is gone. */}
+        <span className="text-sm text-ink-2 leading-relaxed">{card.blurb}</span>
+        {/* Footer: category label flexes and wraps on its own; "Open →"
+            is shrink-0 + nowrap + ml-auto, so it can never be clipped. */}
+        <span className="mt-auto flex items-center gap-2 border-t border-line pt-3 text-xs">
+          <span className={`min-w-0 flex-1 font-medium ${style.label}`}>
+            {categoryLabel(card.category)}
           </span>
-        ) : null}
-        <span className="ml-auto inline-flex items-center gap-0.5 font-medium text-ink-3 group-hover:text-oneui-text">
-          Open →
+          {card.isNew ? (
+            <span className="inline-flex shrink-0 items-center rounded-full bg-oneui-amber-soft px-2 py-0.5 text-[11px] font-bold text-oneui-amber-text">
+              New
+            </span>
+          ) : null}
+          <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 font-semibold whitespace-nowrap text-ink-3 group-hover:text-oneui-text">
+            Open →
+          </span>
         </span>
       </span>
     </a>
@@ -220,7 +291,9 @@ export function PortalPage(): ReactElement {
             Showing {visible.length} of {cards.length} institutions
             {query ? ` for “${query.trim()}”` : ""}
           </p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {/* One card per row on phones (was 2 columns: tall, truncated,
+              "Open →" clipped). Two columns from sm, three from lg. */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((card) => (
               <InstitutionCard key={card.path} card={card} />
             ))}

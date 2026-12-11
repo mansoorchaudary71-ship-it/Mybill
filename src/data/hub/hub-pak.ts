@@ -26,6 +26,7 @@ const EVIDENCE = "hub-verify-pak-punjab-2026-12-10.md, PAK table";
 const INSTITUTIONS: HubInstitution[] = [
   {
     slug: "pta-dirbs-imei-check",
+    diagram: "imei-phone",
     path: "/institution/pta-dirbs-imei-check/",
     portal: "pak",
     name: "PTA DIRBS — IMEI Check",
@@ -253,6 +254,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "fbr-atl-filer-check",
+    diagram: "tax-fbr-atl",
     path: "/institution/fbr-atl-filer-check/",
     portal: "pak",
     name: "FBR ATL & IRIS — Filer Status Check",
@@ -545,6 +547,7 @@ const INSTITUTIONS: HubInstitution[] = [
 INSTITUTIONS.push(
   {
     slug: "prize-bond-draw-search",
+    diagram: "prize-bond",
     path: "/institution/prize-bond-draw-search/",
     portal: "pak",
     name: "Prize Bond Draw Search & Lists",
@@ -840,6 +843,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "fpsc-apply-result",
+    diagram: "psid-fpsc",
     path: "/institution/fpsc-apply-result/",
     portal: "pak",
     name: "FPSC — Apply Online & Results",
@@ -916,6 +920,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "hec-degree-attestation",
+    diagram: "degree-certificate",
     path: "/institution/hec-degree-attestation/",
     portal: "pak",
     name: "HEC — Degree Attestation & Equivalence",
@@ -1284,6 +1289,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bisp-8171-eligibility",
+    diagram: "cnic-card",
     path: "/institution/bisp-8171-eligibility/",
     portal: "pak",
     name: "BISP 8171 — Eligibility & Payment Check",
@@ -1356,6 +1362,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "sehat-sahulat-eligibility",
+    diagram: "cnic-card",
     path: "/institution/sehat-sahulat-eligibility/",
     portal: "pak",
     name: "Sehat Sahulat Program — Eligibility",

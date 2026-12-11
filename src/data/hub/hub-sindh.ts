@@ -32,6 +32,7 @@ const EVIDENCE = "hub-verify-sindh-kpk-balochistan-2026-12-10.md, Sindh table";
 const INSTITUTIONS: HubInstitution[] = [
   {
     slug: "sindh-zameen-land-record",
+    diagram: "fard-sindh",
     path: "/institution/sindh-zameen-land-record/",
     portal: "sindh",
     name: "Sindh Zameen — Land Record (LARMIS)",
@@ -106,6 +107,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "e-stamping-sindh",
+    diagram: "challan-32a-sindh",
     path: "/institution/e-stamping-sindh/",
     portal: "sindh",
     name: "e-Stamping Sindh — Challan 32-A",
@@ -183,6 +185,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "sindh-e-challan",
+    diagram: "challan-traffic-sindh",
     path: "/institution/sindh-e-challan/",
     portal: "sindh",
     name: "Sindh e-Challan — TRACS",
@@ -262,6 +265,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "sindh-driving-licence-verification",
+    diagram: "licence-sindh",
     path: "/institution/sindh-driving-licence-verification/",
     portal: "sindh",
     name: "Driving Licence Sindh — Verification",
@@ -338,6 +342,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "sindh-e-payments",
+    diagram: "psid-epay-sindh",
     path: "/institution/sindh-e-payments/",
     portal: "sindh",
     name: "e-Pay Sindh — Government Payments",
@@ -412,6 +417,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "spsc-jobs",
+    diagram: "psid-spsc",
     path: "/institution/spsc-jobs/",
     portal: "sindh",
     name: "SPSC — Jobs, Apply & Results",
@@ -490,6 +496,7 @@ const INSTITUTIONS: HubInstitution[] = [
 INSTITUTIONS.push(
   {
     slug: "biek-karachi-result",
+    diagram: "roll-biek-karachi",
     path: "/institution/biek-karachi-result/",
     portal: "sindh",
     name: "BIEK Karachi — Inter Result",
@@ -561,6 +568,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bsek-karachi-result",
+    diagram: "roll-bsek-karachi",
     path: "/institution/bsek-karachi-result/",
     portal: "sindh",
     name: "BSEK Karachi — Matric Result",
@@ -630,6 +638,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-hyderabad-result",
+    diagram: "roll-bise-hyderabad",
     path: "/institution/bise-hyderabad-result/",
     portal: "sindh",
     name: "BISE Hyderabad — Result Check",
@@ -695,6 +704,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-sukkur-result",
+    diagram: "roll-bise-sukkur",
     path: "/institution/bise-sukkur-result/",
     portal: "sindh",
     name: "BISE Sukkur — Result Check",
@@ -760,6 +770,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-larkana-result",
+    diagram: "roll-bise-larkana",
     path: "/institution/bise-larkana-result/",
     portal: "sindh",
     name: "BISE Larkana — Result Check",
@@ -825,6 +836,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-mirpurkhas-result",
+    diagram: "roll-bise-mirpurkhas",
     path: "/institution/bise-mirpurkhas-result/",
     portal: "sindh",
     name: "BISE Mirpurkhas — Result Check",

@@ -29,6 +29,7 @@ const EVIDENCE = "hub-verify-sindh-kpk-balochistan-2026-12-10.md, KPK table";
 const INSTITUTIONS: HubInstitution[] = [
   {
     slug: "wssp-peshawar-bill",
+    diagram: "bill-water",
     path: "/institution/wssp-peshawar-bill/",
     portal: "kpk",
     name: "WSSP Peshawar — Water & Sanitation Bill",
@@ -232,6 +233,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "kp-land-record-efard",
+    diagram: "fard-kp",
     path: "/institution/kp-land-record-efard/",
     portal: "kpk",
     name: "KP Land Record & eFard — Service Delivery Centres",
@@ -306,6 +308,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "kp-vehicle-verification",
+    diagram: "vehicle-reg-kp",
     path: "/institution/kp-vehicle-verification/",
     portal: "kpk",
     name: "KP Excise — Vehicle Verification & Token Tax",
@@ -375,6 +378,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "kp-e-challan",
+    diagram: "challan-traffic-kp",
     path: "/institution/kp-e-challan/",
     portal: "kpk",
     name: "KP Traffic Police — e-Challan Verification",
@@ -451,6 +455,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "kp-driving-licence-verification",
+    diagram: "licence-kp",
     path: "/institution/kp-driving-licence-verification/",
     portal: "kpk",
     name: "KP Driving Licence Verification",
@@ -527,6 +532,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "kppsc-jobs",
+    diagram: "psid-kppsc",
     path: "/institution/kppsc-jobs/",
     portal: "kpk",
     name: "KPPSC — Jobs, Apply & Results",
@@ -603,6 +609,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-peshawar-result",
+    diagram: "roll-bise-peshawar",
     path: "/institution/bise-peshawar-result/",
     portal: "kpk",
     name: "BISE Peshawar — Result & Gazette",
@@ -665,6 +672,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-abbottabad-result",
+    diagram: "roll-bise-abbottabad",
     path: "/institution/bise-abbottabad-result/",
     portal: "kpk",
     name: "BISE Abbottabad — Result & e-DMC",
@@ -725,6 +733,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-mardan-result",
+    diagram: "roll-bise-mardan",
     path: "/institution/bise-mardan-result/",
     portal: "kpk",
     name: "BISE Mardan — Result",
@@ -787,6 +796,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-swat-result",
+    diagram: "roll-bise-swat",
     path: "/institution/bise-swat-result/",
     portal: "kpk",
     name: "BISE Swat — Result",
@@ -850,6 +860,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-bannu-result",
+    diagram: "roll-bise-bannu",
     path: "/institution/bise-bannu-result/",
     portal: "kpk",
     name: "BISE Bannu — Result & DMC",
@@ -910,6 +921,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-kohat-result",
+    diagram: "roll-bise-kohat",
     path: "/institution/bise-kohat-result/",
     portal: "kpk",
     name: "BISE Kohat — Result",
@@ -970,6 +982,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-malakand-result",
+    diagram: "roll-bise-malakand",
     path: "/institution/bise-malakand-result/",
     portal: "kpk",
     name: "BISE Malakand — Result & eDMC",
@@ -1030,6 +1043,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bise-di-khan-result",
+    diagram: "roll-bise-dikhan",
     path: "/institution/bise-di-khan-result/",
     portal: "kpk",
     name: "BISE DI Khan — Result",

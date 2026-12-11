@@ -135,7 +135,10 @@ function UrduInline({ text }: { text: string }) {
 
 export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
   return (
-    <div className="space-y-6">
+    // break-words: long unbreakable strings (e.g. a bare portal URL inside a
+    // list step, as on the solar-panel page) must wrap instead of forcing
+    // horizontal overflow at 360px.
+    <div className="space-y-6 break-words">
       {blocks.map((block, i) => {
         switch (block.type) {
           case "heading":

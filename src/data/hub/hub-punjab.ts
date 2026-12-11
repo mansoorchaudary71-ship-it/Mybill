@@ -30,6 +30,7 @@ const EVIDENCE = "hub-verify-pak-punjab-2026-12-10.md, Punjab table";
 const INSTITUTIONS: HubInstitution[] = [
   {
     slug: "plra-land-record-fard",
+    diagram: "fard-punjab",
     path: "/institution/plra-land-record-fard/",
     portal: "punjab",
     name: "PLRA — Land Record & Online Fard",
@@ -105,6 +106,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "pulse-land-verification",
+    diagram: "fard-pulse",
     path: "/institution/pulse-land-verification/",
     portal: "punjab",
     name: "PULSE — Land Verification & Maps",
@@ -246,6 +248,7 @@ const INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "e-stamp-paper-punjab",
+    diagram: "challan-32a-punjab",
     path: "/institution/e-stamp-paper-punjab/",
     portal: "punjab",
     name: "e-Stamping Punjab — Challan 32-A",
@@ -737,6 +740,7 @@ const INSTITUTIONS: HubInstitution[] = [
 INSTITUTIONS.push(
   {
     slug: "epay-punjab",
+    diagram: "psid-epay-punjab",
     path: "/institution/epay-punjab/",
     portal: "punjab",
     name: "e-Pay Punjab — Government Payments",
@@ -810,6 +814,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "dlims-driving-licence",
+    diagram: "licence-punjab",
     path: "/institution/dlims-driving-licence/",
     portal: "punjab",
     name: "DLIMS Punjab — Driving Licence Verification",
@@ -960,6 +965,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "e-khidmat-domicile",
+    diagram: "domicile-receipt",
     path: "/institution/e-khidmat-domicile/",
     portal: "punjab",
     name: "e-Khidmat Markaz — Domicile Certificate",
@@ -1108,6 +1114,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "ppsc-apply-merit-list",
+    diagram: "psid-ppsc",
     path: "/institution/ppsc-apply-merit-list/",
     portal: "punjab",
     name: "PPSC — Apply Online & Merit Lists",
@@ -1177,6 +1184,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-lahore-result",
+    diagram: "roll-bise-lahore",
     path: "/institution/bise-lahore-result/",
     portal: "punjab",
     name: "BISE Lahore — Result Check",
@@ -1249,6 +1257,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-rawalpindi-result",
+    diagram: "roll-bise-rawalpindi",
     path: "/institution/bise-rawalpindi-result/",
     portal: "punjab",
     name: "BISE Rawalpindi — Result Check",
@@ -1319,6 +1328,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-multan-result",
+    diagram: "roll-bise-multan",
     path: "/institution/bise-multan-result/",
     portal: "punjab",
     name: "BISE Multan — Result Check",
@@ -1389,6 +1399,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-faisalabad-result",
+    diagram: "roll-bise-faisalabad",
     path: "/institution/bise-faisalabad-result/",
     portal: "punjab",
     name: "BISE Faisalabad — Result Check",
@@ -1462,6 +1473,7 @@ INSTITUTIONS.push(
 INSTITUTIONS.push(
   {
     slug: "bise-gujranwala-result",
+    diagram: "roll-bise-gujranwala",
     path: "/institution/bise-gujranwala-result/",
     portal: "punjab",
     name: "BISE Gujranwala — Result Check",
@@ -1532,6 +1544,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-bahawalpur-result",
+    diagram: "roll-bise-bahawalpur",
     path: "/institution/bise-bahawalpur-result/",
     portal: "punjab",
     name: "BISE Bahawalpur — Result Check",
@@ -1602,6 +1615,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-sargodha-result",
+    diagram: "roll-bise-sargodha",
     path: "/institution/bise-sargodha-result/",
     portal: "punjab",
     name: "BISE Sargodha — Result Check",
@@ -1672,6 +1686,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-sahiwal-result",
+    diagram: "roll-bise-sahiwal",
     path: "/institution/bise-sahiwal-result/",
     portal: "punjab",
     name: "BISE Sahiwal — Result Check",
@@ -1742,6 +1757,7 @@ INSTITUTIONS.push(
   },
   {
     slug: "bise-dg-khan-result",
+    diagram: "roll-bise-dgkhan",
     path: "/institution/bise-dg-khan-result/",
     portal: "punjab",
     name: "BISE DG Khan — Result Check",

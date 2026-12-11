@@ -93,7 +93,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "BBTE Quetta result verification roll number DAE HND DIT",
     evidence: `${EVIDENCE}, B1 BBTE row`,
-    diagram: "roll-number-slip",
+    diagram: "roll-bbte-quetta",
   },
   {
     slug: "b-tevta-balochistan-courses",
@@ -299,7 +299,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "BEEF Balochistan scholarship focal person out of province CMSPP PhD",
     evidence: `${EVIDENCE}, B4 BEEF Scholarship row`,
-    diagram: "scholarship-form",
+    diagram: "scholarship-beef",
   },
   {
     slug: "balochistan-social-welfare-kumak",
@@ -376,6 +376,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
   },
   {
     slug: "bwwf-balochistan-worker-grants",
+    diagram: "tracking-receipt",
     path: "/institution/bwwf-balochistan-worker-grants/",
     portal: "balochistan",
     name: "Balochistan Workers Welfare Fund — Worker Grants",
@@ -516,7 +517,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "Balochistan Health Card Sehat Sahulat SMS 8500 State Life eligibility",
     evidence: `${EVIDENCE}, B7 Balochistan Health Card row`,
-    diagram: "health-card",
+    diagram: "cnic-card",
   },
   {
     slug: "balochistan-e-stamping",
@@ -588,7 +589,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "Balochistan e-Stamping Challan 32-A stamp verification Bank of Punjab",
     evidence: `${EVIDENCE}, B8 Balochistan e-Stamping row`,
-    diagram: "challan-psid",
+    diagram: "challan-32a-balochistan",
   },
   {
     slug: "bra-balochistan-sales-tax",
@@ -663,7 +664,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     ],
     keywords: "BRA Balochistan sales tax e-filing BST-03 PSID ATL taxpayer list",
     evidence: `${EVIDENCE}, B9 BRA e-Filing row`,
-    diagram: "tax-form",
+    diagram: "tax-bst03",
   },
   {
     slug: "qda-quetta-housing-schemes",

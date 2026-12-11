@@ -94,7 +94,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "tevta-admission",
     ],
     keywords: "PBTE result DAE D.Com DIT DBA technical diploma roll number",
-    diagram: "roll-number-slip",
+    diagram: "roll-pbte",
     evidence: `${EVIDENCE}, J1 PBTE row`,
   },
   {
@@ -175,7 +175,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "punjab-livestock-card",
     ],
     keywords: "Asaan Karobar Card Finance Punjab business loan 1 million akc akf",
-    diagram: "loan-form",
+    diagram: "loan-asaan-karobar",
     evidence: `${EVIDENCE}, J2 Asaan Karobar row`,
   },
   {
@@ -255,7 +255,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "lda-approval-check",
     ],
     keywords: "Apni Chhat Apna Ghar ACAG PHATA housing loan 1.5 million",
-    diagram: "loan-form",
+    diagram: "loan-apni-chhat",
     evidence: `${EVIDENCE}, J3 ACAG row`,
   },
   {
@@ -861,7 +861,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "sed-punjab-sis",
     ],
     keywords: "PEC Grade 5 8 result PECTAA roll number 800222 schools punjab",
-    diagram: "roll-number-slip",
+    diagram: "roll-pec",
     evidence: `${EVIDENCE}, J11 PEC row`,
   },
   {
@@ -934,7 +934,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "tevta-admission",
     ],
     keywords: "Honhaar Scholarship Punjab PHEC 100 percent tuition Phase IV",
-    diagram: "scholarship-form",
+    diagram: "scholarship-honhaar",
     evidence: `${EVIDENCE}, J12 Honhaar Scholarship row`,
   },
   {
@@ -1010,7 +1010,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "pbte-result",
     ],
     keywords: "PEEF scholarship Punjab partner university financial aid office Masters",
-    diagram: "scholarship-form",
+    diagram: "scholarship-peef",
     evidence: `${EVIDENCE}, J13 PEEF row`,
   },
   {
@@ -1160,7 +1160,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "epay-punjab",
     ],
     keywords: "Punjab solar panel scheme free 550W 1100W 8800 ballot",
-    diagram: "bill-reference",
+    diagram: "bill-electric",
     evidence: `${EVIDENCE}, J15 Solar Panel Scheme row`,
   },
   {
@@ -1386,7 +1386,6 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "pec-grade-5-8-result",
     ],
     keywords: "TEVTA Punjab admission DAE vocational e-challan Bank of Punjab",
-    diagram: "challan-psid",
     evidence: `${EVIDENCE}, J18 TEVTA row`,
   },
   {
@@ -1460,7 +1459,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "maryam-ki-dastak",
     ],
     keywords: "PESSI social security Punjab employer registration 6 percent medical",
-    diagram: "cnic-card",
+    diagram: "eobi-card",
     evidence: `${EVIDENCE}, J19 PESSI row`,
   },
   {
@@ -1534,7 +1533,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "e-khidmat-domicile",
     ],
     keywords: "Punjab Food Authority complaint 1223 licence tracking PFA",
-    diagram: "licence-card",
+    diagram: "licence-food",
     evidence: `${EVIDENCE}, J20 Punjab Food Authority row`,
   },
   {
@@ -1687,7 +1686,7 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "ebiz-punjab-building-plan",
     ],
     keywords: "PRA e-PRA Punjab sales tax PSTRN PSID 16 percent e-filing",
-    diagram: "tax-form",
+    diagram: "tax-pra",
     evidence: `${EVIDENCE}, J22 PRA e-PRA row`,
   },
 ];
