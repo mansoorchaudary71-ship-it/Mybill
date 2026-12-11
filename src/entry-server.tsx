@@ -21,13 +21,51 @@
 
 import { renderToString } from "react-dom/server";
 import App from "./App";
-import { getAllRoutes, getRoute } from "./router/routes";
+import { getAllRoutes, getRoute, registerRoutes } from "./router/routes";
 import type { RouteRecord } from "./router/routes";
 // SSR-only: registers the hub routes (5 portals + 149 institution
 // pages) into the registry at module load, so the prerender loop and
 // the sitemap see them. This module is never imported by the client
 // bundle — the client loads hub data on demand via ensureHubRoutes.
 import "./data/hub/hubSsr";
+// SSR-only (route-splitting 2026-12-11): the lazy route groups are
+// statically imported here so the prerender loop and the sitemap see
+// every route, exactly as the hub data above. The client bundle never
+// imports this file — it loads each group on demand via
+// ensureRouteGroup in src/router/routes.ts. A NEW group file must be
+// added here (and to the loaders/map in routes.ts) or it will not
+// prerender.
+import { routes as guidesRoutes } from "./data/routes/guides";
+import { routes as infoRoutes } from "./data/routes/info";
+import { routes as pillarsRoutes } from "./data/routes/pillars";
+import { routes as pagesRoutes } from "./data/routes/pages";
+import { routes as toolsRoutes } from "./data/routes/tools";
+import { routes as guidesIndexRoutes } from "./data/routes/guidesIndex";
+import { normalizePath } from "./router/router";
+
+registerRoutes([
+  ...guidesRoutes,
+  ...infoRoutes,
+  ...pillarsRoutes,
+  ...pagesRoutes,
+  ...toolsRoutes,
+  ...guidesIndexRoutes,
+]);
+
+// registerRoutes upserts by path, so a duplicate path across groups
+// would silently overwrite instead of failing the build the way the
+// old eager-glob discovery did. Restore that fail-fast guard for the
+// full registry (eager + lazy groups + hub).
+{
+  const seen = new Set<string>();
+  for (const r of getAllRoutes()) {
+    const p = normalizePath(r.path);
+    if (seen.has(p)) {
+      throw new Error(`Duplicate route path in registry: ${p}`);
+    }
+    seen.add(p);
+  }
+}
 import { splitLocation, SITE_URL } from "./router/router";
 import { NOT_FOUND_SEO } from "./router/useSeo";
 

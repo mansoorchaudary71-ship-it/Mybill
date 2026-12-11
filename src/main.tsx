@@ -2,7 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { installChunkReloadHandler } from "./utils/chunkReload";
-import { preloadHubForPath } from "./router/routes";
+import { preloadHubForPath, preloadRouteForPath } from "./router/routes";
 
 // Stale-chunk recovery: after a deploy, a cached tab can reference a
 // hashed chunk that no longer exists. The inline boot script in
@@ -12,14 +12,19 @@ installChunkReloadHandler();
 
 const container = document.getElementById("root")!;
 
-// Hub pages are prerendered: preload the owning portal chunk before
-// hydration so the first client render matches the server HTML instead
-// of flashing a loading state. Non-hub paths resolve immediately; a
-// slow or failed chunk never blocks hydration past 4 seconds (App
-// shows its loading state and recovers instead).
+// Hub pages and lazy route-group pages (guides/info/pillars/pages/
+// tools — route-splitting 2026-12-11) are prerendered: preload the
+// owning chunk before hydration so the first client render matches the
+// server HTML instead of flashing a loading state. Eager (home/DISCO)
+// and unknown paths resolve immediately; a slow or failed chunk never
+// blocks hydration past 4 seconds (App shows its loading state and
+// recovers instead).
 async function boot() {
   await Promise.race([
-    preloadHubForPath(window.location.pathname),
+    Promise.all([
+      preloadHubForPath(window.location.pathname),
+      preloadRouteForPath(window.location.pathname),
+    ]),
     new Promise((resolve) => window.setTimeout(resolve, 4000)),
   ]).catch(() => undefined);
 

@@ -463,6 +463,15 @@ const electricityContent: ContentBlock[] = [
     type: "paragraph",
     text: `On top of the energy charge, bills carry a Fuel Price Adjustment of Rs ${CURRENT_FPA_RATE} per unit (on November 2026 bills) and a Quarterly Tariff Adjustment of Rs ${CURRENT_QTA_RATE} per unit (September–November 2026 bills) — both change regularly, so always read them from your own bill. GST is 18% on the energy, fixed, FPA, QTA and surcharge lines. The FC/DSS surcharge is Rs 0.43 per unit for protected consumers and Rs 3.23 for unprotected. There is no TV fee and no electricity duty on most Punjab bills since July 2025. The bill estimator on the home page uses exactly these figures.`,
   },
+    {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Transmission_Lines_at_Sunset.jpg/960px-Transmission_Lines_at_Sunset.jpg",
+    variant: "wide",
+    alt: "High-voltage transmission lines on lattice towers at sunset",
+    caption: "Transmission lines carry power to the 11 DISCOs that bill your home. Photo: Kkiefuik, CC BY 4.0, via Wikimedia Commons.",
+    width: 900,
+    height: 600,
+  },
   { type: "heading", level: 2, text: "Free tools on this site" },
   {
     type: "paragraph",
@@ -582,6 +591,15 @@ const gasContent: ContentBlock[] = [
     type: "paragraph",
     text: "A protected consumer is a home whose average use over the four winter months — November, December, January and February — is 0.9 hm³ or less. Add the four months' use from your bills and divide by four: if the average is 0.9 hm³ or less, you get the cheaper protected slabs (Rs 200–350 per MMBTU and a Rs 600 fixed charge); above it, you pay non-protected rates. Winter is when it matters most — heating pushes use up, and the winter average is what decides protected status.",
   },
+    {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Gas_pipeline_bridge_Dolne_Zelenice.jpg/960px-Gas_pipeline_bridge_Dolne_Zelenice.jpg",
+    variant: "card",
+    alt: "A gas pipeline carried across a river on a bridge",
+    caption: "Gas reaches homes through pipelines \u2014 SNGPL in the north, SSGC in the south. Photo: Szombat78, CC0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
   { type: "heading", level: 2, text: "Gas safety" },
   {
     type: "callout",
@@ -678,6 +696,37 @@ const waterContent: ContentBlock[] = [
     type: "paragraph",
     text: "Suthra Punjab (helpline 1139) handles solid waste and sanitation complaints across Punjab — missed rubbish collection, for example. It does not issue water bills and cannot help with a water bill. Water supply, sewerage and drainage complaints go to WASA on 1334.",
   },
+  { type: "heading", level: 2, text: "Water bill pages by city — which page is yours" },
+  {
+    type: "paragraph",
+    text: "Each agency has its own page here. WASA Lahore covers its 8-digit account number and duplicate-bill search; WASA Rawalpindi, WASA Faisalabad, WASA Multan and WASA Gujranwala use the WASA Punjab portal with the account number from an old bill. KWSC Karachi covers the 12-character consumer number starting with a letter. Use the page for the property's city — a Lahore number will not open on Karachi's portal.",
+  },
+  {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Water_Tank_Dhab_Kalan.jpg/960px-Water_Tank_Dhab_Kalan.jpg",
+    variant: "wide",
+    alt: "A raised water storage tank against the sky",
+    caption: "City water agencies store and supply water locally \u2014 there is no national water bill. Photo: White.pearl7, CC BY-SA 4.0, via Wikimedia Commons.",
+    width: 900,
+    height: 465,
+  },
+  { type: "heading", level: 2, text: "Account number, consumer number, or no number at all" },
+  {
+    type: "paragraph",
+    text: "Punjab WASA bills carry an account number (8 digits in Lahore); KWSC Karachi bills carry a 12-character consumer number beginning with a letter. Lost every bill? Neither portal recovers the number online — call 1334 with address and CNIC ready, or visit the nearest WASA customer centre with property papers and CNIC. Sanitation is separate: Suthra Punjab on 1139; water and sewerage stay with WASA/KWSC on 1334.",
+  },
+  {
+    type: "links",
+    items: [
+      { label: "WASA Lahore bill", href: "/wasa-lahore-bill/" },
+      { label: "WASA Rawalpindi bill", href: "/wasa-rawalpindi-bill/" },
+      { label: "WASA Faisalabad bill", href: "/wasa-faisalabad-bill/" },
+      { label: "WASA Multan bill", href: "/wasa-multan-bill/" },
+      { label: "WASA Gujranwala bill", href: "/wasa-gujranwala-bill/" },
+      { label: "KWSC Karachi bill", href: "/kwsc-karachi-bill/" },
+      { label: "Suthra Punjab", href: "/suthra-punjab/" },
+    ],
+  },
   {
     type: "callout",
     tone: "info",
@@ -770,6 +819,34 @@ const internetContent: ContentBlock[] = [
   {
     type: "paragraph",
     text: "Pay through your provider's app or website, your bank's bill payment, or JazzCash and Easypaisa, using the account or customer number on the bill. Keep the payment receipt and any complaint number until the next bill confirms the payment.",
+  },
+  { type: "heading", level: 2, text: "Internet bill pages by provider" },
+  {
+    type: "paragraph",
+    text: "Each provider page prepares the exact ID its portal asks for: PTCL bill — phone number without area code plus the 10-digit Account ID for DBill; Nayatel bill — User ID and NTL number for the Customer Portal; StormFiber bill — registered mobile number at my.stormfiber.com. Complaints: PTCL 1218, Nayatel 1441, PTA 0800-55055 if a provider does not resolve it.",
+  },
+  {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/ELECOM_WRC-300FEBK_WPS_WiFi_router_2.jpg/960px-ELECOM_WRC-300FEBK_WPS_WiFi_router_2.jpg",
+    variant: "inset",
+    alt: "A home Wi-Fi router with its antennas up",
+    caption: "Your router is the first thing to check when the internet drops. Photo: Syced, CC0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  { type: "heading", level: 2, text: "Bill problem or connection problem?" },
+  {
+    type: "paragraph",
+    text: "Separate billing from connection problems. A wrong amount or unregistered payment needs the account number and your receipt. No sync, a red LOS light or slow speeds start with the router restart and neighbour check above, and need a complaint number from technical support — keep it, with dates, for a PTA escalation if 48 hours pass unfixed.",
+  },
+  {
+    type: "links",
+    items: [
+      { label: "PTCL bill", href: "/ptcl-bill/" },
+      { label: "Nayatel bill", href: "/nayatel-bill/" },
+      { label: "StormFiber bill", href: "/stormfiber-bill/" },
+      { label: "Utility helplines & complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
+    ],
   },
   {
     type: "callout",
@@ -895,6 +972,15 @@ const civicContent: ContentBlock[] = [
   {
     type: "paragraph",
     text: "Pay through the ePay Punjab app or web portal (Local Government and Community Development section, then Suthra Punjab Sanitation Fee) using the 20-digit PSID, or through JazzCash, Easypaisa or another wallet under Government Payments. There are no transaction charges through ePay Punjab — you pay only the amount on the bill. Never pay cash to field staff — all Suthra Punjab bills are paid digitally through ePay Punjab.",
+  },
+    {
+    type: "image",
+    src: "https://upload.wikimedia.org/wikipedia/commons/5/57/Town_janitor.jpg",
+    variant: "inset",
+    alt: "A sanitation worker sweeping a street",
+    caption: "Suthra Punjab covers door-to-door waste collection and street sweeping. Photo: Rangbaz, CC BY-SA 4.0, via Wikimedia Commons.",
+    width: 640,
+    height: 960,
   },
   { type: "heading", level: 2, text: "Helpline 1139" },
   {
@@ -1055,6 +1141,29 @@ const vehicleContent: ContentBlock[] = [
 
     text: "A challan never expires — it stays on the vehicle record until it is paid. In Punjab, unpaid challans block the ownership transfer and the token tax renewal, and the vehicle can be flagged at police checkpoints. Check for pending challans before you buy, and clear your own challans before you sell.",
 
+  },
+  { type: "heading", level: 2, text: "The four checks, page by page" },
+  {
+    type: "paragraph",
+    text: "Each check has its own page. Punjab e-Challan prepares plate and CNIC for the Punjab Safe Cities Authority portal; Islamabad e-Challan for Islamabad Traffic Police — Rawalpindi belongs on the Punjab page. Punjab Vehicle Verification covers MTMIS and the SMS check on 8785; Sindh Vehicle Verification covers Excise Sindh. The issuing province decides which portal holds the record.",
+  },
+  {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Traffic_Towards_Lahore_-_panoramio.jpg/960px-Traffic_Towards_Lahore_-_panoramio.jpg",
+    variant: "wide",
+    alt: "Traffic on the road towards Lahore",
+    caption: "Traffic towards Lahore. Challans and vehicle records live on the official portals linked above. Photo: Sunni Person, CC BY-SA 3.0, via Wikimedia Commons.",
+    width: 900,
+    height: 600,
+  },
+  {
+    type: "links",
+    items: [
+      { label: "Punjab e-Challan", href: "/punjab-e-challan/" },
+      { label: "Islamabad e-Challan", href: "/islamabad-e-challan/" },
+      { label: "Punjab Vehicle Verification", href: "/punjab-vehicle-verification/" },
+      { label: "Sindh Vehicle Verification", href: "/sindh-vehicle-verification/" },
+    ],
   },
   {
     type: "callout",

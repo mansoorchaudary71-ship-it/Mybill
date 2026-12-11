@@ -50,7 +50,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Quetta Water & Sanitation Authority (Q-WASA) has an online billing portal linked from its website, qwasa.gob.pk — go to Citizen Services and choose \"Find my bill\" to reach it, then Generate Bill or View Bill.",
       "Enter your consumer details from the bill to generate or view it. The exact field labels could not be read (the direct fetch was blocked by the host's firewall, \"Unauthorized Access\"), so this page describes the navigation only and invents no field names. The billing portal host is linked from qwasa.gob.pk — the authority's site is the front door, not the billing host.",
+      "Most people searching for a Q-WASA bill online want one of two things: a fresh copy of the current water bill, or a duplicate because the paper bill never arrived or was lost. Both start the same way, on qwasa.gob.pk, because the authority's own website is the verified front door and the billing portal sits behind its Citizen Services menu. Starting from the authority's homepage also protects you from lookalike pages that copy the Q-WASA name — the address to trust is the .gob.pk one, and the \"Find my bill\" link you follow from there is the authority's own route into its billing system.",
+      "Before you begin, keep the paper bill beside you if you have one, because the portal asks for your consumer details exactly as they appear on it. If the details you type do not match the authority's record, re-check each character against the bill rather than guessing a variation. For anything the portal cannot settle — a new connection, a complaint, or a billing dispute — the authority's office is on New Zarghoon Road, Quetta, the helpline is 081 9211609, and the website carries a complaint form asking for your name, email, phone, subject and a description of the problem.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hanna_lake_near_Quetta.jpg/960px-Hanna_lake_near_Quetta.jpg",
+      alt: "Hanna Lake near Quetta, Balochistan",
+      caption: "Hanna Lake near Quetta. Photo: Sana.iqbal, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the Q-WASA website at qwasa.gob.pk.",
       "Go to Citizen Services and choose \"Find my bill\" to reach the online billing portal.",
@@ -126,7 +137,17 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "There is no public online land search in Balochistan. The Board of Revenue's portal, bor.balochistan.gov.pk, was reviewed on 1 October 2026: it publishes the property registry procedure, a tax calculator, a complaint form and an e-stamping link — but no land search. The Board of Revenue's property registry portal, balochistan-zameen.gob.pk, is the same registry service — it also has no land search. The Fard is issued in person at the Arazi Record Centre.",
       "Take your CNIC (NADRA-verified at the counter) and plot or owner identification, pay a fee of Rs 500, and the Fard is issued in 1 day. Digitisation is phased: Phase 1 covers Quetta, Gwadar, Jaffarabad, Pishin, Hub, Kech/Turbat, Usta Muhammad, Khanozai and Ormara; Phase 2 covers Khuzdar, Lasbela, Sibi, Sohbatpur, Loralai, Mastung and Kharan; the rest is still patwari paper. Anyone selling an \"online Balochistan fard\" is not official. The evidenced address is bor.balochistan.gov.pk — bor.gob.pk also circulates, but the Balochistan address is the evidenced one.",
+
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tejaban_-_Fields_and_date_palm_orchards_-_20110717.jpg/960px-Tejaban_-_Fields_and_date_palm_orchards_-_20110717.jpg",
+      alt: "Fields and date palm orchards at Tejaban, Balochistan",
+      caption: "Fields and date palm orchards at Tejaban, Balochistan. Photo: Fidarahim, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Go to the Arazi Record Centre with your CNIC and plot or owner identification.",
       "Your CNIC is NADRA-verified at the counter.",
@@ -205,7 +226,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Excise & Taxation Department's site is excise.balochistan.gov.pk (homepage and services read 24 October 2026; the department's July–September 2025 newsletter confirms the web verification launch). Verification needs the registration number and the district — 35 districts, including Quetta, Gwadar, Hub, Kech/Turbat, Khuzdar and Lasbela.",
       "Token tax: a lifetime option for cars up to 1000cc (Rs 10,500–12,000); larger cars Rs 1,400–2,000 per year; EV motor-vehicle tax is waived till 30 June 2030. The NADRA Pak ID app now shows Balochistan digital registration cards. Tax is paid with a PSID at taxes.excise.gob.pk, reached through the department's site.",
+      "Vehicle verification matters most at the moment of buying or selling: a buyer in Quetta, Gwadar, Hub or any of the other districts covered wants to confirm that the registration number on the plate matches the Excise Department's record before money changes hands. Because the check needs the district as well as the registration number, have both ready — a correct number searched under the wrong district will not give you the confirmation you are looking for. The same departmental site also covers the plate-status check, by district and vehicle type, and the token-tax side, where the lifetime option for cars up to 1000cc and the yearly rates for larger cars are set out above.",
+      "Treat the route into the form as part of the verification itself. The form lives on a .com address with no government branding, so the only safe way in is the link on the department's own homepage at excise.balochistan.gov.pk; a forwarded link from a seller, a dealer or a messaging group proves nothing about where it really leads. If you are paying token tax rather than verifying, the payment side generates a PSID from your mobile number, registration number and district, and the NADRA Pak ID app now also shows Balochistan digital registration cards for owners who prefer to carry the card on their phone.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Balochistan_road_and_landscape_WP_0015410.jpg/960px-Balochistan_road_and_landscape_WP_0015410.jpg",
+      alt: "The coastal highway road near Gwadar, Balochistan",
+      caption: "The coastal highway near Gwadar, Balochistan. Photo: M.bilalkhan7007, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the department's website at excise.balochistan.gov.pk.",
       "Go to Services and choose Online Vehicle Verification.",
@@ -279,7 +311,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Quetta Traffic Police site is qtp.gob.pk — its homepage shows a LICENSE VERIFICATION card front and centre, and verification is by CNIC. The same site also takes online licence appointments, and the Balochistan Traffic Police Android app (50,000+ downloads, updated 29 July 2026) adds licence and violations history.",
       "The office is SSP Traffic, Spinny Road, Quetta; the phone is 081-9213316 and the email is info@qtp.gob.pk. Note: dlims.balochistan.gov.pk is claimed by one weaker source — qtp.gob.pk is the evidenced primary address.",
+      "A Quetta driving licence check is usually needed for a practical reason: an employer wants to confirm a driver's licence before handing over a vehicle, a licence holder wants to be sure the record is in order before renewal, or a family member is checking the status on someone's behalf. In each case the check runs on the CNIC, not on the licence number, so the 13-digit CNIC of the licence holder is the one detail to have ready before opening qtp.gob.pk. Typing the CNIC carefully matters — a single wrong digit either returns nothing or, worse, leaves you unsure whether the licence itself or your typing is the problem.",
+      "The Quetta Traffic Police site is worth knowing beyond this one check. The same homepage that carries the LICENSE VERIFICATION card also takes online licence appointments, so a renewal or a fresh application can be booked without first visiting the office to ask. For the record you carry with you, the Balochistan Traffic Police Android app adds licence and violations history, which is the closest thing Quetta has to an online challan record — there is no separate public e-challan lookup portal, so anyone offering one should not be trusted with your CNIC.",
+      "If the online check does not settle your question, the office to approach is SSP Traffic on Spinny Road, Quetta, by phone on 081-9213316 or by email at info@qtp.gob.pk. Keep to the evidenced address throughout: dlims.balochistan.gov.pk is claimed by one weaker source only, while qtp.gob.pk is the site whose homepage, verification card and appointment option were read and confirmed. Entering your CNIC on the wrong lookalike domain is the one mistake this page exists to prevent.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Main_street_of_QUETTA_MEEZAN_CHOCK_PAKISTAN.jpeg/960px-Main_street_of_QUETTA_MEEZAN_CHOCK_PAKISTAN.jpeg",
+      alt: "A main street at Meezan Chowk, Quetta, in the morning",
+      caption: "A main street at Meezan Chowk, Quetta. Photo: Biba khan, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 1200,
+      variant: "inset",
+      after: 2,
+    },
     stepsEn: [
       "Open the Quetta Traffic Police site at qtp.gob.pk.",
       "Go to Driving License, then License Verification.",
@@ -348,7 +392,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Public Service Commission (BPSC) recruits for Balochistan government posts on bpsc.gob.pk — the live site lists its functions, latest news, downloads and jobs. Apply Online (apply_now) takes you to a candidate account: log in with your CNIC, select the advertisement, fill it in, and pay the fee online.",
       "The fee is paid online via 1Link/1Bill (PSID) since 5 May 2026 — the old green challan is gone. The Admission Certificate (your roll-number slip) is issued on the site. The office is on Samangali Road, Quetta 87300.",
+      "For a candidate in Balochistan, the BPSC application is a sequence where each stage depends on the one before it: the CNIC candidate account comes first, the advertisement selection second, and the online fee payment last. Creating the account early, before a closing date is near, means the education and domicile details the advertisement asks for can be entered calmly and checked against your documents rather than typed in a hurry. Because every advertisement states its own requirements, read the specific advertisement for the post you want instead of relying on what a previous year's advertisement asked for.",
+      "The fee step is where older habits now cause trouble. Since 5 May 2026 the fee is paid online via 1Link/1Bill with a PSID, and the green challan that candidates used to deposit at a bank counter no longer exists — anyone still offering to deposit a BPSC challan for you is working from an outdated routine. Keep the PSID payment record safe until your Admission Certificate appears on the site, since that certificate, your roll-number slip, is the document that admits you to the test.",
+      "Two address traps surround this commission. The first is bpsc.gov.pk, which is not Balochistan's commission at all; the second is that \"BPSC\" also names Bihar's commission in India, so search results mix the two. The Balochistan commission is bpsc.gob.pk, its office is on Samangali Road, Quetta 87300, and its helpline is 081-9203264 for candidates whose account, payment or certificate question the website does not answer.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Quetta-City.jpg/960px-Quetta-City.jpg",
+      alt: "Quetta at dusk, with clouds over the Chiltan mountain peak",
+      caption: "Quetta at dusk, beneath the Chiltan peak. Photo: Zalmay harun87, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open bpsc.gob.pk and go to Apply Online (apply_now).",
       "Log in to your candidate account with your CNIC.",
@@ -424,7 +480,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Board of Intermediate & Secondary Education (BBISE), Quetta is the province's board — it covers all Balochistan districts. Its new site is bbise.edu.pk (the old bbiseqta.edu.pk redirects here). The result portal is bbise.edu.pk/Result: choose SSC or HSSC, then enter the roll number, year, session and class and search.",
       "The 2026 results: SSC on 7 May 2026, HSSC on 20 July 2026. Gazette copies are on the Notifications page. No SMS result service is listed for this board.",
+      "Result day for BBISE Quetta covers the whole province at once, because this single board in Quetta examines SSC and HSSC candidates from every Balochistan district. That scale is why the result portal asks for more than a roll number: the level, year, session and class together pin your roll number to one examination, since the same number can exist again in another year or session. Having your roll-number slip beside you while you search removes most failed attempts, which usually come from a wrong session or class rather than a missing result.",
+      "Enter the roll number as digits only, exactly as printed, and if the portal returns nothing, work through the four fields one at a time before assuming the result is not out. The 2026 announcements — SSC on 7 May 2026 and HSSC on 20 July 2026 — show the board's usual order, with the secondary result first and the intermediate result following in the summer. For schools and colleges that need the complete picture rather than one candidate, the gazette copies on the Notifications page are the official record of the whole result.",
+      "One route does not exist for this board: no SMS result service is listed, so a message promising your BBISE result by text, or a third-party site asking for payment to reveal it, is not the board. The board's own address also changed — the old bbiseqta.edu.pk redirects to bbise.edu.pk — so bookmarks and shared links from earlier years should be updated to the current site and its /Result portal.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Classroom_1_-_WASH_in_schools_-_Pakistan_%2838435105931%29.jpg/960px-Classroom_1_-_WASH_in_schools_-_Pakistan_%2838435105931%29.jpg",
+      alt: "Students in a school classroom in Pakistan",
+      caption: "A school classroom in Pakistan. Photo: SuSanA Secretariat, CC BY-SA 2.0, via Wikimedia Commons.",
+      width: 900,
+      height: 598,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the board's website at bbise.edu.pk.",
       "Go to Results — the result portal is at bbise.edu.pk/Result.",

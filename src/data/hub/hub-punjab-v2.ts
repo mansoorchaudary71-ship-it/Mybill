@@ -45,7 +45,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Board of Technical Education (PBTE) conducts the province's technical and vocational examinations — DAE, D.Com, DIT, DBA, DDM, DSE and Matric Tech/Vocational. Results are checked by roll number on pbte.edu.pk/result.aspx.",
       "The 2026 First Annual results were announced on 24 September 2026: DAE 15,532 of 21,929 candidates passed and D.Com 6,410 of 8,900 passed.",
       "No official SMS code for PBTE results was found — the roll-number check on the PBTE website is the route.",
+      "Most PBTE result searches come from DAE and D.Com students waiting to move into a job, an apprenticeship or the next semester, so the first thing to get right is the programme and examination selection: a correct roll number entered under the wrong programme will not show your result. Keep your roll number slip beside you while you check, because the number must be entered exactly as printed on it, and re-check the programme name against the diploma you actually sat — DAE, D.Com, DIT, DBA, DDM, DSE and Matric Tech/Vocational are separate result sets on the same page.",
+      "If the page does not return a result, work through the simple causes first: a mistyped digit, the wrong examination session, or results for your programme not yet uploaded. Because no official SMS code exists for PBTE, forwarded messages offering a result by text message, and lookalike websites copying the board's name, should be ignored — pbte.edu.pk/result.aspx is the only route this page can point you to. Students who have passed a technical diploma often next look at TEVTA Punjab admissions for further vocational courses, while younger siblings' Grade 5 and 8 results are checked separately through the PEC/PECTAA route.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Students_they%27re_writing_the_examination_in_the_hall.jpg",
+      alt: "Students writing an examination in a hall",
+      caption:
+        "Students sitting an examination, shown as an illustration of technical-board exams — not a PBTE examination hall. Photo: Hauwasysy, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 720,
+      height: 480,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the PBTE results page at pbte.edu.pk/result.aspx.",
       "Choose your programme (DAE, D.Com, DIT, DBA, DDM, DSE or Matric Tech/Vocational) and the examination.",
@@ -119,6 +131,16 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "For the card you must be a Punjab resident with a CNIC, aged 21 to 57. The card has a 3-year tenure with a 3-month grace period and a Rs 500 processing fee. Finance fees are Rs 5,000 (Tier 1) and Rs 10,000 (Tier 2).",
       "You can check your application status on the portal, or by SMS — send STATUS followed by your application ID to 8300. The helpline is 1786.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/A_bazaar_in_Lahore%2C_Pakistan.jpg/960px-A_bazaar_in_Lahore%2C_Pakistan.jpg",
+      alt: "A bazaar in Lahore, Pakistan",
+      caption:
+        "A bazaar in Lahore, illustrating the small-trader setting the Asaan Karobar programme serves. Photo: William-lautman, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 900,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the card portal at akc.punjab.gov.pk (or akf.punjab.gov.pk for Asaan Karobar Finance).",
       "Register with your CNIC and mobile number and check that you meet the eligibility (Punjab resident, age 21–57 for the card).",
@@ -200,6 +222,16 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "You apply with your CNIC and mobile number (verified by OTP). The applicant must be the head of the family as per NADRA record, and the household must have an NSER/PMT score of 60 or below.",
       "The repayment period is stated as 7 years in some sources and 9 years in others, so no repayment period is quoted on this page — confirm it on acag.punjab.gov.pk before applying. A second track, Apni Chhat Mehfooz Chhat (roof repair up to Rs 500,000 or an extra floor up to Rs 1 million), is closed.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Brick_kiln_in_Punjab_-_panoramio.jpg/960px-Brick_kiln_in_Punjab_-_panoramio.jpg",
+      alt: "Bricks at a brick kiln in Punjab",
+      caption:
+        "Bricks at a kiln in Punjab, illustrating house construction under Apni Chhat Apna Ghar. Photo: chsufyan8, Wikimedia Commons, CC BY 3.0.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open acag.punjab.gov.pk.",
       "Register with your CNIC and your own mobile number, verified by OTP.",
@@ -279,7 +311,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "Apni Zameen Apna Ghar (AZAG), run by PHATA, gives a free 3-marla residential plot by computerised ballot. Phase 1 covered 1,892 to 2,000 plots across 23 schemes in 19 districts — Attock, Bahawalnagar, Bahawalpur, Bhakkar, Chiniot, Faisalabad, Gujrat, Jhang, Jhelum, Kasur, Khushab, Layyah, Lodhran, Mandi Bahauddin, Okara, Rajanpur, Sahiwal, Sargodha and Vehari — and the first ballot has already been held.",
       "You apply only in your own district, and you must own no property anywhere in Pakistan. The ballot result is checked on azag.punjab.gov.pk with your CNIC and the security code shown on the page.",
       "The income limit is stated differently in different sources (Rs 50,000 and Rs 60,000), so no income figure is quoted on this page — confirm it on azag.punjab.gov.pk. After allotment, construction must start within 6 months and be completed within 2 years.",
+      "The people this scheme is built for are landless families in the districts covered by a phase: you apply only in your own district, and owning property anywhere in Pakistan disqualifies you, so the honest first check is whether your family already holds a house or plot in another city. Allotment is by computerised ballot rather than first-come-first-served, which means a submitted application is an entry into the draw, not a promise of a plot.",
+      "That ballot design is also why the result check asks only for a CNIC and the security code on azag.punjab.gov.pk — there is no separate merit list to chase through an office. Families who win a plot should plan for the construction condition from day one, since building must start within 6 months and finish within 2 years; households that already own a plot and need building finance instead belong on the Apni Chhat Apna Ghar loan page, and land-record questions can be checked through PLRA.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Village_house_in_Punjab%2C_Pakistan.jpg/960px-Village_house_in_Punjab%2C_Pakistan.jpg",
+      alt: "A village house in Punjab, Pakistan",
+      caption:
+        "A village house in Punjab, illustrating the kind of home a free 3-marla plot makes possible. Photo: Abubakarayyaz, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open azag.punjab.gov.pk.",
       "To check a ballot result, enter your CNIC and the security code shown on the page.",
@@ -355,7 +399,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "Punjab Bait-ul-Maal gives financial help including one-time cash assistance, marriage grants, medical help and monthly stipends. You can register online at bm.punjab.gov.pk, through the mobile app, or at a district office.",
       "Online registration asks for your name, CNIC, mobile number, division, district and tehsil, a password and the security code. After registering, you log in with your CNIC and password. The district committee decides each case.",
       "The amounts of help are stated differently in different sources, including against the department's own FAQ, so no amount is quoted on this page — confirm the amount for your category on bm.punjab.gov.pk or at the district office.",
+      "Punjab Bait-ul-Maal is the route many families look for when a one-time crisis — a medical bill, a daughter's marriage, or a sudden loss of income — cannot wait for a monthly programme. Its help spans one-time cash assistance, marriage grants, medical help and monthly stipends, and the case is decided by the district committee rather than by the website itself, so registering online is the start of the process, not the decision.",
+      "The registration details matter more than they look: division, district and tehsil place your case with the right district committee, and the password you choose is what you will log in with alongside your CNIC, so it should be written down somewhere safe at home. Anyone who cannot manage the online form still has the mobile app and the district office as alternatives. Related Punjab support worth comparing before applying includes Punjab Zakat assistance, the Rehmat Card for widows and orphan children, and the Himmat Card for persons with disabilities, because each has its own eligibility route.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Delhi_Gate_Lahore_Walled_City.jpg/960px-Delhi_Gate_Lahore_Walled_City.jpg",
+      alt: "Delhi Gate in the Walled City of Lahore",
+      caption:
+        "Delhi Gate, Walled City of Lahore — the provincial capital where Punjab Bait-ul-Maal is administered. Photo: MariyamAftab, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 600,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open bm.punjab.gov.pk and go to the online registration.",
       "Enter your name, CNIC, mobile number, division, district and tehsil, choose a password and enter the security code.",
@@ -432,7 +488,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Himmat Card gives quarterly financial support of Rs 10,500 to persons with disabilities in Punjab, paid through a Bank of Punjab ATM card. The programme page is pspa.punjab.gov.pk/himmatcard, but the application route is DPMIS — the disability registration system at dpmis.punjab.gov.pk.",
       "There is no separate Himmat Card form. You register your disability record on DPMIS, and the department shortlists cardholders from those records. You need a CNIC with the disability logo and a disability certificate.",
       "You can also check eligibility by SMS — send your CNIC to 8123. Older amounts in some guides (Rs 7,500 a quarter, or a Rs 7,000 monthly wazifa) are outdated and do not apply. The helpline is 1312; the PSPA office number 042-99232360 is also published.",
+      "The Himmat Card is for persons with disabilities in Punjab who need regular quarterly support rather than a one-off grant, and its most misunderstood point is the application route: there is no Himmat Card form to buy or download, because the disability record registered on DPMIS is what the department shortlists from. That makes the two documents — a CNIC carrying the disability logo and a disability certificate — the real starting point, and families should sort those out before expecting a card.",
+      "Once shortlisted, the Rs 10,500 quarterly support arrives through a Bank of Punjab ATM card, so the card and its PIN need the same care as any bank card. The SMS eligibility check, CNIC to 8123, is the quick way to confirm where a record stands without travelling to an office. Households comparing Punjab welfare routes may also need Punjab Bait-ul-Maal for crisis help, the Rashan Card for groceries, or Punjab Zakat assistance, each of which runs on separate eligibility.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Wheelchair_user_at_Star_Cafe_69_Ann_Street_Brisbane.jpg/960px-Wheelchair_user_at_Star_Cafe_69_Ann_Street_Brisbane.jpg",
+      alt: "A wheelchair user at a cafe",
+      caption:
+        "A wheelchair user, shown as an illustration of disability inclusion — this photograph was taken in Brisbane, Australia, not in Punjab. Photo: John Robert McPherson, Wikimedia Commons, CC0.",
+      width: 900,
+      height: 675,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the DPMIS portal at dpmis.punjab.gov.pk.",
       "Register your disability record with your CNIC (with the disability logo) and your disability certificate.",
@@ -509,7 +577,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Zakat & Ushr Department, Punjab, gives assistance from Zakat funds: a Rashan Card of Rs 2,000 a month, marriage assistance of Rs 50,000 paid by mobile wallet, education stipends of Rs 10,000 to 20,000 a year (general) and Rs 5,000 to 15,000 (deeni madaris), and Talif-e-Qalab of Rs 150,000.",
       "There is no online application. You apply on a paper form from the department's website at your Local Zakat Committee, with your CNIC.",
       "Anyone already helped by Bait-ul-Mal, PSPA or BISP is excluded from Zakat assistance.",
+      "Punjab Zakat assistance is meant for deserving households whose need fits one of its named categories — monthly rashan support of Rs 2,000, marriage assistance of Rs 50,000 paid by mobile wallet, education stipends for general and deeni madaris students, or Talif-e-Qalab of Rs 150,000. Because each category has its own amount and purpose, the practical first step is deciding which category your case belongs to before approaching the Local Zakat Committee, rather than asking for general help.",
+      "The paper route surprises people used to online portals: the form comes from zakat.punjab.gov.pk or the committee itself, it is filled in with your CNIC details, and it is submitted locally where the committee can judge the case. There is no online submission and no fee, so any website or agent offering to file a Zakat application online for payment is not the department. Eligibility also has a clear boundary — anyone already helped by Bait-ul-Mal, PSPA or BISP is excluded — which is why families already on those programmes should instead check what their existing support covers, while others may compare the Rehmat Card and the Punjab Rashan Card before choosing where to apply.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Data_Darbar_2.jpg/960px-Data_Darbar_2.jpg",
+      alt: "Data Darbar shrine in Lahore",
+      caption:
+        "Data Darbar, Lahore. Punjab Zakat assistance is administered by the provincial Zakat & Ushr Department. Photo: King Eliot, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 516,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Get the paper application form from zakat.punjab.gov.pk or from your Local Zakat Committee.",
       "Fill in the form with your details and CNIC.",
@@ -581,7 +661,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The CM Punjab Rehmat Card, run by the Zakat & Ushr Department, gives Rs 100,000 to deserving Muslim widows and parentless orphan children. It was inaugurated on 30 April 2026, and applications go through the app or web portal with helpline 1077.",
       "Phase 1 payments stopped on 18 September 2026. Phase 2 is expected, but no date has been announced — so this page is a standing information page, not an open-application page.",
       "Check zakat.punjab.gov.pk/rahmat-card for any Phase 2 announcement before applying.",
+      "The Rehmat Card was created for two groups who often fall outside other programmes: deserving Muslim widows and parentless orphan children, with a single support amount of Rs 100,000. It sits under the Zakat & Ushr Department, the same department behind Punjab Zakat assistance, but it is a separate card with its own app and web portal route and its own helpline, 1077, so a Zakat committee visit is not the way to apply for it.",
+      "Timing is the point families most need to understand right now: the card was inaugurated on 30 April 2026, Phase 1 payments stopped on 18 September 2026, and although Phase 2 is expected, no date has been announced. Until zakat.punjab.gov.pk/rahmat-card itself announces a new phase, forwarded messages claiming applications have reopened — especially any asking for a fee or personal documents through a private number — should be treated as false. In the meantime, a widow's household may still qualify for Punjab Bait-ul-Maal help or the Himmat Card where disability is involved, and those routes remain worth checking on their own pages.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Courtyard_of_Wazir_Khan_Mosque%2C_Lahore.jpg/960px-Courtyard_of_Wazir_Khan_Mosque%2C_Lahore.jpg",
+      alt: "Courtyard of Wazir Khan Mosque, Lahore",
+      caption:
+        "The courtyard of Wazir Khan Mosque, Lahore. The Rehmat Card is run by Punjab's Zakat & Ushr Department. Photo: Muhammad Umair Mirza, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 732,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open zakat.punjab.gov.pk/rahmat-card and check whether Phase 2 has been announced.",
       "If applications are open, apply through the app or web portal as the page directs.",
@@ -653,7 +745,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Green Tractor Scheme, run by the Agriculture Department and linked from agripunjab.gov.pk, gives a subsidy on tractors through online application on gts.punjab.gov.pk. Phase 5 (Hi-Power, 75–125 HP) was open as of November 2026 with a Rs 10 lakh subsidy.",
       "You apply with your CNIC and your own mobile number, with 7 or more acres of verified ownership, and you choose the make, model and horsepower, enter the security code and submit — there is no fee. Phase 4 (50–65 HP, Rs 750,000 subsidy) is closed and has been balloted.",
       "The helpline is 0800-17000. That number also appears as the Agriculture Department helpline in the scheme's sources.",
+      "The Green Tractor Scheme is for Punjab farmers who own enough land to justify a larger machine: Phase 5 covers Hi-Power tractors of 75 to 125 HP with a Rs 10 lakh subsidy, and the ownership condition is 7 or more acres of verified land. That land condition is the first honest check — a farmer below it, or farming only rented land, will not qualify in this phase however genuine the need for mechanisation is.",
+      "Applying is done online at gts.punjab.gov.pk with your CNIC and your own mobile number, choosing the make, model and horsepower before submitting with the security code, and there is no application fee at any stage. Farmers comparing Punjab agriculture support should also look at the Livestock Card for animal-related credit and the Kissan Card, while a farming family that also runs a small business may find Asaan Karobar finance relevant. Older Phase 4 applications, for 50 to 65 HP tractors, are closed and balloted, so only the phase shown open on the portal should be applied for.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Wheat_fields%2C_Ahmedpur_East_%2C_Pakistan.jpg/960px-Wheat_fields%2C_Ahmedpur_East_%2C_Pakistan.jpg",
+      alt: "A tractor in wheat fields at Ahmedpur East, Pakistan",
+      caption:
+        "A tractor working a field after the wheat harvest at Ahmedpur East, illustrating Punjab farm mechanisation — not a scheme tractor. Photo: Malik.xayn, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 583,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open gts.punjab.gov.pk.",
       "Enter your CNIC and your own mobile number.",
@@ -733,7 +837,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Livestock Card gives interest-free digital credit for feed, silage and veterinary inputs, usable at registered vendors. Phase 2 registration was active in 2026.",
       "You register by SMS — send PLC followed by your CNIC to 8070. Before that, your animals must be tagged in the 9211 system.",
       "The loan amounts are stated very differently in different sources, so no amount is quoted on this page — confirm the amount on livestock.punjab.gov.pk or through the official registration route before relying on any figure.",
+      "The Livestock Card is built for Punjab animal owners whose recurring costs are feed, silage and veterinary inputs: instead of cash, it provides interest-free digital credit that can be spent at registered vendors on those inputs. That design matters for planning — the card helps with the running cost of keeping animals, and purchases outside registered vendors or outside feed, silage and veterinary items are not what it is for.",
+      "Registration starts with the animals, not the person: livestock must first be tagged in the 9211 system, and only then does the SMS registration — PLC followed by your CNIC to 8070 — make sense. Phase 2 registration was active in 2026, but because published loan amounts conflict sharply between sources, no figure on any unofficial page should be relied on; confirm the amount through livestock.punjab.gov.pk or the official registration reply. Farming households often weigh this alongside the Green Tractor Scheme and the Kissan Card, and a family business may separately fit Asaan Karobar, so it is worth matching each need to the scheme actually designed for it.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/DAIRA_1_-_panoramio.jpg/960px-DAIRA_1_-_panoramio.jpg",
+      alt: "Dairy cattle and water buffaloes in Punjab, Pakistan",
+      caption:
+        "Dairy cattle and water buffaloes at Timanwala, Punjab, illustrating the livestock the card supports. Photo: Saif Gill, Wikimedia Commons, CC BY 3.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "First, make sure your animals are tagged in the 9211 system.",
       "Send an SMS with PLC followed by your CNIC to 8070 to register.",
@@ -807,7 +923,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Examination Commission (PECTAA) holds the Grade 5 and Grade 8 examinations across Punjab's 36 districts, in February and March 2026. Results are checked by class (5th or 8th), district and roll number — or by name — on schools.punjab.gov.pk/results.",
       "The old pec.edu.pk address is deprecated — results now live at schools.punjab.gov.pk/results. You can also check by SMS: send your roll number to 800222.",
       "The helpline is 0800-05500.",
+      "Grade 5 and Grade 8 results matter to families because they mark the move into middle and secondary schooling, and the PEC/PECTAA check is built around three things parents usually have at hand: the child's class, the district, and the roll number from the examination slip. Searching by name is also possible where the roll number is lost, but a name search across a whole district can return more than one child, so the roll number remains the surer route.",
+      "Two practical points prevent most failed checks. First, the old pec.edu.pk address is deprecated, so bookmarks and forwarded links to it should be replaced with schools.punjab.gov.pk/results. Second, where internet access is poor, the SMS route — roll number to 800222 — gives the result without the website, and the helpline 0800-05500 exists for cases neither route resolves. The examinations run across all 36 districts of Punjab in February and March, so a result not appearing may simply mean that district or class has not been uploaded yet. Older students in the same family will be on different systems: BISE boards for Matric and Intermediate, and PBTE for technical diplomas such as DAE and D.Com.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Classroom_in_a_small_village.jpg/960px-Classroom_in_a_small_village.jpg",
+      alt: "A classroom in a small village",
+      caption:
+        "A village classroom, illustrating the school setting behind Grade 5 and 8 examinations. Photo: As4155756, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 675,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open schools.punjab.gov.pk/results.",
       "Choose your class (5th or 8th) and your district.",
@@ -885,7 +1013,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Honhaar Scholarship, run by the Punjab Higher Education Commission (PHEC) with the Higher Education Department, pays 100% tuition for undergraduate students. Phase IV covered 50,000 scholarships for Fall 2026 entrants, with merit based on 30% Matric and 70% Intermediate marks.",
       "Phase IV is CLOSED — it closed on 9 November 2026. One source cites 19 November 2026 instead, so the closing date is flagged as disputed here. The next phase has not been announced, so this page is a standing information page, not an open-application page.",
       "The income limit is also stated differently in different sources, so no income figure is quoted on this page. The helpdesk is 042-99231903-04.",
+      "Honhaar is aimed at Punjab-domiciled undergraduates whose families cannot carry full tuition: it pays 100% tuition, and Phase IV alone covered 50,000 scholarships for Fall 2026 entrants. Merit is calculated from 30% Matric and 70% Intermediate marks, so a student can estimate their standing from their own result cards before any new phase opens, and should keep domicile and both result cards ready rather than gathering documents after an announcement.",
+      "The current position needs stating plainly because scholarship scams thrive on closed programmes: Phase IV closed in November 2026 — the closing date itself is disputed between sources — and the next phase has not been announced, so nobody can legitimately sell an application slot today. The income limit is likewise stated differently across sources and is not quoted here; it must be confirmed on honhaarscholarship.punjabhec.gov.pk when a phase opens. Students who miss a phase should compare PEEF scholarships, which run through university financial aid offices, and technical-route students should look at TEVTA admissions and PBTE diplomas instead.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Government_College_University%2C_Lahore_clock_tower_1.jpg/960px-Government_College_University%2C_Lahore_clock_tower_1.jpg",
+      alt: "Government College University clock tower, Lahore",
+      caption:
+        "The clock tower and main building of Government College University, Lahore, illustrating undergraduate study in Punjab. Photo: Shahzaib Damn Cruze, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open honhaarscholarship.punjabhec.gov.pk and check whether a new phase has been announced.",
       "If a phase is open, confirm you have Punjab domicile and meet the merit criteria (30% Matric + 70% Intermediate).",
@@ -958,7 +1098,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Educational Endowment Fund (PEEF) gives scholarships to deserving students, but there is no direct application to PEEF — you apply through your partner university's financial aid office. The Master's scholarship page is peef.org.pk/masterlevel-scholarships.",
       "For the Master's scholarship you need Punjab domicile, at least 60% marks or a CGPA of 2.5 in graduation (2023-24, 2024-25 or 2025-26), full-time admission at a partner university, and parental income of Rs 60,000 a month or less. The stipend is Rs 7,500 a month for day scholars and Rs 9,000 for boarders (2025 rate sheet).",
       "The main 2026-27 round had not been announced as of 6 December 2026. The COMSATS Lahore need-based route was open only until 31 December 2026. The PEEF UAN is 042-111-11-7333.",
+      "PEEF scholarships suit students already admitted full-time at a partner university whose families cannot carry the cost: for the Master's scholarship that means Punjab domicile, at least 60% marks or a 2.5 CGPA in a recent graduation year, and parental income of Rs 60,000 a month or less. The stipend — Rs 7,500 a month for day scholars and Rs 9,000 for boarders on the 2025 rate sheet — is monthly support alongside study, which is different from Honhaar's 100% tuition model, and students should understand which kind of help they are actually applying for.",
+      "The route is the part most often got wrong: there is no direct application to PEEF, and no agent can submit one, because the application goes through the financial aid office of your own partner university with your domicile, graduation result and income proof. The main 2026-27 round had not been announced as of 6 December 2026, so checking peef.org.pk for the announcement, and asking your university's aid office directly, are the two reliable moves. School-level families should instead look at the PEF Education Voucher Scheme, and diploma students at PBTE results and courses.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/e/e3/COMSATS_Institute_Of_Information_Technology_Lahore.jpg",
+      alt: "COMSATS Institute of Information Technology, Lahore campus",
+      caption:
+        "COMSATS Institute of Information Technology, Lahore campus — a university setting of the kind PEEF partner-university students apply through. Photo: Waqarciit, Wikimedia Commons, CC BY-SA 3.0.",
+      width: 720,
+      height: 540,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Confirm you are admitted full-time at a PEEF partner university.",
       "Go to your university's financial aid office — there is no direct application to PEEF.",
@@ -1034,7 +1186,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Education Foundation's Education Voucher Scheme (EVS) gives children free schooling at partner schools, with textbooks free too. About 0.5 million children study under the scheme at more than 1,780 partner schools across all 36 districts.",
       "Students cannot apply for an EVS voucher directly — the PEF FAQ answers that question with a clear No. A child gets a voucher through nomination by a partner school or through a PEF household survey, and the child must be NADRA-verified (B-Form).",
       "The PEF UAN is 111-003-004.",
+      "The Education Voucher Scheme is for families whose children would otherwise miss school altogether: it places about 0.5 million children in more than 1,780 partner schools across all 36 districts, with schooling and textbooks both free. For a parent, the practical question is therefore not how to fill in a form but whether a partner school operates near home, because enrolment at or near a partner school is how a child enters the scheme's reach.",
+      "That is also why the PEF FAQ answers the direct-application question with a clear No: a voucher reaches a child through nomination by a partner school or through a PEF household survey of the area, and the child must be NADRA-verified with a B-Form. Parents should keep the B-Form ready, ask the nearest partner school about nomination, and take part honestly if a household survey visits — while refusing anyone selling a voucher, since no fee exists in the real route. Families with older children should compare PEEF scholarships for university study and the Honhaar Scholarship for undergraduate tuition, which operate at later stages of education.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Getting_children_back_into_school_%285352225004%29.jpg/960px-Getting_children_back_into_school_%285352225004%29.jpg",
+      alt: "Young brothers at their primary school in Muzaffargarh",
+      caption:
+        "Brothers at their rehabilitated primary school in Muzaffargarh, illustrating free primary schooling of the kind the voucher scheme supports. Photo: DFID, Wikimedia Commons, CC BY 2.0.",
+      width: 900,
+      height: 600,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Check whether your child is enrolled at, or near, a PEF partner school.",
       "Ask the partner school about EVS nomination for your child.",
@@ -1107,7 +1271,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The CM Punjab Free Solar Panel Scheme gives a free solar system by balloting: a 550W system for households using up to 100 units a month, and a 1,100W system for 101 to 200 units, with a sanctioned load of up to 2 kW. Phase II, covering 100,000 households, was approved on 19 November 2026.",
       "You apply by SMS — send your electricity bill reference number and CNIC to 8800 — or on the portal at cmsolarscheme.punjab.gov.pk, where the application result can also be checked at /application-result. The correct address is cmsolarscheme.punjab.gov.pk — not cmsolar.punjab.gov.pk.",
       "The phase status is stated differently in different sources (Phase 1 registration closed early 2026, or extended until December 2026), so check the portal itself for the current status before relying on any phase claim.",
+      "This scheme is aimed at low-consumption households for whom even a small solar system changes the monthly bill: homes using up to 100 units a month are matched to a 550W system and those using 101 to 200 units to a 1,100W system, within a sanctioned load of up to 2 kW. Checking your recent electricity bill first — both for the reference number the application asks for and for which unit band your household falls into — tells you which system you would be balloted for.",
+      "Selection is by balloting, not by order of application, and Phase II covering 100,000 households was approved on 19 November 2026, although sources disagree about the earlier phase's status, so the portal itself is the only reliable word on what is open. Applying takes only the bill reference number and CNIC, by SMS to 8800 or on cmsolarscheme.punjab.gov.pk, and the result is checked at the portal's application-result page; the similar-looking cmsolar.punjab.gov.pk address is wrong and should not be used. Households under the same income pressure may also qualify for the Punjab Rashan Card, and farmers should compare the Green Tractor Scheme.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Residential_rooftop_photovoltaic_array_of_four_panels_in_Syria.jpg/960px-Residential_rooftop_photovoltaic_array_of_four_panels_in_Syria.jpg",
+      alt: "Rooftop solar panels on a house",
+      caption:
+        "A small rooftop solar array, shown as an illustration of a household system — this photograph was taken in rural Homs, Syria, not in Punjab. Photo: Hayan Alhasan, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Find your electricity bill reference number on your bill and keep your CNIC ready.",
       "Apply by SMS — send the bill reference number and your CNIC to 8800.",
@@ -1184,7 +1360,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The CM Punjab Rashan Card gives Rs 3,000 a month for groceries on a digital card. It was launched on 29 April 2025. There is no separate Rashan Card form — you register in the PSER survey at pser.punjab.gov.pk.",
       "To qualify you must be a Punjab resident, with household income under Rs 50,000 and a PMT score under 35. You can check eligibility by SMS — send your CNIC to 8123. You can also register in person at a Union Council or an e-Khidmat Markaz.",
       "The ration card helpline is 1105 and the PSER helpline is 0800-02345. Do not use SMS 8070 for the ration card — 8070 is the farmers' number, not the ration card's.",
+      "The Rashan Card is for Punjab households where groceries are the pressure point: Rs 3,000 a month on a digital card, for families with household income under Rs 50,000 and a PMT score under 35. Because there is no separate Rashan Card form, the real application is registration in the PSER survey at pser.punjab.gov.pk — or in person at a Union Council or e-Khidmat Markaz for anyone who cannot register online — and a family not in the survey cannot be selected however deserving it is.",
+      "Eligibility can be checked by SMS with a CNIC to 8123, and the two helplines divide the questions: 1105 for the ration card itself and 0800-02345 for PSER registration problems. One confusion to avoid is the 8070 number, which belongs to farmers' services such as the Livestock Card and does nothing for a ration application. Households that do not meet the PMT or income limits may still fit Punjab Bait-ul-Maal crisis help, Punjab Zakat rashan assistance, or the Himmat Card where disability is involved.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Fruit_and_vegetable_market_Multan_No._2_Mar_06_%2810697007505%29.jpg/960px-Fruit_and_vegetable_market_Multan_No._2_Mar_06_%2810697007505%29.jpg",
+      alt: "Fruit and vegetable market in Multan, Punjab",
+      caption:
+        "A fruit and vegetable market in Multan, in central Punjab, illustrating the groceries the Rashan Card helps buy. Photo: Department of Foreign Affairs and Trade, Wikimedia Commons, CC BY 2.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open pser.punjab.gov.pk and register in the PSER survey.",
       "Check that you meet the eligibility: Punjab resident, household income under Rs 50,000, PMT score under 35.",
@@ -1263,7 +1451,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Skills Development Fund (PSDF) runs free skills courses. The open programmes are Umeed — Skills for Inclusion (persons with disabilities and transgender persons; free, with a Rs 5,000 monthly stipend plus Rs 3,500 transport and a PBTE certificate — apply at psdf.org.pk/umeed-skills-for-inclusion/), Mein Digital (rural women aged 18 to 40 with 14 or more years of education; 6-month IT course with a Rs 5,000 monthly stipend via JazzCash — psdf.org.pk/empowering-rural-women) and SAGE — Skills for Agriculture & Green Environment (aged 18 to 45, Matric or above, Rs 5,000 a month, 20,000 trainees from 2026 to 2029).",
       "Two programmes are closed: Advance Tech and Tabeer registration closed as of 19 November 2026.",
       "The PSDF helpline is 0800-HUNAR (48627).",
+      "PSDF courses are free skills training aimed at groups the job market often leaves behind, and each open programme has a distinct audience: Umeed serves persons with disabilities and transgender persons and ends with a PBTE certificate, Mein Digital takes rural women aged 18 to 40 with 14 or more years of education through a 6-month IT course, and SAGE trains people aged 18 to 45 with Matric or above for agriculture and green-environment work, with 20,000 trainees planned from 2026 to 2029. Matching yourself to the right programme first matters, because applying to one whose eligibility you do not meet wastes the attempt.",
+      "The stipend is part of the design rather than a bonus: Rs 5,000 a month on most programmes, with Umeed adding Rs 3,500 for transport and Mein Digital paying through JazzCash, which is what makes attendance possible for trainees who would otherwise have to choose daily-wage work. Two programmes, Advance Tech and Tabeer, closed registration as of 19 November 2026, so only the programmes shown open on psdf.org.pk should be applied for, and the helpline 0800-HUNAR (48627) can confirm a programme's status. Learners wanting a formal diploma instead should compare TEVTA admissions, and PBTE is the board behind both diploma results and the Umeed certificate.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/USAID_Mission_Director_inaugurates_IT_Lab_at_LESCO_Training_Center_%2817053396221%29.jpg/960px-USAID_Mission_Director_inaugurates_IT_Lab_at_LESCO_Training_Center_%2817053396221%29.jpg",
+      alt: "An IT lab inauguration at a training centre in Lahore",
+      caption:
+        "An IT lab at the LESCO Training Center, Lahore, illustrating digital-skills training of the kind PSDF programmes provide. Photo: USAID Pakistan, Wikimedia Commons, public domain.",
+      width: 900,
+      height: 598,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open psdf.org.pk and choose the programme that fits you (Umeed, Mein Digital or SAGE).",
       "Check the programme's eligibility on its page.",
@@ -1335,7 +1535,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Technical Education & Vocational Training Authority (TEVTA) Punjab takes admissions online at portal.tevta.gop.pk/admission.aspx — the main site is tevta.gop.pk. The online form asks for the category (DAE, Matric, Middle or Primary based), shift, district, institute and course, and you can track your application on the same portal.",
       "Fees are paid by Bank of Punjab e-challan only — no cash is accepted. The 2026-27 fixed charges are: DAE Rs 17,490 a year, vocational 1–2 year courses Rs 6,732 a year, and 6-month vocational courses Rs 2,206.",
       "Choose your course and institute carefully on the form — the portal asks for all of them before submission.",
+      "TEVTA is Punjab's main route into technical and vocational training, covering DAE diplomas as well as Matric, Middle and Primary based vocational courses, so it serves both students leaving school and adults adding a trade. The online form at portal.tevta.gop.pk/admission.aspx asks for category, shift, district, institute and course together, which means the real decision — which trade, at which institute, in which shift — should be made before sitting down to apply, not improvised on the form.",
+      "Costs are fixed and published for 2026-27: DAE at Rs 17,490 a year, vocational courses of one to two years at Rs 6,732 a year, and 6-month vocational courses at Rs 2,206, with every fee paid by Bank of Punjab e-challan and no cash accepted anywhere in the process. After submitting, the same portal tracks the application, so the reference it gives should be kept until admission is confirmed. Students who need free training with a stipend instead should compare PSDF courses such as Umeed, Mein Digital and SAGE, while DAE students will later check their results through PBTE.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Mechanical_engineering_workshop_at_Arusha_Technical_College%2C_Tanzania.jpg/960px-Mechanical_engineering_workshop_at_Arusha_Technical_College%2C_Tanzania.jpg",
+      alt: "Students working in a mechanical engineering workshop",
+      caption:
+        "Students in a mechanical engineering workshop, shown as an illustration of technical training — this photograph was taken at Arusha Technical College, Tanzania, not at a TEVTA institute. Photo: Hilda Raphael, Wikimedia Commons, CC0.",
+      width: 900,
+      height: 675,
+      variant: "inset",
+      after: 2,
+    },
     stepsEn: [
       "Open the admission portal at portal.tevta.gop.pk/admission.aspx.",
       "Choose your category (DAE, Matric, Middle or Primary based), shift, district, institute and course.",
@@ -1409,7 +1621,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Employees Social Security Institution (PESSI) gives registered workers free medical care at Social Security hospitals and dispensaries, plus cash benefits: sickness benefit at 75% of wages for up to 121 days a year (100% for up to 365 days for TB or cancer), injury benefit at 100% for up to 180 days, maternity benefit at 100% for 6 plus 6 weeks, and disablement and survivor pensions.",
       "There is no self-registration. Your employer registers you and pays a 6% contribution, on wages up to a ceiling of Rs 40,000 a month (per the Dawn report of 9 March 2026 on the gazette). Ask your employer for your social security number, and confirm your record at a PESSI office with your CNIC.",
       "The PESSI helpline is 0800-73774.",
+      "PESSI covers Punjab's registered workers — the people whose employers have enrolled them — with free medical care at Social Security hospitals and dispensaries and cash benefits that replace wages when work stops: sickness benefit at 75% of wages for up to 121 days a year, rising to 100% for up to 365 days for TB or cancer, injury benefit at 100% for up to 180 days, maternity benefit at 100% for 6 plus 6 weeks, and disablement and survivor pensions. For a worker's family, knowing these entitlements exist before an illness or injury is what makes them usable in time.",
+      "The single most important fact is that a worker cannot register alone: the employer registers the worker and pays the 6% contribution, calculated on wages up to the Rs 40,000 monthly ceiling reported with the March 2026 gazette. So the practical steps are asking your employer for your social security number and confirming your record at a PESSI office with your CNIC, ideally while healthy rather than during a hospital visit. Anyone offering personal PESSI registration for a fee is not genuine. Related pages cover the Punjab Healthcare Commission for hospital registration and complaints, and the Punjab Food Authority for food complaints.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Faisalabad%2C_the_City_of_Textile.jpg/960px-Faisalabad%2C_the_City_of_Textile.jpg",
+      alt: "Faisalabad, the textile city of Punjab",
+      caption:
+        "Faisalabad, Punjab's textile city \u2014 its registered factory workforce is the kind PESSI covers. Photo: Minhajian, Wikimedia Commons, public domain.",
+      width: 900,
+      height: 602,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Ask your employer whether you are registered with PESSI and for your social security number.",
       "Confirm your record at a PESSI office with your CNIC.",
@@ -1483,7 +1707,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Food Authority (PFA) takes consumer complaints about unsafe or adulterated food. You can complain on the helpline 1223 (24 hours a day, 7 days a week), on WhatsApp at 0333 1017300, through the PFA app, or on the contact form at pfa.gop.pk/for-consumer/report-a-complaint/. The head office number is 0800-80500.",
       "The PFA also lets food businesses track a licence: licence tracking is at cell.pfa.gop.pk/home/license_tracking, using your CNIC and licence number.",
       "The main PFA website is pfa.gop.pk.",
+      "The Punjab Food Authority is the body a consumer turns to when food is unsafe or adulterated — spoiled items, unhygienic preparation, or a product that made someone ill — and it is built for quick reporting: the 1223 helpline answers 24 hours a day, WhatsApp at 0333 1017300 accepts the details in writing, and the PFA app and the online form at pfa.gop.pk/for-consumer/report-a-complaint/ serve people who prefer to file rather than call. A useful complaint names the food, the shop or restaurant, and where and when it was bought, because inspectors act on specifics.",
+      "Food businesses use the Authority differently: licence tracking at cell.pfa.gop.pk/home/license_tracking works with a CNIC and licence number, letting an owner confirm a licence record without visiting an office. Keeping the complaint reference after filing matters for any follow-up, and the head office number 0800-80500 is the fallback where a complaint stalls. Complaining is free at every step. For problems with a hospital, clinic or laboratory rather than food, the Punjab Healthcare Commission is the correct body, and PESSI covers registered workers' medical care.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Spices%2C_Pakistan_Bahawalpur.jpg/960px-Spices%2C_Pakistan_Bahawalpur.jpg",
+      alt: "Spices on sale in Bahawalpur, Pakistan",
+      caption:
+        "Spices on sale in Bahawalpur, Punjab, illustrating the food trade the Punjab Food Authority regulates. Photo: Zahra Syed, Wikimedia Commons, CC BY-SA 2.0.",
+      width: 900,
+      height: 601,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "For a complaint, call the helpline 1223 (24/7), message WhatsApp 0333 1017300, use the PFA app, or fill in the form at pfa.gop.pk/for-consumer/report-a-complaint/.",
       "Give the details of the food, the shop or restaurant, and where and when you bought it.",
@@ -1557,7 +1793,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Healthcare Commission (PHC) registers and regulates hospitals, clinics and laboratories in Punjab. You can check a facility's Registration Status on phc.org.pk by its registration number or the owner's CNIC, look up the provisional licensees list by name, and find the 1,333 registered labs listed by district.",
       "Patients can file a complaint online at the complaints portal os.phc.org.pk. A complaint must be filed within 60 days of learning the facts, and a notarised affidavit is required.",
       "The PHC does not pay compensation — it can fine a facility up to Rs 500,000 and act on its licence. The helpline is 0800-00742.",
+      "The Punjab Healthcare Commission exists so patients can check before they trust: hospitals, clinics and laboratories in Punjab are registered and regulated by it, and anyone can verify a facility's Registration Status on phc.org.pk using its registration number or the owner's CNIC, browse the provisional licensees list by name, or find one of the 1,333 registered labs listed by district. Checking registration before planned treatment or a major test is the simplest protection the system offers.",
+      "Where care goes wrong, the complaints portal at os.phc.org.pk takes patient complaints, but two conditions shape every case: the complaint must be filed within 60 days of learning the facts, and a notarised affidavit is required, so gathering records and dates early genuinely matters. Patients should also understand the outcome the Commission can deliver — it can fine a facility up to Rs 500,000 and act on its licence, but it does not pay compensation to the patient. Filing is free, and the helpline is 0800-00742. For unsafe food the Punjab Food Authority is the right door, and registered workers' treatment falls under PESSI.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Fatima_Jinah_Medical_College_-_Sir_Ganga_Ram_Hospital.jpg/960px-Fatima_Jinah_Medical_College_-_Sir_Ganga_Ram_Hospital.jpg",
+      alt: "Sir Ganga Ram Hospital and Fatima Jinnah Medical College, Lahore",
+      caption:
+        "Sir Ganga Ram Hospital with Fatima Jinnah Medical College in Lahore, illustrating the hospitals the Commission registers and regulates. Photo: Tahir mq, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 506,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "To check a facility, open phc.org.pk and use Check Registration Status with the registration number or the owner's CNIC.",
       "To find a lab, use the registered labs list by district (1,333 labs are listed).",
@@ -1634,7 +1882,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Punjab Revenue Authority (PRA) collects Sales Tax on Services in Punjab at 16%. Its e-filing portal is e.pra.punjab.gov.pk (main site pra.punjab.gov.pk). On e-PRA you register for a PSTRN (Punjab Sales Tax Registration Number), e-file your monthly return, generate a PSID and pay through a bank, 1Bill or ATM.",
       "The monthly cycle is: payment due by the 15th and the return due by the 18th of the month. The PRA app also verifies e-invoices by QR code.",
       "The PRA helpline is 042-99205476-77 and the complaints email is complaints@pra.punjab.gov.pk.",
+      "e-PRA is for Punjab service providers who must charge and deposit Sales Tax on Services at 16%: restaurants, salons, workshops, consultants and other service businesses register for a PSTRN on e.pra.punjab.gov.pk, file a monthly return, generate a PSID and pay through a bank, 1Bill or ATM. Registration comes first in the sequence — without a PSTRN there is no return to file — so a new business should complete it before its first taxable month ends rather than at the filing deadline.",
+      "The monthly rhythm is fixed and unforgiving: payment is due by the 15th and the return by the 18th, so the two dates should sit in the business calendar as a pair, with the PSID generated in time to pay through official channels only. The PRA app's QR verification of e-invoices helps customers and businesses confirm an invoice is genuine, and the helpline 042-99205476-77 and complaints@pra.punjab.gov.pk handle problems the portal cannot. Tax should never be paid through a forwarded link or an agent's personal account. Related Punjab payment and document services include ePay Punjab and e-Stamping.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Near_Hafeez_Centre%2C_Gulberg%2C_Lahore_-_panoramio.jpg/960px-Near_Hafeez_Centre%2C_Gulberg%2C_Lahore_-_panoramio.jpg",
+      alt: "Near Hafeez Centre in Gulberg, Lahore",
+      caption:
+        "Gulberg, Lahore, near Hafeez Centre \u2014 a centre of the service businesses that file Punjab Sales Tax on Services through e-PRA. Photo: Sunni Person, Wikimedia Commons, CC BY-SA 3.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open e.pra.punjab.gov.pk and register for a PSTRN if you do not have one.",
       "Log in and e-file your monthly Sales Tax on Services return.",

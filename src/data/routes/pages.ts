@@ -319,6 +319,21 @@ export const routes: RouteRecord[] = [
     siblingHeading: "More bills in this category — Help Center",
     heading: "Help Center",
     faq: HELP_CENTER_FAQS,
+    content: [
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Aeroporti_di_Roma_spA_-_information_desk_at_Rome_Fiumicino_Int%27l.JPG/960px-Aeroporti_di_Roma_spA_-_information_desk_at_Rome_Fiumicino_Int%27l.JPG",
+        variant: "card",
+        alt: "An information desk where visitors ask for help",
+        caption: "Start with the helpline table above \u2014 the right number saves a trip to an office. Photo: Mattes, Public domain, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+      },
+      {
+        type: "paragraph",
+        text: "Every helpline in the table above belongs to the utility itself — electricity on 118, gas on 1199, WASA on 1334, Suthra Punjab on 1139. MyBillPak has no phone number of its own; for a problem with this site, email support@mybillpak.com.",
+      },
+    ],
     lookup: "informational",
   },
   pageRoute({
@@ -387,6 +402,15 @@ export const routes: RouteRecord[] = [
       {
         type: "paragraph",
         text: "The whole service runs on free tiers — GitHub Pages for the site and Cloudflare Workers Free for the bill lookup. There is no paid service, no card on file, no advertising and no analytics. What is free today stays free.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Minar-e-Pakistan%2C_Lahore..jpg/960px-Minar-e-Pakistan%2C_Lahore..jpg",
+        variant: "wide",
+        alt: "Minar-e-Pakistan in Lahore, Pakistan",
+        caption: "Minar-e-Pakistan, Lahore. MyBillPak is built in Punjab, for bill-payers across Pakistan. Photo: Kamran Aslam, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
       },
       {
         type: "links",
@@ -480,6 +504,20 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Every email is read and answered as soon as possible. There is one person behind this site, so there is no fixed response-time promise — but no email goes unread. If your problem is urgent, such as a wrong bill or a disconnection, do not wait for an email reply: call helpline 118.",
       },
+      { type: "heading", level: 2, text: "Before you email — the fastest route to an answer" },
+      {
+        type: "paragraph",
+        text: "Most messages are one of two kinds. If this site is broken — a checker rejecting a valid number, a page that will not load, a wrong figure in a guide — email support@mybillpak.com with the provider name, what you tried and what happened. If the problem is the bill itself — amount, reading, unregistered payment, disconnection — only your utility can change it, on the helplines above. Emailing MyBillPak cannot fix a bill, and calling 118 cannot fix a web page; sending each problem to the right place is the quickest route to solving it.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Polish_Post%2C_mailbox.jpg/960px-Polish_Post%2C_mailbox.jpg",
+        variant: "inset",
+        alt: "A post box for letters",
+        caption: "Email is the only way to reach MyBillPak \u2014 there is no phone number. Photo: Zalasem1, CC BY 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+      },
       {
         type: "links",
         items: [
@@ -542,6 +580,15 @@ export const routes: RouteRecord[] = [
       {
         type: "paragraph",
         text: "Three other services are involved, and nothing else: the official PITC portal at bill.pitc.com.pk, which supplies the bill; Cloudflare, which runs the Worker that fetches it; and the font services Google Fonts and cdnfonts, from which your browser downloads the site's fonts. Your browser fetches those font files directly — MyBillPak sends those services nothing about you. No other third party receives your data.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Padlock_7642.jpg/960px-Padlock_7642.jpg",
+        variant: "card",
+        alt: "A heavy padlock securing a gate",
+        caption: "Saved bills stay locked in your own browser \u2014 nothing is kept on a server. Photo: ImagePerson, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 615,
       },
       { type: "heading", level: 2, text: "Cookies" },
       {
@@ -638,6 +685,20 @@ export const routes: RouteRecord[] = [
         tone: "info",
         text: "These terms were last updated on 5 Dec 2026.",
       },
+      { type: "heading", level: 2, text: "These terms in plain words" },
+      {
+        type: "paragraph",
+        text: "In short: a free helper showing bills from official portals and estimates from the published tariff. Use it for your own bills, type the security code yourself, and do not automate checks or bulk-check others' bills. Figures shown are the portal's — verify before paying; a calculator result is an estimate, not your bill. The service can change or be down with a portal, and your utility's bill is the final word. This summary adds nothing to the sections above.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Legal_Contract_%26_Signature_-_Warm_Tones.jpg/960px-Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
+        variant: "inset",
+        alt: "A contract being signed with a pen",
+        caption: "Plain-language terms: a free tool, provided as-is, and your bill is the final word. Photo: Blogtrepreneur, CC BY 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+      },
       {
         type: "links",
         items: [
@@ -687,6 +748,15 @@ export const routes: RouteRecord[] = [
       {
         type: "paragraph",
         text: "Nothing on this site is legal, financial, or engineering advice. The guides explain bills in plain words; for a dispute, a connection, or a safety problem, contact your utility or the regulator (NEPRA on 051-2013200 for electricity, OGRA for gas). For a gas leak or an electrical emergency, call 1199 or Rescue 1122 at once — do not rely on a website.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Ehnen_Signposts_R01.jpg/960px-Ehnen_Signposts_R01.jpg",
+        variant: "card",
+        alt: "Road signposts pointing in different directions",
+        caption: "MyBillPak points you to the official source \u2014 it does not issue bills itself. Photo: Marc Ryckaert, CC BY 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 620,
       },
       { type: "heading", level: 2, text: "Availability and accuracy" },
       {
@@ -769,6 +839,15 @@ export const routes: RouteRecord[] = [
       {
         type: "paragraph",
         text: "Session storage is like local storage, except it is cleared when you close the tab. The site uses one session-storage key: mbp-chunk-reload-at, the time of the last automatic reload after a site update. After an update, a tab opened before the update can point at files that no longer exist; the site reloads the page once so the fresh files load, and this timestamp stops it reloading in a loop. It never leaves your browser and it is gone when the tab closes.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Plate_of_chocolate_chip_cookies%2C_ready_to_munch.jpg/960px-Plate_of_chocolate_chip_cookies%2C_ready_to_munch.jpg",
+        variant: "inset",
+        alt: "A plate of chocolate chip cookies",
+        caption: "No cookies here \u2014 the site stores your saved numbers only in your browser. Photo: The-Wuje, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
       },
       { type: "heading", level: 2, text: "Third-party cookies" },
       {

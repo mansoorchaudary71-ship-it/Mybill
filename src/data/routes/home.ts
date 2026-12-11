@@ -84,6 +84,31 @@ export const routes: RouteRecord[] = [
     ],
     kind: "home",
     breadcrumbs: [{ label: "Home" }],
+    content: [
+      { type: "heading", level: 2, text: "Check bills for homes across Pakistan" },
+      {
+        type: "paragraph",
+        text: "From Karachi to Khyber, the 11 electricity distribution companies are checked live on this site from the official PITC portal, and gas, water, internet, sanitation and vehicle checks open on each authority's own portal. One reference number, one security code typed by you, and the real bill — free, with no sign-up.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Karachi_Skyline_2025.jpg/960px-Karachi_Skyline_2025.jpg",
+        variant: "wide",
+        alt: "The Clifton skyline of Karachi, Pakistan",
+        caption: "Karachi's Clifton skyline. MyBillPak checks bills for homes across Pakistan. Photo: Ktownboy103, CC0, via Wikimedia Commons.",
+        width: 900,
+        height: 342,
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Electricity bills in Pakistan", href: "/electricity-bills/" },
+          { label: "Water bills", href: "/water-bills/" },
+          { label: "Internet bills", href: "/internet-bills/" },
+          { label: "Vehicle & challan checks", href: "/vehicle-challan/" },
+        ],
+      },
+    ],
     lookup: "working",
   },
 ];

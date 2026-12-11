@@ -9,6 +9,10 @@
  * only), Pakistan Railways booking deep links (sources disagree — only
  * pakrail.gov.pk is linked), and the Wafaqi Mohtasib complaints
  * subdomain (one guide only — only mohtasib.gov.pk is linked).
+ * Content+photo tranche 2026-12-11: every record's intro expanded
+ * (facts only from the record + verification reports) and a verified
+ * Wikimedia Commons photo added (credited in its caption). Report:
+ * ~/workspace/mybill-delivery/thin-2026-12-11/hub-pak.md
  */
 
 import type { RouteRecord } from "../../router/routes";
@@ -45,7 +49,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "DIRBS — the Device Identification, Registration and Blocking System — is the Pakistan Telecommunication Authority's system for checking whether a mobile phone's IMEI is registered and compliant for use in Pakistan. The status check itself needs no login: you enter the phone's 15-digit IMEI on the DIRBS portal and see the result.",
       "Every phone has an IMEI number — dial *#06# on the phone to see it. If you are buying a used phone, check its IMEI on DIRBS before paying: a non-compliant phone can be blocked from Pakistani networks. Registration of a device, where needed, happens on the same portal and needs the SIM to be in your own name.",
+      "The DIRBS check earns its keep at the moment of purchase. A used phone can look perfect, ring on your SIM in the shop, and still be non-compliant in a way that gets it blocked from Pakistani networks later — after the seller has your money. Running the fifteen-digit IMEI through DIRBS before paying converts that risk into a one-minute check, and the same check serves anyone bringing a phone from abroad who needs to know where the device stands.",
+      "Phone compliance sits among this portal's everyday federal checks with BISP 8171, the FBR filer check and the Pakistan Citizen Portal. The status itself is shown by dirbs.pta.gov.pk, linked above.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Smartphone-mobile-hand-technology-internet-finger.jpg/960px-Smartphone-mobile-hand-technology-internet-finger.jpg",
+      alt: "A hand using a smartphone",
+      caption: "A smartphone — the device whose IMEI the DIRBS check verifies. Photo: PxHere, CC0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Dial *#06# on your mobile phone and note the 15-digit IMEI number shown on the screen.",
       "Open the official DIRBS portal at dirbs.pta.gov.pk.",
@@ -120,7 +135,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Pakistan Citizen Portal is the Prime Minister's Performance Delivery Unit's channel for citizens to file complaints and suggestions against federal and provincial government departments. It works through a mobile app and through the web at web.citizenportal.gov.pk, reached from citizenportal.gov.pk.",
       "This is a complaint and suggestion portal — not a bill check. You register with your CNIC and mobile number, write the complaint with supporting documents, and track it as the department responds.",
+      "Citizens reach the Pakistan Citizen Portal after the ordinary route has failed: a department that does not respond, a service stuck without explanation, or a local problem that needs a federal or provincial department to act. Its value is not that it replaces the department, but that the complaint enters a tracked system attached to the Prime Minister's Performance Delivery Unit, with your CNIC-based registration and the department's response recorded against it rather than lost in a phone call.",
+      "The quality of the complaint decides much of what happens next. Choose the department that actually owns the problem, describe the issue in plain sequence — what happened, where, and what you have already tried — and attach the documents that prove it, such as a bill copy, receipt or letter. A complaint that a dealing officer can act on without writing back for basics moves faster than a general expression of anger, however justified that anger may be.",
+      "Some grievances have a specialist door instead: the Wafaqi Mohtasib for federal maladministration, NEPRA for electricity after the DISCO stage, and OGRA for gas after the company stage.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Prime_Minister_Secretariat_Islamabad.jpg/960px-Prime_Minister_Secretariat_Islamabad.jpg",
+      alt: "Prime Minister's Secretariat building in Islamabad at night",
+      caption: "The Prime Minister's Secretariat, Islamabad — the Citizen Portal is run by the Prime Minister's Performance Delivery Unit. Photo: Mhtoori, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 601,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open citizenportal.gov.pk (or the Pakistan Citizen Portal app) and register with your CNIC and mobile number.",
       "Verify your mobile number with the SMS OTP sent to you.",
@@ -195,7 +222,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Wafaqi Mohtasib — the Federal Ombudsman — hears complaints from citizens about maladministration by federal government agencies. Filing a complaint is free, needs no lawyer, and the law sets a 60-day limit for a decision.",
       "Complaints are filed online on mohtasib.gov.pk. You must file within 3 months of the matter, and you will need your CNIC copy, your address and phone number, and any reply the agency already gave you.",
+      "The Wafaqi Mohtasib is for the citizen who has already been through the department's own door: the pension file that does not move, the service delayed without reason, the decision that ignores its own rules. It is a federal ombudsman, so its reach is federal agencies, and its strength is that a complaint costs nothing, needs no lawyer, and carries a statutory decision limit rather than an open-ended wait.",
+      "Complaint routes on this portal divide by subject. The Pakistan Citizen Portal is the general tracked channel for federal and provincial departments, NEPRA hears electricity complaints after the DISCO stage, and OGRA hears gas complaints after the company stage. The Mohtasib is the maladministration route for federal agencies. MyBillPak does not file or pursue complaints — it explains the official form on mohtasib.gov.pk and the limits that apply to it.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Pak_Secretariat_buildings%2CIslamabad_by_Usman_Ghani.jpg/960px-Pak_Secretariat_buildings%2CIslamabad_by_Usman_Ghani.jpg",
+      alt: "Pakistan Secretariat buildings in Islamabad below the Margalla Hills",
+      caption: "Pakistan Secretariat buildings, Islamabad. Photo: Usman.pg, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the official website mohtasib.gov.pk and go to the online complaint form.",
       "Verify your mobile number or email with the OTP sent to you.",
@@ -273,7 +311,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Federal Board of Revenue's IRIS portal (IRIS 2.0) carries an Online Verifications panel where anyone can check the Active Taxpayer List — the ATL — with a CNIC or NTN and a captcha, without logging in. The same panel also offers NTN/STRN verification and Taxpayer Profile Inquiry.",
       "The ATL is refreshed weekly, and a new yearly list is published on 1 March. Filing income tax returns themselves needs an IRIS login with your CNIC or NTN and password. A quick alternative is SMS: send ATL followed by your CNIC to 9966.",
+      "Timing explains most surprising results. The list refreshes weekly and a new yearly list appears on 1 March, so a return filed days ago may not be reflected yet, and a status that was correct last year is not a promise about this year's list. If the result disagrees with what you filed, re-check after the weekly refresh and confirm the return sits on the correct CNIC or NTN before assuming something is broken — and use the SMS check to 9966 when you need a quick second reading from your phone.",
+      "The ATL sits in the tax and business cluster with the SECP company search, RAAST instant payments and National Savings Digital. NTN/STRN verification and Taxpayer Profile Inquiry live in the same IRIS Online Verifications panel, while filing itself needs the IRIS login. MyBillPak does not hold taxpayer data — the check runs on iris.fbr.gov.pk, and this page shows you where in that portal to click.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kasuri_Tower%2C_Fane_Road%2C_Lahore_%28Sales_Tax_House%29_-_panoramio.jpg/960px-Kasuri_Tower%2C_Fane_Road%2C_Lahore_%28Sales_Tax_House%29_-_panoramio.jpg",
+      alt: "Sales Tax House building on Fane Road, Lahore",
+      caption: "Sales Tax House, Fane Road, Lahore. Photo: Sunni Person, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 670,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the FBR IRIS portal at iris.fbr.gov.pk and go to Online Verifications.",
       "Choose the Active Taxpayer List (ATL) check.",
@@ -347,7 +396,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Securities & Exchange Commission of Pakistan's eServices portal offers a public company name search: enter at least 3 letters of a company name, or its incorporation number, and see the company's name, status, CRO, registration number and date of registration — free, with no login.",
       "The search shows company particulars only — not directors or shareholders. Filing documents with SECP needs an eServices account, which is verified against your CNIC through NADRA. Company-name search is also available from secp.gov.pk/company-name-search/.",
+      "People search the SECP register before trusting a company: a supplier asking for an advance, a job offer from an unfamiliar firm, a housing scheme collecting booking money, or a business partner whose paperwork needs a first sanity check. The public name search answers the first question in each case — does this company exist on the register, what is its status, and when and where was it registered? That is a deliberately narrow answer, and knowing its limits is part of using it well.",
+      "Read the result field by field. The status tells you the company's standing on the register, the CRO tells you which Company Registration Office holds its record, and the registration number and date anchor the exact legal entity you are dealing with when several firms share similar names. What the search will not give you is directors or shareholders, so a clean name search is a starting point for due diligence, not proof that a deal is safe.",
+      "Company verification belongs with the FBR Active Taxpayer List, RAAST instant payments and National Savings Digital on this portal. Filings need a separate NADRA-verified eServices account; this free public search runs on SECP's own portal, linked above.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/9/94/Karachi_stock_exchange_%284729587341%29.jpg",
+      alt: "Officials at the Karachi Stock Exchange trading floor",
+      caption: "The Karachi Stock Exchange trading floor in 2010. Photo: Foreign and Commonwealth Office, OGL v1.0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the SECP public name search at eservices.secp.gov.pk/eServices/NameSearch.jsp.",
       "Type at least 3 letters of the company name, or its incorporation number.",
@@ -419,7 +480,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "RAAST is the State Bank of Pakistan's instant payment system. It lets you send and receive money instantly using a Raast ID — usually your mobile number linked to your bank account (IBAN). Transfers between people are free, and the State Bank says they settle in 20 seconds or less.",
       "The important fact about RAAST is what it is not: there is no RAAST login portal, no RAAST app and no RAAST website where you sign in. Your Raast ID is created and used inside your own bank's mobile app or your wallet app. The State Bank's page at sbp.org.pk/raast is information only.",
+      "Once your Raast ID exists, your mobile number linked to your IBAN becomes the address people pay — so double-check the number before sending, because an instant transfer to a mistyped ID cannot be stopped like a cheque. Free person-to-person transfers settling in seconds are what make RAAST the default for splitting bills and sending money home.",
+      "RAAST belongs with National Savings Digital, the FBR filer check and the SECP company search in this portal's money cluster. MyBillPak does not move money — it links the State Bank's information page so you can read the official description first.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Old_building_of_State_Bank_of_Pakistan%2C_Now_its_known_as_State_Bank_Museum.jpg/960px-Old_building_of_State_Bank_of_Pakistan%2C_Now_its_known_as_State_Bank_Museum.jpg",
+      alt: "Old State Bank of Pakistan building in Karachi, now the State Bank Museum",
+      caption: "The old State Bank of Pakistan building in Karachi, now the State Bank Museum. Photo: Asim Iftikhar Nagi, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 498,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open your own bank's mobile app or your wallet app — not a separate RAAST app, because none exists.",
       "Find the Raast section inside the app and create your Raast ID by linking your mobile number to your IBAN.",
@@ -491,7 +563,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "National Savings Digital is the Central Directorate of National Savings' online channel for opening and managing a digital savings account. The official information page is on savings.gov.pk, and the account portal itself is account.nationalsavings.digital.",
       "Opening a digital account needs your CNIC and mobile number with verification, as the official page describes. Existing account holders log in through the portal or the app for internet banking. The steps inside the portal are login-gated, so this page covers the account-opening route and the official contacts.",
+      "Savers search for National Savings Digital for two different reasons: opening an account without visiting a centre, or getting into an account they already hold. The distinction matters because the routes differ — a new digital account starts with CNIC and mobile verification on the account portal, while an existing holder simply logs in there or through the app for internet banking. Starting from the official information page first tells you which of those two journeys is yours before you enter any personal detail anywhere.",
+      "Treat the account portal the way you would treat a bank login. Reach it from the official CDNS pages rather than from a forwarded link, check the address letter by letter, and never share a password or verification code with anyone who calls claiming to help you open or unblock an account. The published emails and helpline on this page exist precisely so that help comes from the directorate itself, not from an intermediary charging for access to a government service.",
+      "National Savings sits in this portal's money cluster with the Prize Bond draw lists from the same directorate, RAAST instant payments, the SECP company search and the FBR filer check — different official pages for different saver questions, kept separate here.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Piggy-bank-968302.jpg/960px-Piggy-bank-968302.jpg",
+      alt: "A glass savings jar filled with coins and notes",
+      caption: "Savings in a jar — the habit National Savings accounts formalise. Photo: stevepb, CC0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "inset",
+      after: 2,
+    },
     stepsEn: [
       "Open the National Savings Digital page on savings.gov.pk/national-savings-digital/ to read the official account-opening information.",
       "Go to the account portal at account.nationalsavings.digital.",
@@ -566,7 +650,18 @@ INSTITUTIONS.push(
     intro: [
       "Prize Bond draws are published by the Central Directorate of National Savings on savings.gov.pk, under Prize Bonds. As of December 2026 the online Number Search is switched off (the portal is in read-only mode over cyber threats), so the working route is the downloadable draw lists: choose the denomination and draw date, download the list, and find your 6-digit bond number in it.",
       "Premium Prize Bonds of Rs 25,000 and Rs 40,000 are registered bonds — their prizes are credited automatically, so they are not checked the same way. Regular prize bonds are bearer bonds checked against the draw lists.",
+      "Prize bond holders search after every draw with the same hope and the same practical problem: one six-digit number to test against an official list. With the online number search switched off, the downloadable draw list is not a workaround but the official method itself, and using it correctly means matching three things exactly — the denomination of your bond, the date of the draw, and the number printed on the bond — before you conclude anything from not finding it.",
+      "Prize bonds belong to the same directorate as National Savings Digital accounts, and together the two pages cover the saver's usual questions. MyBillPak does not publish draw results — the lists on savings.gov.pk are the only record trusted here.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/New_PrizeBond_market_%28new_Ruby_center%29_-_panoramio.jpg/960px-New_PrizeBond_market_%28new_Ruby_center%29_-_panoramio.jpg",
+      alt: "New Prize Bond market building with shuttered shops",
+      caption: "The New Prize Bond market building. Photo: khadim-un-nabi Rao, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open savings.gov.pk and go to Prize Bonds, then Draw Search / Download Draws.",
       "Choose the bond denomination and the draw date you want to check.",
@@ -642,7 +737,18 @@ INSTITUTIONS.push(
     intro: [
       "The National Highways & Motorway Police (NHMP) patrols Pakistan's motorways and national highways. Its official website, nhmp.gov.pk, carries the travel advisory — live fog and weather information, launched in December 2026 — plus licensing information and complaints.",
       "There is no public online e-challan check for the motorway. A check of every menu of nhmp.gov.pk found no challan search: motorway tickets are issued on the spot, the paper ticket is the record, and you pay as the ticket directs. This page is an information page — it does not offer a challan check, because none exists.",
+      "Drivers search for an NHMP challan check because city e-challan systems have trained them to expect one. The motorway works differently: the ticket is issued on the spot, the paper slip is the record, and no public online lookup exists to check later. Knowing that before you travel changes behaviour at the roadside — read the ticket when it is handed to you, note how it says to pay, and keep the slip until the matter is closed.",
+      "Road travel sits beside Pakistan Railways and the Pakistan Airports Authority in this portal's transport cluster. MyBillPak does not check challans, because no such check exists to link — this page points to the advisory and complaint routes that do.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Pakistan_Motorway_Police_2.JPG/960px-Pakistan_Motorway_Police_2.JPG",
+      alt: "A National Highways and Motorway Police patrol car",
+      caption: "A patrol car of Pakistan's National Highways and Motorway Police. Photo: Shameel, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Before travelling, open nhmp.gov.pk and read the travel advisory for fog and weather on your route.",
       "If you receive a challan on the motorway, read the paper ticket — it states the violation and how to pay. Keep the slip.",
@@ -715,7 +821,19 @@ INSTITUTIONS.push(
     intro: [
       "Pakistan Railways' sole official website is pakrail.gov.pk. Train status is available on the site, and booking is done through the e-ticketing link on that site. Booking needs an account with your name, CNIC, mobile number and email, and payment by JazzCash, Easypaisa or card.",
       "This page links only to pakrail.gov.pk. Published sources disagree about the booking subdomain, so no booking deep link is given here — use the booking link on the official website itself. Beware lookalike sites claiming to be the official Railways site.",
+      "Most Railways searches are really two searches in one: booking a seat before it sells out, and checking whether the train is running to time on the day. Both begin at the same official address. Because published sources disagree about the booking subdomain, the safe habit is to start at pakrail.gov.pk every time and follow the e-ticketing link the official site itself presents, instead of bookmarking a booking address copied from a blog or a social-media post.",
+      "Prepare the account details before you start choosing seats. The booking account is built on your name, CNIC, mobile number and email, and payment is taken through JazzCash, Easypaisa or card, so having the CNIC of the traveller and a working payment method beside you keeps the session from stalling halfway. Enter the traveller's own particulars carefully — correcting a name or CNIC after payment is far harder than typing it correctly the first time.",
+      "Train travel connects naturally with the other federal transport pages here: NHMP for motorway advisories if part of the journey is by road, the Pakistan Airports Authority for flights, and Pakistan Post if a parcel is travelling instead of a person. MyBillPak does not sell tickets or hold seats — it explains the official booking route and sends you to pakrail.gov.pk to complete it.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Pakistan_Railways_ZCU-20_Locomotive.jpg/960px-Pakistan_Railways_ZCU-20_Locomotive.jpg",
+      alt: "Pakistan Railways locomotive hauling the Jaffar Express at Attock Junction",
+      caption: "Pakistan Railways locomotive with the Jaffar Express at Attock Junction. Photo: Mazahirshah, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the official website www.pakrail.gov.pk.",
       "Use the e-ticketing / booking link on the official site itself.",
@@ -790,7 +908,19 @@ INSTITUTIONS.push(
     intro: [
       "The old Civil Aviation Authority no longer exists as one body. On 9 August 2024 it was split into the Pakistan Civil Aviation Authority (PCAA, at pcaa.gov.pk) for regulation and licensing, and the Pakistan Airports Authority (PAA, at paa.gov.pk) for airport operations. The old caapakistan.com.pk address is outdated and must not be used as the current site.",
       "For airport and flight information, use the Pakistan Airports Authority at paa.gov.pk — its flight-information service covers the airports it operates. Airlines remain the primary source for live departure and arrival times, and per-airport detail varies.",
+      "Travellers still search for the old CAA name, which is why so many outdated pages keep ranking for airport information. The practical point is simple: the body that runs the airports and the body that regulates aviation are now two different authorities with two different websites. Flight and airport questions belong to the Pakistan Airports Authority, while licensing and regulation questions belong to the Pakistan Civil Aviation Authority, and sending either query to the wrong one wastes the time you were trying to save.",
+      "For a flight, treat the sources in the right order. The airline operating your flight is the primary source for live departure and arrival times, because it controls the aircraft and the schedule change. The PAA flight-information service is the airport-side view of the same day. Checking both before leaving for the airport — rather than trusting a screenshot shared hours earlier — is the habit that prevents a wasted trip when a flight slips.",
+      "Airport information sits alongside the other federal travel pages on this portal: Pakistan Railways for train booking and status, NHMP for motorway travel advisories, and Pakistan Post for parcel tracking. Each is an official-portal handoff — MyBillPak does not publish its own flight times or run any airport service, it explains which authority does what and links you to paa.gov.pk or pcaa.gov.pk as your question requires.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/PK_Karachi_Airport_asv2020-01.jpg/960px-PK_Karachi_Airport_asv2020-01.jpg",
+      alt: "Jinnah International Airport terminal building in Karachi",
+      caption: "The Jinnah International Airport terminal, Karachi. Photo: A.Savin, FAL, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the Pakistan Airports Authority website at paa.gov.pk.",
       "Use the flight-information service and choose the airport you are interested in.",
@@ -862,7 +992,18 @@ INSTITUTIONS.push(
     intro: [
       "The Federal Public Service Commission (FPSC) recruits for federal government posts. Applications are made online on fpsc.gov.pk, using your CNIC for each post — there is no permanent account; a tracking ID is issued for each application. The fee is paid through a 16-digit PSID challan (Rs 600 for BS-16/17 posts, per the September 2025 notice).",
       "Roll number slips are collected with your CNIC and tracking ID, and results are published as roll-number PDF lists on the FPSC website.",
+      "Treat the advertisement as the contract. It states the post, the eligibility and how the fee is to be paid through the PSID challan, and applying against a post whose requirements you do not meet wastes the fee however carefully the form is filled. Keep the tracking ID and fee record together from the day you apply; when the slip or result stage arrives, that small file is what turns a panic into a two-minute download.",
+      "Federal recruitment connects to the education and profession pages around it: HEC degree attestation for documents, HEC scholarships for further study, and PEC, PMDC and PNMC registration where a post demands a professional licence. MyBillPak does not accept applications or publish results — everything happens on fpsc.gov.pk, and this page maps the stages so you arrive at each one prepared.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/a/a1/Shahra-e-Dastoor%2C_Islamabad%2C_Pakistan.jpg",
+      alt: "Shahra-e-Dastoor road in Islamabad with a government signboard",
+      caption: "Shahra-e-Dastoor, Islamabad, the federal government district. Photo: Msirfankhalid, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 505,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the official FPSC website at fpsc.gov.pk and read the advertisement for the post you want.",
       "Apply online with your CNIC — a tracking ID is issued for the application (there is no permanent account).",
@@ -939,7 +1080,19 @@ INSTITUTIONS.push(
     intro: [
       "The Higher Education Commission (HEC) attests degrees fully online and paperless since 11 May 2026, through eservices.hec.gov.pk. You create an account, enter the degree details, upload your CNIC and document scans, and pay the fee — then download the e-Attestation Certificate, which is blockchain-secured, from your account.",
       "The fee is Rs 3,000 per document, payable through 1-Link/1Bill. Foreign degrees need an equivalence letter first, and only then attestation. Degree verification is also available on the HEC website's verification page.",
+      "Degree attestation is usually the last document standing between a graduate and a deadline: a job application, an admission file, a visa process or an employer's verification demand. The move to a fully online, paperless system changes the practical advice completely — there is no office queue to join and no agent who can shorten one. The work is now in your own hands: an account, accurate degree details, clean scans and the fee payment, all on the eServices portal.",
+      "Most delays are self-inflicted at the data-entry stage. The level, title, session and registration or roll number you type must match the degree itself, and the CNIC and document scans must be legible PDFs, because the e-Attestation Certificate is issued against exactly what you submitted. Foreign-degree holders have one extra step in front: the equivalence letter comes first, and attestation follows it, so starting the equivalence early protects the deadline that made you search for this page.",
+      "Attestation connects to HEC scholarships, FPSC applications and the PEC, PMDC and PNMC professional registers on this portal — the places attested documents are usually demanded next.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Jehanzeb_Hafeez.jpg/960px-Jehanzeb_Hafeez.jpg",
+      alt: "Graduates in red gowns at a university convocation in Pakistan",
+      caption: "Graduates at the UVAS Convocation 2018. Photo: Jehanzeb Hafeez, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open eservices.hec.gov.pk and create an account with your CNIC or passport.",
       "Enter the degree details: level, title, session and registration or roll number.",
@@ -1015,7 +1168,18 @@ INSTITUTIONS.push(
     intro: [
       "The Pakistan Engineering Council's portal moved on 23 November 2026: the old verification portal (verification.pec.org.pk) is closed, and the limited portal.pec.org.pk only finishes already-paid applications. Everyone else must use the new Smart PEC portal at my.pec.org.pk — verification is at my.pec.org.pk/verification.",
       "Engineers log in with the email and password from the old portal. Renewal needs the PEC number, documents and fee (Registered Engineer Rs 1,000 per year, plus Rs 500 per year of arrears). Plastic cards were replaced by the PEC e-Card on 1 December 2026, also available in the NADRA Pak ID app.",
+      "For engineers, renewal is the recurring task behind most visits. Logging in with the old portal's email and password, submitting the PEC number and documents, and clearing any arrears years keeps the registration — and now the e-Card that replaced the plastic card — current. Letting years accumulate makes renewal heavier, so treating it as an annual habit rather than a rescue operation is the cheaper course in every sense.",
+      "Engineer verification is one of the professional-register checks grouped on this portal with PMDC for doctors, PNMC for nurses and midwives, and the Pakistan Bar Council for advocates, while HEC attestation covers the degree documents behind them. MyBillPak does not verify engineers or renew registrations — the search and renewal happen on my.pec.org.pk, linked above.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Peclogo.jpg",
+      alt: "Pakistan Engineering Council logo",
+      caption: "The Pakistan Engineering Council logo. Photo: Laeq77, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 997,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the new Smart PEC portal at my.pec.org.pk.",
       "For verification, go to my.pec.org.pk/verification and search by name or registration number.",
@@ -1090,7 +1254,19 @@ INSTITUTIONS.push(
     intro: [
       "The Pakistan Medical & Dental Council's website, pmdc.pk, offers a free public search to verify a doctor's licence: enter the PMDC registration number, the full name, or the father's name — no login is needed. The result shows the licence validity (\"License Valid Upto\") and the registered qualifications.",
       "Practitioners renew through the practitioner login at portal.pmdc.pk. Inactive licences must be renewed by 8 February 2027, per the December 2026 notice.",
+      "Patients usually search for PMDC verification at a moment of doubt: a new clinic, a name board with several degrees listed, or a practitioner recommended by someone else. The public search exists for exactly that moment. Because it needs no account and no fee, there is no reason to rely on a framed certificate on a wall — the register entry, with its validity date and registered qualifications, is the record that counts.",
+      "Read the result in two parts. The \"License Valid Upto\" date tells you whether the licence is currently valid, while the qualifications list tells you what the council has actually registered against that name. A valid licence with no specialist qualification registered is a different picture from a valid licence with one, and the distinction matters before surgery, long-term treatment or any procedure where the claimed speciality is the reason you chose that doctor.",
+      "Doctor verification belongs with the other health and professional registers on this portal: PNMC for nurses, midwives and LHVs, PEC for engineers and the Pakistan Bar Council for advocates. If your concern is hospital cover rather than the practitioner, the Sehat Sahulat eligibility check is the related page. MyBillPak does not verify any doctor itself — the check happens on pmdc.pk, and this page simply shows you how to run it and how to read what comes back.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pims2.jpg/960px-Pims2.jpg",
+      alt: "Main building of the Pakistan Institute of Medical Sciences in Islamabad",
+      caption: "The main building of the Pakistan Institute of Medical Sciences (PIMS), Islamabad. Photo: Imran.doctor, CC0, via Wikimedia Commons.",
+      width: 900,
+      height: 489,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the official PMDC website at pmdc.pk.",
       "Go to the public licence search.",
@@ -1164,7 +1340,19 @@ INSTITUTIONS.push(
     intro: [
       "The Pakistan Nursing Council is now the Pakistan Nursing & Midwifery Council (PNMC, under the amended Act 2023). Its official site is pnmc.gov.pk, with the online portal at online.pnmc.gov.pk. The old pnc.org.pk portal is legacy — use pnmc.gov.pk.",
       "The public licence check (\"Track Nursing Professionals\") is free and needs no login: enter a CNIC or passport number. It covers nurses, Lady Health Visitors (LHVs), midwives, community midwives and Certified Nursing Assistants (CNAs). A formal verification letter needs an application form, Rs 1,000 (local) or Rs 10,000 (foreign), plus the registration card and diplomas.",
+      "Hospitals, clinics and families hiring home nursing care all face the same question: is this nurse, midwife or LHV actually registered? The PNMC public check answers it without an account or a fee, using the CNIC or passport number of the professional. Because the council's name changed from PNC to PNMC, older bookmarks and printed references may point at the legacy portal — the current register lives on pnmc.gov.pk, and that is the address this page links.",
+      "Keep the two PNMC products separate in your mind. The free \"Track Nursing Professionals\" check is for a quick public confirmation before treatment or hiring. A formal verification letter is a different, document-based process with its own form, fee and attachments, typically needed where an employer or an overseas body requires written confirmation. Asking for the letter when a free check would do wastes money; relying on a screenshot of the free check where a formal letter is demanded wastes time.",
+      "Nurse verification pairs with PMDC doctor verification on this portal, with PEC and Pakistan Bar Council checks covering engineers and advocates; for treatment cover rather than registration, see Sehat Sahulat eligibility.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cowasjee_Foundation_for_Nurses..jpg/960px-Cowasjee_Foundation_for_Nurses..jpg",
+      alt: "Cowasjee Foundation for Nurses building",
+      caption: "The Cowasjee Foundation for Nurses building. Photo: Zunairaghaffar, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 532,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the official PNMC website at pnmc.gov.pk.",
       "Go to the public licence check (\"Track Nursing Professionals\").",
@@ -1235,7 +1423,19 @@ INSTITUTIONS.push(
     intro: [
       "The Pakistan Bar Council's website, pakistanbarcouncil.org, offers a name search for Supreme Court advocates — about 6,550 were listed in October 2026. That is the limit of what PBC itself covers.",
       "Provincial advocates are verified on their provincial bar councils, not on the PBC site: Punjab on portal.pbbarcouncil.com (by CNIC or mobile), Islamabad on ibc.org.pk (by name), and Sindh on advocates.sindhbarcouncil.org. This page routes you correctly instead of pretending one search covers every lawyer in Pakistan.",
+      "Most people land on this page with one practical question: is the advocate in front of me really enrolled, and with which council? The answer depends on where that advocate practises. A name that does not appear in the Pakistan Bar Council search is not automatically a fake lawyer — it may simply belong to a provincial roll, which is exactly why this guide separates the Supreme Court list from the Punjab, Islamabad and Sindh routes instead of treating one search box as a national register.",
+      "Before you hand over a brief or a fee, match the search to the court. Ask the advocate which council enrolled them and in which courts they appear, then check that council's own portal using the input it asks for — a name for Supreme Court and Islamabad advocates, a CNIC or mobile number in Punjab. If the details you were given do not match what the council shows, pause and ask for the enrolment particulars in writing rather than relying on a visiting card or a forwarded screenshot.",
+      "Advocate verification sits in the same family of professional checks as the PMDC doctor licence search, the PNMC nurse check and PEC engineer verification on this portal: each regulator keeps its own register, and each register answers only for its own profession. MyBillPak does not verify any advocate itself — it explains which official register applies and sends you to that council's website to run the check.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Supreme_Court_of_Pakistan%2C_Islamabad_by_Usman_Ghani.jpg/960px-Supreme_Court_of_Pakistan%2C_Islamabad_by_Usman_Ghani.jpg",
+      alt: "Supreme Court of Pakistan building in Islamabad",
+      caption: "The Supreme Court of Pakistan, Islamabad — the Pakistan Bar Council register covers Supreme Court advocates. Photo: Usman.pg, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 605,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the Pakistan Bar Council website at pakistanbarcouncil.org.",
       "Use the advocate name search to check a Supreme Court advocate.",
@@ -1308,7 +1508,19 @@ INSTITUTIONS.push(
     intro: [
       "The Benazir Income Support Programme's official 8171 portal shows eligibility, the PMT score, and the payment amount and date. Check it with your 13-digit CNIC (without dashes) and a captcha — or send your CNIC by SMS to 8171, free.",
       "The current installment is Rs 14,500 per quarter (October–December 2026). The scam warning matters most here: many lookalike \"8171\" websites exist. Only 8171.bisp.gov.pk and SMS 8171 are genuine — never pay anyone to check.",
+      "Searches for BISP 8171 usually mean one of three things: a family wants to know whether it qualifies, a beneficiary wants the payment amount and date, or someone has received a message and wants to know whether it is genuine. The official 8171 portal answers the first two together, because the same CNIC check that shows eligibility also shows the PMT score behind the decision and the payment details attached to the household.",
+      "The PMT score is worth reading rather than skipping. It is the score the programme itself displays against your CNIC, so if your result is not what you expected, that score — not a shopkeeper's or agent's opinion — is the starting point for any follow-up through official BISP channels. Keep the CNIC entry exact: thirteen digits, no dashes, typed by you on the official address, because a single wrong digit returns somebody else's position or no result at all.",
+      "BISP eligibility also connects to other welfare checks on this portal. Punjab's Sehat Sahulat cover is tied to BISP/NSER-identified families, so a household checking 8171 often needs the Sehat Sahulat SMS check next, while Pakistan Bait-ul-Mal handles separate paper-based assistance for education, medical and general need. MyBillPak cannot check your CNIC or release a payment — it explains the official route and links you to 8171.bisp.gov.pk or the free 8171 SMS.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg/960px-Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg",
+      alt: "Portrait of Benazir Bhutto",
+      caption: "Benazir Bhutto, after whom the Benazir Income Support Programme is named. Photo: Oliver Mark, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 1123,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the official portal at 8171.bisp.gov.pk.",
       "Enter your 13-digit CNIC without dashes, plus the captcha shown.",
@@ -1381,7 +1593,19 @@ INSTITUTIONS.push(
     intro: [
       "The Sehat Sahulat Program gives inpatient hospital cover of up to Rs 1,000,000 per family per year. Eligibility is checked by SMS: send your 13-digit CNIC to 8500 (federal and Punjab) or to 9780 (KP Sehat Card Plus). The hospital list is on sehatsahulat.com.pk, and you show your CNIC at the hospital for treatment.",
       "Coverage varies by province: KP and Gilgit-Baltistan are universal, Punjab has narrowed since 2024 to BISP/NSER-identified families, and Sindh and Balochistan run their own variants. Punjab also has its own portal at psehatsahulat.punjab.gov.pk.",
+      "Families usually check Sehat Sahulat eligibility in a hurry — an admission is being discussed, a relative is already in a ward, or a hospital desk has asked whether the patient is covered. That is why the SMS check matters: it needs nothing but the patient's CNIC and works from any phone, without an account, an app or a visit to an office. Knowing the correct code for your province before the emergency is the difference between a one-minute check and a stressful search at the hospital gate.",
+      "Eligibility and treatment are two separate steps, and confusing them causes most of the disappointment around this programme. The SMS reply tells you whether the family is covered; the panel-hospital list then tells you where that cover can be used, and the CNIC is what you present at the hospital. A covered family that walks into a non-panel hospital, or a patient who arrives without the CNIC, can still face a bill — so check both the reply and the hospital list before travelling.",
+      "Sehat Sahulat connects directly to BISP, since Punjab's narrowed cover follows BISP/NSER identification, making the 8171 check its natural companion; Pakistan Bait-ul-Mal is the related paper-based medical-assistance route.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/DHQ_Mirpur_Accident_and_Emegency_Ward.jpg/960px-DHQ_Mirpur_Accident_and_Emegency_Ward.jpg",
+      alt: "Accident and Emergency entrance of DHQ Teaching Hospital Mirpur",
+      caption: "The Accident & Emergency entrance of DHQ Teaching Hospital, Mirpur. Photo: Faheem Ahmed Chaudhry, Public domain, via Wikimedia Commons.",
+      width: 900,
+      height: 489,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Send your 13-digit CNIC by SMS to 8500 (federal and Punjab) or to 9780 (KP Sehat Card Plus) to check eligibility.",
       "Read the SMS reply for your eligibility status.",

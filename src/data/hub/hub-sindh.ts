@@ -51,7 +51,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "Sindh Zameen is the Board of Revenue, Sindh's land-record platform (LARMIS) at sindhzameen.gos.pk. You can search by name — choosing district, taluka and deh, then the owner name — or by 13-digit CNIC, with a security code. The result shows the Village Form VII-A, VII-B or II, from more than 5 million digitised records across 29 districts.",
       "The online result is not legally valid. A certified copy costs Rs 150 per entry from a Revenue Service Centre at the Deputy Commissioner's office.",
+      "Most people reach Sindh Zameen with a practical question behind the search: who owns this plot, what does the record show for our family's land, or does the seller's name match the official record before money changes hands? The platform answers that first look from home. Searching by name means narrowing through district, taluka and deh before entering the owner name, which mirrors how the underlying revenue record is organised, while searching by 13-digit CNIC suits owners checking records linked to their own identity card. Choosing the right route at the start matters, because a name search with the wrong deh selected can miss a record that exists under the correct one.",
+      "The result itself is a Village Form — VII-A, VII-B or II — drawn from more than 5 million digitised records across 29 districts. Reading it as a preview is the right mindset: it lets a family confirm names, shares and entries, spot a spelling difference between the record and a CNIC, or decide whether a trip to the revenue office is needed at all. That preview value is real even though the online result is not legally valid, and it is exactly what saves an unnecessary journey or prepares you for a necessary one.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Sindh%2C_Pakistan_ESA24022130.jpeg/960px-Sindh%2C_Pakistan_ESA24022130.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Satellite view of farmland and settlements in Sindh",
+      caption: "Farmland and settlements in Sindh seen by the Copernicus Sentinel-2 satellite. Photo: European Space Agency, Attribution, via Wikimedia Commons.",
+      width: 900,
+      height: 674,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the Sindh Zameen platform at sindhzameen.gos.pk.",
       "Search by name: choose the district, taluka and deh, then enter the owner name — or search by 13-digit CNIC.",
@@ -128,6 +139,15 @@ const INSTITUTIONS: HubInstitution[] = [
       "The e-Stamping Citizen Portal of the Board of Revenue, Sindh is at estamps.gos.pk. You generate a Challan 32-A online with the buyer, seller and applicant CNICs, the district, taluka, deed type and property details — no login is needed for citizens. Print the challan, pay at the National Bank of Pakistan, Sindh Bank or Bank of Punjab, and the bank prints the certificate on yellow security paper.",
       "Stamps of Rs 500 and above go through the portal; stamps below Rs 500 come from stamp vendors. The portal says to use a laptop or PC, not a mobile. Verification works on the web and by SMS. Note: the portal's address is confirmed by indexed official pages and guides that read its FAQ and valuation tool — the direct fetch returned HTTP 403 (bot protection), so this page is flagged for a live-browser re-check.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/PK_Karachi_asv2020-02_img34_Sindh_High_Court.jpg/960px-PK_Karachi_asv2020-02_img34_Sindh_High_Court.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Sindh High Court building in Karachi",
+      caption: "The Sindh High Court building in Karachi. Photo: A.Savin, FAL, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the e-Stamping portal at estamps.gos.pk on a laptop or PC (the portal says not to use a mobile).",
       "Generate Challan 32-A: enter the buyer, seller and applicant CNICs, the district, taluka, deed type and property details.",
@@ -206,6 +226,15 @@ const INSTITUTIONS: HubInstitution[] = [
       "TRACS — the Traffic Regulation & Citation System — is the Sindh Traffic Police portal for e-challans at tracs.sindhpolice.gov.pk. It launched in October 2025 and replaces the old CTPL portal — do not link or use CTPL. TRACS covers the camera cities Karachi, Hyderabad and Sukkur.",
       "Check a challan with the owner CNIC (or the chassis number for company, bank or leased vehicles), the mobile number registered to the vehicle, and the vehicle number, plus the \"I'm not a robot\" check. The e-ticket shows the violation, amount and PSID; pay through 1LINK online banking or at a TRACS Sahulat Centre. The TRACS 4 Citizens app is the alternative. Note: the portal's address is confirmed by guides that read the live portal — the direct fetch failed from the research network, so this page is flagged for a live-browser re-check.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Karachi_Traffic_Police.jpg/960px-Karachi_Traffic_Police.jpg",
+      alt: "Karachi Traffic Police officers in 2015",
+      caption: "Karachi Traffic Police, 2015. Photo: Voice of America, Public domain, via Wikimedia Commons.",
+      width: 900,
+      height: 540,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the TRACS portal at tracs.sindhpolice.gov.pk.",
       "Go to Check Challan (Search E-Ticket).",
@@ -285,7 +314,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "Driving License Sindh (DLS) verifies licences on dls.sindhpolice.gov.pk. The Verify License tab takes your 13-digit CNIC (the older form also asked for name and licence number with the CNIC). Track a licence card with the tracking number from your receipt. Applications go through dlsonline.sindhpolice.gov.pk.",
       "The domain moved: the old dls.gos.pk is legacy, and the current address is dls.sindhpolice.gov.pk (confirmed by a November 2026 guide that read the live pages). Note: the direct fetch in verification returned only a stale 2024 fragment, so this page is flagged for a live-browser re-check.",
+      "Licence verification serves two different moments. The first is proving a licence is genuine — before handing a vehicle to a driver, during a document check, or when an employer asks a candidate to show that the licence in their wallet matches the official record. The second is waiting for the physical card after applying, when the question is simply where the card has reached. DLS Sindh separates those moments into different tools: the Verify License tab for the record itself, and the Track License page for the card's progress, so choosing the right tab is the first step.",
+      "Verification itself is deliberately light: the current tab takes your 13-digit CNIC, where the older form also asked for name and licence number alongside it. That makes the CNIC the number to have ready and to type carefully, digit by digit, because the search keys on identity rather than on the card's printed details. Tracking works differently, using the tracking number from your receipt, which is why keeping that receipt until the card arrives matters — without the number, the tracking page has nothing to follow. New applications sit apart again, on dlsonline.sindhpolice.gov.pk.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Traffic_under_the_Nagan_Flyover_-_panoramio.jpg/960px-Traffic_under_the_Nagan_Flyover_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Traffic passing under the Nagan Flyover in Karachi",
+      caption: "Traffic under the Nagan Flyover, Karachi. Photo: Anwar Ahmed, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the DLS portal at dls.sindhpolice.gov.pk.",
       "Go to the Verify License tab (Driving License / International Permit).",
@@ -362,7 +402,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "e-Pay Sindh (e-Payment GoS) is the Sindh government's central payment aggregator at epay.gos.pk, launched by the Chief Minister of Sindh and named as the central aggregator in multiple 2026 sources. Depending on the service, you enter the vehicle or property details and get a PSID — 12 digits for vehicle tax, 19 digits for property tax — then pay through 1LINK/1Bill, a bank app, ATM, JazzCash or Easypaisa.",
       "Token tax also runs through the e-Payment GoS app and taxportal.excise.gos.pk. The SRB e-payment channel (srb.gos.pk) is a separate tax channel — do not conflate the two. Note: the aggregator's own step flow could not be read directly in verification (the fetch failed), so this page is flagged for a live-browser re-check before the link is treated as fully confirmed.",
+      "The idea behind e-Pay Sindh is consolidation: instead of each department running its own payment counter, the Sindh government's central aggregator at epay.gos.pk issues a PSID for the due and lets you pay it through channels you already use. Vehicle tax and property tax are the headline examples, with a 12-digit PSID for vehicle tax and a 19-digit PSID for property tax, and the length difference is a useful sanity check that you are paying the right kind of bill.",
+      "Once the PSID exists, payment runs through 1LINK/1Bill, a bank app, an ATM, JazzCash or Easypaisa, so the bank queue becomes optional.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Meezan_Bank_Head_office%2C_Karachi_%28cropped%29.jpg/960px-Meezan_Bank_Head_office%2C_Karachi_%28cropped%29.jpg",
+      alt: "Head office of Meezan Bank Limited in Karachi",
+      caption: "The head office of Meezan Bank Limited in Karachi \u2014 e-Pay Sindh dues are paid through banks and payment apps. Photo: Nomi887, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 547,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the e-Pay Sindh portal at epay.gos.pk.",
       "Choose the service (vehicle tax, property tax, or another Sindh government due).",
@@ -436,7 +487,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Sindh Public Service Commission (SPSC) recruits for Sindh government posts. Its candidate portal at spsc.gov.pk carries the advertisements (Ad 07/2026 and CCE-2026 notices were live at verification), online apply, roll-number slips and call letters, and results — plus the SPSC mobile app. The mirror spsc.gos.pk serves the same site.",
       "A candidate account needs your CNIC, mobile number and email. Each advertisement needs the education and domicile details for that post, and the fee is Rs 500 per post via PSID/1Bill (Ad 07/2026). The office is on Thandi Sarak, Hyderabad, phone 022-9200694.",
+      "SPSC is where Sindh government recruitment becomes concrete for a candidate: an advertisement names the posts, the portal takes the application, and the same account later carries the roll number slip, call letter and result. That single-account journey is why setting up the candidate profile carefully matters. Your CNIC, mobile number and email anchor the account, so use a mobile number and inbox you will still control months later when a test date is announced, rather than a temporary number borrowed for registration day.",
+      "Each advertisement then asks for the education and domicile details relevant to that post, and the fee is Rs 500 per post via PSID/1Bill, as in Ad 07/2026. Reading the advertisement fully before selecting a post is the step candidates most often skip, yet it decides whether your qualifications and domicile match what the post requires. Notices such as Ad 07/2026 and the CCE-2026 material live on spsc.gov.pk alongside results, and the SPSC mobile app mirrors the portal for candidates who track announcements by phone. The mirror address spsc.gos.pk serves the same site, so either address reaches the same commission.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/PK_Hyderabad_asv2020-02_img29_Pakka_Qila_Road.jpg/960px-PK_Hyderabad_asv2020-02_img29_Pakka_Qila_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Colonial buildings by Pakka Qila in Hyderabad, Sindh",
+      caption: "Colonial buildings next to Pakka Qila (the Strong Fort) in Hyderabad, Sindh. Photo: A.Savin, FAL, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the SPSC candidate portal at spsc.gov.pk and read the advertisement for the post you want.",
       "Create a candidate account with your CNIC, mobile number and email.",
@@ -515,7 +577,18 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate Education Karachi (BIEK) covers Intermediate — 11th and 12th — only. Its official site is biek.edu.pk. Results are published as gazette PDFs per class, group and year: open the Result Declaration section, open the gazette for your group, and find your seat (roll) number in it.",
       "The online-result portal also asks for roll number, name, mobile number and a maths check. The BIEK Android app is an alternative. Karachi has two boards — BIEK for Inter and BSEK for Matric — and this portal has a separate page for each.",
+      "Karachi students first have to answer a question students in other Sindh cities never face: which of the city's two boards holds the result? BIEK is the Intermediate board, covering 11th and 12th, while Matric belongs to BSEK. An Inter candidate searching the Matric board, or a Matric candidate searching here, will find nothing, and that mix-up accounts for a large share of failed Karachi result searches. If you sat an Intermediate exam through a Karachi college, BIEK at biek.edu.pk is your board, and the class and group you sat decide which gazette you open.",
+      "Within BIEK, results are organised as gazette PDFs per class, group and year under Result Declaration. That structure rewards precision: choose the class you sat, the group you were entered in, and the correct year, then find your seat (roll) number inside the document. Opening a neighbouring group's gazette is an easy mistake when several files are listed together, and it produces the same empty search as a wrong number. The online-result portal is the alternative route, asking for roll number, name, mobile number and a maths check, and the BIEK Android app offers another way in for students who prefer a phone.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Silver_Jubilee_Gate_Karachi_University.jpg/960px-Silver_Jubilee_Gate_Karachi_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Silver Jubilee Gate of the University of Karachi",
+      caption: "The Silver Jubilee Gate of the University of Karachi. Photo: King Eliot, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 558,
+      variant: "inset",
+      after: 2,
+    },
     stepsEn: [
       "Open the official BIEK website at biek.edu.pk.",
       "Go to Result Declaration and choose your class, group and year to open the gazette PDF.",
@@ -588,7 +661,18 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Secondary Education Karachi (BSEK) covers Matric for Karachi. Its official site is bsek.edu.pk. Karachi has two boards — BSEK for Matric and BIEK for Intermediate — and this portal has a separate page for each, so you check the right board for your class.",
       "Check the Matric result on bsek.edu.pk with your roll number, using the result link on the board's own website. Note: BSEK is named with its domain in the verification file's Karachi note, but it has no full verification row of its own — this page is flagged for a live-browser re-check, and no SMS code or result-subdomain claim is made here.",
+      "Matric students in Karachi belong to BSEK, and that single fact resolves most of the confusion around Karachi results. The city runs two boards side by side: BSEK for Matric at bsek.edu.pk and BIEK for Intermediate at biek.edu.pk. A student who has just finished Matric sometimes searches the Intermediate board because its name appears first in results, while an older sibling's Inter result genuinely was on BIEK. Check the class you sat before you check the number: Matric means BSEK, and this page's board is the one that holds your result.",
+      "On the board's own website, the result route asks you to select the Matric exam and session and enter your roll number. The session selection deserves the same care as the number itself, because a correct roll number submitted against the wrong session can return nothing. Use the roll number printed on your BSEK roll number slip for the exam and session you actually sat, copy it digit by digit, and only conclude the result is unavailable after both the number and the session have been rechecked. Parents checking on a child's behalf should work from the slip rather than from memory, since a remembered number is where transposed digits usually enter.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Empress_Market_Saddar_Karachi_cropped.jpg/960px-Empress_Market_Saddar_Karachi_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Empress Market in Saddar, Karachi",
+      caption: "Empress Market in Saddar, Karachi. Photo: Siddiqi, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 617,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BSEK website at bsek.edu.pk.",
       "Go to the result section on the board's own website and select the exam (Matric) and session.",
@@ -657,7 +741,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Hyderabad publishes results on biseh.edu.pk. Check with your seat (roll) number: open the Important Updates box, follow the RESULT link for your exam, and find your number in the gazette PDF with Find-in-page. The SSC-I Science gazette was announced on 9 December 2026.",
       "The board covers Hyderabad, Matiari, Tando Allahyar, Tando Muhammad Khan, Jamshoro, Dadu, Thatta, Sujawal and Badin. The address bisehyd.edu.pk appears in one directory — it is not the verified address; use biseh.edu.pk.",
+      "Hyderabad board results are read from a gazette, so the skill is finding the right document and then finding yourself inside it. On biseh.edu.pk the Important Updates box carries the RESULT link for each exam, and following the link for your own exam opens the gazette PDF where your seat (roll) number can be located with Find-in-page. Choosing the correct exam link matters more than anything else: the SSC-I Science gazette announced on 9 December 2026, for example, answers only SSC-I Science candidates, and a student from a different class searching that file will find nothing no matter how carefully the number is typed.",
+      "The board's coverage is wide, which is why so many Sindh students belong here. BISE Hyderabad covers Hyderabad, Matiari, Tando Allahyar, Tando Muhammad Khan, Jamshoro, Dadu, Thatta, Sujawal and Badin — nine districts in all. A candidate from Thatta, Badin or Jamshoro sometimes searches a Karachi board first because Karachi is the bigger name, but the entry-sending school decides the board, and for these districts that board is Hyderabad. If your institution is in one of the nine districts, start at biseh.edu.pk before trying any other board's website.",
+      "One directory address causes avoidable confusion: bisehyd.edu.pk appears in a directory but is not the verified address, while biseh.edu.pk is the board's own site. Saving the gazette PDF after it opens is a practical step on result day, because the file can then be searched again offline if the website slows under heavy traffic. Search for the seat number exactly as printed, and if it is missing, confirm you opened the gazette for your exam before concluding anything is wrong. Only after that check should you contact the board office through biseh.edu.pk, and never pay a third party for a result the board publishes itself.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Showing_Jamshoro_and_Hyderabad_city_-_in_between_Indus_river_flows.jpg/960px-Showing_Jamshoro_and_Hyderabad_city_-_in_between_Indus_river_flows.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Jamshoro and Hyderabad with the Indus River between them",
+      caption: "Jamshoro in the foreground and Hyderabad beyond, with the Indus River between them. Photo: Ayazan57, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 507,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the official BISE Hyderabad website at biseh.edu.pk.",
       "In the Important Updates box, follow the RESULT link for your exam.",
@@ -723,7 +819,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Sukkur publishes results on bisesuksindh.edu.pk. Check with your seat (roll) number: open the result gazette PDF — also split by district — and find your number in it.",
       "The board covers Sukkur, Khairpur and Ghotki. The address bisesukkur.edu.pk appears in one guide — it is not the verified address; use bisesuksindh.edu.pk.",
+      "A BISE Sukkur result check is a document search, not a login. The board publishes the result as a gazette PDF, and your task is to open the right gazette and locate your seat (roll) number inside it. That distinction saves a lot of frustration: there is no account to create and no password to remember, but there is a file to choose correctly. Pick the gazette for the exam you actually sat, because a seat number from one exam will not appear in another exam's gazette, and then search within the PDF for the number exactly as printed on your slip.",
+      "Sukkur's gazettes carry one extra feature worth using: they are also split by district. The board covers Sukkur, Khairpur and Ghotki, and opening your own district's portion first narrows the document you have to search. A student from Khairpur who opens a Ghotki section may conclude wrongly that the result is missing, when the number was simply in a different part of the same publication. Checking the district heading before searching is a small step that prevents the most common false alarm on this board's site.",
+      "Address accuracy matters here too. The verified board address is bisesuksindh.edu.pk, while bisesukkur.edu.pk appears in one guide and is not the verified address. Type or follow the verified domain, especially on result day when lookalike pages and forwarded links circulate on social media. Downloading the gazette once and keeping the PDF also helps if the site is slow under result-day traffic, since you can search the saved file repeatedly without reloading. If your seat number is absent from the correct exam and district gazette after a careful search, contact the board office through bisesuksindh.edu.pk rather than paying anyone who promises to reveal the result another way.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/5/52/Sukkur_Barrage_in_daylight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      alt: "Sukkur Barrage on the Indus River in daylight",
+      caption: "Sukkur Barrage on the Indus River. Photo: Ashahid83, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BISE Sukkur website at bisesuksindh.edu.pk.",
       "Open the result gazette PDF for your exam (also split by district).",
@@ -789,7 +897,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Larkana publishes results on biselrk.edu.pk. Check with your seat (roll) number through the result search form on biselrk.edu.pk, as the board's guides describe. The board covers Larkana, Qambar Shahdadkot, Shikarpur, Jacobabad, Kashmore and two Dadu talukas.",
       "The address biselrk.com appears in two directories — it is not the verified address; use biselrk.edu.pk. The board's own site spells the city \"Larkano\".",
+      "For a Larkana board candidate, the result route is a search form rather than a gazette download. The board's guides describe entering your seat (roll) number on biselrk.edu.pk and submitting it to see the result, so the number on your slip is the only input you need to prepare. Copy it digit by digit before you start, and if the form returns nothing, re-enter it slowly before assuming the result has not been declared — a mistyped digit and an undeclared result look identical on screen, but only one of them is fixed by checking your own typing.",
+      "Knowing whether Larkana is even your board prevents a wasted search. BISE Larkana covers Larkana, Qambar Shahdadkot, Shikarpur, Jacobabad and Kashmore, along with two Dadu talukas. That last detail explains a common confusion: a student connected to Dadu may belong to Larkana or to Hyderabad depending on the taluka, so the school that sent the entry, not the district name alone, decides which board website holds the result. Students from Qambar Shahdadkot, Shikarpur, Jacobabad or Kashmore, by contrast, are squarely in Larkana board territory and should start here.",
+      "Two naming quirks surround this board. Its own site spells the city \"Larkano\", which is the board's spelling rather than a sign you have reached the wrong website. The real wrong turn is biselrk.com, an address that appears in two directories but is not the verified one; biselrk.edu.pk is the address to use. On a busy result day, forwarded links often point at the directory address, so checking the domain before entering your seat number is worthwhile. If a correct number still shows no result, the board office through biselrk.edu.pk is the official route for help, and no fee should be paid to anyone offering the result privately.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Moenjodaro%2C_Larkana%2C_Sindh%2C_Pakistan.jpg/960px-Moenjodaro%2C_Larkana%2C_Sindh%2C_Pakistan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Ruins of Moenjodaro near Larkana, Sindh",
+      caption: "Moenjodaro, in Larkana district, Sindh. Photo: Akhtargorshani, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the official BISE Larkana website at biselrk.edu.pk.",
       "Go to the result search form on biselrk.edu.pk.",
@@ -855,7 +975,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Mirpurkhas publishes results on bisempk.edu.pk. Check with your seat (roll) number through the result search form on bisempk.edu.pk, as the board's guides describe. Online enrolment runs at online.bisempk.edu.pk.",
       "The board covers Mirpurkhas, Umerkot and Tharparkar. The address bisemirpurkhas.edu.pk appears in two directories — it is not the verified address; use bisempk.edu.pk.",
+      "Students searching for a Mirpurkhas board result usually arrive with one thing in hand: the seat number printed for the exam they sat. That number is the whole key on bisempk.edu.pk, because the result search form described in the board's guides asks for the seat (roll) number rather than a name or CNIC. Before you open the form, copy the number exactly as it appears on your slip, including every digit in order, and keep the slip beside you while you type. A single transposed digit is the most common reason a correct result appears to be missing, and re-typing slowly is faster than guessing at alternative spellings of a name the form never asked for.",
+      "Which students belong to this board matters just as much as the number itself. BISE Mirpurkhas covers Mirpurkhas, Umerkot and Tharparkar, so a candidate from those districts checks here even if a relative in Hyderabad or Karachi uses a different board website. Families with children in different districts often land on the wrong board first, because every Sindh board page looks similar and search results mix them together. If your school or college sent your entry through Mirpurkhas, this is your board; if the entry went through another board, the same seat number will not produce your result here.",
+      "Two address traps catch Mirpurkhas students every result season. The first is bisemirpurkhas.edu.pk, which appears in two directories but is not the verified address — the board's own site is bisempk.edu.pk. The second is confusing the result search with online enrolment, which runs separately at online.bisempk.edu.pk and is for enrolment, not for reading a declared result. Use the result form on the main site for the result itself, and treat any other site offering a Mirpurkhas result for a fee, or asking for personal details beyond the seat number, as unofficial. If the number still returns nothing after a careful re-entry, the board office contact route through bisempk.edu.pk is the next step, not a paid intermediary.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Chitorri_graves_view7.JPG/960px-Chitorri_graves_view7.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      alt: "Canopy tombs at Chitorri Graveyard near Mirpur Khas",
+      caption: "Canopy tombs at the Chitorri Graveyard near Mirpur Khas. Photo: Saqib Qayyum, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BISE Mirpurkhas website at bisempk.edu.pk.",
       "Go to the result search form on bisempk.edu.pk.",

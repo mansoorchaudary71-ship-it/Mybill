@@ -59,6 +59,19 @@ export interface HubPortalMeta {
   description: string;
   /** Portal intro paragraphs (verified facts only). */
   intro: string[];
+  /** Verified real-world photo (Wikimedia Commons, credited in the
+   *  caption) shown between intro[0] and intro[1]. Same shape as
+   *  HubInstitution.photo. Omit where no verified free image exists. */
+  photo?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+    variant?: "wide" | "card" | "inset";
+    /** Insert after this many intro paragraphs (default 1). */
+    after?: number;
+  };
   /** Portal FAQs (only questions the verified facts can answer). */
   faqs: Array<{ q: string; a: string }>;
 }
@@ -77,6 +90,15 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       "This portal lists the federal and nationwide government services that people in Pakistan use most — tax and filer checks, professional licence verification, jobs and results, welfare eligibility and complaint portals. Every entry links to the service's own official website.",
       "MyBillPak does not run any of these services and does not fetch your record for you. Each institution page explains what the official portal asks for, how to use it step by step, and what to watch out for — then sends you to the official portal to do the check yourself.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Blue_Hour_at_Pakistan_Monument.jpg/960px-Blue_Hour_at_Pakistan_Monument.jpg",
+      alt: "The Pakistan Monument in Islamabad at blue hour",
+      caption:
+        "The Pakistan Monument, Islamabad \u2014 seat of the federal services on this portal. Photo: Muhammad Ashar, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 600,
+      variant: "wide",
+    },
     faqs: [
       {
         q: "Is MyBillPak a government website?",
@@ -113,6 +135,15 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       "This portal lists Punjab's government services — land record and Fard through PLRA, e-Stamping, development-authority scheme lists, driving licences, domicile and Dastak doorstep services, PPSC jobs and all nine BISE result boards — alongside the electricity, gas, water and sanitation bills Punjab already checks on MyBillPak.",
       "MyBillPak does not run any of these services. Each institution page explains what the official portal asks for and how to use it, then sends you to the official portal. The five Punjab DISCO bills (LESCO, MEPCO, FESCO, GEPCO, IESCO) are the exception: those are checked live on this site through the official PITC system.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Shalimar_Gardens_%40_Lahore_%2815438278928%29.jpg/960px-Shalimar_Gardens_%40_Lahore_%2815438278928%29.jpg",
+      alt: "Shalimar Gardens in Lahore, Punjab",
+      caption:
+        "Shalimar Gardens, Lahore \u2014 capital of Punjab. Photo: Guilhem Vellut, Wikimedia Commons, CC BY 2.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+    },
     faqs: [
       {
         q: "Is MyBillPak a government website?",
@@ -149,6 +180,15 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       "This portal lists Sindh's government services — the Sindh Zameen land record, e-Stamping, vehicle verification and token tax, the TRACS e-challan system, driving licence verification, e-Pay Sindh payments, SPSC jobs and the five BISE result boards — alongside the K-Electric, HESCO, SEPCO, SSGC and KWSC bills Sindh already checks on MyBillPak.",
       "MyBillPak does not run any of these services. Each institution page explains what the official portal asks for and how to use it, then sends you to the official portal. HESCO and SEPCO electricity bills are the exception: those are checked live on this site through the official PITC system.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mazar-e-Quaid_Karachi.jpg/960px-Mazar-e-Quaid_Karachi.jpg",
+      alt: "Mazar-e-Quaid in Karachi, Sindh",
+      caption:
+        "Mazar-e-Quaid, Karachi \u2014 capital of Sindh. Photo: Furqanlw, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+    },
     faqs: [
       {
         q: "Is MyBillPak a government website?",
@@ -185,6 +225,15 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       "This portal lists Khyber Pakhtunkhwa's government services — the eFard land record, the Zama KP excise tax app, vehicle verification and token tax, the Peshawar Traffic Police e-challan and licence checks, KPPSC jobs and all eight BISE result boards — alongside the PESCO, TESCO and SNGPL bills the province already checks on MyBillPak.",
       "MyBillPak does not run any of these services. Each institution page explains what the official portal or app asks for and how to use it, then sends you there. PESCO and TESCO electricity bills are the exception: those are checked live on this site through the official PITC system.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mohabbat_Khan_Mosque.jpg/960px-Mohabbat_Khan_Mosque.jpg",
+      alt: "Mohabbat Khan Mosque in Peshawar, Khyber Pakhtunkhwa",
+      caption:
+        "Mohabbat Khan Mosque, Peshawar \u2014 capital of Khyber Pakhtunkhwa. Photo: Abdul Samad khan sherwani, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+    },
     faqs: [
       {
         q: "Is MyBillPak a government website?",
@@ -221,6 +270,15 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       "This portal lists Balochistan's government services — the Q-WASA water bill, the land-record guide, excise vehicle verification and token tax, the Quetta Traffic Police driving licence check, BPSC jobs and the BBISE result board — alongside the QESCO electricity and SSGC gas bills the province already checks on MyBillPak.",
       "MyBillPak does not run any of these services. Each institution page explains what the official portal asks for and how to use it, then sends you to the official portal. The QESCO electricity bill is the exception: it is checked live on this site through the official PITC system. Two honest limits apply in Balochistan: there is no public online land-record search, and Quetta has no online e-challan check — the relevant pages say so plainly.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Quetta_Railway_Station.jpg/960px-Quetta_Railway_Station.jpg",
+      alt: "Quetta Railway Station in Balochistan",
+      caption:
+        "Quetta Railway Station \u2014 Quetta is the capital of Balochistan. Photo: M.irfan44, Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 547,
+      variant: "wide",
+    },
     faqs: [
       {
         q: "Is MyBillPak a government website?",
@@ -444,6 +502,19 @@ export interface HubInstitution extends HubCard {
   description: string;
   /** Verified overview paragraphs (2–4). */
   intro: string[];
+  /** Verified real-world photo (Wikimedia Commons, credited in the
+   *  caption) shown between the intro sections. Omit where no
+   *  verified free image exists — never fill with an unverified one. */
+  photo?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+    variant?: "wide" | "card" | "inset";
+    /** Insert after this many intro paragraphs (default 1). */
+    after?: number;
+  };
   /** Verified how-to steps, English. Empty when no steps exist. */
   stepsEn: string[];
   /** Same steps in Roman Urdu. Empty when no steps exist. */
@@ -482,7 +553,31 @@ export const HUB_DISCLAIMER =
 /** Article body for an institution page, as ContentBlocks. */
 export function buildInstitutionBlocks(inst: HubInstitution): ContentBlock[] {
   const blocks: ContentBlock[] = [];
-  for (const p of inst.intro) blocks.push({ type: "paragraph", text: p });
+  inst.intro.forEach((p, i) => {
+    blocks.push({ type: "paragraph", text: p });
+    if (inst.photo && i + 1 === (inst.photo.after ?? 1)) {
+      blocks.push({
+        type: "image",
+        src: inst.photo.src,
+        alt: inst.photo.alt,
+        caption: inst.photo.caption,
+        width: inst.photo.width,
+        height: inst.photo.height,
+        variant: inst.photo.variant,
+      });
+    }
+  });
+  if (inst.photo && inst.intro.length === 0) {
+    blocks.push({
+      type: "image",
+      src: inst.photo.src,
+      alt: inst.photo.alt,
+      caption: inst.photo.caption,
+      width: inst.photo.width,
+      height: inst.photo.height,
+      variant: inst.photo.variant,
+    });
+  }
   if (inst.indexVerified) {
     blocks.push({
       type: "callout",

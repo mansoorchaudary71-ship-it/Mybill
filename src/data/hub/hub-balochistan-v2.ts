@@ -43,7 +43,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Board of Technical Education (BBTE), established in 1980 under the BBTE Ordinance, runs a result verification page at bbte.edu.pk/results. Its own wording is: “Result Verification … Individuals can only verify Examination Result using Roll Numbers” — with an “Enter Roll No.” field. The board covers DAE, HND, Matric Tech and DIT.",
       "One note: the latest news item on the board's site (DAE Annual Result 2023) is stale — but the result form itself is live. Departmental or institutional verification goes through the board's Contact Us page.",
+      "Technical-education results in Balochistan sit with a separate board from the school board, and that distinction is the first thing a DAE, HND, Matric Tech or DIT candidate needs to get right. BBISE Quetta handles SSC and HSSC; BBTE, established in 1980 under the BBTE Ordinance, is the board whose result verification page at bbte.edu.pk/results covers the technical and diploma examinations. Searching the school board's portal for a diploma result, or the technical board's page for a Matric result, wastes result-day time in exactly the week when admissions and job applications are waiting on the outcome.",
+      "The verification itself is deliberately narrow: the board's own wording limits it to individuals verifying an examination result by roll number, through the single \"Enter Roll No.\" field. That makes the roll number the whole key, so copy it from your roll-number slip or admit card rather than from memory, and re-check it digit by digit if the page returns nothing. A result that does not appear may simply mean the board has not published that session yet — the board's news list is not a reliable guide to this, since its latest item still refers to the DAE Annual Result 2023 even though the form itself is live.",
+      "Institutions follow a different route. An employer, a college or a government department that needs to verify a BBTE result for appointment or admission does not use the public roll-number form; departmental and institutional verification goes through the board's Contact Us page. Keeping the two routes apart protects candidates as well: if someone asks you to pay for an institutional-style verification letter, or offers to \"confirm\" your result through a private channel, that is not how this board works. And when comparing boards across provinces, remember BBTE is Balochistan's — SBTE is Sindh's technical board and KPBTE is Khyber Pakhtunkhwa's, each with its own results.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/TECHNICAL_COLLEGE_FOR_WOMEN_-_panoramio.jpg/960px-TECHNICAL_COLLEGE_FOR_WOMEN_-_panoramio.jpg",
+      alt: "A technical college building",
+      caption: "A technical college building. Photo: Saif Gill, CC BY 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the BBTE results page at bbte.edu.pk/results.",
       "Enter your roll number in the “Enter Roll No.” field.",
@@ -115,7 +127,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "Balochistan TEVTA (B-TEVTA) publishes its Admission Test DateSheet (20 November 2026), a Training Records Search, and the NAVTTC & B-TEVTA Selection Test “Mauqa Plus” — free online registration, with a last date of 17 December 2026. Its assessment portal is at assessment.btevta.gob.pk and its institutional registration portal at registration.btevta.gob.pk.",
       "The Institutional Registration Portal covers affiliation and accreditation, certificate verification by QR code, and an accredited directory. No individual student result-check portal was evidenced — results go through the institutes.",
+      "B-TEVTA is the authority to watch if you are looking for a skills course in Balochistan rather than a degree: it publishes the Admission Test DateSheet, runs a Training Records Search, and fronts the NAVTTC & B-TEVTA Selection Test known as \"Mauqa Plus\". The Mauqa Plus test is the item with a deadline attached — free online registration, closing 17 December 2026 — so a candidate who hears about it late should register first and read the details afterwards, not the other way round. Registration being free also draws a clear line: anyone charging a fee to register you for Mauqa Plus, or to \"confirm\" a seat, is not part of the process.",
+      "The authority's online presence splits into three addresses, and knowing which does what saves confusion. The main site, btevta.gob.pk, carries the datesheet, the training records search and announcements; assessment.btevta.gob.pk is the assessment portal; and registration.btevta.gob.pk, the Institutional Registration Portal, is where affiliation and accreditation live, along with the accredited directory and certificate verification by the QR code printed on the certificate. That QR route is how an employer can check a B-TEVTA certificate is genuine, so keep the physical certificate safe — the code on it is the verification key.",
+      "One expectation to set correctly: there is no individual student result-check portal for B-TEVTA, and none was evidenced at audit time. Results reach students through their institutes, so a trainee waiting on an outcome should ask the institute where the course was taken rather than searching for a roll-number form that does not exist. For the same reason, treat any website claiming to show B-TEVTA results by CNIC or roll number with suspicion, and use the datesheet and records search on the authority's own site as your reference points.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/WOMEN_VOCATIONAL_TRAINING_INSTITUE_QASIM_PUR_-_panoramio.jpg/960px-WOMEN_VOCATIONAL_TRAINING_INSTITUE_QASIM_PUR_-_panoramio.jpg",
+      alt: "A women vocational training institute building",
+      caption: "A vocational training institute building. Photo: Saif Gill, CC BY 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the B-TEVTA website at btevta.gob.pk.",
       "Check the Admission Test DateSheet for your test date.",
@@ -189,7 +213,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Education Foundation (BEF) is an autonomous body established in 1994 by an Act of the Provincial Assembly. According to the School Education Department page (September 2026), there are 2,795 BEF schools across 39 districts — community, fellowship and foundation-supported schools — with a focus on girls' enrolment.",
       "No online application or status service was evidenced on bef.org.pk itself, so this is a guide page. The foundation's site is cited as official by the School Education Department, Balochistan (sed.gob.pk).",
+      "The Balochistan Education Foundation exists because a province as large and sparsely settled as Balochistan cannot be schooled from Quetta alone. Established in 1994 by an Act of the Provincial Assembly as an autonomous body, the foundation supports community, fellowship and foundation-supported schools — models designed to put a functioning school within reach of settlements that a conventional government-school network struggles to serve. The scale recorded by the School Education Department in September 2026, 2,795 BEF schools across 39 districts, makes it one of the largest school networks in the province, and its stated focus on girls' enrolment speaks directly to the districts where girls are most likely to be out of school.",
+      "For a parent, the practical question is usually local: is there a BEF-supported school near us, and how does admission work there? This page cannot answer that with an online form, because no online application or status service was evidenced on bef.org.pk itself — and that absence is itself the most useful fact here. Admission enquiries belong with the school in your area and with the foundation through its official site, which the School Education Department, Balochistan cites as official at bef.org.pk. A third-party website offering BEF admission forms, merit lists or school-status checks online is offering something the foundation itself does not run.",
+      "The figures on this page carry a date for a reason. School counts change as schools open, close or change status, so the 2,795 schools in 39 districts should be read as the September 2026 position recorded by the School Education Department, not as a permanent total. Anyone quoting a much larger or smaller number without a date and a source is guessing. For families weighing a BEF school against other options, the questions that matter are the ordinary ones — distance, teachers present, girls continuing beyond primary classes — asked at the school itself, since no portal substitutes for that visit.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Balochistan_School.jpg/960px-Balochistan_School.jpg",
+      alt: "A school building on the plateau between Quetta and Ziarat, Balochistan",
+      caption: "A school building on the road from Quetta to Ziarat, Balochistan. Photo: Abdul 007, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 505,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [],
     stepsUr: [],
     inputs: [],
@@ -247,7 +283,18 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Education Endowment Fund (BEEF) gives scholarships from Matric to MS/MPhil, on need and merit. On 25 November 2026 the BEEF homepage said the Out of Province Scholarships Scheme and the DAE scholarship were open, with no last dates — the institution's focal person sets the date. The CMSPP PhD scheme (QS top 100 universities), session 2027, has a deadline of 30 April 2027. Matric district toppers get 10 scholarships per district (5 boys and 5 girls — 360 in total, based on 2025 Matric), and 14,500 scholarships for 2026 were reported.",
       "You are eligible with a Balochistan domicile and at least 60% marks or a CGPA of 3.0 (special quota: 45% or 2.5). You apply through your institution's BEEF focal person or financial aid office, and forms are downloadable from beef.org.pk — for example the Out of Province page and the downloads page.",
+      "What makes BEEF different from many scholarship schemes is the range it covers under one roof: Matric to MS/MPhil on need and merit, district-topper awards at Matric level, out-of-province and DAE schemes, and the CMSPP PhD route to QS top 100 universities. A student should therefore first identify which scheme fits their current level, because the deadlines differ — the CMSPP PhD session 2027 closes on 30 April 2027, while the Out of Province and DAE schemes publish no last date and leave the date to each institution's focal person. The reported 14,500 scholarships for 2026 indicate the scale, but your own deadline is always the one your institution sets.",
+      "Two safety points deserve emphasis. The homepage \"now open\" link led to a gambling spam page on 19 and 25 November 2026, so reach the forms through the specific scheme pages and the downloads page on beef.org.pk, never through a homepage banner. And because BEEF does not publish stipend amounts, any figure quoted to you — by a website, an agent or a social-media post — is invented; the eligibility line that is published is the academic one: Balochistan domicile with at least 60% marks or a CGPA of 3.0, relaxed to 45% or 2.5 under the special quota.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/University_of_Baluchistan_Main_Entrance_-_panoramio.jpg/960px-University_of_Baluchistan_Main_Entrance_-_panoramio.jpg",
+      alt: "The main entrance of the University of Balochistan, Quetta",
+      caption: "The main entrance of the University of Balochistan, Quetta. Photo: Najamuddin Shahwani, CC BY 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Contact your institution's BEEF focal person or financial aid office.",
       "Download the application form from beef.org.pk — for example the Out of Province Scholarships page or the downloads page.",
@@ -322,7 +369,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The KUMAK Programme, run by the Balochistan Social Welfare Department, is a Rs 2 billion endowment for about 30,000 registered persons with disabilities. Registration is in person at your nearest Social Welfare Department office — no online application or status portal was found.",
       "The department's own site at swd.balochistan.gov.pk is indexed (About, News & Events, Capacity Building) and its phone is 081-920-1502. No document list was published for KUMAK registration — ask the office what to bring when you visit.",
+      "KUMAK is best understood as an endowment rather than a one-off grant round: Rs 2 billion set aside for about 30,000 registered persons with disabilities in Balochistan, administered by the provincial Social Welfare Department. The word \"registered\" carries the whole process — support flows to people on the department's register, which is why the registration visit matters and why families should not wait for an announcement before approaching the department. If a person with a disability in your household is not yet registered, the nearest Social Welfare Department office is the starting point, and the department's phone, 081-920-1502, can confirm which office serves your area before you travel.",
+      "The in-person design cuts both ways, and this page is honest about it. There is no online application and no status portal, so there is also no queue number to check from home; progress is confirmed at the office. But the same design means the common online frauds have no foothold — a website or agent offering KUMAK registration by WhatsApp, by CNIC number, or for a fee is not the department, and registration should never be paid for. Because no document list was published for KUMAK, ask the office exactly what to bring, ideally on a first short visit or by phone, so that a second journey with the right papers completes the registration instead of a third.",
+      "The department's own site, swd.balochistan.gov.pk, is the reference point for its work — its About, News & Events and Capacity Building pages are indexed and public — even though KUMAK registration itself does not happen there. Treat that site, the office visit and the department phone number as the three genuine channels. For a programme aimed at some of the province's most vulnerable residents, that short list of real routes is the protection against everyone else claiming to act for it.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/PEACE-PAKISTAN-Celebrations-with-Differently-abled-persons.jpg/960px-PEACE-PAKISTAN-Celebrations-with-Differently-abled-persons.jpg",
+      alt: "People celebrating Independence Day with persons with disabilities in Pakistan",
+      caption: "An Independence Day celebration with persons with disabilities in Pakistan. Photo: RedMiNote, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 623,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Visit your nearest Social Welfare Department office.",
       "Ask to register for the KUMAK Programme.",
@@ -395,7 +454,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Workers Welfare Fund (BWWF) runs an Online Services Portal — “Worker Welfare Board Services — Apply for worker welfare grants and track your application securely” — at bwwf.gob.pk/portal.",
       "The services are: Education Scholarship, Marriage Grant, Death Grant, Industrial Worker Housing, Mine Worker Housing, and the Hajj Application Form 2027 — each with a “Start Application” step — plus Apply Scholarship, Track Status and Public Complaint. Complaints are tracked with a secure tracking ID.",
+      "Worker welfare in Balochistan is organised around life events, and the BWWF portal's service list reflects that: an Education Scholarship when a worker's child is studying, a Marriage Grant and a Death Grant at the two ends of family life, Industrial Worker Housing and Mine Worker Housing for shelter, and the Hajj Application Form 2027 for the pilgrimage. A worker or a worker's family usually arrives at bwwf.gob.pk/portal with one of these moments already in hand, so the first decision is simply choosing the right service — each carries its own \"Start Application\" step, and applying under the wrong heading only delays the case.",
+      "The portal is built around tracking, and that is its most valuable feature for applicants far from Quetta. Every application, and every public complaint, is followed with a secure tracking ID, which means a worker in a mining or industrial district does not need to travel to ask whether a file has moved. The ID is therefore worth treating like a receipt: write it down, keep a photograph of it, and do not share it with anyone offering to \"speed up\" your grant, because the person holding your tracking ID holds the visible thread of your application.",
+      "Apply Scholarship, Track Status and Public Complaint sit alongside the six grant services, so the same portal that takes an application also takes the complaint if something goes wrong with it. That closed loop is the reason to stay inside bwwf.gob.pk/portal for everything: a grant applied for through an intermediary, on paper handed to a stranger, or through a lookalike site leaves no tracking ID and no complaint route. No worker should ever pay anyone to apply for a BWWF grant — the portal exists precisely so the application can be made and followed directly.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Men_of_northern_Pakistan.jpg/960px-Men_of_northern_Pakistan.jpg",
+      alt: "Road construction workers taking a tea break in northern Pakistan",
+      caption: "Road construction workers on a break in Pakistan. Photo: Steve Evans, CC BY 2.0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the BWWF portal at bwwf.gob.pk/portal.",
       "Choose your service — Education Scholarship, Marriage Grant, Death Grant, Industrial Worker Housing, Mine Worker Housing, or the Hajj Application Form 2027.",
@@ -469,7 +540,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Health Card (Sehat Sahulat) was launched on 3 November 2023 by caretaker Chief Minister Ali Mardan Domki, with State Life Insurance. At launch it covered up to Rs 1,000,000 per family per year for about 2.3 million families, with 47 hospitals in Balochistan operational (Geo Fact Check) and 1,200 hospitals across Pakistan claimed.",
       "There is NO Balochistan-specific eligibility portal — do not trust any site claiming to be one. The check is through the federal Sehat Sahulat route: send your CNIC by SMS to 8500, or use the federal Sehat Sahulat eligibility page linked from this page. Funding has been strained: Dawn reported on 16 January 2026 that the finance department had released Rs 2.25 billion, with Rs 2.75 billion still outstanding to State Life.",
+      "The Balochistan Health Card was launched on 3 November 2023 by caretaker Chief Minister Ali Mardan Domki with State Life Insurance, extending the Sehat Sahulat model across the province: up to Rs 1,000,000 per family per year at launch, about 2.3 million families covered, 47 hospitals in Balochistan operational according to Geo Fact Check, and 1,200 hospitals across Pakistan claimed. For a family facing a hospital bill, the only question that matters is whether their CNIC is covered — and the answer is obtained by SMS to 8500 or through the federal Sehat Sahulat eligibility page, not through any Balochistan-branded website.",
+      "That last point is the page's main warning, because health-card searches attract fake portals. No Balochistan-specific eligibility portal exists, so a site asking you to enter your CNIC to \"activate\" or \"check\" a Balochistan Health Card is collecting identity numbers, not checking coverage. The genuine channels are short enough to memorise: SMS your 13-digit CNIC to 8500, use the federal eligibility page linked here, or call the State Life helpline on 0800-01001. Checking before a planned admission, rather than at the hospital desk, gives a family time to resolve a problem with the record.",
+      "Coverage also depends on the programme's funding holding up, and the record there is mixed. Dawn reported on 16 January 2026 that the finance department had released Rs 2.25 billion while Rs 2.75 billion remained outstanding to State Life — a strain worth knowing about, because it can affect how smoothly treatment is approved even for a family whose eligibility check comes back positive. The launch figures above describe the scheme as announced; the SMS check and the helpline describe your position today, and those two live channels should always have the final word.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Doctor_examines_woman_In_Sindh_%281198%29.jpg/960px-Doctor_examines_woman_In_Sindh_%281198%29.jpg",
+      alt: "A doctor examining a woman patient at a mobile health clinic in Pakistan",
+      caption: "A doctor examining a patient at a mobile health clinic in Sindh, Pakistan. Photo: Russell Watkins, CC BY 2.0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Send your 13-digit CNIC by SMS to 8500 to check eligibility.",
       "Or use the federal Sehat Sahulat eligibility page linked from this page.",
@@ -540,7 +623,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "Balochistan e-Stamping, run by the Board of Revenue, Balochistan, offers online challans, reprinting, DC valuation, stamp verification and tracking, 24/7 — shown in a Board of Revenue video dated 1 January 2025. The Bank of Punjab is the e-stamping bank under its agreement with the Board of Revenue.",
       "One limit to know: a guide checked on 1 October 2026 found the DC valuation tool lists only Quetta in its district menu — the online side is lagging the plan. The challan used is Challan Form 32-A.",
+      "E-Stamping replaces the old hunt for physical stamp paper with an online challan: generate Challan Form 32-A on estamping.gob.pk, pay through the Bank of Punjab as the e-stamping bank under its agreement with the Board of Revenue, Balochistan, and use the same portal to reprint, verify a stamp, or track the challan at any hour. For property transactions and legal documents in Quetta especially, that 24/7 availability — shown in the Board of Revenue's own video of 1 January 2025 — removes the office-hours bottleneck that used to hold up registrations and agreements.",
+      "Verification is the feature that protects the other party to a transaction. A stamp that can be checked on the portal is harder to forge than a printed sheet bought from a vendor, so anyone receiving a stamped document should verify it rather than trusting its appearance, and anyone paying for a challan should keep the tracking details until the document it supports is complete. If a challan needs reprinting, the portal handles that too, which is worth remembering before paying a second time for a lost printout.",
+      "The limit to plan around is geography. A guide checked on 1 October 2026 found the DC valuation tool listing only Quetta in its district menu, so the online side is lagging the plan for the rest of the province — a buyer or seller outside Quetta may find the challan side works while valuation still needs local enquiry. That gap does not change the address discipline: estamping.gob.pk is the portal, the Bank of Punjab is the bank, and a private site offering Balochistan e-stamps for a service fee is adding a middleman the system was built to remove.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Notary_Public_Document_Register_with_Stamp_Tax.jpg/960px-Notary_Public_Document_Register_with_Stamp_Tax.jpg",
+      alt: "A notary document register with a tax stamp",
+      caption: "A notary document register with a tax stamp. Photo: KingMarineWP, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 710,
+      variant: "inset",
+      after: 2,
+    },
     stepsEn: [
       "Open the Balochistan e-Stamping portal at estamping.gob.pk.",
       "Generate your Challan Form 32-A online.",
@@ -611,7 +706,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Balochistan Revenue Authority's e-BRA portal at e.bra.gob.pk offers e-registration (with an NTN, or a no-NTN provisional certificate valid for 30 days), e-enrolment, the sales tax on services return (BST-03) and PSID payment. The authority's homepage is at bra.gob.pk.",
       "The Active Taxpayer List (ATL) search needs no login: choose NTN or CNIC, type the number without dashes, enter the picture code and search — the form was read on 17 November 2026. The authority's office is at Kalat Mall, 1st Floor, Raisani Road, Quetta.",
+      "The Balochistan Revenue Authority taxes services, and its e-BRA portal at e.bra.gob.pk is where that tax is handled end to end: e-registration, e-enrolment, the BST-03 sales tax on services return, and payment by PSID. For a business providing taxable services in Balochistan, the registration step has a useful on-ramp — a no-NTN provisional certificate, valid for 30 days — so a new or informal business can enter the system before its NTN is in order, provided it completes proper registration within that window. Letting the provisional certificate lapse without finishing the process is the avoidable mistake.",
+      "The Active Taxpayer List search is the portal's most public feature, and it needs no login: choose NTN or CNIC, type the number without dashes, enter the picture code and search, exactly as the form was read on 17 November 2026. That openness matters commercially, because a client or a contracting department can confirm a service provider's taxpayer status before awarding work, and a business can check its own listing before a tender deadline rather than discovering a problem afterwards. Typing the number without dashes is the small detail that decides whether the search works.",
+      "Keep the two BRA addresses straight: e.bra.gob.pk for e-filing and the taxpayer list, bra.gob.pk for the authority's homepage. The office is at Kalat Mall, 1st Floor, Raisani Road, Quetta, the helplines are 081-2452073 and 081-2092667, and support email is esupport@bra.gob.pk for filers whose registration, return or PSID payment question the portal does not answer.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Hazar_Ganji_Fruit_Market%2C_Quetta_-_panoramio.jpg/960px-Hazar_Ganji_Fruit_Market%2C_Quetta_-_panoramio.jpg",
+      alt: "Hazar Ganji fruit market in Quetta",
+      caption: "Hazar Ganji fruit market, Quetta. Photo: Najamuddin Shahwani, CC BY 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the e-BRA portal at e.bra.gob.pk.",
       "E-register with your NTN — or take a no-NTN provisional certificate, valid for 30 days — and complete e-enrolment.",
@@ -686,7 +793,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Quetta Development Authority (QDA) publishes its Approved, Under Process and Illegal private housing scheme lists as downloadable PDFs, plus QDA Enclave balloting lists of successful allottees by name, father's name, CNIC, form and plot. The site also gives the procedures for NOC and planning permission — 43 days in total for a private scheme's planning permission.",
       "There is no online lookup by CNIC or plot — the lists are PDFs to download and check. Verify a scheme on the lists before you pay for a plot.",
+      "Buying a plot in Quetta is where the Quetta Development Authority's lists earn their keep. Private housing schemes in the city fall into three published categories — Approved, Under Process and Illegal — and QDA posts all three as downloadable PDFs on qda.gob.pk. The order of operations for a buyer follows from that: find the scheme on the lists first, and only then discuss price, instalments or booking forms with a developer. A scheme on the Illegal list, or missing from the Approved list while being marketed as approved, is a warning that no brochure, site office or agent's assurance should override.",
+      "The lists are PDFs rather than a search portal, and that shapes how checking works. There is no online lookup by CNIC or plot number, so the check is a document exercise: download the current lists, search them for the scheme name, and keep a copy of the page that shows its status alongside your booking papers. The QDA Enclave balloting lists work the same way, naming successful allottees by name, father's name, CNIC, form and plot — an allottee confirming a result reads the list, rather than querying a database.",
+      "For developers, the same site sets out the procedures for NOC and planning permission, with 43 days in total for a private scheme's planning permission — a published timeline against which delays can be measured. For buyers, the discipline is simpler and worth repeating: verify the scheme on QDA's own lists before paying for a plot, and distrust any website claiming to check a QDA plot online, because the authority itself offers no such lookup.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Quetta_valley_in_Winter.jpg/960px-Quetta_valley_in_Winter.jpg",
+      alt: "A winter view over the Quetta valley",
+      caption: "The Quetta valley in winter. Photo: Puffmuffin, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the QDA website at qda.gob.pk.",
       "Download the Approved, Under Process and Illegal private housing scheme lists.",
@@ -757,7 +876,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Gwadar Development Authority (GDA) lists its departments — Land Management, Town Planning, Buildings Control, Engineering, IT and others — a projects list of 137 entries, the master plan and the CBD, on its website at gda.gov.pk.",
       "There is no online application, status or verification portal for GDA. Its FAQs describe in-person Front Office / One Window Operation forms: Form A1/A2 for building plans, and transfer forms at Rs 150.",
+      "Gwadar's growth — port, city and the development around both — is planned through the Gwadar Development Authority, and its website at gda.gov.pk is the public window on that work: the departments that divide the job between them, from Land Management and Town Planning to Buildings Control, Engineering and IT; a projects list running to 137 entries; the master plan; and the CBD. For a resident, an investor or a plot holder trying to understand where a neighbourhood, a road or a scheme fits in the city's future, those published documents are the starting point, and they are free to read before any office visit.",
+      "The transactional side, however, is deliberately old-fashioned. There is no online application, status or verification portal for GDA; its FAQs describe in-person forms at the Front Office, working as a One Window Operation — Form A1/A2 for building plans, and transfer forms at Rs 150. Knowing the exact form names before you go shortens the visit: a building-plan applicant asks for A1/A2, a transfer case asks for the transfer form, and both are submitted in person at the same front office rather than through any website.",
+      "That absence of an online service is the fact to hold on to in a city where land interest runs high. Anyone offering online GDA approval, online transfer, or a paid \"status check\" for a Gwadar plot is selling something the authority does not run, and money sent for it buys nothing. The genuine route is short: read the departments, projects and master plan on gda.gov.pk, then take the correct form to the Front Office in person. In a fast-growing port city, that one verified path is worth more than any shortcut.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Pakistan_Balochistan_province_-_Gwadar_IMG_7931.jpg/960px-Pakistan_Balochistan_province_-_Gwadar_IMG_7931.jpg",
+      alt: "An aerial view of Gwadar and its bays on the Arabian Sea coast",
+      caption: "An aerial view of Gwadar, Balochistan. Photo: Bjoertvedt, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 586,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Visit the GDA Front Office / One Window Operation in person.",
       "Collect the form you need — Form A1/A2 for a building plan, or a transfer form (Rs 150).",
@@ -824,7 +955,19 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Benazir Kissan Card Balochistan — “Kissan Balochistan” — is run by the Agriculture Extension Department, Government of Balochistan, with HBL Konnect. Farmers register on balochistankissan.gob.pk and can check their Registration Status by CNIC (in the format 12345-1234567-1, with hyphens added automatically). A Benazir Kissan Card mobile app is available on Android and iOS, and district Deputy Director Agriculture (Extension) offices also handle registration.",
       "Registration is free. The documents are your CNIC, land ownership or tenancy proof, a mobile number, and sometimes a photo. The registered-farmers counter stood at 111,255 on 12 October 2026 and 113,852 on 24 November 2026.",
+      "The Benazir Kissan Card brings Balochistan's farmers onto a single register — \"Kissan Balochistan\" — run by the Agriculture Extension Department with HBL Konnect, and the register's growth shows how quickly it is filling: 111,255 registered farmers on 12 October 2026, rising to 113,852 by 24 November 2026. Registration is the gateway step, and it is free, whether a farmer registers on balochistankissan.gob.pk, through the Benazir Kissan Card mobile app on Android or iOS, or in person at the district Deputy Director Agriculture (Extension) office. A farmer without a smartphone is therefore not excluded; the district office route exists for exactly that case.",
+      "The documents are the ordinary proofs of a farming life: CNIC, land ownership or tenancy proof, a mobile number, and sometimes a photo. Tenancy proof being accepted matters in Balochistan, where many cultivators work land they do not own — the card is aimed at the person farming, not only the person holding title. After registering, the status check runs by CNIC on the same portal, typed in the 12345-1234567-1 format with hyphens added automatically, so a farmer can confirm the registration has landed without travelling to ask.",
+      "Two cautions complete the picture. Registration carries no fee, so any charge demanded for registering, for the card, or for \"activating\" it is not official. And this is Balochistan's scheme: the KP Kissan Card is a different, older scheme, so instructions, apps or helplines from Khyber Pakhtunkhwa do not apply here. The Balochistan routes are balochistankissan.gob.pk, the official app, the district agriculture office, and the helpline 0311-1333294.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/1/1d/Apple_and_peach_orchards_-_Dasht_tehsil%2C_Balochistan%2C_Pakistan.jpg",
+      alt: "Apple and peach orchards in Dasht tehsil, Balochistan",
+      caption: "Apple and peach orchards in Dasht tehsil, Balochistan. Photo: ShahbanoBaloch, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the Kissan Balochistan portal at balochistankissan.gob.pk.",
       "Open Farmer Registration and register with your CNIC and documents.",

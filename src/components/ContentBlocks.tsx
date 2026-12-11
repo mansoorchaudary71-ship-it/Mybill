@@ -377,18 +377,38 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
               </div>
             );
           case "image":
+            const variant = block.variant ?? "wide";
             return (
-              <figure key={i} className="space-y-2">
+              <figure
+                key={i}
+                className={
+                  variant === "inset"
+                    ? "space-y-2 sm:float-right sm:ml-6 sm:mb-4 sm:w-2/5"
+                    : variant === "card"
+                      ? "space-y-2 rounded-3xl border border-line bg-surface-2 p-3 shadow-sm"
+                      : "space-y-2"
+                }
+              >
                 <img
                   src={publicAsset(block.src)}
                   alt={block.alt}
                   width={block.width}
                   height={block.height}
                   loading="lazy"
-                  className="w-full rounded-2xl border border-line bg-white"
+                  className={
+                    variant === "card"
+                      ? "w-full rounded-2xl border border-line bg-white object-cover"
+                      : "w-full rounded-2xl border border-line bg-white"
+                  }
                 />
                 {block.caption && (
-                  <figcaption className="text-xs text-ink-3 text-center">
+                  <figcaption
+                    className={
+                      variant === "inset"
+                        ? "text-xs text-ink-3"
+                        : "text-xs text-ink-3 text-center"
+                    }
+                  >
                     {block.caption}
                   </figcaption>
                 )}

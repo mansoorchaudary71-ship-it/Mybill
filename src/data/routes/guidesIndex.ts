@@ -172,6 +172,15 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "Everything about your Pakistani utility bill, explained in plain words — what each line means, which slab you are on, where your reference number sits, and who to call when something is wrong. Start with the guide you need, or work through them in order.",
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Hydro_power_station_-_outdoor_transformers_%2828923908062%29.jpg/960px-Hydro_power_station_-_outdoor_transformers_%2828923908062%29.jpg",
+        alt: "Outdoor transformers at a hydroelectric power station",
+        caption: "Outdoor transformers at a hydro power station. Photo: Community Archives, Public domain, via Wikimedia Commons.",
+        width: 900,
+        height: 561,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "All bill guides" },
       ...GUIDES.map((g) => ({
         type: "cta" as const,

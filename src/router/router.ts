@@ -48,6 +48,8 @@ export function toHref(path: string): string {
  */
 export function publicAsset(path: string | undefined): string | undefined {
   if (!path) return undefined;
+  // Absolute URLs (verified Wikimedia Commons photos) pass through.
+  if (/^https?:\/\//i.test(path)) return path;
   const clean = path.replace(/^\.\//, "").replace(/^\//, "");
   if (
     typeof window !== "undefined" &&

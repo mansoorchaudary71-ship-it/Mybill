@@ -25,6 +25,7 @@ import { SiteHeader } from "./components/Header";
 import { SiteFooter } from "./components/Footer";
 import { PageShell } from "./components/PageShell";
 import { GenericRoutePage } from "./components/GenericRoutePage";
+import { ContentBlocks } from "./components/ContentBlocks";
 import { NotFoundPage } from "./components/NotFoundPage";
 import {
   getCurrentLocation,
@@ -35,7 +36,12 @@ import {
   RouteContext,
   ROUTE_CHANGE_EVENT,
 } from "./router/router";
-import { getRoute, isHubPath, ensureHubRoutes } from "./router/routes";
+import {
+  getRoute,
+  isHubPath,
+  ensureHubRoutes,
+  ensureRouteGroup,
+} from "./router/routes";
 import { useSeo } from "./router/useSeo";
 
 type ActiveTab = "home" | "check" | "status" | "help";
@@ -105,19 +111,33 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   const route = getRoute(location.path);
   useSeo(route);
 
-  // Hub routes (5 portals + 149 institution pages) load on demand: their
-  // data lives in per-portal lazy chunks, not in the main bundle. When
-  // the visitor lands on (or navigates to) a hub path with no record
-  // yet, fetch its portal chunk, register the records, and re-render.
-  // Direct loads are preloaded before hydration in main.tsx, so this
-  // branch normally only flashes on client-side navigation.
-  const [, setHubTick] = useState(0);
+  // Lazy routes load on demand: hub portals/institutions (per-portal
+  // chunks) and the guides/info/pillars/pages/tools/groups (per-group
+  // chunks, route-splitting 2026-12-11) keep their data out of the main
+  // bundle. When the visitor lands on (or navigates to) a path with no
+  // record yet, fetch its chunk, register the records, and re-render.
+  // Direct loads are preloaded before hydration in main.tsx, so the
+  // loading branch normally only flashes on client-side navigation.
+  // An unknown path is only declared a 404 after its load attempt has
+  // resolved (ensureRouteGroup loads every group for unmapped paths),
+  // so a real page can never false-404 while its chunk is in flight.
+  const [, setLazyTick] = useState(0);
+  const [resolvedPaths, setResolvedPaths] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   useEffect(() => {
-    if (route || !isHubPath(location.path)) return;
+    if (route) return;
+    const path = normalizePath(location.path);
+    if (resolvedPaths.has(path)) return;
     let alive = true;
-    ensureHubRoutes(location.path)
+    const load = isHubPath(path)
+      ? ensureHubRoutes(path)
+      : ensureRouteGroup(path);
+    load
       .then(() => {
-        if (alive) setHubTick((t) => t + 1);
+        if (!alive) return;
+        setResolvedPaths((prev) => new Set(prev).add(path));
+        setLazyTick((t) => t + 1);
       })
       .catch(() => {
         // Keep the loading state; the chunk-reload handler covers
@@ -126,7 +146,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     return () => {
       alive = false;
     };
-  }, [location.path, route]);
+  }, [location.path, route, resolvedPaths]);
 
   const [trackedBills, setTrackedBills] = useState<TrackedBill[]>(() => {
     try {
@@ -280,12 +300,22 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           {isHome ? (
             <>
               {activeTab === "home" && (
-                <HomeView
-                  onOpenProvider={handleOpenProvider}
-                  onNavigateTab={handleNavigateTab}
-                  trackedBills={trackedBills}
-                  recentRefs={recentRefs}
-                />
+                <>
+                  <HomeView
+                    onOpenProvider={handleOpenProvider}
+                    onNavigateTab={handleNavigateTab}
+                    trackedBills={trackedBills}
+                    recentRefs={recentRefs}
+                  />
+                  {/* Home record content (src/data/routes/home.ts) —
+                      staged in the route record but previously never
+                      rendered. HomeView does not render it. */}
+                  {route?.content && route.content.length > 0 && (
+                    <div className="mt-8">
+                      <ContentBlocks blocks={route.content} />
+                    </div>
+                  )}
+                </>
               )}
 
               {activeTab === "check" && (
@@ -334,6 +364,23 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                 onNavigateHome={handleNavigateHome}
                 onRecordRecentRef={handleRecordRecentRef}
               />
+              {/* Record content for the pages whose components do not
+                  render it themselves: the 4 tool pages (kind "tool")
+                  and /help-center/ (HelpCenter renders its table +
+                  FAQs only). Every other kind — disco, info, hub,
+                  guide, pillar, PageView pages — already renders
+                  route.content in its component, so it is NOT
+                  rendered again here. The content arrives with the
+                  route's own lazy chunk, so route-splitting is
+                  unchanged. */}
+              {(route.kind === "tool" ||
+                normalizePath(route.path) === "/help-center") &&
+                route.content &&
+                route.content.length > 0 && (
+                  <div className="mt-8">
+                    <ContentBlocks blocks={route.content} />
+                  </div>
+                )}
             </PageShell>
           ) : route ? (
             // Content-only record (no `component`): render from its own
@@ -341,11 +388,14 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             <PageShell route={route}>
               <GenericRoutePage route={route} />
             </PageShell>
-          ) : isHubPath(location.path) ? (
-            // Hub path whose portal chunk is still loading (see the
-            // ensureHubRoutes effect above) — not a 404.
+          ) : !resolvedPaths.has(normalizePath(location.path)) ? (
+            // Path whose lazy chunk (hub portal or route group) is
+            // still loading, or not yet checked — not a 404 until the
+            // load attempt above resolves without a record.
             <p className="text-sm text-ink-2 py-8 text-center" role="status">
-              Loading government portal…
+              {isHubPath(location.path)
+                ? "Loading government portal…"
+                : "Loading page…"}
             </p>
           ) : (
             <NotFoundPage />

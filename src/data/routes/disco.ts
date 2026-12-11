@@ -27,6 +27,114 @@ import { DiscoPage } from "../../components/DiscoPage";
 
 const ELECTRICITY_HUB = "/electricity-bills/";
 
+/**
+ * One verified Wikimedia Commons photo per DISCO — the company's home
+ * city or signature landmark — keyed by provider id so each of the 11
+ * pages shows a different image. Inserted into discoContent after the
+ * coverage paragraph. Captions credit photographer and licence.
+ */
+const DISCO_PHOTOS: Record<string, ContentBlock> = {
+  lesco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_Mall_Road_Lahore_%2814470571497%29.jpg/960px-The_Mall_Road_Lahore_%2814470571497%29.jpg",
+    variant: "wide",
+    alt: "The Mall Road in Lahore, the city LESCO serves",
+    caption: "The Mall Road, Lahore \u2014 LESCO's home city. Photo: Muhammad Imran Saeed, CC BY 2.0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  iesco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Faisal_Mosque_in_Islamabad.jpg/960px-Faisal_Mosque_in_Islamabad.jpg",
+    variant: "card",
+    alt: "Faisal Mosque in Islamabad, in IESCO's service area",
+    caption: "Faisal Mosque, Islamabad \u2014 IESCO serves the capital and Rawalpindi. Photo: Guilhem Vellut, CC BY 2.0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  mepco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Clock_Tower_-_Ghanta_Ghar%2C_Multan_-_Multan_Pakistan.jpg/960px-Clock_Tower_-_Ghanta_Ghar%2C_Multan_-_Multan_Pakistan.jpg",
+    variant: "inset",
+    alt: "The Ghanta Ghar clock tower in Multan, MEPCO's home city",
+    caption: "Ghanta Ghar, Multan \u2014 MEPCO's home city. Photo: Junaidahmadj, CC BY-SA 3.0, via Wikimedia Commons.",
+    width: 900,
+    height: 1024,
+  },
+  fesco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Clock_Tower_Faisalabad_by_Usman_Nadeem.jpg/960px-Clock_Tower_Faisalabad_by_Usman_Nadeem.jpg",
+    variant: "wide",
+    alt: "The clock tower in Faisalabad, FESCO's home city",
+    caption: "The Faisalabad clock tower \u2014 FESCO's home city. Photo: Usman Nadeem, CC BY-SA 4.0, via Wikimedia Commons.",
+    width: 900,
+    height: 632,
+  },
+  gepco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Gujranwala_flyover.jpg/960px-Gujranwala_flyover.jpg",
+    variant: "card",
+    alt: "The Jinnah Interchange flyover lit up in the evening in Gujranwala",
+    caption: "Jinnah Interchange, Gujranwala \u2014 GEPCO's home city. Photo: Faraz Ishfaq Shah, CC BY-SA 4.0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  pesco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Old_Peshawar_City.jpg/960px-Old_Peshawar_City.jpg",
+    variant: "wide",
+    alt: "A street in the old city of Peshawar, PESCO's home city",
+    caption: "The old city of Peshawar \u2014 PESCO's home city. Photo: Omer Wazir, CC BY-SA 2.0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  hesco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Kacha_Qila_Hyderabad%2C_Sindh%2C_Pakistan%2C_built_by_Ghulam_Shah_Kalhoro_in_18th_Century.jpg/960px-Kacha_Qila_Hyderabad%2C_Sindh%2C_Pakistan%2C_built_by_Ghulam_Shah_Kalhoro_in_18th_Century.jpg",
+    variant: "card",
+    alt: "Kacha Qila fort in Hyderabad, Sindh, HESCO's home city",
+    caption: "Kacha Qila, Hyderabad \u2014 HESCO's home city. Photo: SpeakingArch, CC BY-SA 4.0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  hazeco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Abbottabad_View.JPG/960px-Abbottabad_View.JPG",
+    variant: "wide",
+    alt: "A view over Abbottabad from Shimla Hill, in HAZECO's Hazara service area",
+    caption: "Abbottabad from Shimla Hill \u2014 the heart of HAZECO's Hazara area. Photo: Fraz.khalid1, CC0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  sepco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Sukkur_Skyline_along_the_shores_of_the_River_Indus.jpg/960px-Sukkur_Skyline_along_the_shores_of_the_River_Indus.jpg",
+    variant: "wide",
+    alt: "The Sukkur skyline seen across the River Indus, SEPCO's home city",
+    caption: "Sukkur across the Indus \u2014 SEPCO's home city. Photo: Nomi887, CC BY-SA 4.0, via Wikimedia Commons.",
+    width: 900,
+    height: 405,
+  },
+  qesco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Valley_Quetta.jpg/960px-Valley_Quetta.jpg",
+    variant: "card",
+    alt: "The Quetta valley ringed by mountains, QESCO's home city",
+    caption: "The Quetta valley \u2014 QESCO's home city. Photo: Dr mohsin, CC BY-SA 4.0, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+  tesco: {
+    type: "image",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/KhyberPassPakistan.jpg/960px-KhyberPassPakistan.jpg",
+    variant: "wide",
+    alt: "The Khyber Pass climbing into the mountains in Khyber district, served by TESCO",
+    caption: "The Khyber Pass \u2014 TESCO serves Khyber and the other tribal districts. Photo: James Mollison, CC BY-SA 2.5, via Wikimedia Commons.",
+    width: 900,
+    height: 675,
+  },
+};
+
 function discoSiblings(selfId: string) {
   return PROVIDERS.filter((p) => p.id !== selfId).map((p) => ({
     label: `${p.name} Bill`,
@@ -162,6 +270,7 @@ function discoContent(p: ProviderInfo): ContentBlock[] {
       type: "paragraph",
       text: `${p.fullName} supplies electricity to ${p.region}. If your bill is issued by ${p.name}, this page checks it — no matter which of those districts you live in.`,
     },
+    ...(DISCO_PHOTOS[p.id] ? [DISCO_PHOTOS[p.id]] : []),
     {
       type: "table",
       headers: ["What you need", "Details"],

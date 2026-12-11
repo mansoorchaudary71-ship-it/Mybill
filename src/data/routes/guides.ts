@@ -293,6 +293,15 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "Lifeline is a third, cheaper category for the lightest users: up to 50 units at Rs 3.95 per unit, and 51 to 100 units at Rs 7.74, with no fixed charge, no fuel or quarterly adjustment, no FC surcharge, no GST and no duty. The minimum bill is Rs 75. Use more than 100 units in a month and the lifeline rate no longer applies to that month.",
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Kos-Kos_city-Electricity_meter-01ASD.jpg/960px-Kos-Kos_city-Electricity_meter-01ASD.jpg",
+        alt: "Electricity meters mounted on the outside wall of a house",
+        caption: "Electricity meters on the outside wall of a house in Kos, Greece. Photo: Asurnipal, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 599,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "The 200-vs-201 unit jump, worked out" },
       {
         type: "paragraph",
@@ -411,6 +420,15 @@ const GUIDES: GuideDef[] = [
       {
         type: "paragraph",
         text: "The FPA — also written FCA, fuel cost adjustment — is the gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. NEPRA sets it every month, so it changes every month and can be positive or, rarely, negative. On November 2026 bills it is Rs 2.3673 per unit, for September 2026 consumption (NEPRA notification of 6 November 2026). Because it moves monthly, never copy last month's FPA into an estimate — read it off your own bill.",
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Aurora_electronic_calculator_DT210_04.jpg/960px-Aurora_electronic_calculator_DT210_04.jpg",
+        alt: "An electronic desktop calculator",
+        caption: "An electronic desktop calculator. Photo: Coyau, CC BY-SA 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 1350,
+        variant: "inset",
       },
       { type: "heading", level: 2, text: "Quarterly Tariff Adjustment (QTA)" },
       {
@@ -614,6 +632,15 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "The letter after the 14 digits says whether the connection is urban (U) or rural (R). It is not part of the number. The official PITC portal sometimes asks you to choose U or R after entering the digits — pick the letter printed on your bill. If a checker asks for the number only, enter the 14 digits and nothing else.",
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Mechanical_electricity_meter_1965_%281%29.jpg/960px-Mechanical_electricity_meter_1965_%281%29.jpg",
+        alt: "Close-up of a mechanical electricity meter showing its dials",
+        caption: "Close-up of a mechanical electricity meter with dials. Photo: Mike1024, Public domain, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "card",
+      },
       { type: "heading", level: 2, text: "The 10-digit Consumer ID" },
       {
         type: "paragraph",
@@ -759,6 +786,15 @@ const GUIDES: GuideDef[] = [
         type: "callout",
         tone: "info",
         text: "The peak window applies seven days a week. No Sunday or public-holiday exemption is written into the tariff — a unit used at 8 PM on a Sunday is a peak unit, same as on a weekday.",
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Electricity_pylon_dusk_cheshire.jpg/960px-Electricity_pylon_dusk_cheshire.jpg",
+        alt: "Electricity pylons silhouetted at dusk",
+        caption: "Electricity pylons at dusk in Cheshire, England. Photo: Benjamin Shaw, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
+        variant: "wide",
       },
       { type: "heading", level: 2, text: "Who actually pays peak rates?" },
       {
@@ -927,6 +963,15 @@ const GUIDES: GuideDef[] = [
           "Every file as a JPG or PDF under 300 KB — compress phone photos before uploading.",
         ],
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Power_pole_replacement_1.JPG/960px-Power_pole_replacement_1.JPG",
+        alt: "Workers with a crane truck replacing a power pole",
+        caption: "Workers replacing a power pole in Albury, Australia. Photo: Thennicke, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 539,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "How to apply for a new electricity connection, step by step" },
       {
         type: "list",
@@ -1087,6 +1132,15 @@ const GUIDES: GuideDef[] = [
           ["QESCO", "Quetta, Gwadar, Turbat, Khuzdar, Sibi", "118 / 081-9202211"],
           ["TESCO", "Khyber, Bajaur, Kurram, Mohmand, Waziristan", "118 / 091-9217065"],
         ],
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Man_responds_to_telephone_call.jpg/960px-Man_responds_to_telephone_call.jpg",
+        alt: "A man wearing a telephone headset answering a call",
+        caption: "A technician wearing a telephone headset. Photo: Diane A. Reid, Public domain, via Wikimedia Commons.",
+        width: 900,
+        height: 640,
+        variant: "card",
       },
       { type: "heading", level: 2, text: "K-Electric (Karachi)" },
       {
@@ -1252,6 +1306,15 @@ const GUIDES: GuideDef[] = [
           "If the complaint is not resolved in about 3 days, escalate with the complaint number: to NEPRA on 051-2013200 or through nepra.org.pk, or to the Wafaqi Mohtasib on 1055 for maladministration.",
         ],
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/2008-08-12_Technician_reading_electricity_meter_at_a_residence.jpg/960px-2008-08-12_Technician_reading_electricity_meter_at_a_residence.jpg",
+        alt: "A technician reading the electricity meter on the side of a house",
+        caption: "A technician reading an electricity meter at a home in Durham, North Carolina. Photo: Ildar Sagdejev (Specious), CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 1350,
+        variant: "inset",
+      },
       { type: "heading", level: 2, text: "What to take to the SDO office" },
       {
         type: "paragraph",
@@ -1404,6 +1467,15 @@ const GUIDES: GuideDef[] = [
           ["Agreement length", "5 years", "Original term (old rules: 7 years)"],
         ],
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Rooftop_Solar_panels_on_homes_in_Mehsana%2C_Gujarat%2C_India.jpg/960px-Rooftop_Solar_panels_on_homes_in_Mehsana%2C_Gujarat%2C_India.jpg",
+        alt: "Solar panels installed on the roofs of homes",
+        caption: "Rooftop solar panels on homes in Mehsana, Gujarat, India. Photo: Nizil Shah, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 678,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "How to read the import/export lines on your bill" },
       {
         type: "list",
@@ -1519,6 +1591,15 @@ const GUIDES: GuideDef[] = [
           ["Your DISCO", "One of the 11 companies below"],
           ["Sign-up or fee", "None — checking is free"],
         ],
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Couple_working_at_home_%28Unsplash%29.jpg/960px-Couple_working_at_home_%28Unsplash%29.jpg",
+        alt: "Two people working on a laptop at a table at home",
+        caption: "Working on a laptop at home. Photo: Crew, CC0, via Wikimedia Commons.",
+        width: 900,
+        height: 745,
+        variant: "card",
       },
       { type: "heading", level: 2, text: "How to check your electricity bill in Pakistan, step by step" },
       {
@@ -1672,6 +1753,15 @@ const GUIDES: GuideDef[] = [
           "Your real bill appears on the page — check that the name, address and amount are yours.",
           "Tap Download PDF to save it, or PRINT BILL to print it. In the print dialog, choose Save as PDF for a copy with selectable text.",
         ],
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Canon_PIXMA_TS_3480_Multifunction_ink-jet_Printer_%284%29.jpg/960px-Canon_PIXMA_TS_3480_Multifunction_ink-jet_Printer_%284%29.jpg",
+        alt: "A Canon PIXMA home ink-jet printer",
+        caption: "A home ink-jet printer. Photo: Dinkun Chen, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 602,
+        variant: "card",
       },
       { type: "heading", level: 2, text: "LESCO, MEPCO and IESCO duplicate bills" },
       {
@@ -1833,6 +1923,15 @@ const GUIDES: GuideDef[] = [
           "Check that the name and address on the bill are yours, then download the bill or print it. A printed duplicate is valid for payment at any bank or franchise.",
         ],
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Gas_meter.JPG/960px-Gas_meter.JPG",
+        alt: "A residential gas meter with its dials",
+        caption: "A residential gas meter. Photo: RadRafe, Public domain, via Wikimedia Commons.",
+        width: 900,
+        height: 900,
+        variant: "inset",
+      },
       { type: "heading", level: 2, text: "SNGPL vs SSGC at a glance" },
       {
         type: "table",
@@ -1963,6 +2062,15 @@ const GUIDES: GuideDef[] = [
       {
         type: "paragraph",
         text: "A meter that is merely slow or faulty through age or a defect — with no tampering — is not a detection-bill case. It falls under the metering rules of NEPRA's Consumer Service Manual: the units lost to a slow meter can be charged for at most the two previous billing cycles, and a burnt or defective meter may be billed on average for two months at most. If your bill says 'detection' but the meter was only slow or faulty, that distinction is the first thing to raise in your reply.",
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Food_Street_Lahore_Pakistan.JPG/960px-Food_Street_Lahore_Pakistan.JPG",
+        alt: "Food Street in Lahore, Pakistan",
+        caption: "Food Street in Lahore. Photo: Sohailsarwar12, CC BY-SA 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 598,
+        variant: "wide",
       },
       { type: "heading", level: 2, text: "The October 2026 rule: portal only, no manual bills" },
       {
@@ -2139,6 +2247,15 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "Six equal monthly installments is the most that can be allowed, and only the CEO can allow six. How often you can ask is not settled in the published rules — reports differ between once and twice a year — so ask your sub-division when you apply.",
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_mall_shop_interior_service_counters_queue_line_barrier_visitors.jpg/960px-HK_Central_%E4%B8%AD%E7%92%B0%E4%B8%AD%E5%BF%83_The_Center_mall_shop_interior_service_counters_queue_line_barrier_visitors.jpg",
+        alt: "People queuing behind barriers at service counters",
+        caption: "People queuing at service counters in Hong Kong. Photo: Womeodemen, CC BY-SA 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "card",
+      },
       { type: "heading", level: 2, text: "How to apply, step by step" },
       {
         type: "list",
@@ -2279,6 +2396,15 @@ const GUIDES: GuideDef[] = [
         type: "callout",
         tone: "warning",
         text: "Do not pay anyone who offers to check your bill by CNIC, and do not hand your CNIC copy to a stranger or an unofficial app for this. There is no such lookup to sell — anyone charging for it is selling something that cannot work. MyBillPak never asks for your CNIC, password or bank details to check a bill.",
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/3/35/Poland_people_queues_October_2018_government_office_voivodeship.jpg",
+        alt: "People queuing inside a government office",
+        caption: "People queuing at a government office in Poland. Photo: Rakoon, CC0, via Wikimedia Commons.",
+        width: 900,
+        height: 668,
+        variant: "wide",
       },
       { type: "heading", level: 2, text: "How to get your reference number back" },
       {
@@ -2447,6 +2573,15 @@ const GUIDES: GuideDef[] = [
       {
         type: "paragraph",
         text: "The sanitation fee is a separate bill carrying a 20-digit PSID (Payment Slip ID). The official bill-check page says to enter the 20-digit PSID printed on your sanitation bill to view the latest bill amount, due date, arrears and payment status. From 2026-27 the Excise Department collects the fee along with property tax and may generate a combined annual bill for property tax and sanitation fee — so it sits with property tax, not with electricity, gas or water.",
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Street_sweeper_vehicles_in_Iran_Qom_city-Canon_Photography_01.jpg/960px-Street_sweeper_vehicles_in_Iran_Qom_city-Canon_Photography_01.jpg",
+        alt: "A street sweeper vehicle cleaning a road",
+        caption: "A street sweeper vehicle in Qom, Iran. Photo: Mostafameraji, CC0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
+        variant: "wide",
       },
       { type: "heading", level: 2, text: "Urban fee rates" },
       {
@@ -2617,6 +2752,15 @@ const GUIDES: GuideDef[] = [
           "Add the inverter and panel details, upload the documents as JPG, JPEG or PDF, and submit. Save the tracking ID — it is how you follow the application.",
         ],
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Installing_solar_panels_%283077176261%29.jpg/960px-Installing_solar_panels_%283077176261%29.jpg",
+        alt: "A worker aligning a solar panel during installation",
+        caption: "A worker installing solar panels in Oregon, USA. Photo: Oregon Department of Transportation, CC BY 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 603,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "Documents to upload" },
       {
         type: "list",
@@ -2741,6 +2885,15 @@ const GUIDES: GuideDef[] = [
           "Company change: a business connection moving to a new company name, with SECP documents and a board resolution.",
           "Tenants do not need one: if you rent, the connection stays in the owner's name. You can still register your own mobile number for bill alerts.",
         ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Filling_out_a_form_%289787696074%29.jpg/960px-Filling_out_a_form_%289787696074%29.jpg",
+        alt: "A clerk going over a form with a customer at a counter",
+        caption: "A clerk going over a form with a customer \u2014 a meter name change starts with the application form and supporting documents. Photo: Oregon Department of Transportation, CC BY 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 598,
+        variant: "card",
       },
       { type: "heading", level: 2, text: "Documents you need" },
       {
@@ -2886,6 +3039,15 @@ const GUIDES: GuideDef[] = [
           ["Meter rent", "Rs 40 a month"],
         ],
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/GasStoveBurner_20220521_181829.jpg/960px-GasStoveBurner_20220521_181829.jpg",
+        alt: "A gas stove burner with a blue flame",
+        caption: "A lit gas stove burner. Photo: Ka23 13, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 506,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "Domestic gas tariff: non-protected homes" },
       {
         type: "table",
@@ -2995,6 +3157,15 @@ const GUIDES: GuideDef[] = [
       {
         type: "paragraph",
         text: "PITC's official bill site, which holds every DISCO bill, is reported as geo-blocked for international users — overseas Pakistanis find it does not load from the UAE, the UK, the USA, Canada, Saudi Arabia or Australia. The block is on the portal's side, not on your connection: the same reference number works fine from inside Pakistan. Independent checkers get around it by fetching the bill from a server inside Pakistan and showing it to you — that is what MyBillPak's checker does, through its own bill-fetching service, and why it works from abroad where the official portal does not.",
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Airplane_wing_sky_and_clouds.jpg/960px-Airplane_wing_sky_and_clouds.jpg",
+        alt: "An aeroplane wing seen from a window above clouds",
+        caption: "An aeroplane wing above the clouds. Photo: Tobias1984, CC BY-SA 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "wide",
       },
       { type: "heading", level: 2, text: "Check the bill from abroad, step by step" },
       {
@@ -3151,6 +3322,15 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         text: "Read the table from the top: a single 1,500-watt heater running four hours an evening adds 180 units a month — enough on its own to push a home over the 200-unit line. A 2,000-watt geyser left on two hours a day adds 120. The kettle, the iron and the pump are small by comparison, however often you use them.",
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Light_bulb_glowing_and_additional_lights_in_a_blurry_background._Bokeh_effect_-_Flickr_-_Ivan_Radic.jpg/960px-Light_bulb_glowing_and_additional_lights_in_a_blurry_background._Bokeh_effect_-_Flickr_-_Ivan_Radic.jpg",
+        alt: "A glowing light bulb with blurred lights behind it",
+        caption: "A glowing light bulb. Photo: Ivan Radic, CC BY 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 599,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "What to actually change" },
       {
         type: "list",
@@ -3266,6 +3446,15 @@ const GUIDES: GuideDef[] = [
         tone: "warning",
         text: "Protect the months before winter, not just winter itself. If October and November stay under 200 units, a heavy December still costs you one expensive month; if October was already over 200, December's bill arrives with protected status already gone.",
       },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Electric_Ceramic_Space_Heater_%2832569563908%29.jpg/960px-Electric_Ceramic_Space_Heater_%2832569563908%29.jpg",
+        alt: "A small ceramic electric space heater",
+        caption: "A ceramic electric space heater. Photo: Tony Webster, CC BY 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
+        variant: "card",
+      },
       { type: "heading", level: 2, text: "Winter peak hours: 5 to 9 PM" },
       {
         type: "paragraph",
@@ -3367,6 +3556,15 @@ const GUIDES: GuideDef[] = [
           "Agar purane bill gum ho gaye hon to sub-division office ya customer service centre CNIC aur pata le kar jayein — wahan se duplicate bill mil jata hai.",
           "Helpline 118 par call kar ke CNIC aur pata bata kar number pooch sakte hain.",
         ],
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Rural_power_lines_-_geograph.org.uk_-_7221213.jpg/960px-Rural_power_lines_-_geograph.org.uk_-_7221213.jpg",
+        alt: "Wooden poles carrying power lines across green fields",
+        caption: "Power lines in the countryside in England. Photo: Jeff Gogarty, CC BY-SA 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "card",
       },
       { type: "heading", level: 2, text: "Bill check karne ke steps" },
       {
@@ -3511,6 +3709,15 @@ const GUIDES: GuideDef[] = [
         type: "paragraph",
         lang: "ur",
         text: "بل سرکاری پورٹل bill.pitc.com.pk سے آتا ہے — وہی پورٹل جو بجلی کمپنیاں استعمال کرتی ہیں — اس لیے رقم اور آخری تاریخ اصل ہوتی ہے، اندازہ نہیں۔ MyBillPak کا چیکر پاکستان کے اندر سے بل لاتا ہے، اس لیے یہ بیرون ملک سے بھی چل جاتا ہے۔",
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/b/bc/Pylon_Sunset_-_geograph.org.uk_-_5667618.jpg",
+        alt: "غروب آفتاب کے پس منظر میں بجلی کا ٹاور",
+        caption: "غروب کے وقت بجلی کا ٹاور. Photo: Gordon Griffiths, CC BY-SA 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "wide",
       },
       { type: "heading", level: 2, text: "بل پر لکھی معلومات کا مطلب", lang: "ur" },
       {

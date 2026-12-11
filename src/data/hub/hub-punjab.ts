@@ -49,7 +49,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Punjab Land Records Authority (PLRA) keeps the province's land record. Its Online Fard portal at onlinefard.punjab-zameen.gov.pk issues the Fard — the record of rights for a piece of land — and the main PLRA website is punjab-zameen.gov.pk, with the land-records MIS at lrmis.punjab.gov.pk.",
       "You need the district, tehsil and mauza, plus the Khasra or Khata number (or the owner name) for a Fard, and the mutation number, Khewat, Khasra or CNIC for a mutation check. There are 151 Arazi Record Centers across the province for in-person service, and the Punjab Zameen App as the mobile route. One guide notes there is no real-time mutation tracker — the reliable check is a fresh Fard. E-registration runs at eregistration.punjab-zameen.gov.pk, and the old Record of Rights archive is at rod.pulse.gop.pk.",
+      "People usually come to the PLRA Online Fard portal at a practical moment: before buying or selling a plot, before a registry, or when a family needs to confirm whose name a Khata or Khasra stands in. A fresh Fard answers that question from the current record, which is why it is safer than relying on an old printout kept in a file. If the portal search returns nothing, re-check the district, tehsil and mauza first, then try the owner-name search, because one wrong mauza selection hides an otherwise correct Khasra number.",
+      "For the next step after a Fard, Punjab's related services sit close by: PULSE holds the digitised Record of Rights archives and maps, e-Stamping Punjab generates the Challan 32-A for a deed, and the Board of Revenue Punjab oversees PLRA itself. Keeping the Fard, the mutation position and the stamp challan together makes a property file much easier to follow.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/A_busy_wheat_field_in_summer_%28Punjab%2C_Pakistan%29.jpg/960px-A_busy_wheat_field_in_summer_%28Punjab%2C_Pakistan%29.jpg",
+      alt: "A wheat field in Punjab, Pakistan",
+      caption: "A wheat field in Punjab, Pakistan. Photo: AishaSaleemkhan100, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the Online Fard portal at onlinefard.punjab-zameen.gov.pk (or punjab-zameen.gov.pk for the main PLRA site).",
       "Choose your district, tehsil and mauza.",
@@ -125,7 +136,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "PULSE — the Punjab Urban Land Systems Enhancement project, run by PLRA with the Board of Revenue — is the province's urban land digitisation programme. Its project site is pulse.gop.pk, the Record of Rights archives are at rod.pulse.gop.pk, and the digital maps are at lis.pulse.gop.pk. More than 133,000 khasra maps have been digitised.",
       "The correct domain is pulse.gop.pk — not pulse.punjab.gov.pk. PULSE overlaps PLRA (it is a PLRA / Board of Revenue project, and the Record of Rights portal is its public face), so the PLRA, PULSE and e-Stamping pages on this portal cross-link each other.",
+      "PULSE matters most to buyers and owners in Punjab's urban areas, where a plot's paper history and its mapped parcel do not always tell the same story at first glance. The Record of Rights archives help you trace a registry or an earlier ownership entry, while the digital maps on lis.pulse.gop.pk let you see the parcel itself rather than only reading its number. Used together, the archive search and the map search give a fuller picture than either one alone before money changes hands.",
+      "A common mistake is treating PULSE and PLRA as rival systems. They are parts of the same land-record family: PLRA issues the Fard through its Online Fard portal and Arazi Record Centers, PULSE digitises the urban record and maps, and e-Stamping Punjab handles the stamp challan for the deed. If a PULSE search asks for an account or an OTP, follow the portal's own prompts and never share that code with anyone offering to search for you.",
+      "If you cannot find a parcel, work backwards from what you know for certain — the city and tehsil, a registry number, or the buyer or seller name — and change one search field at a time. Guessing several fields at once is the usual reason an urban land search comes back empty.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Aerial_View_Wazir_Khan_Mosque.jpg/960px-Aerial_View_Wazir_Khan_Mosque.jpg",
+      alt: "Aerial view of Wazir Khan Mosque and the Walled City of Lahore",
+      caption: "Aerial view of Wazir Khan Mosque and the Walled City of Lahore. Photo: Maaz Kamal, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the PULSE project site at pulse.gop.pk.",
       "For Record of Rights archives, go to rod.pulse.gop.pk and search by city, tehsil, CNIC, buyer or seller name, or registry number.",
@@ -197,7 +220,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Board of Revenue, Punjab is the parent body of the Punjab Land Records Authority, the PDMA, the Colonies Department and other revenue bodies. Its website at bor.punjab.gov.pk is administrative — revenue courts, departments and PLRA oversight.",
       "There is no citizen self-service lookup on the Board of Revenue site itself. If you need a Fard, a mutation check or an e-stamp, use the PLRA portals: the PLRA Online Fard portal, PULSE, and the e-Stamping portal — all linked from this portal's land pages.",
+      "Most visitors arrive at the Board of Revenue Punjab website looking for a Fard, a mutation result or a stamp paper, and leave confused because none of those forms lives there. That is expected: the Board is the parent and oversight body, while the citizen-facing work is done by the bodies under it. Knowing that split saves a long search through administrative pages that were never built for a personal land lookup.",
+      "So route yourself by task, not by department name. A record of rights belongs to PLRA's Online Fard portal or an Arazi Record Center, digitised urban archives and maps belong to PULSE, and a stamp challan belongs to e-Stamping Punjab. The Board of Revenue site itself is the place for its departments, revenue courts and PLRA oversight. If a website other than those official portals offers to sell you a Punjab Fard or mutation result, treat it as unofficial.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tomb_of_Anarkali_Civil_Secretariat_Lahore.jpg/960px-Tomb_of_Anarkali_Civil_Secretariat_Lahore.jpg",
+      alt: "The Tomb of Anarkali at the Civil Secretariat, Lahore",
+      caption: "The Tomb of Anarkali at the Civil Secretariat, Lahore. Photo: Shahzaib Damn Cruze, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "For a Fard (record of rights), use the PLRA Online Fard portal — see the PLRA Land Record page on this portal.",
       "For Record of Rights archives and digitised maps, use PULSE — see the PULSE Land Verification page.",
@@ -268,6 +302,15 @@ const INSTITUTIONS: HubInstitution[] = [
       "E-Stamping Punjab is the PLRA / Board of Revenue system for stamp paper, built by PITB with the Bank of Punjab. The current portal is es.punjab-zameen.gov.pk — the old addresses es.punjab.gov.pk and estamp.punjab.gov.pk did not load in October 2026 and must not be used.",
       "You generate a Challan 32-A with your CNIC and mobile (OTP) plus the deed and property details, verify an issued stamp with its 16-digit e-stamp number on the web or by SMS (eStamp followed by the number, to 8100), and download a challan with the challan or PSID number plus OTP. Since 10 March 2026, stamps print on plain A4 paper — no yellow paper, and no bank visit for most stamps.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Writing-1209121_1920.jpg/960px-Writing-1209121_1920.jpg",
+      alt: "A pen writing on a paper document",
+      caption: "Writing on a paper document \u2014 e-Stamping replaces the physical stamp paper a deed is written on. Photo: Free-Photos, CC0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the e-Stamping portal at es.punjab-zameen.gov.pk.",
       "To generate a stamp, choose Generate Challan 32-A and enter your CNIC and mobile number, verify with the OTP, and fill in the deed and property details.",
@@ -342,7 +385,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Lahore Development Authority publishes lists of approved and illegal housing schemes on lda.gop.pk. As of 1 December 2026 the lists showed 403 approved and 382 illegal schemes. Checking a Lahore scheme needs only the society name — the LDA lists ask for no login.",
       "The LDA One Window status page tracks an application with the Application Status Number from your receipt. Building-plan approval itself routes to eBiz Punjab — see the eBiz page on this portal.",
+      "Lahore's housing market moves fast, and a scheme's advertising can look convincing long before its legal position is clear. That is exactly what the LDA approved and illegal scheme lists are for: a buyer, an overseas Pakistani sending money home, or a family comparing two societies can check the society name on lda.gop.pk before paying a booking amount. With 403 approved and 382 illegal schemes on the lists as of 1 December 2026, guessing from a brochure or a dealer's word is a real risk, not a formality.",
+      "Check the exact society name as the seller writes it, and if it does not appear, try the spelling variations the scheme itself uses in its own documents before drawing a conclusion. A name on the illegal list is a stop sign, however attractive the instalment plan looks. A name on the approved list is the starting point for the next questions — the plot's own documents, a Fard from PLRA where land record is involved, and building-plan approval through eBiz Punjab when construction begins.",
+      "The LDA One Window status page serves a different moment in the process: after an application has been filed, the Application Status Number on the receipt is what tracks it. Keep that receipt safe, because the scheme lists cannot tell you anything about a personal application.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Lahore_Skyline.png/960px-Lahore_Skyline.png",
+      alt: "The Lahore skyline",
+      caption: "The Lahore skyline. Photo: Ktownboy103, CC0, via Wikimedia Commons.",
+      width: 900,
+      height: 476,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the LDA website at lda.gop.pk.",
       "Open the LDA approved schemes list or the LDA illegal schemes list.",
@@ -414,7 +469,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Faisalabad Development Authority publishes lists of approved, under-process and illegal housing schemes on fda.gov.pk. As of October 2026 the lists showed 197 approved, 367 illegal and 229 under-process schemes. Checking a Faisalabad scheme needs only the society name — the FDA lists ask for no login.",
       "The FDA gives no utilities in illegal or under-process schemes — one more reason to check the list before buying.",
+      "Faisalabad's growth has produced a long tail of housing schemes, and the FDA lists show why a name check matters before any payment: as of October 2026 there were 197 approved schemes against 367 illegal and 229 under-process ones. In other words, an unfamiliar society name in Faisalabad is at least as likely to be unapproved as approved, and the list check on fda.gov.pk costs nothing but a minute.",
+      "The three categories are not interchangeable. Approved is the only status a buyer should rely on. Under-process means the scheme has not completed approval, so treating it as approved because a file is moving is a gamble. Illegal means the FDA does not recognise the scheme at all — and the authority gives no utilities in illegal or under-process schemes, which can leave a built house without the services a family expects.",
+      "Search the society name exactly as it appears on the seller's documents, and if the first search finds nothing, check spelling variations before assuming the scheme is missing from the lists. After the FDA check, the related Punjab services are the next layer: PLRA for the land record and Fard, e-Stamping Punjab for the deed's stamp challan, and eBiz Punjab when a building plan needs approval. The same approved-versus-illegal check exists for Lahore through LDA, Rawalpindi through RDA, Multan through MDA and Gujranwala through GDA, so a buyer comparing cities can repeat this routine in each one. Buyers paying in instalments should repeat the FDA list check if a scheme's status was under-process when they booked, because only a move to the approved list changes the risk they are carrying. Keeping a dated screenshot of the list entry with the booking documents also protects a buyer if a dispute about what was promised ever arises later.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Faisalabad_Railway_Station-Damn_Cruze_2018.jpg/960px-Faisalabad_Railway_Station-Damn_Cruze_2018.jpg",
+      alt: "Faisalabad Railway Station",
+      caption: "Faisalabad Railway Station. Photo: Shahzaib Damn Cruze, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the FDA website at fda.gov.pk.",
       "Open the approved, under-process or illegal schemes list.",
@@ -479,7 +546,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Rawalpindi Development Authority publishes approved and illegal housing-scheme lists on rda.gop.pk. As of 29 November 2026 the lists showed 78 approved and 610 illegal schemes. Checking a Rawalpindi scheme needs only the society name — the RDA lists ask for no login.",
       "Online complaints to the RDA are taken at cms.rda.gop.pk.",
+      "Rawalpindi is the clearest warning in Punjab's development-authority lists: as of 29 November 2026 the RDA showed 78 approved schemes against 610 illegal ones. A buyer who skips the name check on rda.gop.pk is therefore relying on luck in a market where unapproved schemes outnumber approved ones many times over. The check needs only the society name and no login, so there is no reason to pay a booking amount first and verify later.",
+      "Use the name exactly as the seller prints it, and be careful with schemes that borrow the name or branding of a well-known approved society while being a different project. If the name you were sold does not appear on the approved list, ask the seller to show where it appears; a vague answer is itself information. If it appears on the illegal list, walk away from the deal rather than hoping the position will change after payment.",
+      "For problems after a purchase or with a scheme's conduct, the RDA takes online complaints at cms.rda.gop.pk. The surrounding Punjab services complete the picture: PLRA for the Fard and land record, e-Stamping Punjab for the stamp challan, and eBiz Punjab for building-plan approval. Buyers also looking at Lahore, Faisalabad, Multan or Gujranwala should run the same society-name check on the LDA, FDA, MDA or GDA lists for those cities. Overseas buyers are a particular target for unapproved Rawalpindi schemes, because they cannot visit the site or the RDA office easily. The online lists remove that excuse for a seller: a scheme that is genuinely approved can be shown on rda.gop.pk in seconds, and a seller who will not demonstrate that should not receive a transfer from abroad or from anywhere else.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Saddar_in_Rawalpindi.jpg/960px-Saddar_in_Rawalpindi.jpg",
+      alt: "Saddar, Rawalpindi",
+      caption: "Saddar, Rawalpindi. Photo: Idontknow1213, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 531,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the RDA website at rda.gop.pk.",
       "Open the RDA approved schemes list or the RDA illegal schemes list.",
@@ -549,7 +628,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Multan Development Authority publishes approved, illegal and under-approval housing-scheme lists on mda.punjab.gov.pk. The September 2025 lists showed 184 illegal schemes plus land sub-divisions. Checking a Multan scheme needs only the society name — the MDA lists ask for no login.",
       "The MDA lists are published as scanned Urdu lists, so the check is reading the list for your society name rather than typing it into a search box.",
+      "Multan buyers face a different kind of check from the other Punjab cities. The MDA publishes its approved, illegal and under-approval housing-scheme lists on mda.punjab.gov.pk as scanned Urdu lists, so there is no search box to type a society name into — you read the list itself. The September 2025 lists showed 184 illegal schemes plus land sub-divisions, which is reason enough to read carefully before paying anything for a plot in Multan.",
+      "Because the lists are scanned, take your time: open the approved list and the illegal list, look for the society name in Urdu as the seller writes it, and check the under-approval list as well before deciding. Under-approval is not approval, and a scheme in that column has not finished the process. If a name is hard to read in the scan, comparing the seller's own documents with the list entry, letter by letter, is safer than assuming a similar-looking name is the same society.",
+      "Once the MDA status is clear, the rest of a Multan purchase runs through the same Punjab services as elsewhere: PLRA for the Fard and mutation position, e-Stamping Punjab for the Challan 32-A on a deed, and eBiz Punjab for building-plan approval. Anyone also considering Lahore, Faisalabad, Rawalpindi or Gujranwala can repeat the society-name routine on the LDA, FDA, RDA and GDA lists — those cities publish searchable lists, unlike Multan's scanned Urdu pages. If reading the scanned Urdu list is difficult, ask a family member to read it with you rather than relying on the seller's summary of it — the seller is the one party whose interest is not neutral. A dated screenshot or print of the relevant list page, kept with the plot documents, is a sensible record of the status you relied on when paying.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Multan_Park.jpg/960px-Multan_Park.jpg",
+      alt: "Multan Park, on the former Multan Fort area, looking towards Bab-e-Qasim",
+      caption: "Multan Park, on the former Multan Fort area, looking towards Bab-e-Qasim. Photo: Syed Shabab Akbar Shah, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the MDA website at mda.punjab.gov.pk.",
       "Open the approved, illegal or under-approval schemes list.",
@@ -615,7 +706,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Gujranwala Development Authority publishes approved and illegal housing-scheme lists on gda.punjab.gov.pk. As of November 2026 the lists showed 60 approved and 191 illegal schemes. Checking a Gujranwala scheme needs only the society name — the GDA lists ask for no login.",
       "The GDA covers Gujranwala and Wazirabad.",
+      "The Gujranwala Development Authority covers both Gujranwala and Wazirabad, and its lists are the first check for anyone offered a plot in either city. As of November 2026 the GDA showed 60 approved schemes against 191 illegal ones on gda.punjab.gov.pk, so an unapproved scheme is the more common outcome — checking the society name before paying is not a courtesy step, it is the step that protects the payment.",
+      "Search the name exactly as the seller writes it on the booking form or brochure. If the scheme does not appear on the approved list, ask the seller to point to its entry; if it appears on the illegal list, do not pay and hope for regularisation later. Sellers sometimes market a scheme under a name close to a recognised society, so compare the full name, not just a familiar word in it.",
+      "After the GDA check, a Gujranwala or Wazirabad purchase continues through Punjab's land services: PLRA for the Fard and land record, e-Stamping Punjab for the stamp challan on the deed, and eBiz Punjab when a building plan needs approval. The same approved-versus-illegal routine applies in the province's other development-authority cities — LDA for Lahore, FDA for Faisalabad, RDA for Rawalpindi and MDA for Multan — and each of those pages on this portal explains its own list. Families buying from outside Gujranwala or Wazirabad — including overseas Pakistanis relying on a relative or dealer on the ground — should ask for a screenshot of the scheme's entry on the GDA approved list before transferring any amount, because the list, not the seller's assurance, is the authority's own position. If the name cannot be found on the approved list at all, treat the scheme as unverified until the seller proves otherwise in writing.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Nizamabad%2C_Wazirabad%2C_Pakistan_-_panoramio_%282%29.jpg/960px-Nizamabad%2C_Wazirabad%2C_Pakistan_-_panoramio_%282%29.jpg",
+      alt: "Nizamabad, Wazirabad",
+      caption: "Nizamabad, Wazirabad. Photo: Naeem Subhani, CC BY 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 505,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the GDA website at gda.punjab.gov.pk.",
       "Open the GDA approved schemes list or the GDA illegal schemes list.",
@@ -680,7 +783,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "eBiz Punjab is the province's one-window business and regulatory platform (150+ services), and building construction approval is one of them. Citizens apply at ebiz.punjab.gov.pk — the crm-ebiz.punjab.gov.pk address is the staff/CRM side used by approving officers, not the citizen side.",
       "An account needs your CNIC, mobile number and email. A building construction application runs in 9 steps and needs KML site boundaries, your CNIC, the building plan, title documents (deed, Fard, allotment or lease, plus the lessor's NOC where applicable), and a power of attorney if a representative applies. Multi-storey buildings also need a PEC structural stability certificate. Residential approval is valid for 3 years, and the portal FAQ quotes 30–32 working days. Dastak facilitators can help for Rs 950 (November 2026).",
+      "The most common eBiz Punjab mistake is starting on the wrong address: citizens apply at ebiz.punjab.gov.pk, while crm-ebiz.punjab.gov.pk is the staff side where approving officers work. Preparing the documents before opening the 9-step building construction application also saves repeated uploads — the KML site boundaries, building plan and title documents are the pieces applicants most often have to go back for.",
+      "Where the title paper is a Fard, PLRA's Online Fard portal is the related service, and e-Stamping Punjab covers the stamp challan for a deed. Maryam Ki Dastak facilitators can help with the application for Rs 950, as noted in November 2026, for applicants who would rather not handle the upload themselves.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/General_Post_Office_%28GPO%29_next_to_construction_site_in_Lahore_-_Damn_Cruze.jpg/960px-General_Post_Office_%28GPO%29_next_to_construction_site_in_Lahore_-_Damn_Cruze.jpg",
+      alt: "A construction site next to the General Post Office in Lahore",
+      caption: "A construction site next to the General Post Office in Lahore. Photo: Shahzaib Damn Cruze, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open ebiz.punjab.gov.pk and create an account with your CNIC, mobile number and email.",
       "Start a Building Construction application (9 steps).",
@@ -759,7 +873,18 @@ INSTITUTIONS.push(
     intro: [
       "e-Pay Punjab is the province's government payment aggregator — the first of its kind in Pakistan — run by PITB with the Punjab Finance Department. It collects token tax, traffic challans, property tax, domicile fees and dozens of other government dues in one place.",
       "You register and log in with your CNIC and mobile number. Each payment uses its own reference: a 17-digit PSID for most services, a PIN for property tax, or the vehicle or challan details for those services. Payment works through ATMs, internet and mobile banking, wallets, and over the counter.",
+      "e-Pay Punjab is the payment layer behind many other Punjab services: the token tax, traffic challan, property tax or domicile fee you are asked to pay elsewhere in the province is collected through this one aggregator. That is why the reference matters more than the amount — a 17-digit PSID, a property-tax PIN, or the vehicle and challan details are what tie your money to the right record.",
+      "If a payment does not reflect, the PSID and receipt are what you quote, so keep them until the service itself shows the payment. Related pages on this portal that lead into e-Pay include DLIMS driving licence services, the Punjab route permit, and the e-Khidmat domicile certificate. Registering with the CNIC and mobile number you actually use also matters, because payment records and confirmations are tied to that identity. If a reference number is mistyped, stop and correct it before paying rather than paying first and chasing a correction afterwards — a payment against the wrong PSID or PIN is far harder to unwind than a delayed one.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Nordea_payment_ATM.jpg/960px-Nordea_payment_ATM.jpg",
+      alt: "A payment ATM",
+      caption: "A payment ATM. Photo: Tiia Monto, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 1842,
+      variant: "inset",
+      after: 2,
+    },
     stepsEn: [
       "Open epay.punjab.gov.pk and register or log in with your CNIC and mobile number.",
       "Choose the service you want to pay (token tax, traffic challan, property tax, domicile fee, or another).",
@@ -833,7 +958,18 @@ INSTITUTIONS.push(
     intro: [
       "DLIMS — the Driving License Issuance & Management System — is the Punjab Traffic Police / PITB system for driving licences. Verification, tracking and the e-License stay on DLIMS at dlims.punjab.gov.pk (verify, track and elicense pages).",
       "New licence applications, renewals and duplicates moved to Dastak (dastak.punjab.gov.pk) in September 2026 — DLIMS is now for verification and the e-License. Note that the City Traffic Police Lahore reported a temporary DLIMS suspension in late September 2026 during an upgrade, so check the live status on the portal if it does not open.",
+      "Verification is the DLIMS task most people still need: an employer, a family member or the licence holder confirming that a Punjab driving licence is genuine and current. The verify page asks for the licence type, CNIC or passport number, licence number and a captcha sum, while the e-License route uses CNIC and date of birth and tracking uses CNIC alone.",
+      "Since September 2026 the split of work is the thing to remember — DLIMS verifies and issues the e-License, while Maryam Ki Dastak handles new applications, renewals and duplicates. e-Pay Punjab is the related payment service for government dues, and the Punjab route permit page covers commercial-vehicle permits.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Compact_Learner_Car_Parked_in_UK_Park.jpg/960px-Compact_Learner_Car_Parked_in_UK_Park.jpg",
+      alt: "A learner driver car",
+      caption: "A learner driver car. Photo: TudorTulok, CC0, via Wikimedia Commons.",
+      width: 900,
+      height: 1200,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the DLIMS verification page at dlims.punjab.gov.pk/verify.",
       "Choose the licence type and enter your CNIC or passport number, licence number and the captcha sum.",
@@ -908,7 +1044,18 @@ INSTITUTIONS.push(
     intro: [
       "The Transport & Mass Transit Department, Punjab (through the District Regional Transport Authority and the Provincial Transport Authority) issues route permits for commercial vehicles. The procedure and documents are published on the official site at transport.punjab.gov.pk.",
       "A new online route-permit system launched on 19 November 2026 under Transport Vision 2030, with two portal addresses published — but the pages block automated readers and were not opened in verification, so no deep link is given here until a live check confirms them. Use the Transport Department site as the entry point. The renewal fee is Rs 650, with Rs 300 per month late. There is no public no-login status tracker — status is inside the applicant's account or at the DRTA office.",
+      "Route permits matter to bus and commercial-vehicle operators whose vehicle cannot legally work a route without one, so the document set — registration papers, token tax proof, fitness certificate, third-party insurance and, for inter-city work, the passenger guarantee — is worth assembling before starting..",
+      "Because there is no public no-login tracker, the applicant account and the DRTA office remain the two places a status question can be answered.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Decorated_bus.jpg/960px-Decorated_bus.jpg",
+      alt: "A decorated bus in Pakistan",
+      caption: "A decorated bus in Pakistan. Photo: Guilhem Vellut, CC BY-SA 2.0, via Wikimedia Commons.",
+      width: 900,
+      height: 483,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the Transport Department website at transport.punjab.gov.pk and read the route-permit procedure.",
       "Prepare the documents: CNIC, vehicle registration documents, token tax proof, fitness certificate, third-party insurance, affidavit, and passenger guarantee (for inter-city).",
@@ -984,7 +1131,18 @@ INSTITUTIONS.push(
     intro: [
       "The domicile certificate is the flagship service of the e-Khidmat Markaz (run by PITB with the district administration). You apply in person at a Markaz with your CNIC, proof of residence, photographs and Form-P. Track the application on ekhidmat.punjab.gov.pk with the tracking ID from your receipt, and verify an issued domicile by CNIC on domicile.punjab.gov.pk (which covers domiciles issued from 15 January 2015).",
       "A new online domicile system is rolling out in phases (November 2026) through Dastak and the Government of Punjab dashboard. The fee is not listed on this page: published sources disagree — check the official portal for the current fee.",
+      "A domicile certificate is usually needed at a deadline moment — a job application, an admission, a quota claim — which is why the tracking ID on the Markaz receipt matters: it is the only key to following the application on ekhidmat.punjab.gov.pk. Keep the receipt until the certificate is in hand, and use domicile.punjab.gov.pk with your CNIC to verify an issued domicile from 15 January 2015 onwards.",
+      "As the online domicile system rolls out through Maryam Ki Dastak in phases, some applicants will be served at the doorstep while others still use the in-person Markaz route. The PPSC page on this portal is the related next step for many domicile holders applying for Punjab government posts, and e-Pay Punjab collects government fees of this kind.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Tollington_market%2C_Mall_Road%2C_Lahore%2C_Pakistan.jpg/960px-Tollington_market%2C_Mall_Road%2C_Lahore%2C_Pakistan.jpg",
+      alt: "Tollington Market on Mall Road, Lahore",
+      caption: "Tollington Market on Mall Road, Lahore. Photo: G mustafa, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Go to your nearest e-Khidmat Markaz in person with your CNIC, proof of residence, photographs and Form-P.",
       "Submit the domicile application and keep the receipt with its tracking ID.",
@@ -1057,7 +1215,18 @@ INSTITUTIONS.push(
     intro: [
       "Maryam Ki Dastak is PITB's doorstep-service programme (launched June 2024), delivering government services to citizens' homes. As of 8 December 2026 it listed 430 services — 79 citizen services and 351 business services — across 40 districts, with helpline 1202.",
       "Dastak is now the overlap hub for several services on this portal: driving-licence applications and renewals moved there from DLIMS in September 2026, and domicile is a route there too. Registration needs a mobile number, CNIC, email and password; each service needs its own documents. The doorstep fee is Rs 950 plus a Rs 15 platform fee on top of the government fee (per guides). Dastak is not a cash or loan scheme. Note: Dastak KP (dastak.kp.gov.pk) is a different arms-licence service — do not confuse the two.",
+      "Dastak's value is clearest for people who cannot easily travel to an office — the facilitator comes to the home instead. With 430 services listed across 40 districts as of 8 December 2026, the practical first step is finding your exact service in the list and reading its document requirements before registering, because each service asks for its own papers.",
+      "On this portal, Dastak connects directly to DLIMS driving licence applications and renewals, the e-Khidmat domicile certificate, and eBiz Punjab building-plan help. The fee structure is worth stating plainly before you book: the government fee for the service, plus Rs 950 doorstep fee and Rs 15 platform fee. Before booking, read the chosen service's document list on the portal and keep the originals ready for the facilitator's visit, since a missing document is the usual reason a doorstep visit has to be repeated.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Houses_in_old_Lahore%2C_Pakistan.jpg",
+      alt: "Houses in old Lahore, Pakistan",
+      caption: "Houses in old Lahore, Pakistan. Photo: NoorFatimaSultanKhan, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open dastak.punjab.gov.pk and register with your mobile number, CNIC, email and password.",
       "Choose the service you need from the 430 listed services.",
@@ -1133,7 +1302,19 @@ INSTITUTIONS.push(
     intro: [
       "The Punjab Public Service Commission (PPSC) recruits for Punjab government posts. Applications are made online on ppsc.gop.pk with your CNIC, and the fee is paid through a PSID challan — the exact fee varies by post.",
       "Final merit lists are published as PDFs with no login: find your case number or post name on the merit-list page (ppsc.gop.pk/FinalResultMeritList.aspx — 787 PDFs, newest 26 November 2026, checked 2 December 2026). Do not confuse this PPSC with the Indian PPSC at ppsc.gov.in.",
+      "PPSC is where Punjab government job hunting becomes formal: an advertisement on ppsc.gop.pk, an online application tied to your CNIC, a PSID challan for the fee, and eventually a merit list published as a PDF. Because the fee varies by post, the advertisement for your exact case is the document to follow, not a figure quoted for a different post or an earlier year.",
+      "The merit-list stage confuses many candidates because there is no login and no personal dashboard result — you find your case number or post name among the PDFs and open the list. With 787 PDFs on the page when checked on 2 December 2026, searching by case number is far quicker than scrolling. Keep your application details and challan record until the process for your post is complete.",
+      "Two related Punjab services often sit next to a PPSC application: the e-Khidmat domicile certificate, which candidates are commonly asked to produce, and Maryam Ki Dastak for doorstep help with citizen services. And the standing warning bears repeating — PPSC recruitment is by test and merit, so anyone promising a job or a merit-list place for money is running a scam.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Punjab_Assembly_Building_%40_Mall_Road_%40_Lahore_%2815507613899%29.jpg/960px-Punjab_Assembly_Building_%40_Mall_Road_%40_Lahore_%2815507613899%29.jpg",
+      alt: "The Punjab Assembly Building on Mall Road, Lahore",
+      caption: "The Punjab Assembly Building on Mall Road, Lahore. Photo: Guilhem Vellut, CC BY 2.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the official PPSC website at ppsc.gop.pk and read the advertisement for the post you want.",
       "Apply online with your CNIC and pay the fee through the PSID challan as the advertisement directs (the fee varies by post).",
@@ -1203,7 +1384,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Lahore publishes Matric and Intermediate results on biselahore.com, with the result portal at result.biselahore.com. Check with your roll number and the captcha, selecting the exam and session. Matric 2nd Annual 2026 was announced on 8 December 2026 (29,521 of 63,645 passed).",
       "Result cards are available at resultcards.biselahore.com, and roll number slips at slips.biselahore.com. You can also check by SMS: send the roll number to 800291. For the 2nd Annual result, use the 2nd-annual roll number, not the annual one.",
+      "Lahore board students have three official doors to the same result, and knowing which one you need saves confusion on result day. The result portal at result.biselahore.com is for checking marks by roll number, resultcards.biselahore.com is for the result card, and slips.biselahore.com is where roll number slips live. Parents checking for a Matric student and Intermediate students checking for themselves both start with the same two things: the correct roll number for that exam and session, and the captcha on the form.",
+      "The session detail matters more in Lahore than students expect. For the Matric 2nd Annual 2026 result, announced on 8 December 2026 with 29,521 of 63,645 candidates passing, the board is explicit that the 2nd-annual roll number is the one to enter — the annual roll number belongs to a different attempt and will not produce the right result. Selecting the exam and session before typing the roll number prevents most failed searches.",
+      "When the website is slow under result-day traffic, SMS is the board's own alternative: send the roll number to 800291. Keep a screenshot or print of the result for your record, and check the name and roll number on screen against the slip before celebrating or worrying. Students comparing boards can use the BISE Rawalpindi and BISE Gujranwala pages on this portal, and those moving toward Punjab government jobs will find the PPSC page the natural next step.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Government_College_University%2C_Lahore_Damn_Cruze_2018.jpg/960px-Government_College_University%2C_Lahore_Damn_Cruze_2018.jpg",
+      alt: "Government College University in Lahore, Pakistan",
+      caption: "Government College University, Lahore \u2014 the city whose board results BISE Lahore publishes. Photo: Shahzaib Damn Cruze, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 519,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open biselahore.com (result portal: result.biselahore.com).",
       "Select the exam and session, then enter your roll number and the captcha.",
@@ -1276,7 +1469,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Rawalpindi publishes Matric and Intermediate results on biserawalpindi.edu.pk. Check with your roll number (and captcha where the form asks for it), selecting the exam and session — the same pattern as the other Punjab boards.",
       "You can also check by SMS: send your roll number to 800296.",
+      "For a Rawalpindi board student, result day usually means a phone, a roll number slip, and a family waiting for the marks. The official route is biserawalpindi.edu.pk: open the result section, select the exam and session, enter the roll number and the captcha where the form asks for it, and submit. Choosing the session first is the small step that prevents the most common failure — a correct roll number searched against the wrong exam.",
+      "Keep the roll number slip beside you while you type. Roll numbers are long, one wrong digit produces either no result or somebody else's, and result-day nerves make transcription errors easy. When the result appears, read the name and roll number at the top before reading the marks, and save a screenshot or print for school or college paperwork that may ask for it later.",
+      "If the website will not load under result-day traffic, the board's SMS route is the fallback: send the roll number to 800296. Use only biserawalpindi.edu.pk for the web check — unofficial result sites copy board names to collect traffic, and a result shown anywhere else is not the board's result. Neighbouring Punjab boards on this portal include BISE Lahore, BISE Gujranwala and BISE Sargodha, each with its own official site and SMS code, so a student who has moved boards should check the board that actually conducted the exam. Students who sat the exam as private candidates should be extra careful to use the roll number issued for that attempt, since there is no school office keeping a copy for them. Writing the roll number down in more than one place before result day is a small precaution that prevents a stressful search when the result is announced.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Old_building_of_raja_bazaar_Rawalpindi.jpg",
+      alt: "An old building in Raja Bazaar, Rawalpindi",
+      caption: "An old building in Raja Bazaar, Rawalpindi. Photo: Fahads1982, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 1200,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the official BISE Rawalpindi website at biserawalpindi.edu.pk.",
       "On biserawalpindi.edu.pk, go to the result section and select the exam and session.",
@@ -1347,7 +1552,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Multan publishes Matric and Intermediate results on bisemultan.edu.pk. On bisemultan.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800293. This page links only the main board domain: the result subdomain is cited two ways in published sources (results.bisemultan.edu.pk and web.bisemultan.edu.pk), so no subdomain is linked until a live check confirms it — use the result link on the board's own website.",
+      "Multan board students should start from the main domain, bisemultan.edu.pk, and follow the result link on the board's own website. That advice is deliberate: published sources cite the result subdomain two ways — results.bisemultan.edu.pk and web.bisemultan.edu.pk — so this page links only the verified main domain rather than guessing which subdomain is correct. A link reached from the board's homepage is the board's own route, whatever subdomain it opens.",
+      "On the result form, select the exam and session, then enter the roll number and the captcha where asked. Have the roll number slip in hand and type the number exactly as printed; a single wrong digit is the usual reason a Multan result search returns nothing. When the marks appear, confirm the name and roll number shown are yours before saving a screenshot or print for later admission or job paperwork.",
+      "The SMS alternative avoids website traffic altogether: send the roll number to 800293. It suits students checking from areas with weak internet as well as anyone whose browser keeps timing out on result day. Related southern Punjab boards on this portal are BISE Bahawalpur, BISE DG Khan and BISE Sahiwal — each board publishes only its own Matric and Intermediate results, so check the board named on your roll number slip, not the nearest city.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Multan_Fort.jpg/960px-Multan_Fort.jpg",
+      alt: "Multan Fort, with the tomb of Shah Rukn-e-Alam in view",
+      caption: "Multan Fort \u2014 the city whose board results BISE Multan publishes. Photo: Junaidahmadj, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BISE Multan website at bisemultan.edu.pk.",
       "Go to the result section on bisemultan.edu.pk and select the exam and session.",
@@ -1418,7 +1635,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Faisalabad publishes Matric and Intermediate results on bisefsd.edu.pk. On bisefsd.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800240.",
+      "Faisalabad's board works under a shortened domain that students sometimes mistype: bisefsd.edu.pk. Bookmarking or carefully typing that exact address matters, because lookalike result sites trade on students searching in a hurry on result day. From the board site, open the result section, select the exam and session, enter the roll number and captcha, and submit to see the Matric or Intermediate result.",
+      "Most failed Faisalabad searches are session mistakes, not board mistakes. A roll number from one annual examination searched under another session will not return the expected marks, so match the exam and session selections to the slip in your hand before typing. Read the name and roll number on the result screen first, then the subject marks, and keep a screenshot or print — colleges and employers may ask for the result long after result day.",
+      "When the site is crowded, SMS is the board's parallel route: send the roll number to 800240. It needs no internet connection and no captcha, which makes it the practical choice for many families checking from a basic phone. Students who appeared through a different board should use that board's page instead — BISE Lahore, BISE Sargodha and BISE Gujranwala are the related Punjab boards linked from this portal, each with its own domain and SMS code. Students who have lost the slip should recover the roll number from their school or college record rather than guessing digits on the result form. A guessed number that happens to return a result is almost certainly another candidate's marks, and acting on it — celebrating, applying, or paying a fee — creates problems that a short delay to confirm the correct number would have avoided.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Government_college_University_faisalabad.jpg/960px-Government_college_University_faisalabad.jpg",
+      alt: "The lawn of Government College University, Faisalabad",
+      caption: "Government College University, Faisalabad \u2014 the city whose board results BISE Faisalabad publishes. Photo: As4155756, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BISE Faisalabad website at bisefsd.edu.pk.",
       "On bisefsd.edu.pk, go to the result section and select the exam and session.",
@@ -1492,7 +1721,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Gujranwala publishes Matric and Intermediate results on bisegrw.edu.pk. On bisegrw.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session. Matric 2nd Annual 2026 saw 20,649 of 42,014 candidates pass (49.15%).",
       "You can also check by SMS: send your roll number to 800299.",
+      "Gujranwala board results are checked on bisegrw.edu.pk — another shortened domain worth typing exactly, since result-day searches attract imitation sites. Open the result section, select the exam and session, enter the roll number and the captcha, and submit. The board publishes both Matric and Intermediate results this way, and the session selection must match the examination your roll number was issued for.",
+      "The Matric 2nd Annual 2026 figures show why families watch this result closely: 20,649 of 42,014 candidates passed, a pass rate of 49.15%. For a student who appeared in that attempt, using the roll number issued for it — not an earlier one — is essential. When the result loads, verify the name and roll number before the marks, and save a screenshot or print for admission files.",
+      "SMS gives Gujranwala students a second official channel: send the roll number to 800299 when the website is slow or the internet connection is poor. No other website's result should be treated as the board's, however similar its name looks. Related boards on this portal include BISE Lahore, BISE Rawalpindi and BISE Sargodha; a student who changed boards between Matric and Intermediate should check each result with the board that conducted that exam. Private candidates should keep their roll number record safely, since no institution holds a copy for them, and parents checking for Matric students should match the session selection to the slip before reading marks aloud. Those two habits prevent nearly every result-day panic that reaches a board office.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Railway_Station_city_Gujranwala.jpg/960px-Railway_Station_city_Gujranwala.jpg",
+      alt: "The main railway station in Gujranwala",
+      caption: "Gujranwala railway station \u2014 the city whose board results BISE Gujranwala publishes. Photo: Tipoo Fawwad, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 507,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the official BISE Gujranwala website at bisegrw.edu.pk.",
       "On bisegrw.edu.pk, go to the result section and select the exam and session.",
@@ -1563,7 +1804,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Bahawalpur publishes Matric and Intermediate results on bisebwp.edu.pk. On bisebwp.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800298.",
+      "In Bahawalpur, the board's official home is bisebwp.edu.pk, and the result check there follows the pattern Punjab students know: open the result section, select the exam and session, type the roll number and captcha, and submit. The shortened domain is the detail to get right — typing a guessed longer address is how students land on unofficial result sites that have no connection to the board.",
+      "Keep the roll number slip next to the phone or computer while checking. Long roll numbers invite one-digit errors, and a wrong digit either finds nothing or finds another candidate. Matching the session selection to the examination on the slip matters just as much. Once the marks are on screen, confirm the name and roll number are yours, then save a screenshot or print for college admission or other paperwork.",
+      "For students without reliable internet on result day, the board's SMS channel is the practical alternative: send the roll number to 800298 and receive the result by text. That route also helps parents checking on a basic phone. The other southern Punjab boards on this portal — BISE Multan, BISE DG Khan and BISE Sahiwal — publish their own Matric and Intermediate results separately, so always check with the board named on your slip rather than a neighbouring board. Parents checking on a child's behalf should use the same care with the session selection, because Matric and Intermediate results sit on the same board site. If the result still does not appear after rechecking the roll number and session, the school or college that entered the candidate is the natural first place to ask which board and session the entry was made under.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/View_of_Noor_Mahal_Bahawalpur.jpg/960px-View_of_Noor_Mahal_Bahawalpur.jpg",
+      alt: "Noor Mahal in Bahawalpur",
+      caption: "Noor Mahal in Bahawalpur. Photo: Asif Nawaz, CC BY-SA 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 598,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BISE Bahawalpur website at bisebwp.edu.pk.",
       "On bisebwp.edu.pk, go to the result section and select the exam and session.",
@@ -1634,7 +1887,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Sargodha publishes Matric and Intermediate results on bisesargodha.edu.pk. On bisesargodha.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800290. This page links only the main board domain: the result subdomain is cited as results.bisesargodha.edu.pk in the verification sources without an independent confirmation, so use the result link on the board's own website.",
+      "Sargodha students should begin at the board's main domain, bisesargodha.edu.pk, and use the result link on the board's own website. This page links the main domain deliberately: a result subdomain is cited in verification sources without independent confirmation, so following the board homepage's own link is safer than trusting a subdomain address copied from elsewhere.",
+      "On the result form, select the exam and session before entering the roll number and captcha. That order prevents the commonest Sargodha search failure — a correct roll number looked up under the wrong session. Type the number from the slip rather than from memory, and when the result appears, check the name and roll number at the top before reading subject marks. A saved screenshot or print is worth keeping for admission and job applications.",
+      "SMS is the board's traffic-proof alternative: send the roll number to 800290. It is especially useful where internet access is patchy or the website is overloaded in the first hours after announcement. Related Punjab boards linked here are BISE Rawalpindi, BISE Faisalabad and BISE Lahore, and each publishes only its own Matric and Intermediate results — the board on your roll number slip is the one whose result you need. Private candidates, who have no school office holding their record, should store the roll number in more than one place before announcement day. Parents checking for younger students should likewise match the session to the slip, because Matric and Intermediate results are both reached through the same board website.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Sargodha%2C_Pakistan_-_panoramio.jpg/960px-Sargodha%2C_Pakistan_-_panoramio.jpg",
+      alt: "Sargodha, Pakistan",
+      caption: "Sargodha, Pakistan. Photo: Sikandar Sajid, CC BY 3.0, via Wikimedia Commons.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the official BISE Sargodha website at bisesargodha.edu.pk.",
       "Go to the result section on bisesargodha.edu.pk and select the exam and session.",
@@ -1705,7 +1970,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, Sahiwal publishes Matric and Intermediate results on bisesahiwal.edu.pk. On bisesahiwal.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800292.",
+      "Sahiwal's board publishes Matric and Intermediate results on bisesahiwal.edu.pk. From the result section, select the exam and session, enter the roll number and the captcha where the form asks, and submit. Students checking for the first time should have the roll number slip open in front of them; the number must be entered exactly as printed, digit for digit.",
+      "A result search that returns nothing is usually a mismatch rather than a missing result: the wrong session selected, a transposed digit, or an annual roll number used for a different attempt. Recheck those three things before assuming the board has not published. When the marks load, read the name and roll number first to be sure the result is yours, then save a screenshot or print for later use.",
+      "The SMS route suits Sahiwal families checking without internet: send the roll number to 800292. It bypasses result-day website traffic entirely. Only bisesahiwal.edu.pk is the board's website, so a result displayed on any other site should not be relied on. Neighbouring boards on this portal — BISE Multan, BISE Bahawalpur and BISE Lahore — each run their own result systems, and the correct one is always the board that conducted your examination. Parents often check Sahiwal results on behalf of Matric students, and the same discipline applies: slip in hand, session matched, name verified on screen before marks are read out to the family. If a candidate's result genuinely does not appear after those checks, the entering school or college can confirm the board and session under which the candidate was registered.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/SahiwalStation.jpg/960px-SahiwalStation.jpg",
+      alt: "The railway station in Sahiwal, Punjab, Pakistan",
+      caption: "The railway station in Sahiwal, Punjab, Pakistan. Photo: Torbenbrinker, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 528,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BISE Sahiwal website at bisesahiwal.edu.pk.",
       "On bisesahiwal.edu.pk, go to the result section and select the exam and session.",
@@ -1776,7 +2053,19 @@ INSTITUTIONS.push(
     intro: [
       "The Board of Intermediate & Secondary Education, DG Khan publishes Matric and Intermediate results on bisedgkhan.edu.pk. On bisedgkhan.edu.pk, check with your roll number — and the captcha where the form asks for it — after selecting the exam and session.",
       "You can also check by SMS: send your roll number to 800295.",
+      "For DG Khan board students, the official result route is bisedgkhan.edu.pk: open the result section, select the exam and session, enter the roll number and captcha, and submit. The board publishes Matric and Intermediate results on the same site, so the session selection is what separates one examination's result from another's — match it to the slip you were issued.",
+      "Result-day errors are usually typing errors. Keep the roll number slip beside you, enter the number exactly as printed, and if nothing returns, recheck the session and each digit before trying again. When the result appears, confirm the name and roll number shown belong to you, then keep a screenshot or print — admission offices may ask for it well after the announcement rush has passed.",
+      "Where internet access is weak, SMS is the board's own fallback: send the roll number to 800295. No captcha and no website queue are involved, which makes it the dependable option for many families in the DG Khan area. Treat any other result website as unofficial. The related boards on this portal are BISE Multan, BISE Bahawalpur and BISE Sahiwal, and each publishes only its own results, so check the board named on your roll number slip. Parents checking for a Matric student should follow the same routine — slip in hand, correct session, name checked before marks. If the result cannot be found after rechecking, the school or college that entered the candidate can confirm the board and session of the entry, which resolves most such cases without a trip to the board office.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Mountains_in_Dera_Ghazi_Khan_District.jpg/960px-Mountains_in_Dera_Ghazi_Khan_District.jpg",
+      alt: "Mountains in Dera Ghazi Khan District",
+      caption: "Mountains in Dera Ghazi Khan District. Photo: Khanantik, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 672,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the official BISE DG Khan website at bisedgkhan.edu.pk.",
       "On bisedgkhan.edu.pk, go to the result section and select the exam and session.",
@@ -1846,7 +2135,18 @@ INSTITUTIONS.push(
     intro: [
       "The School Education Department, Punjab (PMIU) runs the School Information System (SIS) at sis.punjab.gov.pk — but SIS is staff-facing, for teachers and school heads only, with a CNIC and department password. Parents do not get a SIS login.",
       "What the public can use is the school search on schools.punjab.gov.pk — search by district, level, gender or EMIS code — plus the teacher e-transfer status on sis.punjab.gov.pk (by district, tehsil and EMIS), and the PEF partner-school SIS at sis.pef.edu.pk. This page is built around those public routes, not around a citizen SIS login that does not exist.",
+      "Parents usually arrive at SIS looking for a school, and teachers arrive looking for transfer information — the public routes serve both without a login. The school search on schools.punjab.gov.pk filters by district, level and gender, or jumps straight to a school with its EMIS code, which is the fastest route if a school has quoted that code to you.",
+      "For teachers, the e-transfer status on sis.punjab.gov.pk works by district, tehsil and EMIS code, while PEF partner schools sit in their own system at sis.pef.edu.pk. The staff SIS login itself, with CNIC and department password, belongs to teachers and school heads. Related Punjab pages include the e-Khidmat domicile certificate and PPSC job applications. The EMIS code is worth asking a school for directly, because it identifies that exact school in department systems and removes the guesswork from searching by name, where similar school names in different districts are easy to confuse. For a parent comparing options, filtering the public search by district, level and gender first, then noting EMIS codes, gives a clean shortlist to visit in person.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/School_girls_in_a_classroom_%287970335706%29.jpg/960px-School_girls_in_a_classroom_%287970335706%29.jpg",
+      alt: "School girls in a classroom in Pakistan",
+      caption: "School girls in a classroom in Pakistan. Photo: USAID Pakistan, Public domain, via Wikimedia Commons.",
+      width: 900,
+      height: 600,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "To find a public school, open schools.punjab.gov.pk and search by district, level, gender or EMIS code.",
       "For teacher e-transfer status, use sis.punjab.gov.pk with the district, tehsil and EMIS code.",
@@ -1919,7 +2219,18 @@ INSTITUTIONS.push(
     intro: [
       "The Irrigation Department, Punjab publishes daily canal discharge data on irrigation.punjab.gov.pk. There is no citizen lookup by ID for an individual Warabandi or water share — Warabandi disputes go through the complaint system, not a self-service page.",
       "Complaints are taken on helpline 0800-11333 (9am–5pm) and WhatsApp 0318-4177270, and a complaint ID is issued (WRMIS). This page publishes no abiana rates: flat abiana rates reported in June 2026 could not be verified, so no figure is given here.",
+      "Farmers check canal discharge data to plan around water availability, and the daily figures on irrigation.punjab.gov.pk are the department's published position. What the website cannot do is settle an individual Warabandi turn or water-share dispute — that is what the complaint helpline, the WhatsApp number and the WRMIS complaint ID are for, so keep the ID issued to you and quote it on every follow-up.",
+      "The related Punjab services for a farming household are the Punjab Kissan Card for seasonal finance, PLRA for the land record behind a holding, and the Board of Revenue Punjab as the parent revenue body. No abiana figure is quoted on this page because the reported flat rates could not be verified. When you complain, state the canal and the nature of the Warabandi or water-share problem clearly, and note the date, time and complaint ID together. That record is what makes a follow-up call productive instead of a fresh start, and it is also the evidence that a complaint was made if the dispute needs to be taken further within the department.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Irrigation_canals_of_Faislabad_%28cropped%29.jpg/960px-Irrigation_canals_of_Faislabad_%28cropped%29.jpg",
+      alt: "An irrigation canal in Faisalabad District, Pakistan",
+      caption: "An irrigation canal in Faisalabad District, Pakistan. Photo: PSSP, CC BY 2.0, via Wikimedia Commons.",
+      width: 900,
+      height: 563,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open irrigation.punjab.gov.pk to read the daily canal discharge data.",
       "For a Warabandi dispute or other complaint, call the helpline 0800-11333 (9am–5pm) or WhatsApp 0318-4177270.",
@@ -1989,7 +2300,18 @@ INSTITUTIONS.push(
     intro: [
       "The Punjab Kissan Card (the Agriculture Department, Punjab, with PITB; the card is issued by the Bank of Punjab) gives farmers an interest-free seasonal loan of up to Rs 30,000 per acre, for land of 1 to 12.5 acres, under Phase 5 (Rabi 2026–27). Registration and status checks work by SMS — send PKC followed by your CNIC to 8070 — or with your CNIC on agripunjab.gov.pk.",
       "There is no public balance-login portal for the Kissan Card — the balance is checked in the Bank of Punjab digiBOP app or at a BOP branch. No season-maximum loan figure is given here: published sources disagree on it. No helpline number is given either: published sources disagree on that too. Both spellings, \"Kisan\" and \"Kissan\", are used officially.",
+      "For a farmer with 1 to 12.5 acres, the Kissan Card's interest-free seasonal loan of up to Rs 30,000 per acre is aimed at the input costs of a season — seed, fertiliser and the other expenses that arrive before a crop does. Registration and status run through the SMS code and the Agriculture Department site, while the card itself is a Bank of Punjab product used through digiBOP or a branch.",
+      "The Punjab Irrigation page on this portal is the companion service for canal water and Warabandi complaints, and PLRA holds the land record behind a holding. Because published sources disagree on the season-maximum loan and the helpline, neither figure is stated here — the official Agriculture Department pages are the place to confirm them.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/A_wheat_field_in_Punjab%2C_Pakistan.jpg/960px-A_wheat_field_in_Punjab%2C_Pakistan.jpg",
+      alt: "A wheat field in Punjab, Pakistan",
+      caption: "A wheat field in Punjab, Pakistan. Photo: AishaSaleemkhan100, CC BY-SA 4.0, via Wikimedia Commons.",
+      width: 900,
+      height: 506,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "To register or check status, send an SMS with PKC followed by your CNIC to 8070.",
       "Alternatively, check with your CNIC on agripunjab.gov.pk (Kissan Card page).",

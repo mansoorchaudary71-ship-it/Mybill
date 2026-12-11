@@ -49,7 +49,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "Water & Sanitation Services Peshawar (WSSP) is the only water and sanitation company in Khyber Pakhtunkhwa with an online bill generator, on wsspeshawar.org.pk. The bill covers water, conservancy and sewerage on one bill.",
       "Generate a duplicate bill from the billing section with your consumer code or account number from the bill. Charges are flat monthly rates by plot size — for example up to 5 marla at Rs 440 per month as the base 2024 tariff, rising 10% per year. The helpline is 1334. Note: the site is confirmed by indexed official pages and guides, but the direct fetch could not be completed from the research network — this page is flagged for a live-browser re-check.",
+      "Most people reach this page because the paper bill never arrived, was lost, or is needed again for payment or for a record of the house's charges. That is exactly what the duplicate bill generator is for: the same consumer code or account number printed on an earlier bill regenerates the water, conservancy and sewerage charges together, so there is no need to visit an office just to learn what is due. Keep an old bill or a photo of it somewhere safe, because the consumer code on it is the key to every future duplicate.",
+      "Two things catch Peshawar households out. First, the charge is not metered usage — it is a flat monthly rate set by plot size, so a bill that looks unchanged month after month is expected, not a mistake. Second, WSSP covers Peshawar only: if the property is in Abbottabad, Mardan, Swat or another divisional headquarters, that city's own water company applies and, as the WSSC KPK page explains, it has no online generator. For a wrong plot size, a disputed charge or a connection problem, the helpline 1334 is the route, since the generator can only reprint the bill as billed.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Andar_Shehr%2C_Peshawar%2C_Pakistan_-_panoramio.jpg/960px-Andar_Shehr%2C_Peshawar%2C_Pakistan_-_panoramio.jpg",
+      alt: "Old-city homes in Andar Shehr, Peshawar",
+      caption: "Andar Shehr, in Peshawar's old city — the households WSSP serves with water, conservancy and sewerage on one bill. Photo: franek2 / Wikimedia Commons, CC BY-SA 3.0.",
+      width: 900,
+      height: 678,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the WSSP website at wsspeshawar.org.pk.",
       "Go to the billing section and choose the duplicate bill generator.",
@@ -118,7 +129,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "\"WSSCs\" is not one institution. Each divisional headquarters in Khyber Pakhtunkhwa — Abbottabad, Kohat, Mardan, Bannu, DI Khan and Swat — is a separate Section-42 water and sanitation company with its own site, and most have no bill portal at all. Their services are complaints, new connections and tenders, on helpline 1334.",
       "Two company sites are verified: WSSC Swat (Mingora) at wsscswat.org.pk and WSSC Mardan at wsscm.org.pk (also listed as wsscm.gkp.pk). Only WSSP Peshawar has an online bill generator — use the WSSP Peshawar page on this portal for that. This is a guide page, not a bill-check page: no online bill lookup exists for these companies, so none is promised here.",
+      "The confusion this page exists to clear up is the name itself. A resident of Mingora, Mardan, Abbottabad, Kohat, Bannu or DI Khan who searches for a \"WSSC bill online\" is looking for a service that, on the verified evidence, does not exist: each divisional company runs complaints, new connections and tenders, and only Peshawar's WSSP added a bill generator. Knowing that before you start saves you from third-party sites that promise a WSSC bill check they cannot deliver.",
+      "So the practical route depends on what you actually need. A Peshawar water bill goes through the WSSP generator with a consumer code. A Swat or Mardan matter starts on that company's own verified site. Anything else — a blocked sewer, a leaking main, a new connection in any of the six divisional cities — goes through the shared helpline 1334. If a company later launches a genuine bill portal, this guide will be updated; until then, no online WSSC bill lookup is promised here because none was verified.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Mardan_hoti.jpg/960px-Mardan_hoti.jpg",
+      alt: "A view of Mardan, Khyber Pakhtunkhwa",
+      caption: "Mardan \u2014 one of the divisional headquarters served by a KP water and sanitation company. Photo: Berryyousafxai / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 598,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "For an online water bill in KP, use the WSSP Peshawar page on this portal — it is the only company with a bill generator.",
       "For a WSSC Swat matter, use wsscswat.org.pk. For WSSC Mardan, use wsscm.org.pk.",
@@ -183,7 +205,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "Zama KP is the Excise, Taxation & Narcotics Control Department's tax-payment app — not a general citizen portal and not a website. It covers token tax, vehicle verification, registration and transfer, and Urban Property Tax. It launched in March 2022 (Dawn, 9 March 2022) and was updated in October 2025.",
       "There is no Zama KP website: get the app from Google Play or the App Store, published by the Excise, Taxation & Narcotics Control Department. The general \"KP Citizen's Portal\" is a separate app (pmru.kp.gov.pk) — do not confuse the two.",
+      "The searches that land here usually mix two different things up: people looking for a \"Zama KP website\" to pay token tax from a laptop, and people who have heard the name and assume it is Khyber Pakhtunkhwa's general citizen portal for every government service. Neither is right. Zama KP is the Excise department's own tax app, and the payment still finishes outside it — the app works out what is due and issues a PSID, which you then pay through 1Bill, a bank app or an ATM, so keep your banking route ready before you start.",
+      "Before installing, check the publisher line in the store reads Excise, Taxation & Narcotics Control Department, KP — that one check separates the official app from lookalikes, and it matters because registration asks for your mobile number, an OTP and a PIN you set yourself. Vehicle work needs the district plus registration number, and property tax needs the property details, so have the registration book or property papers beside you. For complaints about general citizen services rather than excise taxes, the separate KP Citizen's Portal is the right destination, not Zama KP.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/9/93/Peshawar_traffic_road.jpg",
+      alt: "Traffic on a main road in Peshawar",
+      caption: "Traffic in Peshawar — Zama KP handles the excise side of vehicle ownership: token tax, verification, registration and transfer. Photo: Omer Wazir from Tucson, AZ, USA / Wikimedia Commons, CC BY-SA 2.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Get the Zama KP app from Google Play or the App Store — check the publisher is the Excise, Taxation & Narcotics Control Department, KP.",
       "Register with your mobile number and the OTP, then set a PIN.",
@@ -254,6 +287,15 @@ const INSTITUTIONS: HubInstitution[] = [
       "Khyber Pakhtunkhwa's digital land records run on kplr.gkp.pk, with eFard at efard.kplr.gkp.pk — launched on 2 October 2026 by the Chief Minister. The eFard flow is a 9-step process: create an account (name, father's name, CNIC, mobile, email), complete a one-time NADRA e-Sahulat thumbprint to get a biometric tracking ID, search by your own name, father's name or CNIC, pay by PSID and download the PDF.",
       "The key limit: eFard finds records linked to your own CNIC only — a buyer cannot check someone else's land from home. For anything else, book a Service Delivery Centre (SDC): 50 SDCs in 18 districts, half-hour slots from 09:00 to 15:30, booking free, for Fard or Mutation. A printed Fard is also available at NADRA e-Sahulat (March 2026 SOP: original CNIC, property details and thumbprint, cashless fee). The no-login Find Land Records route takes district, tehsil and mauza plus CNIC or khewat number. The portal phone is 091-9219242. Note: both portals are confirmed by indexed guides that read the live pages — the direct fetch could not be completed — so this page is flagged for a live-browser re-check.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Wheat_Fields_Kohi_Barmol.jpg/960px-Wheat_Fields_Kohi_Barmol.jpg",
+      alt: "Wheat fields at Kohi Barmol, Mardan district",
+      caption: "Wheat fields at Kohi Barmol in Mardan district — KP land records now run through eFard and Service Delivery Centres. Photo: Afsarshehzad / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "For eFard, open efard.kplr.gkp.pk and create an account with your name, father's name, CNIC, mobile number and email.",
       "Complete the one-time NADRA e-Sahulat thumbprint to get your biometric tracking ID.",
@@ -328,7 +370,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The KP Excise & Taxation Department's site is kpexcise.gov.pk — the best-evidenced primary address (variant domains excise.kp.gov.pk and excise.gkp.pk also circulate). Verification needs the district and registration number; token tax is paid through the Zama KP app with a PSID, then 1Bill, a bank app or an ATM.",
       "Say this plainly: the website's own Vehicle Verification menu item was found dead on 24 October 2026 (it opens nothing, and other e-service items loop to the homepage). The working route is the Zama KP app. This page does not publish web verification steps as if they work.",
+      "Buyers checking a used KP-registered car or motorcycle are the main audience here, along with owners who want to confirm their token tax position before it falls due. For both, the district matters as much as the registration number: KP registrations are district-based, so the same number plate series can exist under different districts, and entering the wrong district is the most common reason a genuine vehicle appears to have no record. Take both details straight from the registration book or the plate itself rather than from memory or a seller's message.",
+      "Because the Excise website's own verification link is dead, anyone who finds a working \"KP vehicle verification\" form on an unfamiliar site should treat it with suspicion — the verified working route is the Zama KP app, published by the Excise, Taxation & Narcotics Control Department. Verification tells you what the excise record holds; it is not a substitute for physically matching the chassis and engine numbers on the vehicle against its documents before money changes hands. Token tax, when due, is settled the same way: a PSID from the app, paid through 1Bill, a bank app or an ATM.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/5/53/Peshawar_traffic.jpg",
+      alt: "A rickshaw in Peshawar traffic",
+      caption: "Peshawar traffic — KP vehicle verification runs through the Zama KP app with district and registration number. Photo: Omer Wazir from Tucson, AZ, USA / Wikimedia Commons, CC BY-SA 2.0.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "For vehicle verification, use the Zama KP app — the Excise website's verification link is dead.",
       "In the app, enter the district and the registration number.",
@@ -399,6 +452,15 @@ const INSTITUTIONS: HubInstitution[] = [
       "The Peshawar Traffic Police challan verification page is ptpkp.gov.pk/challan-verification (the KP Police homepage links the same page). It takes the challan (ticket) number from the paper slip only — there is no CNIC search and no plate search.",
       "Enter the challan number and search (a security check screen comes first, and the page can be slow — allow time). If you lost the slip, there is no online route: call 1915 or the Peshawar control room on 091-9211475. The fine schedule (74 moving and 11 parking violations) is on the same site. Safe City camera e-challans run from March 2026, and the Raabta app also exists.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Khyber_Pakhtun_khwa_traffic_police_Fork_Lifter.jpg/960px-Khyber_Pakhtun_khwa_traffic_police_Fork_Lifter.jpg",
+      alt: "A Khyber Pakhtunkhwa traffic police fork lifter in Peshawar",
+      caption: "A KP Traffic Police fork lifter in Peshawar — challans are verified by ticket number on the traffic police portal. Photo: Xtreme o7 / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 998,
+      variant: "inset",
+      after: 1,
+    },
     stepsEn: [
       "Open the challan verification page at ptpkp.gov.pk/challan-verification.",
       "Enter the challan number from your paper slip — only the ticket number works (no CNIC, no plate search).",
@@ -476,6 +538,15 @@ const INSTITUTIONS: HubInstitution[] = [
       "KP driving-licence verification lives on the Peshawar Traffic Police portal, ptpkp.gov.pk (License Verification) — the same portal as the KP e-challan page, but a separate service. Verify with your 13-digit CNIC only (no dashes). The e-License download needs CNIC, licence number and date of birth.",
       "There is a newer route too: the Dastak portal at ecitizen.kp.gov.pk (Driving Licence), announced 30 November 2026. KP licensing moved to the Transport Department in 2026: learner licences and renewals go through the Dastak app, and digital licences carry a QR code from July 2026. The Transport Department's own License Authentication (transport.kp.gov.pk, licence number + CNIC) and the transport.kpdata.gov.pk verification portal are cited as secondary routes, not primary.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Peshawar_Main_Road.jpg",
+      alt: "Traffic on University Road, Peshawar",
+      caption: "University Road traffic in Peshawar — KP licences are verified by CNIC, with Dastak as the newer route. Photo: Junaidiq11 / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 1600,
+      variant: "inset",
+      after: 2,
+    },
     stepsEn: [
       "Open the Peshawar Traffic Police portal at ptpkp.gov.pk and go to License Verification.",
       "Enter your 13-digit CNIC only (no dashes) and submit.",
@@ -552,7 +623,18 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Khyber Pakhtunkhwa Public Service Commission (KPPSC) recruits for KP government posts. Applications are online only — \"Applications other than online will not be accepted\" (Ad 10/2026). Apply on kppsc.gov.pk, with the apply portal at apply.kppsc.gov.pk.",
       "A candidate account needs your CNIC and password. Each advertisement needs the education and domicile details for that post, and the fee is Rs 500 via 1Bill (bank apps, JazzCash, Easypaisa or UPaisa). No documents are needed at submission. The office is at 2 Fort Road, Peshawar Cantt.",
+      "Most KPPSC applicants arrive here at one of three moments: a new advertisement has just appeared and they want the apply route, the closing date is near and they need the fee and deadline details fast, or they have applied and want to know what happens next. The single most useful habit is to read the advertisement for the exact post first — education and domicile requirements are set per advertisement and per serial, and the online form simply collects what that advertisement asks for. Applying against the wrong serial is a self-inflicted rejection no helpline can undo.",
+      "Timing and payment are the other two traps. The form must be submitted before 5pm on the closing date, so leaving account creation to the final afternoon risks both the OTP and the payment step; and the Rs 500 fee is paid through 1Bill — bank apps, JazzCash, Easypaisa or UPaisa — so keep the payment confirmation with your application record. Since no documents are uploaded at submission, accuracy in the typed education and domicile details carries the whole application: a mistake there surfaces later, when it is hardest to fix. The commission's office at 2 Fort Road, Peshawar Cantt remains the in-person fallback for queries the portal cannot answer.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Peshawar_Cantonment%2C_Peshawar%2C_Pakistan_-_panoramio.jpg/960px-Peshawar_Cantonment%2C_Peshawar%2C_Pakistan_-_panoramio.jpg",
+      alt: "Peshawar Cantonment railway station",
+      caption: "Peshawar Cantonment — the KPPSC office is at 2 Fort Road, Peshawar Cantt, though applications themselves are online only. Photo: franek2 / Wikimedia Commons, CC BY-SA 3.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open kppsc.gov.pk and read the advertisement for the post you want.",
       "Create a candidate account with your CNIC and password (apply portal: apply.kppsc.gov.pk).",
@@ -629,7 +711,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Board of Intermediate & Secondary Education, Peshawar covers Peshawar, Charsadda, Chitral, Khyber and Mohmand districts. Results are published on the board's Results page and checked by roll number.",
       "The SSC Annual-I 2026 result was announced on 4 August 2026. Note: bisep.com.pk is not verified — use bisep.edu.pk only.",
+      "Result day for BISE Peshawar means one thing for most families: a roll number, typed quickly into a phone, for a student in Peshawar, Charsadda, Chitral, Khyber or Mohmand. That spread is worth pausing on — this single board serves the provincial capital and its neighbouring districts as well as far-apart Chitral and the merged districts of Khyber and Mohmand, which is why its result traffic is among the heaviest in the province and why the official site can feel slow in the first hours. Patience and the correct address beat refreshing a lookalike page: bisep.edu.pk is the verified home, and the similarly named bisep.com.pk is not verified.",
+      "Before you search, take the roll number from the roll number slip itself, not from a class list, a school notice or a screenshot someone forwarded — a single transposed digit either fails or, worse, shows another student's result and causes a needless panic. The SSC Annual-I 2026 result, announced on 4 August 2026, followed the same pattern as other sessions: publication on the board's Results page, checked by roll number. If the site does not respond at peak time, wait and retry on the same official address rather than paying anyone who offers the result through a private message — checking your own result on the board's site is free.",
+      "A result on screen is the announcement, not the final document. Keep a screenshot or printout for immediate use — college admissions and family records often ask for the marks straight away — but treat the board's issued documents as the authoritative record when they follow through your school or college. And if your institution falls under Mardan, Swat or another neighbouring board rather than Peshawar, use that board's own page on this portal: each KP board publishes separately, and a Peshawar search will never find a Mardan or Swat roll number.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Islamia_College_04.jpg/960px-Islamia_College_04.jpg",
+      alt: "Islamia College, Peshawar",
+      caption: "Islamia College, Peshawar — BISE Peshawar serves Peshawar, Charsadda, Chitral, Khyber and Mohmand. Photo: Saadkhan12345 / Wikimedia Commons, CC0.",
+      width: 900,
+      height: 353,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the board's website at bisep.edu.pk.",
       "Go to the Results page.",
@@ -691,7 +785,19 @@ const INSTITUTIONS: HubInstitution[] = [
       "BISE Abbottabad result: check by roll number on biseatd.edu.pk, with e-DMC. Covers Abbottabad, Haripur, Mansehra, Battagram, Torghar, Kohistan.",
     intro: [
       "The Board of Intermediate & Secondary Education, Abbottabad covers Abbottabad, Haripur, Mansehra, Battagram, Torghar and Kohistan. Results are checked by roll number on biseatd.edu.pk, and an electronic DMC (e-DMC) is available.",
+      "For students across Hazara, BISE Abbottabad is the board that matters: Abbottabad, Haripur and Mansehra in the settled belt, and Battagram, Torghar and Kohistan further into the mountains. That geography shapes result day — many candidates check from home on a phone rather than travelling to a school or an internet café, which makes the roll-number search on biseatd.edu.pk, and the electronic DMC that comes with it, more than a convenience. The e-DMC gives you a document-shaped record of the result straight away, useful when a college asks for marks before the printed certificate reaches you.",
+      "The search itself asks for one thing only: the roll number. That simplicity cuts both ways, because a mistyped digit is the whole difference between your result, no result, and somebody else's marks. Read the number off the roll number slip digit by digit, and if the first attempt shows nothing, re-check the slip before assuming the result is missing — on a busy result morning the site may also simply need a few minutes and a second try. There is no fee for checking, and no agent or page that asks for payment to reveal a BISE Abbottabad result is acting for the board.",
+      "Once the result is on screen, save the e-DMC rather than relying on memory or a relative's screenshot; admissions, scholarship forms and family records all tend to ask for the same numbers again within weeks. Students whose schools sit in a neighbouring board's territory — Peshawar or Mardan side, for example — will not find their roll numbers here, because each KP board publishes only its own candidates. The related board pages on this portal route you to the right one, and the KPPSC page is there for the next step many intermediate graduates take: applying for provincial government posts.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Abbottabad_Board.jpg/960px-Abbottabad_Board.jpg",
+      alt: "The BISE Abbottabad board building",
+      caption: "The Board of Intermediate & Secondary Education, Abbottabad — results and e-DMC are checked by roll number. Photo: IamAnisurrahman / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 675,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the board's website at biseatd.edu.pk.",
       "Go to the Results page.",
@@ -753,7 +859,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Board of Intermediate & Secondary Education, Mardan covers Mardan, Nowshera and Swabi. Results are checked by roll number on the board's website (a separate results site shows the current exam).",
       "Note: bisemardan.edu.pk is not verified — use bisemdn.edu.pk only.",
+      "BISE Mardan covers a compact, densely populated corner of the province — Mardan, Nowshera and Swabi — so its result announcements are felt in a great many households at once. Candidates here check by roll number on bisemdn.edu.pk, where a separate results site carries the current examination. That arrangement is worth knowing before result morning: if the main site looks quiet, follow the result link for the current exam rather than concluding the result has not been published, and be wary of the unverified bisemardan.edu.pk address that circulates in copied announcements.",
+      "As with every KP board, the roll number slip is the source of truth. Numbers copied from a friend's message, a school list or last year's documents invite exactly the errors that make a result appear missing — or attach a stranger's marks to your name for an anxious hour. Type the number as printed, submit once, and give the page time at peak load instead of hammering refresh. Checking is free on the board's own site; anyone charging to \"send\" a BISE Mardan result is selling something the board already publishes.",
+      "Save what you see. A screenshot or printout of the result serves for immediate admission queries, while the board's formal documents follow through your institution as the lasting record. If your school is actually registered with Peshawar, Swat or another board — common for families who moved between districts — search that board's page on this portal instead, since roll numbers only exist in the system of the board that issued them. And for students finishing intermediate with an eye on government employment, the KPPSC page on this portal explains the provincial application route.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Guides_Memorial%2C_Mardan_-_panoramio_%288%29.jpg/960px-Guides_Memorial%2C_Mardan_-_panoramio_%288%29.jpg",
+      alt: "The Guides Memorial in Mardan",
+      caption: "The Guides Memorial, Mardan — BISE Mardan covers Mardan, Nowshera and Swabi. Photo: GhazanfarAliKhan / Wikimedia Commons, CC BY 3.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the board's website at bisemdn.edu.pk.",
       "Use the result link on the board's website for the current exam.",
@@ -816,7 +934,19 @@ const INSTITUTIONS: HubInstitution[] = [
     intro: [
       "The Board of Intermediate & Secondary Education, Swat covers Swat, Shangla and Buner. Results are checked by roll number, with the class, exam and year, on bisess.edu.pk.",
       "Note: bisesswat.edu.pk is not verified — use bisess.edu.pk only. No SMS result service is claimed here: the SMS code reported for this board rests on thin evidence and is omitted.",
+      "Swat, Shangla and Buner make up BISE Swat's territory — three mountain districts whose students often check results far from the board office, on whatever connection is available at home. The board's search at bisess.edu.pk asks for a little more than most: roll number together with class, exam and year. That extra detail is a safeguard as much as a step, because it pins the search to one examination; choosing the wrong class or year is the usual reason a correct roll number returns nothing, so match those fields to the slip before concluding anything is wrong.",
+      "Two cautions are specific to this board. The verified address is bisess.edu.pk — the similar bisesswat.edu.pk is not verified, however official a forwarded announcement makes it look. And no SMS result code is published on this page: a code reported for this board rests on thin evidence, so it is omitted rather than repeated. If a message or page offers your BISE Swat result by SMS or for a fee, treat it as unverified and go back to the board's own Results page, where checking costs nothing.",
+      "When the result appears, keep a copy — screenshot or print — for admission and scholarship paperwork that tends to arrive quickly after intermediate results. The formal documents issued through your school or college remain the authoritative record. Students from neighbouring Malakand or Peshawar board areas will not be found in this system; each board publishes only its own candidates, and the related pages on this portal lead to the right search. For graduates looking beyond admission, the KPPSC page covers applying for Khyber Pakhtunkhwa government posts.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Beautiful_Mingora%2C_Swat_Valley.jpg/960px-Beautiful_Mingora%2C_Swat_Valley.jpg",
+      alt: "Mingora in the Swat valley",
+      caption: "Mingora, in the Swat valley — BISE Swat covers Swat, Shangla and Buner. Photo: Usman Sharif / Wikimedia Commons, CC BY-SA 3.0.",
+      width: 900,
+      height: 600,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the board's website at bisess.edu.pk.",
       "Go to the Results page.",
@@ -879,7 +1009,19 @@ const INSTITUTIONS: HubInstitution[] = [
       "BISE Bannu result: check by roll number, or by name + father's name, on biseb.edu.pk. Covers Bannu, Lakki Marwat, North Waziristan.",
     intro: [
       "The Board of Intermediate & Secondary Education, Bannu covers Bannu, Lakki Marwat and North Waziristan. Results are checked by roll number — or by name and father's name — on biseb.edu.pk, and an online DMC search is available.",
+      "BISE Bannu serves Bannu, Lakki Marwat and North Waziristan, and its result search at biseb.edu.pk has one feature families here genuinely use: if the roll number slip is lost or the number was never noted down, the result can also be found by name and father's name. On result day, when a slip may be at school, at a relative's house, or simply mislaid in the excitement, that second route turns a dead end into a search. An online DMC search is available on the same site, giving a document-style record once the result is found.",
+      "Whichever route you use, accuracy decides what you see. With a roll number, copy it from the slip digit by digit; with the name search, spell the student's name and father's name as they were registered with the board, since a different spelling can hide the record. If nothing appears, re-check those details and give the site a little time under result-day load before assuming a problem with the result itself. Checking on the board's own site is free — no one needs to be paid to reveal a BISE Bannu result.",
+      "Keep the DMC or a screenshot once you have it: college admissions and other paperwork repeatedly ask for the same marks in the weeks after results. The board's issued documents, received through your institution, remain the formal record behind the screen version. Candidates from Kohat or DI Khan board areas belong to those boards' systems, not this one, and the related pages on this portal point to each. For intermediate graduates thinking about provincial government jobs, the KPPSC page explains how applications work.",
     ],
+    photo: {
+      src: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Bannu%2C_Pakistan.jpg",
+      alt: "A street in Bannu",
+      caption: "Bannu — its board covers Bannu, Lakki Marwat and North Waziristan, with a name search if the roll number is lost. Photo: Omer Wazir from Tucson, AZ, USA / Wikimedia Commons, CC BY-SA 2.0.",
+      width: 900,
+      height: 600,
+      variant: "card",
+      after: 2,
+    },
     stepsEn: [
       "Open the board's website at biseb.edu.pk.",
       "Go to the Results page.",
@@ -940,7 +1082,19 @@ const INSTITUTIONS: HubInstitution[] = [
       "BISE Kohat result: check by roll number + captcha on bisekt.edu.pk. Covers Kohat, Karak, Hangu, Orakzai, Kurram.",
     intro: [
       "The Board of Intermediate & Secondary Education, Kohat covers Kohat, Karak, Hangu, Orakzai and Kurram. Results are checked by roll number plus a captcha on bisekt.edu.pk.",
+      "Kohat, Karak, Hangu, Orakzai and Kurram — BISE Kohat's five districts stretch from the settled Kohat valley into the merged tribal districts, and its result page at bisekt.edu.pk reflects a slightly more guarded approach than some boards: alongside the roll number, you complete a captcha before the result is shown. That small extra step is simply the board protecting its result system from automated abuse, and it is worth expecting so it does not read as an error. If the captcha is rejected, enter the new characters shown and submit again with the same roll number.",
+      "The roll number itself should come from the slip, read carefully digit by digit. Most \"result not found\" moments on any board trace back to a transposed number, a number from a previous examination, or a candidate who actually belongs to a neighbouring board — Bannu and Peshawar are the usual neighbours here. Result-day traffic can also slow the page; a short wait and a fresh attempt on the official address serve better than turning to pages that promise the result for a fee, when the board publishes it free.",
+      "Once your result is displayed, save a screenshot or printout for the admission and documentation requests that follow results, while remembering the board's formally issued documents are the lasting record. Families who have moved between districts should double-check which board their school is registered with, because a Kohat search cannot find a Bannu or Peshawar candidate. The related board pages on this portal cover those searches, and the KPPSC page is the next stop for graduates aiming at Khyber Pakhtunkhwa government posts. Parents checking on a child's behalf should keep the slip, not just the number, until admissions are settled: the same roll number is asked for again on forms, and having the original document prevents the small transcription errors that cause the most result-day distress.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Kohattanda.jpg/960px-Kohattanda.jpg",
+      alt: "Kohat seen from the Tanda mountains",
+      caption: "Kohat from the Tanda mountains — BISE Kohat covers Kohat, Karak, Hangu, Orakzai and Kurram. Photo: Aftabbanoori / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 456,
+      variant: "wide",
+      after: 1,
+    },
     stepsEn: [
       "Open the board's website at bisekt.edu.pk.",
       "Go to the Results page.",
@@ -1001,7 +1155,19 @@ const INSTITUTIONS: HubInstitution[] = [
       "BISE Malakand result: check by roll number on bisemalakand.edu.pk, with eDMC. Covers Malakand, Lower Dir, Upper Dir, Bajaur.",
     intro: [
       "The Board of Intermediate & Secondary Education, Malakand covers Malakand, Lower Dir, Upper Dir and Bajaur. Results are checked by roll number on bisemalakand.edu.pk, and the results page also offers eDMC, toppers and re-totalling.",
+      "BISE Malakand looks after Malakand, Lower Dir, Upper Dir and Bajaur — a set of districts where many students travel a long way to sit examinations, and where checking the result from home carries real weight. The board's results page at bisemalakand.edu.pk does more than show marks: alongside the roll-number result it offers the eDMC, the toppers list and re-totalling. That combination makes it the page to return to after the first excited look — for the document copy, for seeing where the district's highest marks fell, and for the formal route if a total looks wrong.",
+      "The search asks only for the roll number, so the slip is everything: copy the number exactly, and if nothing appears, check the digits before anything else, then allow for result-day slowness and try again on the same official address. Re-totalling, where a student believes marks were added incorrectly, is handled through the board's own facility on the results page rather than through any intermediary — and like the result check itself, looking at your result on the board's site costs nothing, whatever a third-party page may claim.",
+      "Save the eDMC once you have it; admissions and scholarship applications ask for these numbers repeatedly, and having the document copy at hand beats searching again under deadline pressure. The board's issued certificate, received through your institution, remains the authoritative record. Candidates registered with Swat or Peshawar boards belong to those systems instead — the related pages on this portal route each search correctly — and intermediate graduates considering provincial government employment will find the application route on the KPPSC page. For Bajaur and Dir families especially, the eDMC also removes a journey: a document copy obtained at home can start an admission application while the printed record is still travelling through the institution, provided the college accepts the electronic copy for initial processing.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/View_from_Top_of_Malakand_Pass.jpg/960px-View_from_Top_of_Malakand_Pass.jpg",
+      alt: "The view from the top of the Malakand Pass",
+      caption: "From the top of the Malakand Pass — BISE Malakand covers Malakand, Lower Dir, Upper Dir and Bajaur. Photo: Drsaeed90 / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 600,
+      variant: "card",
+      after: 1,
+    },
     stepsEn: [
       "Open the board's website at bisemalakand.edu.pk.",
       "Go to the Results page.",
@@ -1062,7 +1228,19 @@ const INSTITUTIONS: HubInstitution[] = [
       "BISE DI Khan result: check by roll number on bisedik.edu.pk. Covers DI Khan, Tank, Upper/Lower South Waziristan.",
     intro: [
       "The Board of Intermediate & Secondary Education, Dera Ismail Khan covers Dera Ismail Khan, Tank and Upper and Lower South Waziristan. Results are checked by roll number on the current result page at bisedik.edu.pk.",
+      "Dera Ismail Khan, Tank and Upper and Lower South Waziristan form BISE DI Khan's territory — the southernmost board in Khyber Pakhtunkhwa, serving districts where a trip to the board office is a serious journey. That is precisely why the online result matters here: the current result page at bisedik.edu.pk lets a candidate in Tank or Waziristan see the same announcement, at the same moment, as a student in DI Khan city, using nothing but the roll number from the slip. No intermediary, no fee, and no waiting for a list to be pasted up somewhere.",
+      "Because the search is roll-number only, the slip deserves care: read the number digit by digit as printed, and if the page returns nothing, re-check the digits and confirm you are on the current result page for the right examination before worrying. Result announcements draw heavy traffic, so a slow page usually means wait a few minutes and retry on the official address — not that the result is missing, and certainly not a reason to pay anyone promising to fetch it privately.",
+      "Keep a screenshot or printout of the result for admission paperwork, while treating the board's issued documents, received through your school or college, as the formal record. Students whose institutions fall under Bannu or Kohat boards are published by those boards instead, and the related pages on this portal lead to each search. For those finishing intermediate and looking toward provincial government service, the KPPSC page on this portal explains how to apply. Families in South Waziristan and Tank should note the result needs no visit to DI Khan city to discover: the announcement, the search and the copy you save all happen on the phone in your hand, on the board's own page.",
     ],
+    photo: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Qureshi_Morr_Dera_Ismail_Khan.jpg/960px-Qureshi_Morr_Dera_Ismail_Khan.jpg",
+      alt: "Qureshi Morr in Dera Ismail Khan",
+      caption: "Qureshi Morr, Dera Ismail Khan — its board covers DI Khan, Tank and Upper and Lower South Waziristan. Photo: Amirk94391 / Wikimedia Commons, CC BY-SA 4.0.",
+      width: 900,
+      height: 675,
+      variant: "wide",
+      after: 2,
+    },
     stepsEn: [
       "Open the board's website at bisedik.edu.pk.",
       "Go to the current result page.",

@@ -2,14 +2,24 @@
  * Route registry + auto-discovery — the contract Wave 2 content agents
  * build against.
  *
- * HOW TO ADD A ROUTE (Wave 2):
- * 1. Create `src/data/routes/<slug>.ts` exporting `export const routes:
- *    RouteRecord[]` (one file may export several records, e.g. all 11
- *    DISCOs — but prefer one file per page group so merges stay small).
- * 2. That is all. The registry below picks the file up automatically via
- *    Vite `import.meta.glob` — in BOTH the client bundle and the SSR
- *    server bundle — so the route is prerendered, appears in the sitemap,
- *    and is navigable with no other edit.
+ * ROUTE-SPLITTING (2026-12-11): only `home.ts` + `disco.ts` are eager
+ * in the client main chunk. The other route groups (guides, info,
+ * pillars, pages, tools, guidesIndex) are lazy per-group chunks loaded
+ * on demand via `ensureRouteGroup` below — same pattern as the hub
+ * portals (`ensureHubRoutes`). The SSR/prerender bundle registers every
+ * group up-front (see src/entry-server.tsx), so all pages prerender
+ * and the sitemap is unchanged.
+ *
+ * HOW TO ADD A ROUTE:
+ * 1. Add the record to the matching group file in `src/data/routes/`
+ *    (exporting `export const routes: RouteRecord[]`), or create a new
+ *    group file and wire it in BOTH places named in step 2.
+ * 2. Add the new path to `LAZY_ROUTE_GROUP_BY_PATH` below (one line).
+ *    Forgetting this line does NOT 404 the page: `ensureRouteGroup`
+ *    falls back to loading every group for an unmapped path — it just
+ *    costs extra chunk fetches on first navigation. A brand-new group
+ *    FILE additionally needs a loader entry below and a static import
+ *    in src/entry-server.tsx, or it will not prerender.
  * 3. Prefer data over bespoke components: put the page body in `content`
  *    (ContentBlock[]) and `faq`; the generic renderers in
  *    `src/components/ContentBlocks.tsx` / `DiscoPage.tsx` / `PageShell.tsx`
@@ -112,8 +122,11 @@ export type ContentBlock =
     }
   | {
       type: "image";
-      /** Site-relative path under public/, e.g. "/guides/sample.svg". */
+      /** Site-relative path under public/, or an absolute verified
+          Wikimedia Commons photo URL (hotlinked, credited in caption). */
       src: string;
+      /** Presentation variant so pages do not share one stamped design. */
+      variant?: "wide" | "card" | "inset";
       /** Alt text describing the image. */
       alt: string;
       /** Short caption shown under the image. */
@@ -311,17 +324,21 @@ export const HOME_RECORD: RouteRecord = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Every `src/data/routes/*.{ts,tsx}` module exporting `routes: RouteRecord[]`.
- * Vite transforms this glob call in both the client bundle and the SSR
- * bundle. Under plain Node/tsx `import.meta.glob` does not exist — the
- * try/catch yields an empty set there (see the header note). Do NOT guard
- * this with `typeof import.meta.glob` — Vite only transforms the *call*,
- * so a bare reference stays `undefined` in the built bundle and would
- * silently disable discovery.
+ * Eager route modules: `home.ts` + `disco.ts` only (home tabs + the 11
+ * DISCO bill pages are the core flow and cross-link each other). Every
+ * other group is a lazy chunk — see `ensureRouteGroup` at the bottom of
+ * this file. Vite transforms this glob call in both the client bundle
+ * and the SSR bundle. Under plain Node/tsx `import.meta.glob` does not
+ * exist — the try/catch yields an empty set there (see the header
+ * note). Do NOT guard this with `typeof import.meta.glob` — Vite only
+ * transforms the *call*, so a bare reference stays `undefined` in the
+ * built bundle and would silently disable discovery.
  */
 let routeModules: Record<string, { routes?: RouteRecord[] }> = {};
 try {
-  routeModules = import.meta.glob("../data/routes/*.{ts,tsx}", { eager: true });
+  routeModules = import.meta.glob("../data/routes/{home,disco}.{ts,tsx}", {
+    eager: true,
+  });
 } catch {
   routeModules = {};
 }
@@ -448,4 +465,182 @@ export function preloadHubForPath(
 ): Promise<RouteRecord | undefined> {
   if (!isHubPath(rawPath)) return Promise.resolve(undefined);
   return ensureHubRoutes(rawPath);
+}
+
+/* ------------------------------------------------------------------ */
+/* Lazy route groups — guides / info / pillars / pages / tools        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Route-splitting (2026-12-11), mirroring the hub pattern above: the
+ * non-core route groups used to be eager-globbed into the client main
+ * chunk (918,812 / 921,600 CI bytes — 2,788 headroom), so every visitor
+ * downloaded ~540 KB of route content data for pages already
+ * prerendered to HTML. Now each group file is its own chunk, fetched
+ * on first navigation into that group and registered via
+ * `registerRoutes`. Direct visits are preloaded before hydration in
+ * main.tsx (see `preloadRouteForPath`), so they hydrate against the
+ * prerendered HTML. SSR registers all groups up-front in
+ * src/entry-server.tsx — prerender + sitemap see every route.
+ *
+ * The path map below is the only hand-maintained part. It is a fast
+ * path, not a correctness requirement: an unmapped, non-hub path makes
+ * `ensureRouteGroup` load every remaining group before App may declare
+ * a 404, so a forgotten map line (or a path added by a concurrent
+ * content edit) can never false-404 — it only fetches extra chunks.
+ */
+type LazyRouteGroup =
+  | "guides"
+  | "info"
+  | "pillars"
+  | "pages"
+  | "tools"
+  | "guidesIndex";
+
+/** Explicit literal specifiers so Vite emits exactly one chunk per group. */
+const LAZY_GROUP_LOADERS: Record<
+  LazyRouteGroup,
+  () => Promise<{ routes?: RouteRecord[] }>
+> = {
+  guides: () => import("../data/routes/guides"),
+  info: () => import("../data/routes/info"),
+  pillars: () => import("../data/routes/pillars"),
+  pages: () => import("../data/routes/pages"),
+  tools: () => import("../data/routes/tools"),
+  guidesIndex: () => import("../data/routes/guidesIndex"),
+};
+
+/** Normalized path (no trailing slash) -> owning lazy group. */
+const LAZY_ROUTE_GROUP_BY_PATH: Record<string, LazyRouteGroup> = {
+  "/guides/protected-vs-unprotected-electricity-slabs": "guides",
+  "/guides/electricity-bill-taxes-fca-qta-explained": "guides",
+  "/guides/find-reference-number-consumer-id": "guides",
+  "/guides/wapda-peak-hours-schedule": "guides",
+  "/guides/new-electricity-connection-enc-guide": "guides",
+  "/guides/utility-helplines-complaint-numbers": "guides",
+  "/guides/correct-wrong-meter-reading-overbilling": "guides",
+  "/guides/net-metering-solar-import-export-readings": "guides",
+  "/guides/check-electricity-bill-online-pakistan": "guides",
+  "/guides/duplicate-electricity-bill-download": "guides",
+  "/guides/sngpl-ssgc-duplicate-gas-bill": "guides",
+  "/guides/lesco-detection-bill": "guides",
+  "/guides/electricity-bill-installment-plan": "guides",
+  "/guides/check-electricity-bill-by-cnic": "guides",
+  "/guides/suthra-punjab-fee-rates": "guides",
+  "/guides/net-metering-apply-lesco": "guides",
+  "/guides/electricity-meter-name-change": "guides",
+  "/guides/sngpl-gas-tariff-rates": "guides",
+  "/guides/check-electricity-bill-from-abroad": "guides",
+  "/guides/how-to-reduce-electricity-bill": "guides",
+  "/guides/winter-electricity-bill-tips": "guides",
+  "/guides/bijli-ka-bill-check-karne-ka-tarika": "guides",
+  "/bijli-ka-bill-check-karne-ka-tariqa": "guides",
+  "/ajk-electricity-bill": "info",
+  "/k-electric-bill": "info",
+  "/sngpl-bill": "info",
+  "/ssgc-bill": "info",
+  "/wasa-lahore-bill": "info",
+  "/wasa-rawalpindi-bill": "info",
+  "/wasa-faisalabad-bill": "info",
+  "/wasa-multan-bill": "info",
+  "/wasa-gujranwala-bill": "info",
+  "/kwsc-karachi-bill": "info",
+  "/suthra-punjab-bill": "info",
+  "/ptcl-bill": "info",
+  "/nayatel-bill": "info",
+  "/stormfiber-bill": "info",
+  "/transworld-bill": "info",
+  "/worldcall-bill": "info",
+  "/wi-tribe-bill": "info",
+  "/jazz-bill": "info",
+  "/zong-bill": "info",
+  "/telenor-bill": "info",
+  "/ufone-bill": "info",
+  "/punjab-e-challan": "info",
+  "/islamabad-e-challan": "info",
+  "/punjab-vehicle-verification": "info",
+  "/sindh-vehicle-verification": "info",
+  "/electricity-bills": "pillars",
+  "/gas-bills": "pillars",
+  "/water-bills": "pillars",
+  "/internet-bills": "pillars",
+  "/suthra-punjab": "pillars",
+  "/vehicle-challan": "pillars",
+  "/help-center": "pages",
+  "/about": "pages",
+  "/contact": "pages",
+  "/privacy-policy": "pages",
+  "/terms": "pages",
+  "/disclaimer": "pages",
+  "/cookie-policy": "pages",
+  "/tools/meter-reading-tracker": "tools",
+  "/tools/electricity-bill-calculator": "tools",
+  "/tools/net-metering-calculator": "tools",
+  "/tools/peak-hours": "tools",
+  "/guides": "guidesIndex",
+};
+
+/** True when `rawPath` is a known lazy-group route (fast path). */
+export function isLazyRoutePath(rawPath: string): boolean {
+  return normalizePath(rawPath) in LAZY_ROUTE_GROUP_BY_PATH;
+}
+
+const loadedGroups = new Set<LazyRouteGroup>();
+const groupLoads = new Map<LazyRouteGroup, Promise<void>>();
+
+function loadRouteGroup(group: LazyRouteGroup): Promise<void> {
+  if (loadedGroups.has(group)) return Promise.resolve();
+  let pending = groupLoads.get(group);
+  if (!pending) {
+    pending = LAZY_GROUP_LOADERS[group]().then((mod) => {
+      if (Array.isArray(mod.routes)) registerRoutes(mod.routes);
+      loadedGroups.add(group);
+    });
+    groupLoads.set(group, pending);
+    // A failed chunk fetch (e.g. stale deploy) must not poison the
+    // cache forever — drop the pending entry so a later navigation
+    // retries. The chunk-reload handler covers the stale-deploy case.
+    pending.catch(() => groupLoads.delete(group));
+  }
+  return pending;
+}
+
+/**
+ * Load the lazy group that owns `rawPath`, register its records, and
+ * return the record for `rawPath`. Unmapped paths load every remaining
+ * group (see the section note) and return undefined only when no group
+ * owns the path — i.e. a genuine 404. Hub paths are NOT handled here;
+ * App routes those to `ensureHubRoutes` first.
+ */
+export async function ensureRouteGroup(
+  rawPath: string,
+): Promise<RouteRecord | undefined> {
+  const path = normalizePath(rawPath);
+  const existing = getRoute(path);
+  if (existing) return existing;
+
+  const group = LAZY_ROUTE_GROUP_BY_PATH[path];
+  if (group) {
+    await loadRouteGroup(group);
+  } else {
+    await Promise.all(
+      (Object.keys(LAZY_GROUP_LOADERS) as LazyRouteGroup[]).map(
+        loadRouteGroup,
+      ),
+    );
+  }
+  return getRoute(path);
+}
+
+/**
+ * Preload the lazy group for the current path before hydration (no-op
+ * for eager, hub and unknown paths — unknown paths resolve in App,
+ * which loads every group before showing the 404). main.tsx races this
+ * against a timeout so a slow chunk never blocks hydration.
+ */
+export function preloadRouteForPath(
+  rawPath: string,
+): Promise<RouteRecord | undefined> {
+  if (!isLazyRoutePath(rawPath)) return Promise.resolve(undefined);
+  return ensureRouteGroup(rawPath);
 }

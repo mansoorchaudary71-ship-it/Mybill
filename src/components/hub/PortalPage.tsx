@@ -211,6 +211,44 @@ export function PortalPage(): ReactElement {
             </p>
           </div>
         </div>
+        {/* Portal photo (verified Commons image, credited) between the
+            two intro paragraphs. Figure/img/caption classes mirror the
+            ContentBlocks image variants (wide/card/inset). */}
+        {portal.photo && (
+          <figure
+            className={
+              portal.photo.variant === "inset"
+                ? "space-y-2 sm:float-right sm:ml-6 sm:mb-4 sm:w-2/5 mt-4"
+                : portal.photo.variant === "card"
+                  ? "space-y-2 rounded-3xl border border-line bg-surface-2 p-3 shadow-sm mt-4"
+                  : "space-y-2 mt-4"
+            }
+          >
+            <img
+              src={publicAsset(portal.photo.src)}
+              alt={portal.photo.alt}
+              width={portal.photo.width}
+              height={portal.photo.height}
+              loading="lazy"
+              className={
+                portal.photo.variant === "card"
+                  ? "w-full rounded-2xl border border-line bg-white object-cover"
+                  : "w-full rounded-2xl border border-line bg-white"
+              }
+            />
+            {portal.photo.caption && (
+              <figcaption
+                className={
+                  portal.photo.variant === "inset"
+                    ? "text-xs text-slate-600"
+                    : "text-xs text-slate-600 text-center"
+                }
+              >
+                {portal.photo.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
         <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3">
           {portal.intro[1]}
         </p>

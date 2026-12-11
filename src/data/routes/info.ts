@@ -278,6 +278,15 @@ export const routes: RouteRecord[] = [
           "آپ کا بل اسکرین پر کھل جائے گا — بلنگ کا مہینہ، یونٹ، رقم اور آخری تاریخ چیک کریں، اور براؤزر کے پرنٹ آپشن سے PDF محفوظ کر لیں۔",
         ],
       },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Muzaffarabad_City%2C_Azad_Kashmir%2C_Pakistan.jpg/960px-Muzaffarabad_City%2C_Azad_Kashmir%2C_Pakistan.jpg",
+        alt: "Muzaffarabad city in Azad Kashmir",
+        caption: "Muzaffarabad, the capital of Azad Kashmir. Photo: King Eliot, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 506,
+        variant: "wide",
+      },
       { type: "heading", level: 2, text: "Save or print your bill as a PDF" },
       {
         type: "paragraph",
@@ -368,6 +377,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "ke",
       },
+      { type: "heading", level: 2, text: "K-Electric bill check online: the routes that actually work" },
+      {
+        type: "paragraph",
+        text: "Karachi homes searching for a K-Electric duplicate bill online have more choices than most electricity consumers in Pakistan, because KE runs its own billing system rather than the PITC system behind the 11 DISCOs. The website at ke.com.pk, the KE Live app, WhatsApp and SMS all read the same account record, so whichever route you pick, the amount and due date should match. MyBillPak's part is narrower: this page checks that your 13-digit account number is in the right shape, copies it, and hands you to KE's official portal, where the bill itself is shown.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find the 13-digit account number at the top right of any old KE bill — it usually starts with 0400.",
+          "Type it in the Check Bill tab above and open the official KE portal, then paste the number there.",
+          "Prefer your phone? Save 0348-0000118, send Hi on WhatsApp, and follow the menu to the duplicate bill option.",
+          "For SMS, text REG plus your account number to 8119 once, then text BILL to 8119 whenever you need the latest details.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Karachi_Chundrigar_skyline.jpg/960px-Karachi_Chundrigar_skyline.jpg",
+        alt: "I. I. Chundrigar Road skyline in Karachi",
+        caption: "The I. I. Chundrigar Road skyline, Karachi. Photo: Swerveut, Public domain, via Wikimedia Commons.",
+        width: 900,
+        height: 396,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "Why a KE bill sometimes refuses to open" },
+      {
+        type: "paragraph",
+        text: "The commonest Karachi mix-up is typing the 8-digit consumer number instead of the 13-digit account number; both sit near each other on the bill, but only the longer one opens the online duplicate. The shorter number still matters for manual complaints and new-connection applications, so do not throw it away — just keep the two apart. If the long number is correct and the portal still shows nothing, compare every digit against a recent paper bill rather than a photograph of an old one, because a single transposed pair is enough for KE's system to return no record. A brand-new connection can also lag behind the portal until its first bill is generated.",
+      },
+      { type: "heading", level: 2, text: "Paying a K-Electric bill and getting help in Karachi" },
+      {
+        type: "paragraph",
+        text: "Once the duplicate bill is on screen, payment can stay inside KE's own channels — the KE Live app or ke.com.pk by card or bank account — or move to your bank app or mobile wallet, where the 13-digit account number identifies the bill. Keep the payment receipt until the next bill arrives, since it is your proof if a paid amount ever reappears as arrears. For a wrong reading, a missing bill or a number the portal will not accept, KE's helplines are 118 and 99000, and a KE customer experience centre can sort out account problems that a phone call cannot.",
+      },
       {
         type: "links",
         items: [
@@ -375,6 +418,8 @@ export const routes: RouteRecord[] = [
           { label: "LESCO Bill", href: "/lesco-bill/" },
           { label: "IESCO Bill", href: "/iesco-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Electricity Bills", href: "/electricity-bills/" },
+          { label: "Duplicate electricity bill download guide", href: "/guides/duplicate-electricity-bill-download/" },
         ],
       },
     ],
@@ -431,6 +476,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "sngpl",
       },
+      { type: "heading", level: 2, text: "SNGPL gas bill check online with your consumer number" },
+      {
+        type: "paragraph",
+        text: "Households across Punjab, Khyber Pakhtunkhwa and Islamabad who search for an SNGPL bill check online are looking for one specific form: Get Your Gas Bill on sngpl.com.pk. That form is deliberately plain — an 11-digit consumer number and a captcha — because the consumer number alone identifies the gas connection. MyBillPak cannot fetch the bill for you, since gas billing sits outside the PITC electricity system this site's checker uses; the Check Bill tab above validates the shape of your number, copies it, and opens SNGPL's official page so you can paste it straight in.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Copy the 11-digit consumer number from the top of an old bill, near your name and address; some bills label it Account ID.",
+          "Open the official SNGPL page from the tab above and paste the number into the bill form.",
+          "Type the captcha characters exactly as shown, refreshing the image if it is hard to read.",
+          "View or print the duplicate bill, and check the billing month before paying anything.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Sui_Northern_Gas_Pipelines_Limited_Plant_in_Gilgit.jpg/960px-Sui_Northern_Gas_Pipelines_Limited_Plant_in_Gilgit.jpg",
+        alt: "A Sui Northern Gas Pipelines Limited plant in Gilgit",
+        caption: "A Sui Northern Gas Pipelines Limited plant in Gilgit. Photo: Kskhh, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "card",
+      },
+      { type: "heading", level: 2, text: "The 14-digit trap and other SNGPL form errors" },
+      {
+        type: "paragraph",
+        text: "Most rejected SNGPL searches fail for one reason: the number typed belongs to a different utility. A 14-digit reference number is an electricity ID, and the gas form will refuse it every time, just as it refuses a meter serial number. Count the digits before submitting — exactly eleven, no spaces, no dashes, no leading extras copied from a bank app. If an old bill is nowhere to be found, the SNGPL ConnectOn app is the other official route to the same bill, and the helpline on 1199 can help trace a consumer number for an existing connection.",
+      },
+      { type: "heading", level: 2, text: "Paying your Sui Northern bill — and gas safety first" },
+      {
+        type: "paragraph",
+        text: "A printed SNGPL duplicate is accepted at bank counters and post offices, while digital payment runs through internet or mobile banking, the ConnectOn app, Easypaisa, JazzCash and other wallets, ATMs and NADRA kiosks. Whichever channel you use, the consumer number is the reference that ties the payment to your connection. One safety point belongs on every gas page: if you smell gas at home, do not switch lights or appliances on or off, do not light a match and do not use your phone inside — turn the stove off, open doors and windows, leave the house, and call 1199 from outside.",
+      },
       {
         type: "links",
         items: [
@@ -439,6 +518,8 @@ export const routes: RouteRecord[] = [
           { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
           { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Gas Bills", href: "/gas-bills/" },
+          { label: "SNGPL and SSGC duplicate gas bill guide", href: "/guides/sngpl-ssgc-duplicate-gas-bill/" },
         ],
       },
     ],
@@ -495,6 +576,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "ssgc",
       },
+      { type: "heading", level: 2, text: "SSGC bill check online for Sindh and Balochistan homes" },
+      {
+        type: "paragraph",
+        text: "An SSGC duplicate bill search starts from a single detail: the 10-digit customer number printed in the top section of any old bill, above the billing period. Sui Southern serves Sindh and Balochistan, and its bill page at viewbill.ssgc.com.pk returns the bill as a PDF you can view, download or print — a printed copy works exactly like the original at a bank or franchise. This page does not fetch that PDF; it checks your number's format, copies it, and opens SSGC's own page, because MyBillPak's live lookup covers only the 11 PITC electricity companies.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Take the 10-digit customer number from an old bill — ten digits, no letters, unchanged month to month.",
+          "Enter it in the Check Bill tab above, then open the official SSGC bill page and paste it there.",
+          "Download or print the PDF duplicate and confirm the billing period and amount payable.",
+          "Keep one printed copy with your records so the customer number is never lost again.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Sui_Southern_Gas_Company_Headquarters.jpg/960px-Sui_Southern_Gas_Company_Headquarters.jpg",
+        alt: "Sui Southern Gas Company headquarters building",
+        caption: "Sui Southern Gas Company headquarters. Photo: Ahsanullah2015, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 601,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "When the SSGC portal rejects your number" },
+      {
+        type: "paragraph",
+        text: "A rejected search usually means the wrong number was typed: the meter serial number looks official but the portal will not accept it, and neither will an electricity reference number from a KE or HESCO bill. Recheck the ten digits against the paper bill, watching for a zero read as the letter O. If every old bill has been lost, call 1199 or 021-99021000 with your CNIC and the exact address of the connection, or visit a Customer Facilitation Centre with your original CNIC; the number also appears on your meter card and original connection contract.",
+      },
+      { type: "heading", level: 2, text: "Reading the charges on an SSGC bill" },
+      {
+        type: "paragraph",
+        text: "Southern gas bills carry fixed charges set by OGRA notification: from 1 July 2025, Rs 600 a month for protected consumers, Rs 1,500 for non-protected consumers up to 1.5 hm3 and Rs 3,000 above that, plus Rs 40 meter rent, with per-unit slab rates that change by notification — your own bill is the final word on what applies to your connection. Pay the duplicate at any bank or franchise, and if the amount looks wrong, raise it on 1199 before the due date rather than after. The same number is the emergency line: if you smell gas, leave the house first and call 1199 from outside.",
+      },
       {
         type: "links",
         items: [
@@ -502,6 +617,8 @@ export const routes: RouteRecord[] = [
           { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
           { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Gas Bills", href: "/gas-bills/" },
+          { label: "SNGPL and SSGC duplicate gas bill guide", href: "/guides/sngpl-ssgc-duplicate-gas-bill/" },
         ],
       },
     ],
@@ -560,6 +677,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "wasa-lahore",
       },
+      { type: "heading", level: 2, text: "WASA Lahore bill check online with your account number" },
+      {
+        type: "paragraph",
+        text: "Lahore residents searching for a WASA Lahore duplicate bill online need exactly one detail: the 8-digit account number printed at the top of any old water bill. The duplicate-bill search at cms.wasalhr.pk/DuplicateBill/searchBill asks for nothing else — no CNIC, no name, no address search exists — which is why keeping one old bill, or a photo of it, matters so much. MyBillPak's live checker covers the 11 PITC electricity companies only, and WASA Lahore keeps its own billing records, so the tab above formats and copies your number, then opens WASA's official search for the actual bill.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Read the 8-digit account number from the top of an old WASA Lahore bill.",
+          "Type it in the Check Bill tab above and open the official WASA search page.",
+          "Paste the number there and open the duplicate bill for the current period.",
+          "Check the amount and due date, then save or print a copy for payment.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Badshahi_mosque_of_Lahore%2C_Pakistan.jpg/960px-Badshahi_mosque_of_Lahore%2C_Pakistan.jpg",
+        alt: "The Badshahi Mosque in Lahore",
+        caption: "The Badshahi Mosque, Lahore. Photo: Zapata1000, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 595,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "If the WASA Lahore site is down or the number is lost" },
+      {
+        type: "paragraph",
+        text: "The WASA website goes down for maintenance from time to time, and a dead page does not mean a dead bill. Send your account number on WASA Lahore's WhatsApp at 0334-1334470, call 1334 for the amount due, or pay with the Raast QR code printed on your last bill while the site recovers. If the account number itself is lost, look in the saved billers of the bank app you paid with, or on an old payment receipt — those records carry the same eight digits the search needs.",
+      },
+      { type: "heading", level: 2, text: "Paying a Lahore water bill and disputing an amount" },
+      {
+        type: "paragraph",
+        text: "Payment routes for a WASA Lahore bill include the ePay Punjab app, JazzCash and Easypaisa, your bank app through 1Bill, a bank counter, and the Raast QR code printed on the bill itself. Do not let an incorrect bill sit unpaid while you argue about it: since June 2026, WASA has sent FIR warnings with bills more than a month overdue, so if the amount looks wrong, call 1334 before paying and ask for a correction, with your last few bills and receipts ready to quote.",
+      },
       {
         type: "links",
         items: [
@@ -567,6 +718,8 @@ export const routes: RouteRecord[] = [
           { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
           { label: "WASA Multan Bill", href: "/wasa-multan-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Water Bills", href: "/water-bills/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -624,6 +777,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "wasa-rwp",
       },
+      { type: "heading", level: 2, text: "WASA Rawalpindi bill check online using your C-Code" },
+      {
+        type: "paragraph",
+        text: "Rawalpindi does billing differently from the other WASAs: instead of a plain account number, your bill carries a C-Code — one letter followed by digits, up to 10 characters in total, such as A123456789. That code is the key to the duplicate-bill search on wasarwp.gop.pk, and the letter must be typed in capitals exactly as printed. MyBillPak cannot read WASA Rawalpindi's records, since its live lookup is limited to the 11 PITC electricity companies; this page checks your C-Code's shape, copies it, and opens the official WASA Rawalpindi site where the bill itself appears.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find the C-Code on an old bill and note the leading letter as carefully as the digits.",
+          "Enter it in the Check Bill tab above, keeping the letter in capitals.",
+          "Open wasarwp.gop.pk from the tab and paste the code into the bill search.",
+          "Use the print view on WASA's site and save the bill as a PDF from your browser.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Rawalpindi_Saddar.jpg/960px-Rawalpindi_Saddar.jpg",
+        alt: "Saddar area of Rawalpindi",
+        caption: "Saddar, Rawalpindi. Photo: Idontknow1213, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 531,
+        variant: "card",
+      },
+      { type: "heading", level: 2, text: "Cantonment homes: check whose bill you actually hold" },
+      {
+        type: "paragraph",
+        text: "A Rawalpindi address does not always mean a WASA bill. In cantonment areas such as Chaklala and Westridge, the water bill may come from the Cantonment Board instead, and a Cantonment Board number will never work in WASA's C-Code search. Before troubleshooting a failed lookup, read the authority printed at the top of your bill — that one line decides which portal, and which helpline, applies to your home. If the bill really is WASA's and the code still fails, compare it character by character with the paper copy; a lowercase letter or a swapped digit is the usual culprit.",
+      },
+      { type: "heading", level: 2, text: "Paying, tankers and complaints in Rawalpindi" },
+      {
+        type: "paragraph",
+        text: "A WASA Rawalpindi duplicate bill can be paid through the ePay Punjab app, JazzCash or Easypaisa, your bank app through 1Bill, or at a bank counter with the printed copy. The helpline on 1334 covers more than billing: it is also how you book a water tanker (bowser) for your area when supply runs short, or you can visit the Consumer Care Center at Liaquat Bagh in person. Quote your C-Code on every call so the operator opens the right connection record first time.",
+      },
       {
         type: "links",
         items: [
@@ -631,6 +818,8 @@ export const routes: RouteRecord[] = [
           { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
           { label: "WASA Gujranwala Bill", href: "/wasa-gujranwala-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Water Bills", href: "/water-bills/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -688,6 +877,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "wasa-fsd",
       },
+      { type: "heading", level: 2, text: "WASA Faisalabad bill check online, step by step" },
+      {
+        type: "paragraph",
+        text: "Anyone typing “WASA Faisalabad bill check online” into a search engine wants the Duplicate Bill page on wasafaisalabad.gop.pk — and the 10-digit account number that unlocks it. That number sits near the top of every bill with your name and address, and Faisalabad bills may label it the account number, the consumer number or the reference number; all three labels mean the same ten digits. It belongs to the property's water connection, so it stays constant month after month. MyBillPak does not fetch Faisalabad water bills — its live lookup covers the 11 PITC electricity companies only — so the tab above copies your number and opens WASA's official page for the bill itself.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Copy the 10-digit number from the top of an old bill, whichever label it carries.",
+          "Enter it in the Check Bill tab above and open wasafaisalabad.gop.pk from there.",
+          "Paste the number into the Duplicate Bill search and open the current bill.",
+          "Confirm the billing period and amount, then save a copy before paying.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Faisalabad_Canal_way2.jpg/960px-Faisalabad_Canal_way2.jpg",
+        alt: "A canal in Faisalabad",
+        caption: "A canal in Faisalabad, the city WASA Faisalabad serves. Photo: MughalSultanAli, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "Lost bills and failed searches in Faisalabad" },
+      {
+        type: "paragraph",
+        text: "If every paper bill has disappeared, the account number usually survives somewhere digital: old payment receipts and the saved billers list in the bank app you paid with both carry it. Failing that, call 1334 or visit the WASA revenue office for your area with your CNIC and address, and staff can trace the connection. A search that returns nothing with a number you trust is worth one careful retype — ten digits exactly, no spaces — before assuming the record is missing, because a single wrong digit points at a different property or none at all.",
+      },
+      { type: "heading", level: 2, text: "Paying your Faisalabad water bill and reporting problems" },
+      {
+        type: "paragraph",
+        text: "WASA Faisalabad serves the city including Jinnah Colony, Madina Town, Peoples Colony and Samanabad, with its head office near Allied Hospital on Jail Road. Bills are paid through the ePay Punjab app, JazzCash or Easypaisa, your bank app through 1Bill, or at a bank counter with the printed duplicate. For no water, a blocked sewer or a billing dispute, call 1334 with your account number ready, message WASA Faisalabad on WhatsApp at 0321-9991334, or use the complaint form on wasafaisalabad.gop.pk — and note any complaint number you are given.",
+      },
       {
         type: "links",
         items: [
@@ -695,6 +918,8 @@ export const routes: RouteRecord[] = [
           { label: "WASA Rawalpindi Bill", href: "/wasa-rawalpindi-bill/" },
           { label: "WASA Multan Bill", href: "/wasa-multan-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Water Bills", href: "/water-bills/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -752,6 +977,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "wasa-multan",
       },
+      { type: "heading", level: 2, text: "WASA Multan bill check online: mind the slash" },
+      {
+        type: "paragraph",
+        text: "Multan's water bill number has a shape no other WASA uses: three digits, a forward slash, then six digits — for example 001/000006. The online bill page at cms.wasamultan.gop.pk/online_bill expects that exact pattern, slash included, which makes the humble slash the most important character on the bill. MyBillPak's checker cannot open Multan's records, because its live lookup is restricted to the 11 PITC electricity companies; the Check Bill tab above keeps the slash in place, copies the full number, and opens WASA Multan's official page where the duplicate bill is shown.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Read the account number from an old bill exactly as printed, slash and all.",
+          "Type it in the Check Bill tab above — three digits, slash, six digits.",
+          "Open the WASA Multan online bill page and paste the number there.",
+          "Open the duplicate, note the 17-digit 1Link PSID on it, and save a copy.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Shah_Rukn-e-Alam_Shrine.jpg/960px-Shah_Rukn-e-Alam_Shrine.jpg",
+        alt: "The tomb of Shah Rukn-e-Alam in Multan",
+        caption: "The tomb of Shah Rukn-e-Alam, Multan. Photo: Tahsin Shah, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
+        variant: "card",
+      },
+      { type: "heading", level: 2, text: "Why Multan lookups return nothing" },
+      {
+        type: "paragraph",
+        text: "The commonest reason a WASA Multan search comes back empty is a missing slash: typed as nine plain digits, the number no longer matches the pattern the portal searches by. The second reason is a digit copied from the wrong line of the bill, so compare the whole string against the paper copy before retrying. If the bill itself is lost, the complaint and billing helpline on 1334 is the starting point, and the head office at 316A Shamsabad Colony, Multan — open Monday to Saturday, 9 am to 4 pm, office line 061-9330051 — handles account problems in person.",
+      },
+      { type: "heading", level: 2, text: "Paying a Multan water bill and filing complaints" },
+      {
+        type: "paragraph",
+        text: "Payment runs on the 17-digit 1Link PSID printed on your duplicate bill: pay through ePay Punjab on any mobile banking app, Easypaisa, JazzCash, or over the counter at a 1Link bank branch. For service complaints, the Complaint Management System at cms.wasamultan.gop.pk lets you sign up with your CNIC without dashes, your mobile number and your WASA account number, then file and follow the complaint online. Emergencies should skip the form entirely and go straight to 1334.",
+      },
       {
         type: "links",
         items: [
@@ -759,6 +1018,8 @@ export const routes: RouteRecord[] = [
           { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
           { label: "WASA Gujranwala Bill", href: "/wasa-gujranwala-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Water Bills", href: "/water-bills/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -816,6 +1077,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "wasa-gujranwala",
       },
+      { type: "heading", level: 2, text: "WASA Gujranwala bill check online with two ways in" },
+      {
+        type: "paragraph",
+        text: "Gujranwala's bill page at onlinebill.wasagujranwala.gop.pk is more forgiving than most: it searches by the 6-digit account number printed on your bill, and the same page carries a second box for the registration number, in the form 00/00-000000, for anyone who has that number instead. Either identifier opens the same connection record. What the page cannot do is search by CNIC or name, so an old bill or payment receipt remains the surest source. MyBillPak does not fetch Gujranwala water bills — its live lookup covers the 11 PITC electricity companies only — so this page copies your number and hands you to WASA's official search.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Take the 6-digit account number from your bill, or the registration number if that is what you have.",
+          "Enter it in the Check Bill tab above and open the official Gujranwala bill page.",
+          "Paste the number into the matching box — account number or registration number.",
+          "Open the duplicate bill, check the period and amount, and keep a copy.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/City_housing_Gujranwala_block_c.jpg/960px-City_housing_Gujranwala_block_c.jpg",
+        alt: "Homes in City Housing, Gujranwala",
+        caption: "City Housing, Gujranwala \u2014 homes of the kind WASA Gujranwala supplies with water. Photo: Faraz Ishfaq Shah, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "When a Gujranwala search finds nothing" },
+      {
+        type: "paragraph",
+        text: "A blank result with a six-digit number usually means one digit was misread from a faded bill, or the registration number was typed into the account-number box. Swap boxes before giving up, and copy the registration number with its slashes and dash exactly as printed. If both numbers are lost with the bill, a payment receipt or your bank app's saved billers may still hold the account number; otherwise the helpline on 1334 and the WASA office in X-Block, Peoples Colony, Gujranwala, are the places that can trace a connection.",
+      },
+      { type: "heading", level: 2, text: "Paying and complaining in Gujranwala" },
+      {
+        type: "paragraph",
+        text: "Once the duplicate is open, pay through the ePay Punjab app, JazzCash or Easypaisa, your bank app through 1Bill, or at a bank counter with the printed bill. Complaints about supply, sewerage or billing go to 1334, to WhatsApp on 0330-0001334, or in person at one of the six complaint centres across the city. Whichever route you choose, write down the complaint number you are given — it is the reference that lets you chase the case if the first visit does not fix it.",
+      },
       {
         type: "links",
         items: [
@@ -823,6 +1118,8 @@ export const routes: RouteRecord[] = [
           { label: "WASA Rawalpindi Bill", href: "/wasa-rawalpindi-bill/" },
           { label: "WASA Faisalabad Bill", href: "/wasa-faisalabad-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Water Bills", href: "/water-bills/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -880,6 +1177,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "kwsc",
       },
+      { type: "heading", level: 2, text: "KWSC Karachi bill check online with your consumer number" },
+      {
+        type: "paragraph",
+        text: "Karachi's water bill now comes from the Karachi Water and Sewerage Corporation, and the online check on kwsc.gos.pk under Get Your Bill asks for a 12-character consumer number that starts with a letter — KWSC's own example is H0020635000A. The number is printed on any old paper bill as Consumer # or Consumer No, belongs to the property rather than the person paying, and needs no account or login to view. MyBillPak cannot fetch Karachi water bills, since its live lookup covers the 11 PITC electricity companies only; the tab above copies your consumer number and opens KWSC's official page.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Copy all 12 characters from an old bill, starting with the letter.",
+          "Enter the number in the Check Bill tab above and open kwsc.gos.pk from there.",
+          "Paste it into Get Your Bill and open the current bimonthly bill.",
+          "Check the billing period, amount and 12-month payment history shown with it.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Clifton_Beach_karachi.jpg/960px-Clifton_Beach_karachi.jpg",
+        alt: "Clifton Beach (Seaview) in Karachi",
+        caption: "Clifton Beach (Seaview), Karachi. Photo: Humayun Hasan, CC BY-SA 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 338,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "Old KWSB bills, and the “check your consumer ID” error" },
+      {
+        type: "paragraph",
+        text: "Long-time Karachi residents may still hold bills from the Karachi Water and Sewerage Board: KWSB was renamed KWSC, but your consumer number and bill history are unchanged, and an old KWSB bill works exactly like a new KWSC one. If the portal answers “please check your consumer ID”, the typed number does not match a KWSC account — look for a missing letter, a zero typed as the letter O, or an extra space, and retype against the paper bill. Remember too that KWSC bills bimonthly, once every two months, so a missing month is normal rather than a lost bill.",
+      },
+      { type: "heading", level: 2, text: "Paying a Karachi water bill" },
+      {
+        type: "paragraph",
+        text: "The bill page itself offers the quickest route: press Pay Via JazzCash at the top of the bill on kwsc.gos.pk and pay from a JazzCash account, while the bill lists the other payment details for anyone paying differently. Because billing is bimonthly, each bill covers a longer period than a monthly utility bill, so check the period dates before querying the amount. For account problems the consumer number cannot solve, KWSC's helpline is 1339 — quote the full 12 characters so staff open the right property record.",
+      },
       {
         type: "links",
         items: [
@@ -887,6 +1218,8 @@ export const routes: RouteRecord[] = [
           { label: "WASA Rawalpindi Bill", href: "/wasa-rawalpindi-bill/" },
           { label: "Suthra Punjab Bill", href: "/suthra-punjab-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Water Bills", href: "/water-bills/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -985,6 +1318,20 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "The sanitation fee is not added to your electricity, gas or water bill — it is a separate bill with its own PSID. Water supply, sewerage and drainage are still your city's WASA (helpline 1334), while missed rubbish collection and other sanitation complaints go to Suthra Punjab on 1139.",
       },
+      { type: "heading", level: 2, text: "Before you pay: three checks on your Suthra challan" },
+      {
+        type: "paragraph",
+        text: "A Suthra Punjab challan is only as good as the PSID typed into the payment app, so pause on three details first: all 20 digits copied without a gap, the billing month matching the month you mean to pay, and the service category matching your property. Pay through the ePay Punjab app or web portal, or JazzCash and Easypaisa under Government Payments — and never hand cash to field staff, because manual cash collection is prohibited. If the bill never arrived or the amount looks wrong, the toll-free citizen helpline is 1139, and the QR code printed on the bill opens the official verification page.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Cul-de-sac_at_the_End_of_Narrow_Streets%2C_Delhi_Gate%2C_Lahore%2C_Punjab%2C_Pakistan.jpg/960px-Cul-de-sac_at_the_End_of_Narrow_Streets%2C_Delhi_Gate%2C_Lahore%2C_Punjab%2C_Pakistan.jpg",
+        alt: "A narrow street near Delhi Gate in the Walled City of Lahore, Punjab",
+        caption: "A street near Delhi Gate, Walled City Lahore, Punjab. Photo: AnoshNadeemButt, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
+        variant: "card",
+      },
       {
         type: "links",
         items: [
@@ -994,6 +1341,7 @@ export const routes: RouteRecord[] = [
           { label: "KWSC Karachi Bill", href: "/kwsc-karachi-bill/" },
           { label: "WASA Multan Bill", href: "/wasa-multan-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Water Bills", href: "/water-bills/" },
         ],
       },
     ],
@@ -1063,6 +1411,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "ptcl",
       },
+      { type: "heading", level: 2, text: "PTCL bill check online: DBill versus Bill Inquiry" },
+      {
+        type: "paragraph",
+        text: "PTCL gives its customers two different online doors, and knowing which one you need saves a frustrating loop. DBill at dbill.ptcl.net.pk produces the printable duplicate bill as a PDF, using your phone number without the area code plus your 10-digit Account ID. Bill Inquiry on ptcl.com.pk simply shows the amount due, using your area code and phone number or the Account ID. The Account ID is printed on every bill, usually in the top right corner next to your phone number, and stays the same every month. MyBillPak fetches neither — its live lookup covers the 11 PITC electricity companies only — so this page copies your details and opens PTCL's official service.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find the 10-digit Account ID in the top right of an old PTCL bill or billing email.",
+          "Enter your phone number without the area code — in Lahore and Karachi, keep the leading 3 of the landline number.",
+          "Open DBill from the tab above and paste both details to get the duplicate PDF.",
+          "Only need the amount? Use Bill Inquiry on ptcl.com.pk or the UPTCL app instead.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/PTCL_building_on_I.I._Chundrigar_Road_in_Karachi.jpg/960px-PTCL_building_on_I.I._Chundrigar_Road_in_Karachi.jpg",
+        alt: "The PTCL building on I. I. Chundrigar Road, Karachi",
+        caption: "The PTCL building on I. I. Chundrigar Road, Karachi. Photo: Khigrapher, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 416,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "Lost Account ID, or a portal that will not open" },
+      {
+        type: "paragraph",
+        text: "An Account ID can be recovered without an old bill: call the PTCL helpline on 1218 with your registered phone number and CNIC, and after verification they will give you the ID, or use the Know your Account ID option on the eBill Registration page. If DBill itself does not open, that is not a dead end either — Bill Inquiry on ptcl.com.pk shows the amount due, and the UPTCL app reaches the same bill under Bill Inquiry and Payment, then D-Bill. Both routes read the same account, so the figure should agree whichever you use.",
+      },
+      { type: "heading", level: 2, text: "Paying a PTCL bill" },
+      {
+        type: "paragraph",
+        text: "Payment options are wide: the UPTCL app, ptcl.com.pk by Visa, MasterCard or UnionPay card, your bank's mobile app, and Easypaisa, JazzCash or UPaisa. Whichever channel you choose, the Account ID is the reference that must be exact, because it — not the phone number alone — ties the payment to the right connection. Keep the digital receipt until the next bill confirms the payment landed, and raise any mismatch on 1218 with the receipt and Account ID ready.",
+      },
       {
         type: "links",
         items: [
@@ -1070,6 +1452,8 @@ export const routes: RouteRecord[] = [
           { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
           { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Internet Bills", href: "/internet-bills/" },
+          { label: "StormFiber Bill", href: "/stormfiber-bill/" },
         ],
       },
     ],
@@ -1127,6 +1511,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "nayatel",
       },
+      { type: "heading", level: 2, text: "Nayatel bill check online with User ID and NTL number" },
+      {
+        type: "paragraph",
+        text: "A Nayatel bill is tied to two identifiers printed at the top-right of your invoice, under the Nayatel logo: your User ID, the login handle created at installation such as isb_john, and your NTL number, Nayatel's own account number for the connection. The good news for anyone who just wants this month's figure is that the current bill can be checked without logging in — Nayatel's online bill payment page asks for the User ID and NTL number, and Review Details loads the amount and due date. Full billing history sits behind the Customer Portal login at customer.nayatel.com. MyBillPak never asks for your password; it copies your ID and opens Nayatel's official page.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Read your User ID and NTL number from the top-right of an invoice or installation receipt.",
+          "Enter the User ID in the Check Bill tab above and open Nayatel's official page.",
+          "For the current bill only, enter User ID plus NTL number and press Review Details.",
+          "For past bills and payments, sign in to the Customer Portal instead.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Optical_fiber_connectors-optical_patch_cable-01ASD.jpg/960px-Optical_fiber_connectors-optical_patch_cable-01ASD.jpg",
+        alt: "Optical fibre connectors on a patch cable",
+        caption: "Optical fibre connectors and patch cable. Photo: Asurnipal, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 845,
+        variant: "inset",
+      },
+      { type: "heading", level: 2, text: "Forgot your Nayatel User ID or password?" },
+      {
+        type: "paragraph",
+        text: "The User ID was sent in the welcome email and SMS when the connection was installed, and Nayatel's monthly bill alert SMS carries it too, so a search of your message inbox often recovers it faster than any form. The Customer Portal login page also has Forgot User ID? and Forgot Password? links for a proper reset. If none of that works, the helpline on 1441 can identify the account. Nayatel serves Islamabad, Rawalpindi, Faisalabad, Peshawar, Gujranwala, Sargodha, Multan, Muzaffargarh, Lahore and Sialkot, so quote your city and connection address when you call.",
+      },
+      { type: "heading", level: 2, text: "Paying a Nayatel bill" },
+      {
+        type: "paragraph",
+        text: "Pay by card in the Customer Portal or the My Nayatel app, or through your bank's mobile app, Easypaisa or JazzCash using your NTL number as the reference. Because the no-login check shows only the current bill, anyone disputing an older charge should sign in and pull the full history before calling, so the conversation starts from the same numbers on both sides. Keep the payment confirmation until the next invoice shows a zero brought-forward balance.",
+      },
       {
         type: "links",
         items: [
@@ -1134,6 +1552,8 @@ export const routes: RouteRecord[] = [
           { label: "AJK Electricity Bill", href: "/ajk-electricity-bill/" },
           { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Internet Bills", href: "/internet-bills/" },
+          { label: "StormFiber Bill", href: "/stormfiber-bill/" },
         ],
       },
     ],
@@ -1191,6 +1611,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "stormfiber",
       },
+      { type: "heading", level: 2, text: "StormFiber bill check online: your mobile number is the key" },
+      {
+        type: "paragraph",
+        text: "StormFiber does not issue a separate account ID for bill checks — the mobile number you registered with the company is your portal username at my.stormfiber.com. That makes the registered number worth protecting: change it without updating StormFiber and the login, the bill alerts and the password reset all point at a phone you no longer hold. Every bill lives behind your own account login, so there is no public page where a stranger can type a number and see your charges. MyBillPak never asks for your password; this page simply takes you to StormFiber's official portal.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Check your email first — StormFiber emails a copy of every bill to your registered address automatically.",
+          "Open my.stormfiber.com from the tab above and sign in with your registered mobile number.",
+          "Open the current invoice and confirm the amount and due date before paying.",
+          "Bills are generated on the 1st of the month and due on or before the 10th.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Home_Gateway_and_Wi-Fi_Router.jpg/960px-Home_Gateway_and_Wi-Fi_Router.jpg",
+        alt: "A home gateway and Wi-Fi router",
+        caption: "A home gateway and Wi-Fi router. Photo: Project Kei, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 1200,
+        variant: "inset",
+      },
+      { type: "heading", level: 2, text: "Due dates, late charges and a forgotten password" },
+      {
+        type: "paragraph",
+        text: "StormFiber's calendar is fixed: generated on the 1st, due by the 10th, with a late payment surcharge after the due date and disconnection possible if non-payment continues — so a bill discovered late should be paid the same day, not at the weekend. A forgotten password is reset from the login page's “Forgot your password?” link, verified by a code sent to your mobile. If that fails, call the helpline on 111-1-78676 with your city code in front, and have the registered number ready so the agent can find the account.",
+      },
+      { type: "heading", level: 2, text: "Paying a StormFiber bill" },
+      {
+        type: "paragraph",
+        text: "Inside the portal you can pay by debit or credit card; outside it, the NayaPay app works, MCB branches accept the MF-71 slip, and the wallets have dedicated paths — JazzCash under Pay Bills, then Internet, then StormFiber, and Easypaisa under Bill Payment, then Internet, then StormFiber. After paying close to the due date, keep the receipt or screenshot until the portal shows the invoice settled, because that proof is what support will ask for if a surcharge appears anyway.",
+      },
       {
         type: "links",
         items: [
@@ -1198,6 +1652,8 @@ export const routes: RouteRecord[] = [
           { label: "Nayatel Bill", href: "/nayatel-bill/" },
           { label: "Transworld Bill", href: "/transworld-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Internet Bills", href: "/internet-bills/" },
+          { label: "WorldCall Bill", href: "/worldcall-bill/" },
         ],
       },
     ],
@@ -1254,6 +1710,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "transworld",
       },
+      { type: "heading", level: 2, text: "Transworld bill check online in the Self-Care portal" },
+      {
+        type: "paragraph",
+        text: "Transworld Home is a prepaid service — you pay in advance, then use the connection — which changes what a “bill check” means: the important figure is often your remaining balance and paid-up period, not an amount owed after the fact. Bills and invoices live behind your own login in the Self-Care portal at customer.transworld-home.com, which holds the last 3 months of invoices. Your Customer ID, printed on your Transworld bill and in the welcome email from installation, is the identifier that ties the account together. MyBillPak never asks for your password; it copies your Customer ID and opens Transworld's official portal.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find your Customer ID on an old bill or in the installation welcome email.",
+          "Enter it in the Check Bill tab above and open the Self-Care portal.",
+          "Sign in there and open your invoices — the portal keeps the last 3 months.",
+          "If the service has stopped, check the remaining balance before anything else.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/TWA-Cables.jpg/960px-TWA-Cables.jpg",
+        alt: "Transworld Associates cables in Pakistan",
+        caption: "Transworld Associates cables in Pakistan. Photo: Tes.marketing, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 643,
+        variant: "card",
+      },
+      { type: "heading", level: 2, text: "When Transworld stops working or the ID is lost" },
+      {
+        type: "paragraph",
+        text: "On a prepaid connection, a sudden stoppage is most often a missed payment rather than a fault, so the balance check in Self-Care is the first diagnostic, ahead of restarting equipment or booking a technician. A lost Customer ID can be recovered by calling the helpline on 1837 with your registered mobile number ready. A forgotten portal password resets through the forgot-password link on the Self-Care login page, following the reset email; if that email never arrives, 1837 is again the route that resolves it.",
+      },
+      { type: "heading", level: 2, text: "Paying Transworld and keeping the connection alive" },
+      {
+        type: "paragraph",
+        text: "Payment is by card in the Self-Care portal, or through the payment options Transworld lists inside the portal itself. Because the service is prepaid, paying a day or two before the paid period ends is the difference between an uninterrupted connection and an avoidable outage — set the reminder from the invoice date rather than from memory. Keep each payment confirmation until the next invoice appears, so any balance dispute starts with evidence in hand.",
+      },
       {
         type: "links",
         items: [
@@ -1261,6 +1751,7 @@ export const routes: RouteRecord[] = [
           { label: "Nayatel Bill", href: "/nayatel-bill/" },
           { label: "StormFiber Bill", href: "/stormfiber-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Internet Bills", href: "/internet-bills/" },
         ],
       },
     ],
@@ -1317,6 +1808,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "worldcall",
       },
+      { type: "heading", level: 2, text: "WorldCall bill check online in My Portal" },
+      {
+        type: "paragraph",
+        text: "WorldCall customers check bills inside My Portal at worldcall.net.pk, and the login asks for three things: your city, your customer username or account ID, and your password. All three were set when the connection was installed and appear on your WorldCall bill or in the welcome message from that time. There is no public lookup — every bill sits behind the account login, and the WorldCall app shows the same bill as the portal. MyBillPak never asks for your password; this page copies your customer ID and opens WorldCall's official portal for the sign-in itself.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Take your customer username or account ID from an old bill or the welcome message.",
+          "Enter it in the Check Bill tab above and open My Portal from there.",
+          "Choose your city, sign in with your password, and open the current bill.",
+          "Prefer the phone? The WorldCall app shows the identical bill after sign-in.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Cable_TV_Box_%2849045039997%29.jpg/960px-Cable_TV_Box_%2849045039997%29.jpg",
+        alt: "A cable TV box with a coaxial cable line in",
+        caption: "A cable TV box with coaxial line in. Photo: Tony Webster from Minneapolis, Minnesota, United States, CC BY 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "card",
+      },
+      { type: "heading", level: 2, text: "Forgotten password or a missing customer ID" },
+      {
+        type: "paragraph",
+        text: "A forgotten password resets through the forgot-password link on the My Portal login page, using the account details WorldCall already holds for you. If the customer username itself is lost, call the helpline on 111-111-965 with an old bill in hand — the bill carries the identifiers the agent needs to locate the connection. Choosing the wrong city at login is a quieter trap: the same username can exist in the system while the city selection points the search elsewhere, so confirm the city matches the connection address before resetting anything.",
+      },
+      { type: "heading", level: 2, text: "Paying a WorldCall bill" },
+      {
+        type: "paragraph",
+        text: "Pay by card in My Portal or the WorldCall app, or through the payment options WorldCall lists inside the portal. Paying from within the signed-in account has one quiet advantage: the payment is attached to the account automatically, with no customer ID to mistype. If you pay through any other channel, copy the username or account ID character for character and keep the receipt until the portal balance reflects the payment.",
+      },
       {
         type: "links",
         items: [
@@ -1324,6 +1849,8 @@ export const routes: RouteRecord[] = [
           { label: "Nayatel Bill", href: "/nayatel-bill/" },
           { label: "StormFiber Bill", href: "/stormfiber-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Internet Bills", href: "/internet-bills/" },
+          { label: "Transworld Bill", href: "/transworld-bill/" },
         ],
       },
     ],
@@ -1377,6 +1904,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "wi-tribe",
       },
+      { type: "heading", level: 2, text: "Wi-Tribe bill check: what still works, honestly" },
+      {
+        type: "paragraph",
+        text: "This page exists because people still search for a Wi-Tribe bill portal — and the honest answer is that there isn't one. Wi-Tribe's customer portal no longer exists: portal.wi-tribe.pk does not resolve, the company's PTA licence was revoked in October 2021, and the brand was later acquired and repositioned as a web-hosting and ISP-information site. It no longer operates as a customer ISP with a bill portal, so any site offering a Wi-Tribe online bill check is guessing. MyBillPak lists no portal link here, because a guessed link would be worse than none.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Find your Customer ID on an old Wi-Tribe bill — it was issued at installation.",
+          "Text that Customer ID to 9143, Wi-Tribe's own SMS short code, and wait for the reply.",
+          "Check your registered email for the monthly bill if the SMS brings nothing.",
+          "Still stuck? Call the helpline on 111-187-423 with your Customer ID ready.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/NBN-Fixed-Wireless-ODU.jpg/960px-NBN-Fixed-Wireless-ODU.jpg",
+        alt: "An external fixed-wireless broadband antenna unit",
+        caption: "A fixed-wireless outdoor antenna unit. Photo: Groogle, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 1200,
+        variant: "inset",
+      },
+      { type: "heading", level: 2, text: "The old SMS codes and what they were for" },
+      {
+        type: "paragraph",
+        text: "When Wi-Tribe was operating, bills were checked with the Customer ID by SMS: texting the ID to 9143 returned the bill, and texting USE to 9143 checked data usage. Those codes are the only self-service route that ever existed alongside the dead portal, which is why they are the first thing to try. If there is no reply, do not keep paying into a service you cannot verify — call 111-187-423, ask for a complaint number if the question is not resolved, and keep that number with your old bills.",
+      },
+      { type: "heading", level: 2, text: "Protecting yourself after a provider disappears" },
+      {
+        type: "paragraph",
+        text: "A defunct provider leaves two risks behind: old dues claimed by someone you cannot verify, and lookalike websites harvesting Customer IDs and payments. Pay nothing to a page that merely claims to be Wi-Tribe's new portal, and treat any demand for payment as unproven until the helpline confirms it against your Customer ID. Keep your last bills and payment receipts; if a genuine balance question ever arises, that paper trail is your evidence. For a working connection today, the other internet providers linked below all run live bill portals.",
+      },
       {
         type: "links",
         items: [
@@ -1388,6 +1949,7 @@ export const routes: RouteRecord[] = [
             label: "PTA — Pakistan Telecommunication Authority (the regulator that revoked Wi-Tribe's licence)",
             href: "https://www.pta.gov.pk",
           },
+          { label: "Internet Bills", href: "/internet-bills/" },
         ],
       },
     ],
@@ -1445,6 +2007,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "jazz",
       },
+      { type: "heading", level: 2, text: "Jazz postpaid bill check by SMS, WhatsApp and app" },
+      {
+        type: "paragraph",
+        text: "Jazz postpaid customers searching for an online bill page should know first that no public Jazz web page exists where you type a number and see your bill. The bill is tied to your 11-digit Jazz mobile number starting with 03, and Jazz checks it through channels tied to that number: the free *1111# SMS, WhatsApp, and the Jazz World app, where the same number is your login. Jazz also sends a bill SMS every month to the registered number, so the amount and due date are usually already in your messages. MyBillPak never asks for your password or OTP; online payment, as opposed to checking, lives at jazz.com.pk/bill-payments.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Dial *1111# from your Jazz number — Jazz texts the postpaid bill free, with amount and due date.",
+          "Or message Jazz on WhatsApp at 0300-3008000 from your registered number and ask for your bill.",
+          "Or open the Jazz World app, signed in with the same number, and read the bill there.",
+          "Check the monthly bill SMS in your inbox before assuming the bill is missing.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Pakistan_Khyber_Pass_IMG_9826.jpg/960px-Pakistan_Khyber_Pass_IMG_9826.jpg",
+        alt: "Cellular and telecommunications towers at the Khyber Pass, Pakistan",
+        caption: "Cellular and telecommunications towers at the Khyber Pass. Photo: Anthony Maw, CC BY 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "When the Jazz bill SMS does not arrive" },
+      {
+        type: "paragraph",
+        text: "The usual cause is dialling from the wrong SIM: *1111# must be dialled from the Jazz number itself, not from a second connection in a dual-SIM phone. If the code still brings nothing, WhatsApp on 0300-3008000 and the Jazz World app read the same account independently of SMS delivery. If none of the three shows a bill, call the helpline on 111 and ask whether a bill has been generated for the cycle at all — that answer separates a delivery problem from a billing problem.",
+      },
+      { type: "heading", level: 2, text: "Paying a Jazz postpaid bill" },
+      {
+        type: "paragraph",
+        text: "Pay at jazz.com.pk/bill-payments or jazz.com.pk/postpay/payment-option, inside the Jazz World app, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number as the reference. Because the number itself identifies the account, one wrong digit pays a stranger's bill, so read the confirmation screen's name and amount before approving. Keep the payment receipt until the next bill SMS confirms the balance cleared.",
+      },
       {
         type: "links",
         items: [
@@ -1452,6 +2048,7 @@ export const routes: RouteRecord[] = [
           { label: "Telenor Bill", href: "/telenor-bill/" },
           { label: "Ufone Bill", href: "/ufone-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -1539,6 +2136,25 @@ export const routes: RouteRecord[] = [
           ["Ufone", "*124#", "333"],
         ],
       },
+      { type: "heading", level: 2, text: "Reading your Zong bill and fixing a missing SMS" },
+      {
+        type: "paragraph",
+        text: "A Zong postpaid bill is tied to your 11-digit number starting with 03, and the My Zong app — signed in with that same number — puts the current bill, due date and usage on its home screen. Zong also sends a bill SMS every month to the registered number, so a missing message is a delivery hiccup rather than a missing bill: open the app first, dial *222# for your balance, or use the postpaid page at zong.com.pk/postpaid. If none of those shows the bill, the helpline is 310. Pay in the app, on the postpaid page, or through your bank app, Easypaisa or JazzCash using your mobile number — and check the name on the confirmation screen before approving, because the number alone decides whose bill gets paid.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Zong_headquarters_Islamabad.jpg/960px-Zong_headquarters_Islamabad.jpg",
+        alt: "Zong headquarters in Islamabad, Pakistan",
+        caption: "Zong headquarters, Islamabad. Photo: Pakieditor, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 506,
+        variant: "wide",
+      },
+      { type: "heading", level: 2, text: "Zong balance code versus the full postpaid bill" },
+      {
+        type: "paragraph",
+        text: "The *222# code and the app answer different questions, and mixing them up causes needless worry. The code returns your balance \u2014 a quick figure for the moment you dial \u2014 while the My Zong app and the postpaid page show the generated bill itself, with its due date and usage breakdown. If the two seem to disagree, trust the bill in the app for what must be paid and by when, and treat the balance code as a snapshot. Anyone paying for a family member should confirm the number on the confirmation screen, because Zong credits the account attached to that number.",
+      },
       {
         type: "links",
         items: [
@@ -1546,6 +2162,7 @@ export const routes: RouteRecord[] = [
           { label: "Telenor Bill", href: "/telenor-bill/" },
           { label: "Ufone Bill", href: "/ufone-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -1606,6 +2223,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "telenor",
       },
+      { type: "heading", level: 2, text: "Telenor postpaid bill check in the My Telenor app" },
+      {
+        type: "paragraph",
+        text: "A Telenor postpaid bill belongs to your 11-digit mobile number starting with 03, and that number is also your sign-in for the My Telenor app, where the current bill, due date and usage sit on the home screen. Telenor sends a bill SMS every month to the registered number as well, and the postpaid page at telenor.com.pk/postpaid offers a browser route to the same account. Dialling *444# from the Telenor number checks your balance when the full bill is more than you need. MyBillPak never asks for your password or OTP — the check happens on Telenor's own channels.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the My Telenor app and sign in with your 11-digit number to see bill, due date and usage.",
+          "No app handy? Dial *444# from your Telenor number for the balance.",
+          "In a browser, open telenor.com.pk/postpaid and check the bill there.",
+          "Look for the monthly bill SMS in your inbox before chasing a missing bill.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Telenor_Pakistan_SalesService.JPG/960px-Telenor_Pakistan_SalesService.JPG",
+        alt: "A Telenor Pakistan sales and service centre",
+        caption: "A Telenor Pakistan sales and service centre. Photo: John Matthews, CC BY-SA 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 600,
+        variant: "card",
+      },
+      { type: "heading", level: 2, text: "When the Telenor bill SMS never comes" },
+      {
+        type: "paragraph",
+        text: "A missing SMS does not mean a missing bill: the app home screen is generated from the account itself, not from the message, so it stays reliable when SMS delivery fails. If the app does not show a bill either, dial *444# to confirm the account state, then call the helpline on 345 and ask whether the bill for this cycle has been generated. Calling from the Telenor number itself helps, because the agent can see the account attached to the line you are calling from.",
+      },
+      { type: "heading", level: 2, text: "Paying a Telenor postpaid bill" },
+      {
+        type: "paragraph",
+        text: "Pay in the My Telenor app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number. Since the number is the account reference, verify the name and amount on the confirmation screen before you approve — a single wrong digit settles someone else's bill while yours keeps ageing. Keep the receipt until the next month's bill or SMS shows the payment reflected.",
+      },
       {
         type: "links",
         items: [
@@ -1613,6 +2264,7 @@ export const routes: RouteRecord[] = [
           { label: "Zong Bill", href: "/zong-bill/" },
           { label: "Ufone Bill", href: "/ufone-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -1669,6 +2321,40 @@ export const routes: RouteRecord[] = [
         type: "handoff",
         provider: "ufone",
       },
+      { type: "heading", level: 2, text: "Ufone postpaid bill check in the My Ufone app" },
+      {
+        type: "paragraph",
+        text: "Ufone postpaid billing hangs on your 11-digit mobile number starting with 03: the same number signs you in to the My Ufone app, where the current bill, due date and usage appear on the home screen, and it is the number Ufone sends a bill SMS to every month. The postpaid page at ufone.com/postpaid gives a browser route, while dialling *124# from the Ufone number checks the balance when a quick figure is enough. MyBillPak never asks for your password or OTP; every check above runs on Ufone's own channels.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the My Ufone app, sign in with your number, and read the bill on the home screen.",
+          "For balance only, dial *124# from your Ufone number.",
+          "In a browser, open ufone.com/postpaid and check the bill there.",
+          "Search your SMS inbox for the monthly bill message before reporting it missing.",
+        ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ufone_Tower%2C_Islamabad_%28cropped%29.jpg/960px-Ufone_Tower%2C_Islamabad_%28cropped%29.jpg",
+        alt: "The Ufone Tower in Islamabad",
+        caption: "The Ufone Tower, Islamabad. Photo: King Eliot, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 2064,
+        variant: "inset",
+      },
+      { type: "heading", level: 2, text: "If the Ufone bill SMS does not arrive" },
+      {
+        type: "paragraph",
+        text: "Treat a missing SMS as a delivery problem until proven otherwise: the app reads the account directly, so if the bill is there, billing is healthy and only the message failed. If the app shows nothing, dial *124# for the balance, then call the helpline on 333 — ideally from the Ufone number itself, so the agent opens the right account immediately — and ask whether this cycle's bill has been generated yet.",
+      },
+      { type: "heading", level: 2, text: "Paying a Ufone postpaid bill" },
+      {
+        type: "paragraph",
+        text: "Pay in the My Ufone app, on the postpaid page, or through your bank's mobile app, Easypaisa or JazzCash using your mobile number as the reference. Read the confirmation screen carefully: with a number-only reference, one mistyped digit pays another customer's bill and leaves yours outstanding. Hold on to the payment receipt until the following bill confirms the amount was credited.",
+      },
       {
         type: "links",
         items: [
@@ -1676,6 +2362,7 @@ export const routes: RouteRecord[] = [
           { label: "Zong Bill", href: "/zong-bill/" },
           { label: "Telenor Bill", href: "/telenor-bill/" },
           { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
+          { label: "Utility helplines and complaint numbers", href: "/guides/utility-helplines-complaint-numbers/" },
         ],
       },
     ],
@@ -1763,6 +2450,15 @@ export const routes: RouteRecord[] = [
           "Enter the registered owner's 13-digit CNIC without dashes, or the chassis number from the registration book.",
           "Complete the security code and read the challan — the violation, the photo, the amount and the PSID.",
         ],
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Traffic_jam_at_MM_ALAM_Road.jpg/960px-Traffic_jam_at_MM_ALAM_Road.jpg",
+        alt: "Traffic on M. M. Alam Road, Lahore, Pakistan",
+        caption: "Traffic on M. M. Alam Road, Lahore. Photo: Jugni, CC BY-SA 3.0, via Wikimedia Commons.",
+        width: 900,
+        height: 557,
+        variant: "wide",
       },
       {
         type: "heading",
@@ -1914,6 +2610,15 @@ export const routes: RouteRecord[] = [
           "Choose Vehicle Number or CNIC and type it without dashes.",
           "Enter the captcha, press Verify Challan, and read the violation, the photo and the amount.",
         ],
+      },
+      {
+        type: "image",
+        src: "https://upload.wikimedia.org/wikipedia/commons/d/d0/City_Boulevard_%28Islamabad%2C_Pakistan%29.jpg",
+        alt: "Jinnah Avenue in Islamabad",
+        caption: "Jinnah Avenue, Islamabad. Photo: Shubert Ciencia, CC BY 2.0, via Wikimedia Commons.",
+        width: 858,
+        height: 595,
+        variant: "wide",
       },
       {
         type: "heading",
@@ -2076,6 +2781,15 @@ export const routes: RouteRecord[] = [
         text: "Open the e-Pay Punjab app, choose Excise & Taxation, then Token Tax, and enter the registration number. The app shows the amount due; generate the PSID and pay it through internet or mobile banking, an ATM, JazzCash or Easypaisa, or over the counter at a bank. Save the receipt — the payment reflects on the MTMIS record, so a later check shows it as paid.",
       },
       {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Eden_Heights_on_Jail_Road_Lahore.jpg/960px-Eden_Heights_on_Jail_Road_Lahore.jpg",
+        alt: "A busy road, Jail Road, in Lahore, Pakistan",
+        caption: "Jail Road, Lahore. Photo: alipk33, CC BY-SA 2.0, via Wikimedia Commons.",
+        width: 900,
+        height: 675,
+        variant: "card",
+      },
+      {
         type: "heading",
         level: 2,
         text: "Punjab token tax rates 2026–27",
@@ -2226,6 +2940,15 @@ export const routes: RouteRecord[] = [
       {
         type: "paragraph",
         text: "Since 16 February 2026, Sindh number plates are linked to the owner's CNIC under the Provincial Motor Vehicles (Amendment) Act 2024, and the seller may keep the plate when the car is sold. That makes the chassis number — not the plate — the car's real identity. When you buy, trust the chassis number stamped on the body over anything on the plate.",
+      },
+      {
+        type: "image",
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Karachi_street_scene.jpg/960px-Karachi_street_scene.jpg",
+        alt: "People and traffic in Karachi, Pakistan",
+        caption: "People and traffic in Karachi. Photo: Jan Kranendonk, CC BY-SA 4.0, via Wikimedia Commons.",
+        width: 900,
+        height: 601,
+        variant: "card",
       },
       {
         type: "heading",
