@@ -100,22 +100,6 @@ export function InstitutionPage(): ReactElement {
         </p>
       </section>
 
-      {/* Verified article body */}
-      {content.length > 0 && (
-        <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
-          <ContentBlocks blocks={content} />
-        </section>
-      )}
-
-      {/* In-content schematic diagram — sample only, fictitious
-          numbers. Shown where it helps the user find the input the
-          official portal asks for. */}
-      {inst.diagram ? (
-        <Suspense fallback={null}>
-          <DiagramFigure id={inst.diagram} />
-        </Suspense>
-      ) : null}
-
       {/* Primary CTA — the verified official portal (or the app, where
           the service has no website, or an internal next step where the
           page is a guide hub). Never a MyBillPak-hosted check. */}
@@ -187,6 +171,22 @@ export function InstitutionPage(): ReactElement {
             {inst.officialUrl}
           </p>
         </section>
+      ) : null}
+
+      {/* Verified article body */}
+      {content.length > 0 && (
+        <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
+          <ContentBlocks blocks={content} />
+        </section>
+      )}
+
+      {/* In-content schematic diagram — sample only, fictitious
+          numbers. Shown where it helps the user find the input the
+          official portal asks for. */}
+      {inst.diagram ? (
+        <Suspense fallback={null}>
+          <DiagramFigure id={inst.diagram} />
+        </Suspense>
       ) : null}
 
       {/* FAQs */}
