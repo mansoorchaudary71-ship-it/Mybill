@@ -90,7 +90,9 @@ export function buildHead(route: RouteRecord | undefined): string {
   const canonical = route?.canonical ?? `${SITE_URL}/`;
   const ogTitle = route?.ogTitle ?? title;
   const ogDescription = route?.ogDescription ?? description;
-  const ogImage = `${SITE_URL}/og-default.png`;
+  const ogImage = route?.ogImage
+    ? `${SITE_URL}${route.ogImage}`
+    : `${SITE_URL}/og-default.png`;
   const lines = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,

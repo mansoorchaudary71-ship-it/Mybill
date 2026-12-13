@@ -38,6 +38,7 @@ const DiagramFigure = lazy(() =>
       return (
         <figure className="space-y-2">
           <div
+            {...(d.alt ? { role: "img", "aria-label": d.alt } : {})}
             className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-line bg-surface shadow-sm [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
             dangerouslySetInnerHTML={{ __html: d.svg }}
           />
@@ -77,7 +78,7 @@ export function InstitutionPage(): ReactElement {
     <div className="space-y-8">
       {/* Header: H1 + badges + owning department */}
       <section className="pt-2 space-y-3">
-        <h1 className={H1_CLASS}>{inst.name}</h1>
+        <h1 className={H1_CLASS}>{inst.h1 ?? inst.name}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${
@@ -88,17 +89,38 @@ export function InstitutionPage(): ReactElement {
           >
             {inst.mode === "A" ? "Instant Check" : "Official Portal"}
           </span>
-          <span className="inline-flex items-center rounded-full bg-oneui-sky-soft px-3 py-1 text-xs font-semibold text-oneui-sky-text">
-            {categoryLabel(inst.category)}
-          </span>
+          {!inst.hideCategoryBadge && (
+            <span className="inline-flex items-center rounded-full bg-oneui-sky-soft px-3 py-1 text-xs font-semibold text-oneui-sky-text">
+              {categoryLabel(inst.category)}
+            </span>
+          )}
           <span className="inline-flex items-center rounded-full bg-surface-2 border border-line px-3 py-1 text-xs font-medium text-ink-2">
             {inst.dept}
           </span>
         </div>
         <p className="text-[15px] leading-relaxed text-ink-2 max-w-[68ch]">
-          {inst.blurb}
+          {inst.sections ? (inst.intro[0] ?? inst.blurb) : inst.blurb}
         </p>
       </section>
+
+      {/* Quick-facts box (long-form guides only) */}
+      {inst.quickFacts && inst.quickFacts.length > 0 && (
+        <section
+          aria-label="Quick facts"
+          className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 shadow-sm"
+        >
+          <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {inst.quickFacts.map((f) => (
+              <div key={f.label} className="flex flex-col">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-3">
+                  {f.label}
+                </dt>
+                <dd className="text-[15px] font-medium text-ink">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* Primary CTA — the verified official portal (or the app, where
           the service has no website, or an internal next step where the
@@ -142,16 +164,13 @@ export function InstitutionPage(): ReactElement {
           aria-label="Official portal"
           className="rounded-2xl border border-slate-200/80 dark:border-line bg-surface p-6 text-center space-y-2"
         >
-          <h2 className="text-lg font-semibold text-ink">
-            {inst.isInfoOnly || inst.isGuideOnly
-              ? `Visit the official ${inst.shortName} website`
-              : `Proceed to the official ${inst.shortName} portal`}
-          </h2>
-          <p className="text-sm text-ink-2 max-w-[60ch] mx-auto">
-            {inst.isInfoOnly || inst.isGuideOnly
-              ? "The check itself happens on the department's own website — MyBillPak only explains how to use it."
-              : "You will leave MyBillPak and open the department's own official portal in a new tab."}
-          </p>
+          {!inst.ctaLabel && (
+            <h2 className="text-lg font-semibold text-ink">
+              {inst.isInfoOnly || inst.isGuideOnly
+                ? `Visit the official ${inst.shortName} website`
+                : `Proceed to the official ${inst.shortName} portal`}
+            </h2>
+          )}
           <div className="pt-2">
             <a
               href={inst.officialUrl}
@@ -160,16 +179,25 @@ export function InstitutionPage(): ReactElement {
               className="btn-gradient inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2 text-sm font-semibold text-white shadow-oneui transition-all hover:brightness-[1.06]"
             >
               <span>
-                {inst.isInfoOnly || inst.isGuideOnly
-                  ? `Visit Official ${inst.shortName} Website`
-                  : `Proceed to Official ${inst.shortName} Portal`}
+                {inst.ctaLabel ??
+                  (inst.isInfoOnly || inst.isGuideOnly
+                    ? `Visit Official ${inst.shortName} Website`
+                    : `Proceed to Official ${inst.shortName} Portal`)}
               </span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
-          <p className="text-xs text-ink-3 font-mono-tabular break-all">
-            {inst.officialUrl}
+          <p className="text-sm text-ink-2 max-w-[60ch] mx-auto">
+            {inst.ctaNote ??
+              (inst.isInfoOnly || inst.isGuideOnly
+                ? "The check itself happens on the department's own website — MyBillPak only explains how to use it."
+                : "You will leave MyBillPak and open the department's own official portal in a new tab.")}
           </p>
+          {!inst.hideCtaUrl && (
+            <p className="text-xs text-ink-3 font-mono-tabular break-all">
+              {inst.officialUrl}
+            </p>
+          )}
         </section>
       ) : null}
 
@@ -193,9 +221,17 @@ export function InstitutionPage(): ReactElement {
       {faq.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
-            Frequently asked questions about {inst.shortName}
+            {inst.faqHeading ??
+              `Frequently asked questions about ${inst.shortName}`}
           </h2>
           <ContentBlocks blocks={[{ type: "faq", items: faq }]} />
+        </section>
+      )}
+
+      {/* After-FAQ blocks (long-form guides: related programmes) */}
+      {inst.afterFaq && inst.afterFaq.length > 0 && (
+        <section className="bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 sm:p-8">
+          <ContentBlocks blocks={inst.afterFaq} />
         </section>
       )}
 

@@ -81,7 +81,8 @@ export function useSeo(route: RouteRecord | undefined): void {
       route?.ogDescription ?? description,
     );
     upsertMeta("og:url", { property: "og:url" }, canonical);
-    upsertMeta("og:image", { property: "og:image" }, OG_IMAGE);
+    const ogImage = route?.ogImage ? `${SITE_URL}${route.ogImage}` : OG_IMAGE;
+    upsertMeta("og:image", { property: "og:image" }, ogImage);
     upsertMeta("og:site_name", { property: "og:site_name" }, "MyBillPak");
     upsertMeta("og:locale", { property: "og:locale" }, "en_PK");
     upsertMeta(
@@ -99,7 +100,7 @@ export function useSeo(route: RouteRecord | undefined): void {
       { name: "twitter:description" },
       route?.ogDescription ?? description,
     );
-    upsertMeta("twitter:image", { name: "twitter:image" }, OG_IMAGE);
+    upsertMeta("twitter:image", { name: "twitter:image" }, ogImage);
     upsertMeta("theme-color", { name: "theme-color" }, "#2FB457");
     upsertLinkCanonical(canonical);
     upsertJsonLd(route?.jsonLd ?? []);

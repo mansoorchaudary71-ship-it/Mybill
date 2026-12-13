@@ -20,6 +20,7 @@
  */
 
 import type { HubInstitution } from "./hubTypes";
+import { HIMMAT_FLOW_DIAGRAM } from "./diagrams";
 
 const EVIDENCE = "hub-v2-audit-pak-punjab-2026-12-10.md, Punjab table";
 
@@ -402,6 +403,13 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "Punjab Bait-ul-Maal is the route many families look for when a one-time crisis — a medical bill, a daughter's marriage, or a sudden loss of income — cannot wait for a monthly programme. Its help spans one-time cash assistance, marriage grants, medical help and monthly stipends, and the case is decided by the district committee rather than by the website itself, so registering online is the start of the process, not the decision.",
       "The registration details matter more than they look: division, district and tehsil place your case with the right district committee, and the password you choose is what you will log in with alongside your CNIC, so it should be written down somewhere safe at home. Anyone who cannot manage the online form still has the mobile app and the district office as alternatives. Related Punjab support worth comparing before applying includes Punjab Zakat assistance, the Rehmat Card for widows and orphan children, and the Himmat Card for persons with disabilities, because each has its own eligibility route.",
     ],
+    introLink: {
+      before: "Persons with disabilities assessed as not fit to work may instead qualify for the ",
+      label: "Himmat Card Punjab",
+      href: "/institution/himmat-card-punjab/",
+      after: ", a quarterly Rs 10,500 stipend registered through DPMIS.",
+    },
+    lastUpdated: "2026-12-13",
     photo: {
       src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Delhi_Gate_Lahore_Walled_City.jpg/960px-Delhi_Gate_Lahore_Walled_City.jpg",
       alt: "Delhi Gate in the Walled City of Lahore",
@@ -471,90 +479,344 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
     slug: "himmat-card-punjab",
     path: "/institution/himmat-card-punjab/",
     portal: "punjab",
-    name: "Himmat Card Punjab — Disability Registration (DPMIS)",
+    name: "Himmat Card Punjab",
     shortName: "Himmat Card",
-    dept: "Punjab Social Protection Authority (PSPA)",
+    dept: "Punjab Social Welfare & Bait-ul-Maal Department",
     category: "municipal",
     mode: "B",
-    officialUrl: "https://dpmis.punjab.gov.pk",
+    officialUrl: "https://dpmis.punjab.gov.pk/himmatcard-verification",
     officialLabel: "dpmis.punjab.gov.pk",
     isNew: true,
     blurb:
-      "The Himmat Card has no separate form — register your disability record on DPMIS at dpmis.punjab.gov.pk and the department shortlists cardholders from it.",
-    title: "Himmat Card Punjab — Disability Support — MyBillPak",
+      "Himmat Card Punjab pays Rs 10,500 every quarter to eligible persons with disabilities through a Bank of Punjab ATM card — register free on DPMIS.",
+    title: "Himmat Card Punjab 2026: Eligibility, Registration & Status",
     description:
-      "Himmat Card Punjab: register your disability record on DPMIS at dpmis.punjab.gov.pk — Rs 10,500 a quarter via Bank of Punjab ATM card.",
+      "Himmat Card Punjab pays Rs 10,500 quarterly to eligible persons with disabilities. Check eligibility, DPMIS registration and status online — free guide.",
+    h1: "Himmat Card Punjab 2026 — Eligibility, DPMIS Registration & Status Check",
+    hideCategoryBadge: true,
+    ctaLabel: "Register or check status on DPMIS",
+    ctaNote:
+      "You are leaving MyBillPak and opening the department's own official portal in a new tab.",
+    hideCtaUrl: true,
+    ogImage: "/og-himmat-card.svg",
+    usesUrdu: true,
+    lastUpdated: "2026-12-13",
+    faqHeading: "Frequently asked questions",
+    quickFacts: [
+      { label: "Amount", value: "Rs 10,500 per quarter" },
+      { label: "Frequency", value: "Every three months" },
+      { label: "Paid via", value: "Bank of Punjab (BOP) ATM card" },
+      {
+        label: "Issuing department",
+        value: "Punjab Social Welfare & Bait-ul-Maal Department",
+      },
+      { label: "Registration portal", value: "DPMIS — dpmis.punjab.gov.pk" },
+      { label: "Helpline", value: "1312" },
+    ],
     intro: [
-      "The Himmat Card gives quarterly financial support of Rs 10,500 to persons with disabilities in Punjab, paid through a Bank of Punjab ATM card. The programme page is pspa.punjab.gov.pk/himmatcard, but the application route is DPMIS — the disability registration system at dpmis.punjab.gov.pk.",
-      "There is no separate Himmat Card form. You register your disability record on DPMIS, and the department shortlists cardholders from those records. You need a CNIC with the disability logo and a disability certificate.",
-      "You can also check eligibility by SMS — send your CNIC to 8123. Older amounts in some guides (Rs 7,500 a quarter, or a Rs 7,000 monthly wazifa) are outdated and do not apply. The helpline is 1312; the PSPA office number 042-99232360 is also published.",
-      "The Himmat Card is for persons with disabilities in Punjab who need regular quarterly support rather than a one-off grant, and its most misunderstood point is the application route: there is no Himmat Card form to buy or download, because the disability record registered on DPMIS is what the department shortlists from. That makes the two documents — a CNIC carrying the disability logo and a disability certificate — the real starting point, and families should sort those out before expecting a card.",
-      "Once shortlisted, the Rs 10,500 quarterly support arrives through a Bank of Punjab ATM card, so the card and its PIN need the same care as any bank card. The SMS eligibility check, CNIC to 8123, is the quick way to confirm where a record stands without travelling to an office. Households comparing Punjab welfare routes may also need Punjab Bait-ul-Maal for crisis help, the Rashan Card for groceries, or Punjab Zakat assistance, each of which runs on separate eligibility.",
+      "The Himmat Card Punjab is a quarterly cash support of Rs 10,500 for persons with disabilities in Punjab who have been assessed as not fit to work. It is issued by the Government of Punjab through the Social Welfare & Bait-ul-Maal Department and paid through a Bank of Punjab ATM card. There is no paid form and no agent: registration is free on the official DPMIS portal, and this guide explains every step.",
     ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Wheelchair_user_at_Star_Cafe_69_Ann_Street_Brisbane.jpg/960px-Wheelchair_user_at_Star_Cafe_69_Ann_Street_Brisbane.jpg",
-      alt: "A wheelchair user at a cafe",
-      caption:
-        "A wheelchair user, shown as an illustration of disability inclusion — this photograph was taken in Brisbane, Australia, not in Punjab. Photo: John Robert McPherson, Wikimedia Commons, CC0.",
-      width: 900,
-      height: 675,
-      variant: "inset",
-      after: 1,
-    },
-    stepsEn: [
-      "Open the DPMIS portal at dpmis.punjab.gov.pk.",
-      "Register your disability record with your CNIC (with the disability logo) and your disability certificate.",
-      "Submit the registration — there is no separate Himmat Card form to fill.",
-      "Wait for the department to shortlist cardholders from the DPMIS records.",
-      "You can also check eligibility by SMS — send your CNIC to 8123.",
+    sections: [
+      {
+        type: "svgFigure",
+        svg: HIMMAT_FLOW_DIAGRAM.svg,
+        alt: HIMMAT_FLOW_DIAGRAM.alt ?? "",
+        caption: HIMMAT_FLOW_DIAGRAM.caption,
+        width: 360,
+        height: 418,
+      },
+      { type: "heading", level: 2, text: "Who is eligible for the Himmat Card?" },
+      {
+        type: "paragraph",
+        text: "Himmat Card eligibility, as published by the department, requires all of the following:",
+      },
+      {
+        type: "list",
+        items: [
+          "Certified as a person with disability by Social Welfare Punjab, with a disability certificate.",
+          "Assessed as \"Not Fit to Work\" by the disability assessment process.",
+          "Not employed in a government or private job.",
+          "Has not recently received a grant from Bait-ul-Maal, Zakat, PSPA, BISP or a similar programme.",
+          "BISP PMT score within the limit set by the department. Check the latest figure on the official portal.",
+          "Basic data — CNIC, address, mobile number, education and experience — updated in DPMIS.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Only a CNIC registered in Punjab qualifies — this is a Punjab programme, not available across Pakistan. Without the disability certificate and \"Not Fit to Work\" assessment, a person cannot be shortlisted. There is no specific age limit; a certified child can be considered through a parent or guardian.",
+      },
+      { type: "heading", level: 2, text: "Documents you need" },
+      {
+        type: "paragraph",
+        text: "Keep these ready before you start Himmat Card online registration:",
+      },
+      {
+        type: "list",
+        items: [
+          "Valid Punjab-registered CNIC (or B-Form for a child), ideally with the disability logo.",
+          "Disability certificate issued by the Social Welfare Department.",
+          "A mobile number that stays with the family — payment SMS goes to it.",
+          "Current address, plus education and experience details.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "An expired CNIC is not accepted, so renew it through NADRA first if it has lapsed.",
+      },
+      { type: "heading", level: 2, text: "How to register on DPMIS" },
+      {
+        type: "paragraph",
+        text: "There is no separate Himmat Card form. Selection is made from the disability record itself, so it must be complete and correct.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open the official DPMIS registration page at dpmis.punjab.gov.pk/register.",
+          "Register the disabled person's CNIC, address, mobile, education and experience.",
+          "Check the certificate details match the department record.",
+          "Submit, and keep the mobile number active for department messages.",
+          "Correct any wrong detail via DPMIS or the district Social Welfare office.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Cards are issued in phases — 40,000, then 25,000, then about 35,000 more. Eligibility does not guarantee a card in the current phase; shortlisting follows the department's criteria and available places. Check the official portal for the latest update.",
+      },
+      { type: "heading", level: 2, text: "How to check Himmat Card status online" },
+      {
+        type: "paragraph",
+        text: "A Himmat Card check online is free and takes about a minute:",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open dpmis.punjab.gov.pk/himmatcard-verification in your browser.",
+          "Enter the disabled person's own 13-digit CNIC number.",
+          "Submit and read the status shown for that record.",
+          "If shortlisted but data is incomplete, update it via DPMIS or the Social Welfare office.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "The portal shows status, not bank balance — check balance at a BOP ATM. Never enter a CNIC on a copycat website; the only official address is dpmis.punjab.gov.pk.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Payment: how the Rs 10,500 quarterly stipend works",
+      },
+      {
+        type: "paragraph",
+        text: "Each cardholder receives Himmat Card 10500 every three months (Rs 42,000 a year) on a Bank of Punjab ATM card, withdrawn at a BOP ATM with the PIN. An SMS with payment details goes to the registered mobile number, so keep it correct in DPMIS.",
+      },
+      {
+        type: "paragraph",
+        text: "Card received but no payment? Wait for the quarterly cycle — a card issued between cycles is paid at the next release. If a full cycle passes with no payment or SMS, call 1312 or visit the district Social Welfare camp office with the original CNIC. An expired CNIC is one known cause: renew it via NADRA, complete biometric verification with a BOP agent, and inform the department.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "Outdated amounts: early 2024 reports mentioned Rs 7,500 per quarter. That figure is outdated — the current official amount is Rs 10,500 per quarter.",
+      },
+      { type: "heading", level: 2, text: "Lost card, wrong data or CNIC problems" },
+      {
+        type: "list",
+        items: [
+          "Lost card: report it to the Social Welfare Department and request a replacement — never pay for a duplicate.",
+          "Wrong data: update it via DPMIS or the Social Welfare office; shortlisted people can still update.",
+          "Expired CNIC: renew it through NADRA; an expired CNIC blocks both eligibility and payment.",
+          "Fingerprint mismatch: update fingerprint data through camp officers and try again.",
+          "Verified but no card: places are limited each phase; you may be considered later. Keep the DPMIS record correct.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Other support for persons with disabilities" },
+      {
+        type: "paragraph",
+        text: "The department also runs an Assistive Devices & Wheelchair Programme — wheelchairs, prosthetics and hearing aids for eligible persons. Ask the district Social Welfare office about availability; provision depends on assessment and stock.",
+      },
+      {
+        type: "richParagraph",
+        segments: [
+          {
+            text: "Households comparing Punjab welfare routes should also read ",
+          },
+          {
+            label: "Punjab Bait-ul-Maal",
+            href: "/institution/punjab-bait-ul-maal/",
+          },
+          { text: " for crisis and medical help, the " },
+          {
+            label: "Punjab Rashan Card",
+            href: "/institution/punjab-rashan-card/",
+          },
+          { text: " for grocery support, and " },
+          {
+            label: "Punjab Zakat assistance",
+            href: "/institution/punjab-zakat-assistance/",
+          },
+          {
+            text: " through the Local Zakat Committee. Each has separate eligibility, and one grant can affect another — read the conditions first.",
+          },
+        ],
+      },
+      { type: "heading", level: 2, text: "Beware of scams" },
+      {
+        type: "list",
+        items: [
+          "Registration, the card and the status check are free. There is no fee at any step.",
+          "There are no agents — nobody can sell a form, a place on the list, or faster payment.",
+          "Never share your ATM PIN, OTP or any password — the department and the bank will never ask for them.",
+          "Trust only dpmis.punjab.gov.pk and swd.punjab.gov.pk — lookalike sites asking for CNIC or money are not official.",
+          "If someone demands payment in the department's name, report it on the helpline 1312.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Roman Urdu guide" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Himmat Card sirf Punjab ke un mazoor afraad ke liye hai jo \"Not Fit to Work\" qarar diye gaye hon.",
+          "Disability certificate aur Punjab ka CNIC (disability logo wala) tayyar rakhein.",
+          "dpmis.punjab.gov.pk/register par record register karein — koi form nahi, registration muft hai.",
+          "Mobile number aur maloomat durust rakhein — shortlisting isi record se hoti hai.",
+          "Status ke liye dpmis.punjab.gov.pk/himmatcard-verification par 13 hindsay wala CNIC darj karein.",
+          "Her teen mah baad Rs 10,500 BOP ATM card mein aate hain; SMS bhi aati hai.",
+          "Koi shakhs fees mange to hargiz na dein — madad ke liye helpline 1312 par call karein.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "اردو میں مختصر رہنمائی",
+        lang: "ur",
+      },
+      {
+        type: "paragraph",
+        lang: "ur",
+        text: "حمت کارڈ پنجاب حکومتِ پنجاب کا سہ ماہی وظیفہ ہے جو ان معذور افراد کو دیا جاتا ہے جنہیں محکمہ سماجی بہبود نے کام کے قابل نہ ہونے کی سند دی ہو۔ ہر اہل فرد کو ہر تین ماہ بعد دس ہزار پانچ سو روپے بینک آف پنجاب کے اے ٹی ایم کارڈ کے ذریعے ملتے ہیں۔ اس کے لیے کوئی الگ فارم نہیں ہے اور رجسٹریشن بالکل مفت ہے۔ اپنا ریکارڈ ڈی پی ایم آئی ایس پورٹل پر درج کریں، شناختی کارڈ پنجاب کا ہونا چاہیے اور معذوری کا سرٹیفکیٹ ضروری ہے۔ حیثیت معلوم کرنے کے لیے سرکاری ویب سائٹ پر اپنا شناختی کارڈ نمبر درج کریں۔ کسی کو فیس نہ دیں اور اپنا پن یا او ٹی پی کسی کو نہ بتائیں۔ مدد کے لیے ہیلپ لائن 1312 پر رابطہ کریں۔",
+      },
     ],
-    stepsUr: [
-      "DPMIS portal dpmis.punjab.gov.pk kholein.",
-      "Apne CNIC (disability logo ke saath) aur disability certificate se apna disability record register karein.",
-      "Registration submit karein — Himmat Card ka koi alag form nahi hai.",
-      "Department ke shortlist ka intezar karein — cardholders DPMIS records se muntakhib kiye jate hain.",
-      "Eligibility SMS se bhi check kar sakte hain — apna CNIC 8123 par bhej dein.",
+    afterFaq: [
+      { type: "heading", level: 2, text: "Related Punjab welfare programmes" },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "More Punjab services are listed on the " },
+          { label: "Punjab Portal hub", href: "/punjab-portal/" },
+          {
+            text: ". The welfare programmes families most often compare with the Himmat Card Punjab are:",
+          },
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          {
+            label: "Punjab Bait-ul-Maal — crisis, medical and marriage help",
+            href: "/institution/punjab-bait-ul-maal/",
+          },
+          {
+            label:
+              "Punjab Rashan Card — grocery support for deserving households",
+            href: "/institution/punjab-rashan-card/",
+          },
+          {
+            label: "Punjab Zakat assistance — via the Local Zakat Committee",
+            href: "/institution/punjab-zakat-assistance/",
+          },
+          {
+            label: "Rehmat Card Punjab — widows and orphan children",
+            href: "/institution/rehmat-card-punjab/",
+          },
+          {
+            label: "BISP 8171 eligibility — federal Kafalat programme check",
+            href: "/institution/bisp-8171-eligibility/",
+          },
+        ],
+      },
     ],
-    inputs: [
-      "CNIC with the disability logo",
-      "Disability certificate",
+    sources: [
+      {
+        label: "Social Welfare Department Himmat Card page",
+        href: "https://swd.punjab.gov.pk/Himmatcard",
+      },
+      { label: "DPMIS FAQs", href: "https://dpmis.punjab.gov.pk/faqs" },
+      {
+        label: "DPMIS registration",
+        href: "https://dpmis.punjab.gov.pk/register",
+      },
+      {
+        label: "DPMIS verification",
+        href: "https://dpmis.punjab.gov.pk/himmatcard-verification",
+      },
     ],
-    warnings: [
-      "There is no separate Himmat Card form. Anyone selling a Himmat Card form or asking for a fee to register you is not genuine — register on DPMIS yourself.",
-      "Older amounts in some guides (Rs 7,500 a quarter, or a Rs 7,000 monthly wazifa) are outdated. The current amount is Rs 10,500 a quarter.",
-      "The support is paid through a Bank of Punjab ATM card — never share your ATM PIN or OTP with anyone.",
-    ],
+    stepsEn: [],
+    stepsUr: [],
+    inputs: [],
+    warnings: [],
     helpline: "1312",
     faqs: [
       {
-        q: "Where do I apply for the Himmat Card?",
-        a: "There is no separate Himmat Card form — you register your disability record on DPMIS at dpmis.punjab.gov.pk and the department shortlists cardholders from it.",
+        q: "Is the Himmat Card only for Punjab?",
+        a: "Yes — only Punjab-registered CNIC holders are eligible. It is not available in other provinces.",
       },
       {
-        q: "What do I need to register for the Himmat Card?",
-        a: "A CNIC with the disability logo and a disability certificate.",
+        q: "Which department issues the Himmat Card?",
+        a: "The Government of Punjab, through the Social Welfare & Bait-ul-Maal Department, via its DPMIS portal.",
       },
       {
-        q: "How much does the Himmat Card pay?",
-        a: "Rs 10,500 a quarter, paid through a Bank of Punjab ATM card.",
+        q: "Can I apply without a disability certificate?",
+        a: "No. The disability certificate and \"Not Fit to Work\" assessment are basic conditions — get the certificate first.",
       },
       {
-        q: "Can I check eligibility by SMS?",
-        a: "Yes — send your CNIC to 8123.",
+        q: "Is there a Himmat Card form?",
+        a: "No. You register on DPMIS and the department shortlists from those records. Anyone selling a form is not genuine.",
       },
       {
-        q: "Why do some guides show a different amount?",
-        a: "Older amounts (Rs 7,500 a quarter, or a Rs 7,000 monthly wazifa) are outdated. The current amount is Rs 10,500 a quarter.",
+        q: "Is the card free?",
+        a: "Yes — registration, the card and the status check are free at every step. Never pay a fee to any person or website.",
+      },
+      {
+        q: "How often is the Himmat Card paid, and how much?",
+        a: "Rs 10,500 every quarter (every three months), loaded onto a Bank of Punjab ATM card.",
+      },
+      {
+        q: "What does \"Not Fit to Work\" mean?",
+        a: "The department's assessment that the disability prevents the person from earning a living. Only they are considered.",
+      },
+      {
+        q: "Who is not eligible?",
+        a: "People fit to work, in a government or private job, recently granted by Bait-ul-Maal, Zakat, PSPA or BISP, above the PMT limit, or without a Punjab CNIC.",
+      },
+      {
+        q: "My CNIC is shortlisted but my data is not updated. What should I do?",
+        a: "Update it via DPMIS or the Social Welfare office — wrong details can block payment messages.",
+      },
+      {
+        q: "How do I update my mobile number?",
+        a: "Via your DPMIS record or the district Social Welfare office. Keep it active for payment SMS.",
+      },
+      {
+        q: "I received the card but no payment. Why?",
+        a: "Payments follow the quarterly cycle; a new card is paid at the next release, with an SMS. If a full cycle passes, call 1312 — an expired CNIC is one known cause.",
+      },
+      {
+        q: "Can I withdraw from any ATM?",
+        a: "Withdraw at a Bank of Punjab ATM with your PIN. DPMIS shows status, not bank balance.",
       },
     ],
     related: [
       "punjab-bait-ul-maal",
       "punjab-rashan-card",
       "punjab-zakat-assistance",
+      "rehmat-card-punjab",
     ],
-    keywords: "Himmat Card Punjab DPMIS disability 8123 PSPA 10500",
-    diagram: "cnic-card",
-    evidence: `${EVIDENCE}, J6 Himmat Card row`,
+    keywords:
+      "Himmat Card Punjab eligibility DPMIS registration status check 10500 disability",
+    evidence:
+      "User brief 2026-12-13; verified 2026-12-13 against swd.punjab.gov.pk/Himmatcard (live) and DPMIS FAQs/verification (crawled copies; DPMIS unreachable from VM)",
   },
   {
     slug: "punjab-zakat-assistance",
@@ -580,6 +842,13 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "Punjab Zakat assistance is meant for deserving households whose need fits one of its named categories — monthly rashan support of Rs 2,000, marriage assistance of Rs 50,000 paid by mobile wallet, education stipends for general and deeni madaris students, or Talif-e-Qalab of Rs 150,000. Because each category has its own amount and purpose, the practical first step is deciding which category your case belongs to before approaching the Local Zakat Committee, rather than asking for general help.",
       "The paper route surprises people used to online portals: the form comes from zakat.punjab.gov.pk or the committee itself, it is filled in with your CNIC details, and it is submitted locally where the committee can judge the case. There is no online submission and no fee, so any website or agent offering to file a Zakat application online for payment is not the department. Eligibility also has a clear boundary — anyone already helped by Bait-ul-Mal, PSPA or BISP is excluded — which is why families already on those programmes should instead check what their existing support covers, while others may compare the Rehmat Card and the Punjab Rashan Card before choosing where to apply.",
     ],
+    introLink: {
+      before: "Persons with disabilities who are not fit to work should also check the ",
+      label: "Himmat Card Punjab",
+      href: "/institution/himmat-card-punjab/",
+      after: ", registered free through the DPMIS portal.",
+    },
+    lastUpdated: "2026-12-13",
     photo: {
       src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Data_Darbar_2.jpg/960px-Data_Darbar_2.jpg",
       alt: "Data Darbar shrine in Lahore",
@@ -1363,6 +1632,13 @@ export const V2_INSTITUTIONS: HubInstitution[] = [
       "The Rashan Card is for Punjab households where groceries are the pressure point: Rs 3,000 a month on a digital card, for families with household income under Rs 50,000 and a PMT score under 35. Because there is no separate Rashan Card form, the real application is registration in the PSER survey at pser.punjab.gov.pk — or in person at a Union Council or e-Khidmat Markaz for anyone who cannot register online — and a family not in the survey cannot be selected however deserving it is.",
       "Eligibility can be checked by SMS with a CNIC to 8123, and the two helplines divide the questions: 1105 for the ration card itself and 0800-02345 for PSER registration problems. One confusion to avoid is the 8070 number, which belongs to farmers' services such as the Livestock Card and does nothing for a ration application. Households that do not meet the PMT or income limits may still fit Punjab Bait-ul-Maal crisis help, Punjab Zakat rashan assistance, or the Himmat Card where disability is involved.",
     ],
+    introLink: {
+      before: "A household member with a certified disability may also qualify for the ",
+      label: "Himmat Card Punjab",
+      href: "/institution/himmat-card-punjab/",
+      after: ", which pays Rs 10,500 every quarter through a Bank of Punjab ATM card.",
+    },
+    lastUpdated: "2026-12-13",
     photo: {
       src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Fruit_and_vegetable_market_Multan_No._2_Mar_06_%2810697007505%29.jpg/960px-Fruit_and_vegetable_market_Multan_No._2_Mar_06_%2810697007505%29.jpg",
       alt: "Fruit and vegetable market in Multan, Punjab",

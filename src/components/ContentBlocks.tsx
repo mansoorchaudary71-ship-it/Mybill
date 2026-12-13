@@ -414,6 +414,45 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                 )}
               </figure>
             );
+          case "richParagraph":
+            return (
+              <p key={i} className="text-[15px] leading-relaxed text-ink-2">
+                {block.segments.map((seg, j) => {
+                  if ("text" in seg) return <span key={j}>{seg.text}</span>;
+                  const internal =
+                    seg.href.startsWith("/") && !seg.href.startsWith("//");
+                  return (
+                    <a
+                      key={j}
+                      href={internal ? toHref(seg.href) : seg.href}
+                      {...(internal
+                        ? {}
+                        : { target: "_blank", rel: "noopener noreferrer" })}
+                      className="font-medium text-oneui-text hover:underline"
+                    >
+                      {seg.label}
+                    </a>
+                  );
+                })}
+              </p>
+            );
+          case "svgFigure":
+            return (
+              <figure key={i} className="space-y-2">
+                <div
+                  role="img"
+                  aria-label={block.alt}
+                  className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-line bg-surface shadow-sm [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+                  style={{ aspectRatio: `${block.width} / ${block.height}` }}
+                  dangerouslySetInnerHTML={{ __html: block.svg }}
+                />
+                {block.caption && (
+                  <figcaption className="text-center text-xs leading-relaxed text-ink-3">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
+            );
           case "handoff":
             // Mode B: validated ID input + save toggle + official-portal
             // button, driven by the registry (src/utils/providers.ts).

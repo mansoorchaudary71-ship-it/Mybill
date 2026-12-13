@@ -74,6 +74,16 @@ export interface HubPortalMeta {
   };
   /** Portal FAQs (only questions the verified facts can answer). */
   faqs: Array<{ q: string; a: string }>;
+  /**
+   * One contextual sentence with an internal link, rendered after the
+   * intro paragraphs (e.g. a backlink to a rewritten institution page).
+   */
+  introLink?: { before: string; label: string; href: string; after: string };
+  /**
+   * Honest last-content-change date (YYYY-MM-DD) for the sitemap
+   * <lastmod>. Set only when the portal page itself changed.
+   */
+  lastUpdated?: string;
 }
 
 export const HUB_PORTALS: HubPortalMeta[] = [
@@ -135,6 +145,14 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       "This portal lists Punjab's government services — land record and Fard through PLRA, e-Stamping, development-authority scheme lists, driving licences, domicile and Dastak doorstep services, PPSC jobs and all nine BISE result boards — alongside the electricity, gas, water and sanitation bills Punjab already checks on MyBillPak.",
       "MyBillPak does not run any of these services. Each institution page explains what the official portal asks for and how to use it, then sends you to the official portal. The five Punjab DISCO bills (LESCO, MEPCO, FESCO, GEPCO, IESCO) are the exception: those are checked live on this site through the official PITC system.",
     ],
+    introLink: {
+      before: "For persons with disabilities, the ",
+      label: "Himmat Card Punjab guide",
+      href: "/institution/himmat-card-punjab/",
+      after:
+        " explains DPMIS registration, eligibility and the quarterly Rs 10,500 payment.",
+    },
+    lastUpdated: "2026-12-13",
     photo: {
       src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Shalimar_Gardens_%40_Lahore_%2815438278928%29.jpg/960px-Shalimar_Gardens_%40_Lahore_%2815438278928%29.jpg",
       alt: "Shalimar Gardens in Lahore, Punjab",
@@ -417,7 +435,8 @@ export type DiagramId =
   | "vehicle-reg-balochistan"
   | "vehicle-reg-kp"
   | "degree-certificate"
-  | "tracking-receipt";
+  | "tracking-receipt"
+  | "himmat-flow";
 
 export const HUB_CATEGORIES: Array<{
   id: HubCategory | "all";
@@ -532,6 +551,49 @@ export interface HubInstitution extends HubCard {
   /** In-content schematic diagram (inline SVG from diagrams.ts), shown
    * where it helps the user find the input the portal asks for. */
   diagram?: DiagramId;
+  /* ---- Opt-in long-form guide extensions (2026-12-13, Himmat Card).
+   * Every field is optional and backward-compatible: pages that set
+   * none of them render exactly as before. ---- */
+  /** Custom H1 (defaults to `name`). */
+  h1?: string;
+  /** Quick-facts box shown between the header and the CTA. */
+  quickFacts?: Array<{ label: string; value: string }>;
+  /**
+   * Custom article body. When set, it replaces the generated
+   * intro/inputs/steps/warnings blocks (intro[0] still renders as the
+   * header lead paragraph) — for full guides whose structure the
+   * template cannot express.
+   */
+  sections?: ContentBlock[];
+  /** Blocks rendered after the FAQ section (e.g. related programmes). */
+  afterFaq?: ContentBlock[];
+  /** Official sources line rendered at the end of the article. */
+  sources?: Array<{ label: string; href: string }>;
+  /**
+   * Real last-edit date (YYYY-MM-DD): drives the WebPage JSON-LD
+   * dateModified, the visible "Last updated" line (with `sources`)
+   * and the sitemap <lastmod>. Honest dates only.
+   */
+  lastUpdated?: string;
+  /** Hide the category badge (e.g. "Municipal & Citizen Portals"). */
+  hideCategoryBadge?: boolean;
+  /** Custom CTA button label (drops the generic CTA heading). */
+  ctaLabel?: string;
+  /** Custom note under the CTA button. */
+  ctaNote?: string;
+  /** Hide the raw official URL printed under the CTA button. */
+  hideCtaUrl?: boolean;
+  /** Per-page og:image, site-relative (defaults to og-default.png). */
+  ogImage?: string;
+  /** Page shows Urdu script (Nastaliq) content. */
+  usesUrdu?: boolean;
+  /** Custom FAQ section heading. */
+  faqHeading?: string;
+  /**
+   * One contextual sentence with an internal link, rendered right
+   * after the intro paragraphs (backlink to a related guide).
+   */
+  introLink?: { before: string; label: string; href: string; after: string };
   /** Verification evidence: file + row, e.g. "hub-verify-pak-punjab-2026-12-10.md, PAK table, PTA DIRBS row". */
   evidence: string;
 }
@@ -550,8 +612,43 @@ export const HUB_DISCLAIMER =
 /* Content + JSON-LD builders                                          */
 /* ------------------------------------------------------------------ */
 
+/** "13 December 2026" from an ISO date, for the visible sources line. */
+function formatIsoDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  return `${d} ${months[m - 1]} ${y}`;
+}
+
+/** Sources + last-updated line appended to long-form guides. */
+function sourcesBlock(inst: HubInstitution): ContentBlock | null {
+  if (!inst.sources || inst.sources.length === 0) return null;
+  const segments: Array<{ text: string } | { label: string; href: string }> =
+    [{ text: "Sources: " }];
+  inst.sources.forEach((s, i) => {
+    if (i > 0) segments.push({ text: ", " });
+    segments.push({ label: s.label, href: s.href });
+  });
+  segments.push({
+    text:
+      `.${inst.lastUpdated ? ` Last updated ${formatIsoDate(inst.lastUpdated)}.` : ""}` +
+      " Check the official portal for the latest update.",
+  });
+  return { type: "richParagraph", segments };
+}
+
 /** Article body for an institution page, as ContentBlocks. */
 export function buildInstitutionBlocks(inst: HubInstitution): ContentBlock[] {
+  // Long-form guide: the custom sections ARE the article (intro[0]
+  // renders as the header lead in InstitutionPage).
+  if (inst.sections) {
+    const blocks = [...inst.sections];
+    const src = sourcesBlock(inst);
+    if (src) blocks.push(src);
+    return blocks;
+  }
   const blocks: ContentBlock[] = [];
   inst.intro.forEach((p, i) => {
     blocks.push({ type: "paragraph", text: p });
@@ -576,6 +673,16 @@ export function buildInstitutionBlocks(inst: HubInstitution): ContentBlock[] {
       width: inst.photo.width,
       height: inst.photo.height,
       variant: inst.photo.variant,
+    });
+  }
+  if (inst.introLink) {
+    blocks.push({
+      type: "richParagraph",
+      segments: [
+        { text: inst.introLink.before },
+        { label: inst.introLink.label, href: inst.introLink.href },
+        { text: inst.introLink.after },
+      ],
     });
   }
   if (inst.indexVerified) {
@@ -635,6 +742,8 @@ export function buildInstitutionBlocks(inst: HubInstitution): ContentBlock[] {
       text: `Helpline: ${inst.helpline}. Helplines are published by the department — never share passwords or OTPs with anyone who calls you claiming to be from the department.`,
     });
   }
+  const src = sourcesBlock(inst);
+  if (src) blocks.push(src);
   return blocks;
 }
 
@@ -664,6 +773,18 @@ export function buildInstitutionJsonLd(
       ],
     },
   ];
+  if (inst.lastUpdated) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: inst.title,
+      description: inst.description,
+      url: `${SITE_URL}${inst.path}`,
+      inLanguage: "en-PK",
+      dateModified: inst.lastUpdated,
+      isPartOf: { "@type": "WebSite", name: "MyBillPak", url: `${SITE_URL}/` },
+    });
+  }
   if (inst.stepsEn.length > 0) {
     out.push({
       "@context": "https://schema.org",
@@ -717,6 +838,9 @@ export function buildInstitutionRecord(
     canonical: `${SITE_URL}${inst.path}`,
     ogTitle: inst.title,
     ogDescription: inst.description,
+    ogImage: inst.ogImage,
+    lastmod: inst.lastUpdated,
+    usesUrdu: inst.usesUrdu,
     jsonLd: buildInstitutionJsonLd(inst, portal),
     kind: "hub",
     component: InstitutionPage,
@@ -727,7 +851,7 @@ export function buildInstitutionRecord(
     ],
     siblings: siblings.length > 0 ? siblings : undefined,
     siblingHeading: `More ${portal.short} services`,
-    heading: inst.name,
+    heading: inst.h1 ?? inst.name,
     content: buildInstitutionBlocks(inst),
     faq: inst.faqs,
     lookup: "informational",
@@ -747,6 +871,7 @@ export function buildPortalRecord(
     canonical: `${SITE_URL}${portal.path}`,
     ogTitle: portal.title,
     ogDescription: portal.description,
+    lastmod: portal.lastUpdated,
     jsonLd: [
       {
         "@context": "https://schema.org",

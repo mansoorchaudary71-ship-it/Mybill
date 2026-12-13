@@ -151,6 +151,29 @@ export type ContentBlock =
       items: Array<{ label: string; href: string }>;
       /** lang "ur" — see the heading block. */
       lang?: "ur";
+    }
+  | {
+      type: "richParagraph";
+      /**
+       * Paragraph with inline links (descriptive anchors in running
+       * text, sources lines). Segments render in order; internal hrefs
+       * navigate through the router, absolute URLs open in a new tab
+       * with rel="noopener noreferrer".
+       */
+      segments: Array<{ text: string } | { label: string; href: string }>;
+    }
+  | {
+      type: "svgFigure";
+      /** Original inline SVG markup (our own artwork, never a
+          department logo or a copied document). Prerendered as-is. */
+      svg: string;
+      /** Descriptive alt text, exposed via role="img" + aria-label. */
+      alt: string;
+      /** Short caption shown under the figure. */
+      caption?: string;
+      /** Intrinsic dimensions — reserved space before paint (CLS). */
+      width: number;
+      height: number;
     };
 
 export type RouteKind = "home" | "hub" | "disco" | "info" | "tool" | "guide";
@@ -174,6 +197,17 @@ export interface RouteRecord {
   ogTitle: string;
   /** og:description — usually the same as `description`. */
   ogDescription: string;
+  /**
+   * Per-route og:image / twitter:image, site-relative (e.g.
+   * '/og-himmat-card.svg'). Omit for the site-wide og-default.png.
+   */
+  ogImage?: string;
+  /**
+   * Honest sitemap <lastmod> (YYYY-MM-DD) — set ONLY where the page's
+   * real last-content-change date is known. Omit elsewhere; the
+   * sitemap never blanket-stamps a build date.
+   */
+  lastmod?: string;
   /**
    * JSON-LD schema objects, one object per <script> block. Must match the
    * visible content (e.g. FAQPage questions must appear on the page).

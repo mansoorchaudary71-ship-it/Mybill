@@ -135,7 +135,12 @@ for (const route of routes) {
 // Sitemap from the real registry (not hand-typed).
 {
   const urls = routes
-    .map((r) => `  <url>\n    <loc>${SITE_URL}${r.path}</loc>\n  </url>`)
+    .map(
+      (r) =>
+        `  <url>\n    <loc>${SITE_URL}${r.path}</loc>${
+          r.lastmod ? `\n    <lastmod>${r.lastmod}</lastmod>` : ""
+        }\n  </url>`,
+    )
     .join("\n");
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +

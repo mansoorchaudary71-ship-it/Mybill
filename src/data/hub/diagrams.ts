@@ -45,6 +45,8 @@ export interface HubDiagram {
   svg: string;
   /** Figure caption shown under the diagram. */
   caption: string;
+  /** Descriptive alt text (role="img" + aria-label) where set. */
+  alt?: string;
 }
 
 const SAMPLE_TAG =
@@ -862,6 +864,59 @@ function trackingReceipt(): HubDiagram {
   };
 }
 
+/* ------------------------------------------------------------------ */
+/* Himmat Card Punjab — process flowchart (original artwork,           */
+/* 2026-12-13). Not a sample document: the five verified steps from    */
+/* DPMIS registration to the quarterly payment.                        */
+/* ------------------------------------------------------------------ */
+
+function himmatFlow(): HubDiagram {
+  const steps: Array<{ title: string; sub: string }> = [
+    { title: "Register on DPMIS", sub: "dpmis.punjab.gov.pk — free, no form" },
+    { title: "Social Welfare verification", sub: "Disability certificate + assessment" },
+    { title: "Shortlisting", sub: "From DPMIS records, phase by phase" },
+    { title: "Himmat Card issued", sub: "Bank of Punjab ATM card" },
+    { title: "Quarterly Rs 10,500", sub: "Every three months, SMS on payment" },
+  ];
+  const boxH = 54;
+  const gap = 30;
+  const top = 14;
+  const height = top * 2 + steps.length * boxH + (steps.length - 1) * gap;
+  const parts: string[] = [
+    `<svg viewBox="0 0 360 ${height}" xmlns="http://www.w3.org/2000/svg" role="img" width="360" height="${height}">`,
+    `<title>Himmat Card Punjab process flowchart</title>`,
+    `<rect x="4" y="4" width="352" height="${height - 8}" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>`,
+  ];
+  steps.forEach((s, i) => {
+    const y = top + i * (boxH + gap);
+    const last = i === steps.length - 1;
+    parts.push(
+      `<rect x="40" y="${y}" width="280" height="${boxH}" rx="12" fill="${last ? "#0D9488" : "#FFFFFF"}" stroke="${last ? "#0D9488" : "#BAE6FD"}" stroke-width="1.5"/>`,
+      `<circle cx="68" cy="${y + boxH / 2}" r="13" fill="${last ? "#FFFFFF" : "#E0F2FE"}"/>`,
+      `<text x="68" y="${y + boxH / 2 + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#0284C7">${i + 1}</text>`,
+      `<text x="92" y="${y + 24}" font-size="14.5" font-weight="700" fill="${last ? "#FFFFFF" : "#0F172A"}">${s.title}</text>`,
+      `<text x="92" y="${y + 42}" font-size="11.5" fill="${last ? "#CCFBF1" : "#64748B"}">${s.sub}</text>`,
+    );
+    if (!last) {
+      const ay = y + boxH;
+      parts.push(
+        `<line x1="180" y1="${ay + 3}" x2="180" y2="${ay + gap - 8}" stroke="#0284C7" stroke-width="2.5"/>`,
+        `<polygon points="172,${ay + gap - 10} 188,${ay + gap - 10} 180,${ay + gap - 1}" fill="#0284C7"/>`,
+      );
+    }
+  });
+  parts.push("</svg>");
+  return {
+    svg: parts.join("\n"),
+    caption:
+      "How the Himmat Card Punjab process works, from DPMIS registration to the quarterly payment.",
+    alt: "Flowchart of the Himmat Card Punjab process: register on DPMIS, Social Welfare verification, shortlisting, Himmat Card issued through Bank of Punjab ATM, then quarterly payment of Rs 10,500.",
+  };
+}
+
+/** Exported for the Himmat guide's prerendered svgFigure block. */
+export const HIMMAT_FLOW_DIAGRAM: HubDiagram = himmatFlow();
+
 export const DIAGRAMS: Record<DiagramId, HubDiagram> = {
   /* Bills */
   "bill-electric": electricBill(),
@@ -1364,4 +1419,5 @@ export const DIAGRAMS: Record<DiagramId, HubDiagram> = {
   }),
   "degree-certificate": degreeCert(),
   "tracking-receipt": trackingReceipt(),
+  "himmat-flow": HIMMAT_FLOW_DIAGRAM,
 };

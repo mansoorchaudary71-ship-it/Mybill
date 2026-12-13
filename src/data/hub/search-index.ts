@@ -856,14 +856,14 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: "Punjab Bait-ul-Maal registration cash help marriage grant medical",
   },
   {
-    name: "Himmat Card Punjab — Disability Registration (DPMIS)",
+    name: "Himmat Card Punjab",
     short: "Himmat Card",
-    dept: "Punjab Social Protection Authority (PSPA)",
+    dept: "Punjab Social Welfare & Bait-ul-Maal Department",
     path: "/institution/himmat-card-punjab/",
     portal: "punjab",
     category: "municipal",
     mode: "B",
-    keywords: "Himmat Card Punjab DPMIS disability 8123 PSPA 10500",
+    keywords: "Himmat Card Punjab eligibility DPMIS registration status check 10500 disability",
   },
   {
     name: "Punjab Zakat & Ushr — Assistance",

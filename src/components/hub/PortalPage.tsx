@@ -252,6 +252,18 @@ export function PortalPage(): ReactElement {
         <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3">
           {portal.intro[1]}
         </p>
+        {portal.introLink && (
+          <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3">
+            {portal.introLink.before}
+            <a
+              href={toHref(portal.introLink.href)}
+              className="font-medium text-oneui-text hover:underline"
+            >
+              {portal.introLink.label}
+            </a>
+            {portal.introLink.after}
+          </p>
+        )}
         <p className="text-sm font-medium text-slate-600 mt-3">
           {cards.length} institutions ·{" "}
           {cards.filter((c) => c.mode === "A").length} instant checks ·{" "}
