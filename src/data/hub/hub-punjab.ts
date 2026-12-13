@@ -38,82 +38,235 @@ const INSTITUTIONS: HubInstitution[] = [
     dept: "Punjab Land Records Authority",
     category: "land",
     mode: "B",
-    officialUrl: "https://onlinefard.punjab-zameen.gov.pk",
-    officialLabel: "onlinefard.punjab-zameen.gov.pk",
+    officialUrl: "https://www.punjab-zameen.gov.pk",
+    officialLabel: "punjab-zameen.gov.pk",
     isNew: true,
     blurb:
-      "Get your Fard (record of rights) online from PLRA — district, tehsil and mauza plus Khasra or Khata number.",
-    title: "PLRA Land Record & Online Fard Punjab — MyBillPak",
+      "Get a PLRA fard in Punjab for record or for sale — online through Punjab Zameen, at an Arazi Record Centre, or through an authorised Arazi Moawin.",
+    title: "PLRA Online Fard Punjab — Record & Sale Fard Guide",
     description:
-      "PLRA online Fard Punjab: get your land record by district, tehsil, mauza and Khasra/Khata number — or in person at 151 Arazi Record Centers.",
+      "Get a PLRA online fard in Punjab for record or sale: Arazi Record Centre, Punjab Zameen app, fee, mutation tracking and complaint route explained step by step.",
+    h1: "PLRA Online Fard Punjab — Fard for Record, Fard for Sale & Mutation",
+    ctaLabel: "Get your fard on PLRA Punjab Zameen",
+    ctaNote:
+      "You are leaving MyBillPak and opening the Punjab Land Records Authority's own official website in a new tab.",
+    hideCtaUrl: true,
+    ogImage: "/og-land-revenue.png",
+    lastUpdated: "2026-12-13",
+    dateLabel: "Last updated",
+    faqHeading: "PLRA fard questions, answered",
+    quickFacts: [
+      { label: "Issuing authority", value: "Punjab Land Records Authority (PLRA)" },
+      { label: "Official website", value: "punjab-zameen.gov.pk" },
+      { label: "Ways to get a fard", value: "Online, Arazi Record Centre, Arazi Moawin" },
+      { label: "Government fee", value: "Rs 50 per khatoni, max Rs 150 per khewat, plus PLRA service charges" },
+      { label: "Helpline", value: "042-111-22-22-77" },
+    ],
     intro: [
-      "The Punjab Land Records Authority (PLRA) keeps the province's land record. Its Online Fard portal at onlinefard.punjab-zameen.gov.pk issues the Fard — the record of rights for a piece of land — and the main PLRA website is punjab-zameen.gov.pk, with the land-records MIS at lrmis.punjab.gov.pk.",
-      "You need the district, tehsil and mauza, plus the Khasra or Khata number (or the owner name) for a Fard, and the mutation number, Khewat, Khasra or CNIC for a mutation check. There are 151 Arazi Record Centers across the province for in-person service, and the Punjab Zameen App as the mobile route. One guide notes there is no real-time mutation tracker — the reliable check is a fresh Fard. E-registration runs at eregistration.punjab-zameen.gov.pk, and the old Record of Rights archive is at rod.pulse.gop.pk.",
-      "People usually come to the PLRA Online Fard portal at a practical moment: before buying or selling a plot, before a registry, or when a family needs to confirm whose name a Khata or Khasra stands in. A fresh Fard answers that question from the current record, which is why it is safer than relying on an old printout kept in a file. If the portal search returns nothing, re-check the district, tehsil and mauza first, then try the owner-name search, because one wrong mauza selection hides an otherwise correct Khasra number.",
-      "For the next step after a Fard, Punjab's related services sit close by: PULSE holds the digitised Record of Rights archives and maps, e-Stamping Punjab generates the Challan 32-A for a deed, and the Board of Revenue Punjab oversees PLRA itself. Keeping the Fard, the mutation position and the stamp challan together makes a property file much easier to follow.",
+      "A fard is Punjab's official land-record extract: it shows a piece of land's area, location and recorded ownership, and the Punjab Land Records Authority (PLRA) issues it for property sales, court cases, loans and ownership verification. PLRA offers three routes — online through its Punjab Zameen service, in person at an Arazi Record Centre after biometric verification, or through an authorised Arazi Moawin centre — and the right route depends first on whether you need the fard only for your own record or for an actual sale.",
     ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/A_busy_wheat_field_in_summer_%28Punjab%2C_Pakistan%29.jpg/960px-A_busy_wheat_field_in_summer_%28Punjab%2C_Pakistan%29.jpg",
-      alt: "A wheat field in Punjab, Pakistan",
-      caption: "A wheat field in Punjab, Pakistan. Photo: AishaSaleemkhan100, CC BY-SA 4.0, via Wikimedia Commons.",
-      width: 900,
-      height: 506,
-      variant: "wide",
-      after: 1,
-    },
-    stepsEn: [
-      "Open the Online Fard portal at onlinefard.punjab-zameen.gov.pk (or punjab-zameen.gov.pk for the main PLRA site).",
-      "Choose your district, tehsil and mauza.",
-      "Enter the Khasra or Khata number — or search by owner name.",
-      "Submit to view the Fard details, and follow the portal to download or print it.",
-      "For a mutation, use the mutation number, Khewat, Khasra or CNIC on the same portal. For in-person service, visit your nearest Arazi Record Center (151 across Punjab).",
+    sections: [
+      { type: "heading", level: 2, text: "PLRA online fard for record vs fard for sale" },
+      {
+        type: "paragraph",
+        text: "PLRA itself separates the fee by purpose — Information Fard or Sale Fard — and that distinction should drive your choice before anything else. An information fard answers a checking question: whose name stands against this khewat or khasra, and what share does the record show? A sale fard supports a transaction, so identity checks matter more and an in-person, biometric route is the safer expectation.",
+      },
+      {
+        type: "table",
+        headers: ["", "Fard for record (information)", "Fard for sale"],
+        rows: [
+          ["Purpose", "Check or keep proof of the recorded ownership", "Support a sale or transfer of the property"],
+          ["Usual route", "PLRA online service or Punjab Zameen app, after logging in and verifying ownership details", "Arazi Record Centre (or authorised Arazi Moawin), with biometric verification"],
+          ["Who should apply", "The recorded owner, verifying their own details digitally", "The owner in person, or a representative holding a Power of Attorney verified by the Sub-Registrar"],
+          ["Before you rely on it", "Confirm the mauza, khewat and khasra match your documents", "Confirm the purpose stated to PLRA is sale, and ask whether a Green Property Certificate is also required for your transaction"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Never treat a dealer's screenshot or an old printout as current proof: records change with every mutation, so work from a freshly issued fard in the seller's name and read the share and remarks yourself.",
+      },
+      { type: "heading", level: 2, text: "Three ways to get a fard: online, Arazi Record Centre, Arazi Moawin" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Online: open punjab-zameen.gov.pk and use the Fard Online service, or use the Punjab Zameen app, which PLRA says lets you manage land records, verify ownership, apply for a fard and track mutation status from your phone. Log in and verify your ownership details digitally, then follow the payment and download steps the service shows.",
+          "Arazi Record Centre (ARC): visit your nearest ARC — or a Dahi Markaz Mall — with your original CNIC and property details. PLRA issues the printed fard after biometric verification, so the person whose record it is should normally attend.",
+          "Arazi Moawin: PLRA has authorised Arazi Moawin franchise centres across all tehsils in Punjab for fard issuance and mutation processing. Find yours through the locator on the PLRA website, which lists each centre's address, contact number and working hours, and confirm the centre is authorised before handing over documents or money.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Only use the official punjab-zameen.gov.pk domain, the Punjab Zameen app, an Arazi Record Centre, or an Arazi Moawin you have confirmed on PLRA's locator. A fard offered through a personal WhatsApp number or an unofficial website is not a PLRA document, however official it looks.",
+      },
+      { type: "heading", level: 2, text: "Documents and fard fee in Punjab" },
+      {
+        type: "paragraph",
+        text: "Keep your original CNIC and property details ready — khewat, khasra or registry reference. A representative needs a Power of Attorney (Mukhtarnama Aam) verified by the Sub-Registrar. One wrong mauza selection hides an otherwise correct khasra number, so copy district, tehsil and mauza exactly as recorded.",
+      },
+      {
+        type: "paragraph",
+        text: "On cost, PLRA's published guidance is that the fee depends on the purpose and is normally Rs 50 per khatoni up to a maximum of Rs 150 per khewat, plus PLRA service charges. Service charges are fixed by PLRA and displayed at franchise locations, and the online service shows its amount before you pay — check that displayed total rather than trusting a figure quoted by an agent or an old guide, because schedules are revised.",
+      },
+      { type: "heading", level: 2, text: "Fard verification: check the document before you trust it" },
+      {
+        type: "list",
+        items: [
+          "Match the basics yourself: owner name, father's or husband's name where shown, mauza, khewat and khasra numbers, area and share — against the registry or previous fard you already hold.",
+          "If the issued fard carries a QR code, scan it and confirm it opens an official punjab-zameen.gov.pk page showing the same record; a code that opens any other website proves nothing.",
+          "Keep the payment receipt and any transaction reference with the fard, so the issuance can be traced if a bank, court or buyer questions it.",
+          "If a seller will not let you obtain or verify a fresh fard, treat that refusal as information in itself and pause the deal.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "PLRA also issues a Green Property Certificate verifying ownership and legal status. Transaction requirements have been changing, so ask your Arazi Record Centre whether your sale or loan needs it as well as, or instead of, a sale fard.",
+      },
+      { type: "heading", level: 2, text: "Mutation (intiqal): processing and status" },
+      {
+        type: "paragraph",
+        text: "A mutation updates the record after a sale, inheritance, gift or other transfer. Arazi Moawin centres can process transfer mutations and the Punjab Zameen app tracks status, but attestation may still need a government office. Afterwards, obtain a fresh fard showing the new owner and check name and share line by line.",
+      },
+      {
+        type: "paragraph",
+        text: "If no mutation shows where you expect one, re-check the district, tehsil, mauza and khewat searched, then ask that tehsil's Arazi Record Centre, taking your registry documents. Never pay anyone promising to 'enter' a mutation outside these channels.",
+      },
+      { type: "heading", level: 2, text: "Land record correction and complaint route" },
+      {
+        type: "paragraph",
+        text: "A CNIC spelling difference, missing heir or wrong share is a record-correction matter, and PLRA states correction may require a government office visit. Take your CNIC and supporting documents — registry, previous fard or inheritance papers — to the Arazi Record Centre.",
+      },
+      {
+        type: "paragraph",
+        text: "For service problems, use the helpline 042-111-22-22-77, PLRA's online complaint portal, or the nearest Arazi Record Center. Online complaints cover land records, disputes and service issues, are logged for monitoring, and can be tracked — keep your complaint reference.",
+      },
+      { type: "heading", level: 2, text: "PLRA vs Board of Revenue vs PULSE — which one do you need?" },
+      {
+        type: "table",
+        headers: ["Body", "What it is for", "Go there when"],
+        rows: [
+          ["PLRA (this page)", "The citizen land-record service: fard issuance, mutation processing, Arazi Record Centres and Arazi Moawin franchises", "You need a fard, a mutation processed or tracked, or a record corrected"],
+          ["Board of Revenue Punjab", "The province's highest revenue authority and revenue judicial forum; PLRA sits within its family of organisations", "Your matter is revenue administration, a revenue-court appeal, or departmental oversight — not a fard counter"],
+          ["PULSE", "The Punjab Urban Land Systems Enhancement project, implemented by the Board of Revenue and PLRA, publishing digitised cadastral maps and record archives", "You want to see the mapped parcel or digitised archive for urban land before buying"],
+        ],
+      },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "In short: fard and mutation work starts with PLRA. For the department behind it, see our " },
+          { label: "Board of Revenue Punjab guide", href: "/institution/board-of-revenue-punjab/" },
+          { text: "; for parcel maps and digitised archives, see " },
+          { label: "PULSE land verification and maps", href: "/institution/pulse-land-verification/" },
+          { text: ". Land in another province follows that province's system — for example " },
+          { label: "Sindh Zameen land record", href: "/institution/sindh-zameen-land-record/" },
+          { text: " or the " },
+          { label: "KP land record and eFard", href: "/institution/kp-land-record-efard/" },
+          { text: "." },
+        ],
+      },
+      { type: "heading", level: 2, text: "Roman Urdu guide: fard kaisay hasil karein" },
+      {
+        type: "list",
+        items: [
+          "Fard sirf record check karne ke liye chahiye to PLRA ki website punjab-zameen.gov.pk par Fard Online service ya Punjab Zameen app istemal karein, jahan login kar ke apni malkiat ki tafseel verify karni hoti hai.",
+          "Zameen bechni hai to sale fard ke liye qareebi Arazi Record Centre jayein; asal CNIC aur khewat, khasra ya registry ki tafseel saath rakhein, kyun ke biometric verification hoti hai.",
+          "Kisi aur ko apni jagah bhejna hai to Sub-Registrar se verified Mukhtarnama Aam zaroor dein, warna fard issue nahi hoga.",
+          "Fee aam tor par Rs 50 fi khatoni, zyada se zyada Rs 150 fi khewat hai, is ke ilawa PLRA service charges lagte hain — payment se pehle screen ya centre par likhi hui kul raqam khud check karein.",
+          "Koi shakhs WhatsApp par fard bhejne ya ghair-rasmi website se fard dilwane ka dawa kare to us par bharosa na karein; shak ho to helpline 042-111-22-22-77 par call karein.",
+        ],
+      },
     ],
-    stepsUr: [
-      "Online Fard portal onlinefard.punjab-zameen.gov.pk kholein (ya PLRA ki main site punjab-zameen.gov.pk).",
-      "Apna zila, tehsil aur mauza muntakhib karein.",
-      "Khasra ya Khata number darj karein — ya malik ke naam se talash karein.",
-      "Submit karein aur Fard ki tafseel dekhein, phir portal se download ya print karein.",
-      "Mutation ke liye usi portal par mutation number, Khewat, Khasra ya CNIC istemal karein. In-person khidmat ke liye qareebi Arazi Record Center jayein (Punjab bhar mein 151 hain).",
+    afterFaq: [
+      { type: "heading", level: 2, text: "Related Punjab land services" },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "Once the fard is settled, a Punjab property transaction usually also needs stamp duty paid through " },
+          { label: "e-Stamping Punjab and Challan 32-A", href: "/institution/e-stamp-paper-punjab/" },
+          { text: ". For the full list of provincial services, return to the " },
+          { label: "Punjab portal hub", href: "/punjab-portal/" },
+          { text: "." },
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "PULSE Punjab land verification and maps", href: "/institution/pulse-land-verification/" },
+          { label: "Board of Revenue Punjab — departments and routing", href: "/institution/board-of-revenue-punjab/" },
+          { label: "Sindh Zameen land record search", href: "/institution/sindh-zameen-land-record/" },
+          { label: "KP land record and eFard", href: "/institution/kp-land-record-efard/" },
+        ],
+      },
     ],
-    inputs: [
-      "Fard: district, tehsil and mauza, plus Khasra or Khata number (or owner name)",
-      "Mutation: mutation number, Khewat, Khasra or CNIC",
-      "Mobile route: Punjab Zameen App",
+    sources: [
+      { label: "PLRA — What is Fard and How to Obtain It", href: "https://punjab-zameen.gov.pk/fardInfo" },
+      { label: "PLRA — Find Authorized Arazi Moawin", href: "https://punjab-zameen.gov.pk/findAraziMoawinInfo" },
+      { label: "PLRA — Punjab Zameen App", href: "https://punjab-zameen.gov.pk/mobileApps" },
+      { label: "PLRA — Lodge Your Complaint", href: "https://punjab-zameen.gov.pk/complaints" },
+      { label: "PLRA — Green Property Certificate", href: "https://punjab-zameen.gov.pk/greenCertificateInfo" },
     ],
-    warnings: [
-      "There is no real-time mutation tracker — if you need the current position, get a fresh Fard rather than relying on an old one.",
-      "Only use the PLRA portals linked here. Anyone offering a Punjab Fard from a different website is not official.",
-    ],
+    stepsEn: [],
+    stepsUr: [],
+    inputs: [],
+    warnings: [],
     helpline: "042-111-22-22-77",
     faqs: [
       {
-        q: "How do I get a Fard online in Punjab?",
-        a: "On the PLRA Online Fard portal at onlinefard.punjab-zameen.gov.pk: choose district, tehsil and mauza, then enter the Khasra or Khata number (or owner name) to view the Fard.",
+        q: "How do I get a PLRA fard online in Punjab?",
+        a: "Use the Fard Online service at punjab-zameen.gov.pk or the Punjab Zameen app: log in, verify your ownership details digitally, and follow the payment and download steps shown. The app also lets you verify ownership and track mutation status.",
       },
       {
-        q: "What do I need for a mutation check?",
-        a: "The mutation number, Khewat, Khasra or CNIC on the PLRA portal. There is no real-time mutation tracker — a fresh Fard is the reliable check.",
+        q: "What is the difference between a fard for record and a fard for sale?",
+        a: "An information fard is for checking or keeping proof of the recorded ownership. A sale fard supports an actual sale or transfer, where identity checks matter more — expect the in-person biometric route at an Arazi Record Centre, and confirm the purpose is recorded as sale.",
       },
       {
-        q: "Can I get a Fard in person?",
-        a: "Yes — at any of the 151 Arazi Record Centers across Punjab. The Punjab Zameen App is the mobile route.",
+        q: "What documents do I need for a fard?",
+        a: "Your original CNIC and property details — khewat, khasra or registry reference. If someone applies on your behalf, they need a Power of Attorney (Mukhtarnama Aam) verified by the Sub-Registrar.",
       },
       {
-        q: "What is the PLRA helpline?",
-        a: "042-111-22-22-77 is the published helpline.",
+        q: "How much does a fard cost in Punjab?",
+        a: "PLRA's guidance: normally Rs 50 per khatoni up to a maximum of Rs 150 per khewat, plus PLRA service charges, with the total depending on the purpose. Check the amount displayed by the online service or centre before paying, as service-charge schedules are revised.",
       },
       {
-        q: "Where is e-registration for property?",
-        a: "At eregistration.punjab-zameen.gov.pk. The old Record of Rights archive is at rod.pulse.gop.pk.",
+        q: "Where is my nearest Arazi Record Centre or Arazi Moawin?",
+        a: "PLRA's website lists Arazi Record Centers and locates authorised Arazi Moawin centres by tehsil, with address and hours — or call 042-111-22-22-77.",
+      },
+      {
+        q: "How can I verify that a fard is genuine?",
+        a: "Check the owner name, mauza, khewat and khasra, area and share against your own documents. If the fard carries a QR code, scan it and confirm it opens an official punjab-zameen.gov.pk page with the same record. Keep the payment receipt and transaction reference with the fard.",
+      },
+      {
+        q: "How do I check my mutation (intiqal) status?",
+        a: "The Punjab Zameen app lets you track mutation status. Arazi Moawin centres can process transfer mutations, though attestation may still need a government office. The final proof is a fresh fard showing the new owner after attestation.",
+      },
+      {
+        q: "My name or share is wrong in the land record. What should I do?",
+        a: "Record correction may require a government office visit. Take your CNIC and supporting documents — registry, previous fard or inheritance papers — to the Arazi Record Centre for the tehsil where the land sits and ask for the correction route.",
+      },
+      {
+        q: "What is the Green Property Certificate, and do I need one?",
+        a: "PLRA describes it as an official certificate verifying a property's ownership and legal status. Requirements for transactions have been changing, so ask the Arazi Record Centre handling your case whether your sale or loan needs it alongside or instead of a sale fard.",
+      },
+      {
+        q: "How do I complain about a PLRA service or a franchise centre?",
+        a: "Call the helpline 042-111-22-22-77, use the online complaint portal at punjab-zameen.gov.pk, or visit the nearest Arazi Record Center. Online complaints are logged and can be tracked; keep your complaint reference.",
       },
     ],
     related: [
       "pulse-land-verification",
-      "e-stamp-paper-punjab",
       "board-of-revenue-punjab",
+      "e-stamp-paper-punjab",
     ],
-    keywords: "PLRA Fard land record Punjab Zameen Arazi Khasra Khata mutation",
-    evidence: `${EVIDENCE}, PLRA / Arazi Record Center row`,
+    keywords:
+      "PLRA online fard Punjab land record fard for sale information fard Arazi Record Centre Arazi Moawin Punjab Zameen mutation intiqal khewat khasra",
+    evidence:
+      "mybill-pilot-2026-12-13/content/plra-land-record-fard.facts.md — verified 2026-12-13 against punjab-zameen.gov.pk official pages (crawled copies where noted)",
+    governmentService: {
+      serviceType: "Land record fard issuance and mutation processing",
+      areaServed: "Punjab, Pakistan",
+      providerUrl: "https://www.punjab-zameen.gov.pk",
+    },
   },
   {
     slug: "pulse-land-verification",
@@ -938,92 +1091,375 @@ INSTITUTIONS.push(
     evidence: `${EVIDENCE}, e-Pay Punjab row`,
   },
   {
-    slug: "dlims-driving-licence",
+  slug: "dlims-driving-licence",
     diagram: "licence-punjab",
-    path: "/institution/dlims-driving-licence/",
-    portal: "punjab",
-    name: "DLIMS Punjab — Driving Licence Verification",
-    shortName: "DLIMS Punjab",
-    dept: "Punjab Traffic Police / PITB (Driving License Issuance & Management System)",
-    category: "transport",
-    mode: "B",
-    officialUrl: "https://dlims.punjab.gov.pk/verify",
-    officialLabel: "dlims.punjab.gov.pk",
-    isNew: true,
-    blurb:
-      "Verify a Punjab driving licence and download your e-License on DLIMS — new applications and renewals moved to Dastak (Sep 2026).",
-    title: "DLIMS Punjab Driving Licence Verification — MyBillPak",
-    description:
-      "Verify a Punjab driving licence on DLIMS: licence type, CNIC, licence number and captcha. e-License by CNIC and date of birth.",
-    intro: [
-      "DLIMS — the Driving License Issuance & Management System — is the Punjab Traffic Police / PITB system for driving licences. Verification, tracking and the e-License stay on DLIMS at dlims.punjab.gov.pk (verify, track and elicense pages).",
-      "New licence applications, renewals and duplicates moved to Dastak (dastak.punjab.gov.pk) in September 2026 — DLIMS is now for verification and the e-License. Note that the City Traffic Police Lahore reported a temporary DLIMS suspension in late September 2026 during an upgrade, so check the live status on the portal if it does not open.",
-      "Verification is the DLIMS task most people still need: an employer, a family member or the licence holder confirming that a Punjab driving licence is genuine and current. The verify page asks for the licence type, CNIC or passport number, licence number and a captcha sum, while the e-License route uses CNIC and date of birth and tracking uses CNIC alone.",
-      "Since September 2026 the split of work is the thing to remember — DLIMS verifies and issues the e-License, while Maryam Ki Dastak handles new applications, renewals and duplicates. e-Pay Punjab is the related payment service for government dues, and the Punjab route permit page covers commercial-vehicle permits.",
-    ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Compact_Learner_Car_Parked_in_UK_Park.jpg/960px-Compact_Learner_Car_Parked_in_UK_Park.jpg",
-      alt: "A learner driver car",
-      caption: "A learner driver car. Photo: TudorTulok, CC0, via Wikimedia Commons.",
-      width: 900,
-      height: 1200,
-      variant: "card",
-      after: 1,
+  path: "/institution/dlims-driving-licence/",
+  portal: "punjab",
+  name: "DLIMS Punjab — Driving Licence Verification",
+  shortName: "DLIMS Punjab",
+  dept: "Punjab Traffic Police / PITB (Driving License Information Management System)",
+  category: "transport",
+  mode: "B",
+  officialUrl: "https://dlims.punjab.gov.pk/verify",
+  officialLabel: "dlims.punjab.gov.pk",
+  isNew: true,
+  blurb: "Verify a Punjab driving licence by CNIC and licence number on DLIMS, download the e-Licence, and apply or renew through Dastak.",
+  title: "DLIMS Punjab Licence Verification & e-Licence | MyBillPak",
+  description: "Verify a Punjab driving licence on DLIMS by CNIC and licence number, download your e-Licence, and renew or apply through Dastak — fees and steps explained.",
+  h1: "DLIMS Punjab Driving Licence Verification, e-Licence & Renewal",
+  ctaLabel: "Verify your licence on DLIMS",
+  ctaNote: "You are leaving MyBillPak and opening the Punjab government's own DLIMS portal in a new tab. Verification is free — never pay anyone for a licence check.",
+  hideCtaUrl: true,
+  ogImage: "/og-transport-vehicle.png",
+  lastUpdated: "2026-12-13",
+  dateLabel: "Last updated",
+  faqHeading: "DLIMS Punjab licence questions, answered",
+  quickFacts: [
+    {
+      label: "Verify a licence",
+      value: "dlims.punjab.gov.pk/verify — CNIC + licence number, free"
     },
-    stepsEn: [
-      "Open the DLIMS verification page at dlims.punjab.gov.pk/verify.",
-      "Choose the licence type and enter your CNIC or passport number, licence number and the captcha sum.",
-      "Submit to see the licence verification result.",
-      "For the e-License, use the e-License page with your CNIC and date of birth. To track an application, use the track page with your CNIC.",
-      "For a new licence, renewal or duplicate, use Dastak at dastak.punjab.gov.pk — those services moved there in September 2026.",
-    ],
-    stepsUr: [
-      "DLIMS verification page dlims.punjab.gov.pk/verify kholein.",
-      "Licence ki qisam muntakhib karein aur CNIC ya passport number, licence number aur captcha sum darj karein.",
-      "Submit karein — licence verification ka natija nazar aaye ga.",
-      "e-License ke liye e-License page par CNIC aur date of birth istemal karein. Darkhwast track karne ke liye track page par CNIC darj karein.",
-      "Naye licence, renewal ya duplicate ke liye Dastak dastak.punjab.gov.pk istemal karein — yeh services September 2026 mein wahan muntaqil ho gayi hain.",
-    ],
-    inputs: [
-      "Verify: licence type, CNIC or passport number, licence number, captcha sum",
-      "e-License: CNIC and date of birth",
-      "Track: CNIC",
-    ],
-    warnings: [
-      "New applications, renewals and duplicates moved to Dastak in September 2026 — DLIMS is now for verification and the e-License only.",
-      "The City Traffic Police Lahore reported a temporary DLIMS suspension in late September 2026 during an upgrade — if the portal does not open, check its live status before assuming it is down.",
-    ],
-    helpline: "042-99202892",
-    faqs: [
-      {
-        q: "How do I verify a Punjab driving licence?",
-        a: "On dlims.punjab.gov.pk/verify: choose the licence type and enter your CNIC or passport number, licence number and the captcha sum.",
-      },
-      {
-        q: "Where do I apply for a new licence or renewal now?",
-        a: "On Dastak at dastak.punjab.gov.pk — new applications, renewals and duplicates moved there in September 2026. Licence verification and the e-License remain on the DLIMS portal.",
-      },
-      {
-        q: "How do I download my e-License?",
-        a: "On the DLIMS e-License page with your CNIC and date of birth.",
-      },
-      {
-        q: "How do I track a licence application?",
-        a: "On the DLIMS track page with your CNIC.",
-      },
-      {
-        q: "What is the DLIMS helpline?",
-        a: "042-99202892 is the published helpline.",
-      },
-    ],
-    related: [
-      "maryam-ki-dastak",
-      "epay-punjab",
-      "punjab-route-permit",
-    ],
-    keywords: "DLIMS Punjab driving licence verify e-License track",
-    evidence: `${EVIDENCE}, DLIMS Punjab row`,
-  },
+    {
+      label: "e-Licence",
+      value: "dlims.punjab.gov.pk/elicense — CNIC + date of birth"
+    },
+    {
+      label: "Apply / renew / duplicate",
+      value: "Through Dastak, Punjab's one-window platform"
+    },
+    {
+      label: "Learner permit",
+      value: "Fee shown on the portal when you apply; valid 6 months"
+    },
+    {
+      label: "Car licence fee",
+      value: "Rs 1,350 per year + Rs 480 courier (test fee extra)"
+    },
+    {
+      label: "Helpline",
+      value: "042-99202892 · info@dlims.punjab.gov.pk"
+    }
+  ],
+  intro: [
+    "DLIMS — the Driving License Information Management System — is Punjab's official driving licence record, run for the Punjab Traffic Police and now integrated with Dastak, the Punjab government's one-window service platform. On DLIMS you can verify that a Punjab licence is genuine and current, download a digital e-Licence, and track a card; new applications, renewals and duplicates are filed through Dastak. This guide explains each task, the current fees, and what to do when a record does not appear."
+  ],
+  sections: [
+    {
+      type: "heading",
+      level: 2,
+      text: "Verify a Punjab driving licence by CNIC and licence number"
+    },
+    {
+      type: "paragraph",
+      text: "Verification confirms that a Punjab licence exists in the official record, which categories it covers, and whether it is still valid. The check is free and needs no account — but it needs both numbers, so a holder who will not share them cannot be checked."
+    },
+    {
+      type: "list",
+      items: [
+        "Open the verification page at dlims.punjab.gov.pk/verify.",
+        "Choose the licence type first — Regular, International or Juvenile. Each type is stored separately, and picking the wrong one is the commonest reason a genuine licence returns no record.",
+        "Enter the holder's 13-digit CNIC without dashes (or passport number where the record was created against a passport), then the licence number printed on the card.",
+        "Answer the simple arithmetic captcha and press Verify License.",
+        "Read the result against the physical card: name, categories, issue and expiry dates should all match."
+      ],
+      ordered: true
+    },
+    {
+      type: "paragraph",
+      text: "Common mistakes: dashes in the CNIC, the wrong licence-type tab, and searching DLIMS for another province's licence. With only a CNIC, use Track or e-Licence below — verification needs the licence number."
+    },
+    {
+      type: "richParagraph",
+      segments: [
+        {
+          text: "A licence check confirms the driver, not the vehicle. For the vehicle itself, use the "
+        },
+        {
+          label: "Punjab vehicle verification",
+          href: "/punjab-vehicle-verification/"
+        },
+        {
+          text: " page, and for unpaid traffic fines see "
+        },
+        {
+          label: "Punjab e-challan check",
+          href: "/punjab-e-challan/"
+        },
+        {
+          text: "."
+        }
+      ]
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Learner, regular and international licence process"
+    },
+    {
+      type: "paragraph",
+      text: "Every Punjab licence starts with a learner permit. Apply through Dastak under DLIMS Services: create an account and complete the form as the portal asks — keep your CNIC and a face photo ready in case uploads are requested — then pay the PSID slip the system generates. The learner fee is shown on the portal when you apply; check the official portal for the current amount per category. Once paid, the permit can be printed and is valid for six months."
+    },
+    {
+      type: "paragraph",
+      text: "You cannot sit the test until the learner permit is at least 42 days old, and must test before it expires. Take the original CNIC, the learner permit and a medical certificate if you are over 50. The test has two parts at a licensing centre: a computer road-sign test, then the practical road test. Passing both moves you to the regular licence fee; the card is dispatched by courier and can be tracked on DLIMS by CNIC."
+    },
+    {
+      type: "paragraph",
+      text: "An international licence is issued against a valid Punjab regular licence, charged per year at the same category rate plus courier. Apply through Dastak and check its document list before paying — never buy an \"international licence\" from a private website."
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Licence renewal, duplicate and category addition"
+    },
+    {
+      type: "paragraph",
+      text: "Renewals and duplicates are filed through Dastak: account, form, PSID payment, approval in the system, then courier dispatch. Keep your CNIC and existing licence details ready, and follow the document list the portal shows."
+    },
+    {
+      type: "list",
+      items: [
+        "Renewal: the fee is the yearly category fee plus Rs 480 courier. Renewing late adds a fine that grows with the delay — for a car licence, Rs 675 at 1–3 months late, Rs 1,350 at 3 months to a year, and Rs 3,375 at the one-year stage.",
+        "Duplicate: for a lost or damaged card, the duplicate fee is small — Rs 100 for motorcycle, Rs 150 for car/jeep — plus the Rs 480 courier charge.",
+        "Renewing without the original card: ask the licensing centre whether a duplicate fee applies on top of the renewal fee — find the old card first if you can.",
+        "Adding a category (for example, adding car to a motorcycle licence): treat it as a fresh test for the added category — learner permit for that category, the 42-day wait, then sign and road tests. Where categories are combined, the fee of the highest category applies rather than both fees added together."
+      ]
+    },
+    {
+      type: "callout",
+      tone: "warning",
+      text: "An expired licence is not a valid licence. If your renewal is already late, the fine is cheaper this month than next — and driving on an expired licence can mean a challan on top of the renewal fine."
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "E-licence download and fee challan (PSID)"
+    },
+    {
+      type: "paragraph",
+      text: "The e-Licence is a digital copy of the same DLIMS record — not a separate licence. Open dlims.punjab.gov.pk/elicense, choose the type, enter your CNIC and date of birth exactly as recorded, answer the captcha and generate the copy. It is fast proof while a card is in the courier, but carry the physical card too where you can."
+    },
+    {
+      type: "paragraph",
+      text: "Fees are paid against a PSID (Payment Slip ID) generated after you submit the form — pay via ATM, online or mobile banking, or e-Pay, and keep the confirmation. The published DLIMS fee structure (official fee page, checked 13 December 2026; learner fee is shown on the portal when you apply) is:"
+    },
+    {
+      type: "table",
+      headers: [
+        "Item",
+        "Motorcycle",
+        "Car / Jeep"
+      ],
+      rows: [
+        [
+          "Learner permit (per category)",
+          "Shown on portal",
+          "Shown on portal"
+        ],
+        [
+          "Test fee",
+          "Rs 50",
+          "Rs 150"
+        ],
+        [
+          "Regular licence fee (1 year)",
+          "Rs 450",
+          "Rs 1,350"
+        ],
+        [
+          "Renewal (1 year, on time)",
+          "Rs 450",
+          "Rs 1,350"
+        ],
+        [
+          "Duplicate licence",
+          "Rs 100",
+          "Rs 150"
+        ],
+        [
+          "Courier (added to card services)",
+          "Rs 480",
+          "Rs 480"
+        ]
+      ]
+    },
+    {
+      type: "richParagraph",
+      segments: [
+        {
+          text: "Fees are set by government notification and can change, so the amount on your PSID is the final word — if it differs from this table, pay the PSID amount and query the difference on the helpline. For other Punjab government payments, see the "
+        },
+        {
+          label: "e-Pay Punjab PSID guide",
+          href: "/institution/epay-punjab/"
+        },
+        {
+          text: "."
+        }
+      ]
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Licence record correction and when verification fails"
+    },
+    {
+      type: "paragraph",
+      text: "If verification returns nothing, first re-check the licence-type tab, retype the CNIC without dashes, confirm the licence number digit by digit, and make sure the licence was issued in Punjab. A very recent renewal may need time to reflect — track it by CNIC."
+    },
+    {
+      type: "list",
+      items: [
+        "Name or date-of-birth mismatch: the licence record follows your CNIC. Correct the CNIC through NADRA first, then ask DLIMS to align the licence record — a centre cannot fix a name that disagrees with NADRA.",
+        "Wrong category, expiry date or spelling on the card: contact DLIMS on 042-99202892 or info@dlims.punjab.gov.pk with your CNIC and licence number, or visit your district driving licence centre with the original CNIC and card.",
+        "Card never arrived: track it by CNIC on DLIMS; if tracking shows dispatch but nothing arrived, raise it on the helpline with the tracking result rather than applying for a duplicate you may not need.",
+        "Someone offers a licence without a test, or a check for a fee: it is a fraud. A licence that does not verify on DLIMS is worthless at a checkpoint, however real the plastic card looks."
+      ]
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "DLIMS vs Sindh and KP licence verification"
+    },
+    {
+      type: "paragraph",
+      text: "Pakistan has no single national licence database. DLIMS holds Punjab licences only; Sindh uses Sindh Police's DLS system and KP its traffic police system. A genuine Sindh or KP licence returns no DLIMS record — always check on the issuing province's system."
+    },
+    {
+      type: "links",
+      items: [
+        {
+          label: "Sindh driving licence verification (DLS)",
+          href: "/institution/sindh-driving-licence-verification/"
+        },
+        {
+          label: "KP driving licence verification",
+          href: "/institution/kp-driving-licence-verification/"
+        },
+        {
+          label: "Quetta driving licence verification",
+          href: "/institution/quetta-driving-licence-verification/"
+        }
+      ]
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Roman Urdu mein mukhtasar rehnumai"
+    },
+    {
+      type: "paragraph",
+      text: "Punjab ka driving licence check karna bilkul muft hai. dlims.punjab.gov.pk/verify kholein, pehle licence ki qisam (Regular, International ya Juvenile) muntakhib karein, phir baghair dash ke 13 hindson wala CNIC aur card par likha licence number darj karein, captcha ka jawab dein aur Verify dabayein. Ghalat qisam chunna sab se aam ghalti hai. e-Licence ke liye CNIC aur tareekh-e-paidaish chahiye. Naya licence, renewal aur duplicate ab Dastak se hota hai: learner permit ki fee apply karte waqt portal par nazar aati hai — maujooda raqam official portal par check karein, 6 maah valid rehta hai, aur test 42 din ke baad hota hai. Kisi agent ko paisay na dein — jo licence DLIMS par verify na ho, woh check post par nahi chalta. Madad ke liye helpline 042-99202892 hai."
+    }
+  ],
+  afterFaq: [
+    {
+      type: "heading",
+      level: 2,
+      text: "More Punjab transport and citizen services"
+    },
+    {
+      type: "richParagraph",
+      segments: [
+        {
+          text: "Browse every Punjab service on the "
+        },
+        {
+          label: "Punjab Portal hub",
+          href: "/punjab-portal/"
+        },
+        {
+          text: ", including Dastak doorstep services:"
+        }
+      ]
+    },
+    {
+      type: "links",
+      items: [
+        {
+          label: "Maryam Ki Dastak — Punjab doorstep services",
+          href: "/institution/maryam-ki-dastak/"
+        }
+      ]
+    }
+  ],
+  sources: [
+    {
+      label: "DLIMS Punjab portal",
+      href: "https://dlims.punjab.gov.pk/"
+    },
+    {
+      label: "DLIMS official fee structure",
+      href: "https://dlims.punjab.gov.pk/fee_structure"
+    },
+    {
+      label: "DLIMS licence verification",
+      href: "https://dlims.punjab.gov.pk/verify"
+    },
+    {
+      label: "Punjab Police — DLIMS",
+      href: "https://punjabpolice.gov.pk/dlims"
+    },
+    {
+      label: "Punjab Police FAQs (learner permit and 42-day rule)",
+      href: "https://punjabpolice.gov.pk/faqs"
+    }
+  ],
+  stepsEn: [],
+  stepsUr: [],
+  inputs: [],
+  warnings: [],
+  helpline: "042-99202892",
+  faqs: [
+    {
+      q: "How do I verify a Punjab driving licence online?",
+      a: "Open dlims.punjab.gov.pk/verify, choose Regular, International or Juvenile, enter the holder's CNIC without dashes and the licence number from the card, answer the captcha and press Verify License. The check is free and needs no account."
+    },
+    {
+      q: "Can I verify a licence with CNIC only, without the licence number?",
+      a: "Not on the verify page — it needs both numbers. With CNIC alone you can track an application, and with CNIC plus date of birth you can generate the e-Licence, which shows the licence details."
+    },
+    {
+      q: "Where do I apply for a new licence or renewal now — DLIMS or Dastak?",
+      a: "Applications, renewals and duplicates are filed through Dastak, Punjab's one-window platform, which DLIMS is now integrated with. DLIMS itself remains the place to verify a licence, download the e-Licence and track a card."
+    },
+    {
+      q: "How much is a learner permit in Punjab?",
+      a: "The fee is shown on the portal when you apply through Dastak — check the official portal for the current amount per category. The permit is valid for six months and the driving test can be taken after 42 days."
+    },
+    {
+      q: "What does a one-year car licence cost in Punjab?",
+      a: "The DLIMS fee structure lists a Rs 150 test fee, Rs 1,350 licence fee for one year and Rs 480 courier. Confirm the final amount on your PSID before paying, as fees change by notification."
+    },
+    {
+      q: "How do I download my e-Licence?",
+      a: "Open dlims.punjab.gov.pk/elicense, choose the licence type, enter your CNIC and date of birth exactly as recorded, answer the captcha and generate the digital copy to save or print."
+    },
+    {
+      q: "My licence is genuine but DLIMS shows no record. Why?",
+      a: "Usually the wrong licence-type tab, dashes in the CNIC, a mistyped licence number, or a licence issued in another province — DLIMS holds Punjab records only. Sindh and KP licences are checked on their own systems."
+    },
+    {
+      q: "What is the fine for renewing a car licence late?",
+      a: "On the published DLIMS structure: Rs 675 if 1–3 months late, Rs 1,350 at 3 months to a year, and Rs 3,375 at the one-year stage, on top of the renewal fee and courier."
+    },
+    {
+      q: "I lost my licence card. What should I do?",
+      a: "Apply for a duplicate through Dastak. The duplicate fee is Rs 100 for motorcycle and Rs 150 for car/jeep, plus Rs 480 courier. Meanwhile, generate your e-Licence from DLIMS as digital proof of the record."
+    },
+    {
+      q: "What is the DLIMS helpline?",
+      a: "042-99202892, or email info@dlims.punjab.gov.pk. For emergencies the portal lists 15. Never pay anyone who offers a licence without a test or a paid verification."
+    }
+  ],
+  related: [
+    "maryam-ki-dastak",
+    "epay-punjab",
+    "punjab-route-permit"
+  ],
+  keywords: "DLIMS Punjab driving licence verification verify CNIC e-Licence learner renewal duplicate Dastak fee",
+  evidence: "Pilot rewrite 2026-12-13; verified against dlims.punjab.gov.pk (crawled official portal, 2026-12-13) and Punjab Police DLIMS/FAQ pages; fee table from published DLIMS fee structure corroborated by multiple guides reading it Sep–Dec 2026 — see dlims-driving-licence.facts.md"
+},
   {
     slug: "punjab-route-permit",
     path: "/institution/punjab-route-permit/",
@@ -1377,76 +1813,290 @@ INSTITUTIONS.push(
     officialLabel: "biselahore.com",
     isNew: true,
     blurb:
-      "Check BISE Lahore Matric and Inter results by roll number — or by SMS to 800291 — on the official board website.",
-    title: "BISE Lahore Result Check by Roll Number — MyBillPak",
+      "Check the BISE Lahore Matric and Inter result by roll number on the board's own website — gazette, result card, rechecking and private-candidate routes explained.",
+    title: "BISE Lahore Result — Check by Roll Number & Gazette",
     description:
-      "BISE Lahore result: enter your roll number on biselahore.com or result.biselahore.com, or SMS the roll number to 800291.",
-    intro: [
-      "The Board of Intermediate & Secondary Education, Lahore publishes Matric and Intermediate results on biselahore.com, with the result portal at result.biselahore.com. Check with your roll number and the captcha, selecting the exam and session. Matric 2nd Annual 2026 was announced on 8 December 2026 (29,521 of 63,645 passed).",
-      "Result cards are available at resultcards.biselahore.com, and roll number slips at slips.biselahore.com. You can also check by SMS: send the roll number to 800291. For the 2nd Annual result, use the 2nd-annual roll number, not the annual one.",
-      "Lahore board students have three official doors to the same result, and knowing which one you need saves confusion on result day. The result portal at result.biselahore.com is for checking marks by roll number, resultcards.biselahore.com is for the result card, and slips.biselahore.com is where roll number slips live. Parents checking for a Matric student and Intermediate students checking for themselves both start with the same two things: the correct roll number for that exam and session, and the captcha on the form.",
-      "The session detail matters more in Lahore than students expect. For the Matric 2nd Annual 2026 result, announced on 8 December 2026 with 29,521 of 63,645 candidates passing, the board is explicit that the 2nd-annual roll number is the one to enter — the annual roll number belongs to a different attempt and will not produce the right result. Selecting the exam and session before typing the roll number prevents most failed searches.",
-      "When the website is slow under result-day traffic, SMS is the board's own alternative: send the roll number to 800291. Keep a screenshot or print of the result for your record, and check the name and roll number on screen against the slip before celebrating or worrying. Students comparing boards can use the BISE Rawalpindi and BISE Gujranwala pages on this portal, and those moving toward Punjab government jobs will find the PPSC page the natural next step.",
+      "BISE Lahore result check by roll number for Matric and Inter: gazette, online result card, 15-day rechecking window and private-candidate route explained.",
+    h1: "BISE Lahore Result — Matric & Inter Check by Roll Number",
+    ctaLabel: "Check your result on biselahore.com",
+    ctaNote:
+      "You are leaving MyBillPak and opening the board's own official website in a new tab. MyBillPak does not publish or change results.",
+    hideCtaUrl: true,
+    ogImage: "/og-board-results.png",
+    lastUpdated: "2026-12-13",
+    dateLabel: "Last updated",
+    faqHeading: "BISE Lahore result questions parents and students ask",
+    quickFacts: [
+      { label: "Board", value: "Board of Intermediate & Secondary Education, Lahore" },
+      { label: "Districts covered", value: "Lahore, Kasur, Sheikhupura, Nankana Sahib" },
+      { label: "Exams", value: "Matric (SSC 9th & 10th) and Inter (HSSC 11th & 12th)" },
+      { label: "Check with", value: "Roll number from your slip, on biselahore.com" },
+      { label: "Rechecking window", value: "Online within 15 days of the result" },
+      { label: "Board phone", value: "+92 42 99200192-197" },
     ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Government_College_University%2C_Lahore_Damn_Cruze_2018.jpg/960px-Government_College_University%2C_Lahore_Damn_Cruze_2018.jpg",
-      alt: "Government College University in Lahore, Pakistan",
-      caption: "Government College University, Lahore \u2014 the city whose board results BISE Lahore publishes. Photo: Shahzaib Damn Cruze, CC BY-SA 4.0, via Wikimedia Commons.",
-      width: 900,
-      height: 519,
-      variant: "wide",
-      after: 1,
+    governmentService: {
+      serviceType: "Matric and Intermediate examination results",
+      areaServed: "Lahore, Kasur, Sheikhupura and Nankana Sahib districts, Punjab",
+      providerUrl: "https://biselahore.com",
     },
-    stepsEn: [
-      "Open biselahore.com (result portal: result.biselahore.com).",
-      "Select the exam and session, then enter your roll number and the captcha.",
-      "Submit to see your result. Result cards are at resultcards.biselahore.com.",
-      "Alternatively, send your roll number by SMS to 800291.",
+    intro: [
+      "The BISE Lahore result covers Matric and Intermediate candidates from four districts — Lahore, Kasur, Sheikhupura and Nankana Sahib. This page explains how to check marks by roll number on the board's official website, how the gazette and online result card differ, and what to do next if a paper needs rechecking or you appeared as a private candidate.",
     ],
-    stepsUr: [
-      "biselahore.com kholein (result portal: result.biselahore.com).",
-      "Exam aur session muntakhib karein, phir roll number aur captcha darj karein.",
-      "Submit karein — natija nazar aaye ga. Result cards resultcards.biselahore.com par hain.",
-      "Muthbadil ke tor par apna roll number SMS karke 800291 par bhej dein.",
+    sections: [
+      {
+        type: "heading",
+        level: 2,
+        text: "BISE Lahore Result by roll number: start with your district and session",
+      },
+      {
+        type: "paragraph",
+        text: "BISE Lahore is the examining board for Lahore division's four districts: Lahore, Kasur, Sheikhupura and Nankana Sahib. If your school or college is in one of these districts, your Matric (SSC Part-I and Part-II) and Inter (HSSC Part-I and Part-II) results are declared by this board. A student in Okara, Gujranwala or Faisalabad belongs to a different Punjab board, and a Lahore roll number will not work on that board's portal — the board named on your roll number slip is always the one to check.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open biselahore.com and follow the result link for your examination.",
+          "Select the level and part — for example SSC Part-II (10th) or HSSC Part-I (11th) — and the correct annual: First Annual or Second Annual.",
+          "Type the roll number exactly as printed on the slip for that attempt, complete any captcha shown, and submit.",
+          "Match the name and father's name on screen with your slip before trusting the marks, then save or print the page for your record.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "The session choice causes most failed searches. First Annual and Second Annual examinations have separate roll numbers, so a Second Annual candidate who types the First Annual roll number will see either no record or an old result. Keep the slip for the attempt you actually sat in front of you, and re-check the part (9th versus 10th, 11th versus 12th) if the portal returns nothing.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Result gazette, online result card and DMC — which one counts?",
+      },
+      {
+        type: "paragraph",
+        text: "On result day the board publishes three views of the same record, and they do not carry equal weight. The board's own gazette preamble states that the Result Gazette is issued as a notice only, errors and omissions excepted, and that an entry in it does not by itself confer any right to a certificate. The online result card, by contrast, shows your paper-wise marks and essential information, and the board makes it available on its website for both private and regular candidates when the result is declared.",
+      },
+      {
+        type: "table",
+        headers: ["Document", "What it shows", "What it is for"],
+        rows: [
+          [
+            "Online result (roll number search)",
+            "Your marks and pass/fail status for that session",
+            "Fastest check on result day; save a copy",
+          ],
+          [
+            "Result Gazette (PDF)",
+            "Every candidate's result, searchable by roll number",
+            "Checking a whole class or school; notice only, not a certificate",
+          ],
+          [
+            "Online result card",
+            "Paper-wise marks for private and regular candidates",
+            "Your detailed record until the printed card/DMC is issued",
+          ],
+          [
+            "Printed result card / DMC and certificate",
+            "Board-issued record through your institution or the board",
+            "Admissions and jobs — keep the original safe",
+          ],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If the gazette and your online result card ever disagree, treat the result card as the record to query with the board, not the gazette line. For Inter Part-I, the gazette also explains the pass rule it applies: 33% or above in a subject earns the marks shown, while a subject below 33% is shown by abbreviation and may be re-appeared with Part-II, after which the final subject result is decided on Part-I and Part-II marks together (Islamic Education, held only in Part-I, is the exception).",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Private candidates: admission, slip and result route",
+      },
+      {
+        type: "paragraph",
+        text: "Private candidates — students not enrolled in an affiliated school or college — deal with the board directly at every stage, while regular students are handled through their institution. Admission forms for private candidates are submitted through the private-candidate portal linked from the board's current admission notice on biselahore.com; regular students' forms go through their school or college. Always start from the latest notice in the board's Notifications section, because portal links and fee slabs change with each session and old links from previous years may point to a closed form.",
+      },
+      {
+        type: "list",
+        items: [
+          "Admission: follow the private-candidate link in the current admission schedule notice; keep the paid challan and form copy.",
+          "Roll number slip: private candidates download the slip from the board's online systems; regular students collect theirs from their school or college office.",
+          "Result: the same roll number search and online result card as regular candidates — the gazette preamble confirms result cards are published online for private and regular candidates alike.",
+          "Date sheet: published in the board's Notifications archive; your slip shows your centre and group, so check both against the date sheet.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Do not wait for a slip or result card by post when the board has published it online. Visit the board office only if the online record is missing or wrong, taking your form copy, challan and CNIC or B-Form.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Paper rechecking: the 15-day window",
+      },
+      {
+        type: "paragraph",
+        text: "If you believe a paper's marks were added or transferred wrongly, the board allows re-checking applications online through its website within 15 days of the declaration of the result. That deadline is printed in the result gazette itself, so count it from the declaration date of your own result — not from the day you first saw your marks. Applications after the window are not entertained, and the fee is the amount shown on the online form or challan for that session; confirm it there before paying, as fee figures quoted on unofficial websites vary and go out of date.",
+      },
+      {
+        type: "list",
+        items: [
+          "Apply online on biselahore.com within 15 days of your result's declaration.",
+          "Select only the paper(s) you genuinely suspect — rechecking is charged per subject.",
+          "Keep the challan receipt and the mobile number and email you gave on the form active for the board's reply.",
+          "Do not let rechecking delay your next admission or Second Annual form; the two processes run on separate schedules.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Rechecking verifies counting and transfer of marks; it is not a promise that answers will be re-marked or that marks will rise. Anyone outside the board offering to 'increase marks' for money is committing fraud — report it instead of paying.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Wrong name, missing result or a failed subject — what next?",
+      },
+      {
+        type: "list",
+        items: [
+          "No record found: re-check the part, the annual (First/Second) and every digit of the roll number; then try the gazette PDF search for your roll number.",
+          "Name or father's name spelling wrong: the board's Downloads section carries correction forms (name, father name, date of birth, subject and migration among them), and its E-Correction service lets you track an application by tracking ID.",
+          "Failed or below 33% in a subject: watch the Notifications archive for the Second Annual admission schedule for your level and apply within its fee slabs.",
+          "Result-day website slow: wait and retry on biselahore.com, or download the gazette PDF and search it offline — do not enter your roll number on lookalike result sites.",
+          "Still stuck: call the board on +92 42 99200192-197, or lodge a complaint through the board's complaints page by phone, email or its online portal.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Fake result websites copy the board's name each season and harvest roll numbers, phone numbers and payment for a 'detailed marksheet' the board publishes free. Use only biselahore.com and its subdomains, typed by you. Checking never requires a fee, OTP or CNIC.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Roman Urdu: walidain aur talib ilmon ke liye",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "BISE Lahore ka result sirf Lahore, Kasur, Sheikhupura aur Nankana Sahib ke talib ilmon ka hota hai — apni roll number slip par likha board hi check karein.",
+          "biselahore.com kholein, apna class (9th, 10th, 11th ya 12th) aur First Annual ya Second Annual durust muntakhib karein.",
+          "Usi imtihan ki slip wala roll number likhein — purani slip ka number kaam nahi karega.",
+          "Result card online mil jata hai; gazette sirf notice hai, certificate nahi.",
+          "Paper rechecking ke liye result ke elan ke 15 din ke andar board ki website par online darkhwast dein.",
+          "Kisi ghair-rasmi website ko roll number, CNIC ya fees na dein — result check karna bilkul muft hai.",
+          "Masla ho to board ko +92 42 99200192-197 par call karein.",
+        ],
+      },
     ],
-    inputs: [
-      "BISE Lahore roll number, plus captcha (select exam and session)",
-      "SMS: roll number to 800291",
-      "Slips: slips.biselahore.com; result cards: resultcards.biselahore.com",
+    afterFaq: [
+      { type: "heading", level: 2, text: "Other Punjab boards and next steps" },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "All Punjab board and citizen services are grouped on the " },
+          { label: "Punjab Portal hub", href: "/punjab-portal/" },
+          {
+            text: ". If your district falls under a neighbouring board, or you are moving from Matric toward a diploma or scholarship, start here:",
+          },
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          {
+            label: "BISE Faisalabad result — check by roll number and gazette",
+            href: "/institution/bise-faisalabad-result/",
+          },
+          {
+            label: "BISE Gujranwala result — Matric and Inter roll number check",
+            href: "/institution/bise-gujranwala-result/",
+          },
+          {
+            label: "BISE Rawalpindi result — gazette and result card guide",
+            href: "/institution/bise-rawalpindi-result/",
+          },
+          {
+            label: "PBTE result — DAE and technical diploma results in Punjab",
+            href: "/institution/pbte-result/",
+          },
+          {
+            label: "Honhaar Scholarship — Punjab merit scholarship after Matric/Inter",
+            href: "/institution/honhaar-scholarship/",
+          },
+          {
+            label: "LESCO bill check — Lahore electricity bill by reference number",
+            href: "/lesco-bill/",
+          },
+        ],
+      },
     ],
-    warnings: [
-      "For the 2nd Annual result, use the 2nd-annual roll number — not the annual one.",
-      "Only use biselahore.com and its official subdomains. Any other result website claiming BISE Lahore results is not the board.",
+    sources: [
+      { label: "BISE Lahore — About the Board (jurisdiction)", href: "https://www.biselahore.com/about" },
+      {
+        label: "BISE Lahore Result Gazette preamble, Inter Part-I First Annual 2026 (gazette notice, result cards, 15-day rechecking)",
+        href: "https://data.biselahore.com/dt/downloads/Preambles/HSSC/11th/2026_11th.pdf",
+      },
+      { label: "BISE Lahore — Notifications (date sheets, admission schedules)", href: "https://www.biselahore.com/notifications" },
+      { label: "BISE Lahore — Downloads (correction and migration forms)", href: "https://www.biselahore.com/downloads" },
+      { label: "BISE Lahore — Complaints (phone and online portal)", href: "https://biselahore.com/complaints" },
     ],
+    stepsEn: [],
+    stepsUr: [],
+    inputs: [],
+    warnings: [],
+    helpline: "+92 42 99200192-197",
     faqs: [
       {
-        q: "How do I check my BISE Lahore result?",
-        a: "On biselahore.com (result portal: result.biselahore.com): select the exam and session, enter your roll number and the captcha, and submit. Or SMS your roll number to 800291.",
+        q: "Which districts does the BISE Lahore result cover?",
+        a: "Lahore, Kasur, Sheikhupura and Nankana Sahib. The board states its current jurisdiction is confined to these four districts; students elsewhere in Punjab belong to their own divisional board.",
       },
       {
-        q: "Where is my BISE Lahore result card?",
-        a: "At resultcards.biselahore.com. Roll number slips are at slips.biselahore.com.",
+        q: "How do I check my BISE Lahore Matric or Inter result?",
+        a: "Open biselahore.com, follow the result link, select your part (9th, 10th, 11th or 12th) and the correct First or Second Annual session, then enter the roll number from that attempt's slip.",
       },
       {
-        q: "Which roll number do I use for the 2nd Annual result?",
-        a: "The 2nd-annual roll number — not the annual one.",
+        q: "Why does my roll number show no result?",
+        a: "Usually the wrong session or part is selected, or an old First Annual roll number is being used for a Second Annual result. Each attempt has its own roll number — use the slip for the exam you sat.",
       },
       {
-        q: "When was the Matric 2nd Annual 2026 result announced?",
-        a: "On 8 December 2026 — 29,521 of 63,645 candidates passed.",
+        q: "Is the result gazette the official proof of my marks?",
+        a: "No. The board's gazette preamble says the gazette is a notice only, errors and omissions excepted, and does not itself confer a right to a certificate. Your online result card and later the printed card/DMC are the records that count.",
       },
       {
-        q: "Can I check my BISE Lahore result by SMS?",
-        a: "Yes — send your roll number by SMS to 800291.",
+        q: "Where do private candidates get their result card?",
+        a: "Online on the board's website, the same as regular candidates — the gazette confirms result cards with paper-wise marks are published online for private and regular candidates when the result is declared.",
+      },
+      {
+        q: "How long do I have to apply for paper rechecking?",
+        a: "Within 15 days of the declaration of your result, online through the board's website, as printed in the result gazette. The fee is the amount shown on the form or challan for that session.",
+      },
+      {
+        q: "What does below 33% in an Inter Part-I subject mean?",
+        a: "The subject is shown by abbreviation in the gazette. You may re-appear in it with Part-II; otherwise the final subject result is decided on Part-I and Part-II marks together, except Islamic Education which is held only in Part-I.",
+      },
+      {
+        q: "My name is spelled wrong on the result. How is it corrected?",
+        a: "Use the board's correction forms from its Downloads section (name, father name, date of birth and subject corrections are listed there) and track the application through the board's E-Correction service with its tracking ID.",
+      },
+      {
+        q: "How do private candidates apply for admission and get a roll number slip?",
+        a: "Through the private-candidate portal linked from the current admission notice on biselahore.com, and the slip is downloaded from the board's online systems. Regular students apply and collect slips through their school or college.",
+      },
+      {
+        q: "Is there a fee to check the BISE Lahore result online?",
+        a: "No. Checking by roll number, the gazette PDF and the online result card are free on biselahore.com. Any site charging for your result, or asking for an OTP or CNIC, is not the board.",
       },
     ],
     related: [
-      "bise-rawalpindi-result",
+      "bise-faisalabad-result",
       "bise-gujranwala-result",
-      "ppsc-apply-merit-list",
+      "bise-rawalpindi-result",
+      "pbte-result",
     ],
-    keywords: "BISE Lahore result roll number 800291 matric inter",
-    evidence: `${EVIDENCE}, BISE Lahore row`,
+    keywords:
+      "bise lahore result matric inter roll number gazette result card rechecking private candidate",
+    evidence:
+      "Pilot rewrite 2026-12-13; verified against biselahore.com/about, complaints, notifications, downloads and the Inter Part-I First Annual 2026 gazette preamble on data.biselahore.com (crawled official copies). SMS result code unconfirmed on official site — omitted.",
   },
   {
     slug: "bise-rawalpindi-result",

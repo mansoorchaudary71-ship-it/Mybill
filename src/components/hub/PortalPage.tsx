@@ -37,6 +37,7 @@ import {
   categoryLabel,
   type HubCard,
   type HubCategory,
+  type HubPortalMeta,
 } from "../../data/hub/hubTypes";
 
 const H1_CLASS =
@@ -186,6 +187,72 @@ function InstitutionCard({ card }: { card: HubCard }) {
   );
 }
 
+/**
+ * Group the unfiltered card list into cluster sections: the portal's
+ * own cluster order/headings/descriptions where set, then any
+ * remaining categories in HUB_CATEGORIES order.
+ */
+function clusterSections(
+  portal: HubPortalMeta,
+  cards: HubCard[],
+): Array<{
+  key: string;
+  heading: string;
+  description?: string;
+  anchorLinks?: Array<{
+    before: string;
+    label: string;
+    href: string;
+    after: string;
+  }>;
+  cards: HubCard[];
+}> {
+  const byCategory = new Map<HubCategory, HubCard[]>();
+  for (const card of cards) {
+    const list = byCategory.get(card.category) ?? [];
+    list.push(card);
+    byCategory.set(card.category, list);
+  }
+  const sections: Array<{
+    key: string;
+    heading: string;
+    description?: string;
+    anchorLinks?: Array<{
+      before: string;
+      label: string;
+      href: string;
+      after: string;
+    }>;
+    cards: HubCard[];
+  }> = [];
+  const seen = new Set<HubCategory>();
+  for (const cluster of portal.clusters ?? []) {
+    const list = cluster.categories.flatMap(
+      (category) => byCategory.get(category) ?? [],
+    );
+    if (list.length === 0) continue;
+    cluster.categories.forEach((category) => seen.add(category));
+    sections.push({
+      key: cluster.categories.join("+"),
+      heading: cluster.heading,
+      description: cluster.description,
+      anchorLinks: cluster.anchorLinks,
+      cards: list,
+    });
+  }
+  for (const cat of HUB_CATEGORIES) {
+    if (cat.id === "all" || seen.has(cat.id)) continue;
+    const list = byCategory.get(cat.id);
+    if (!list || list.length === 0) continue;
+    sections.push({
+      key: cat.id,
+      heading: categoryLabel(cat.id),
+      cards: list,
+    });
+  }
+  return sections;
+}
+
 export function PortalPage(): ReactElement {
   const { path } = useRouteLocation();
   const route = getRoute(path);
@@ -291,9 +358,14 @@ export function PortalPage(): ReactElement {
             )}
           </figure>
         )}
-        <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3">
-          {portal.intro[1]}
-        </p>
+        {portal.intro.slice(1).map((p, i) => (
+          <p
+            key={i}
+            className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3"
+          >
+            {p}
+          </p>
+        ))}
         {portal.introLink && (
           <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3">
             {portal.introLink.before}
@@ -307,9 +379,9 @@ export function PortalPage(): ReactElement {
           </p>
         )}
         <p className="text-sm font-medium text-slate-600 mt-3">
-          {cards.length} institutions ·{" "}
-          {cards.filter((c) => c.mode === "A").length} instant checks ·{" "}
-          {cards.filter((c) => c.mode === "B").length} official portals
+          {cards.length} services listed ·{" "}
+          {cards.filter((c) => c.mode === "A").length} instant bill checks ·{" "}
+          {cards.filter((c) => c.mode === "B").length} official-portal guides
         </p>
       </section>
 
@@ -378,20 +450,63 @@ export function PortalPage(): ReactElement {
         })}
       </div>
 
-      {/* Cards */}
+      {/* Cards. Unfiltered view groups cards under real cluster
+          headings (2026-12-13 hub rewrite); search/filter shows one
+          flat grid. One card per row on phones, two from sm, three
+          from lg. */}
       {visible.length > 0 ? (
         <>
           <p className="text-sm text-ink-3 -mt-4" role="status">
-            Showing {visible.length} of {cards.length} institutions
+            Showing {visible.length} of {cards.length} services
             {query ? ` for “${query.trim()}”` : ""}
           </p>
-          {/* One card per row on phones (was 2 columns: tall, truncated,
-              "Open →" clipped). Two columns from sm, three from lg. */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((card) => (
-              <InstitutionCard key={card.path} card={card} />
-            ))}
-          </div>
+          {tab === "all" && !query.trim() ? (
+            <div className="space-y-10">
+              {clusterSections(portal, visible).map((section) => (
+                <section key={section.key} className="space-y-4">
+                  <div className="space-y-1">
+                    <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.01em] text-ink">
+                      {section.heading}
+                    </h2>
+                    {section.description && (
+                      <p className="text-sm leading-relaxed text-ink-2 max-w-[72ch]">
+                        {section.description}
+                      </p>
+                    )}
+                    {section.anchorLinks &&
+                      section.anchorLinks.length > 0 && (
+                        <p className="text-sm leading-relaxed text-ink-2 max-w-[72ch]">
+                          {section.anchorLinks.map((link, i) => (
+                            <span key={link.href}>
+                              {i > 0 ? " " : ""}
+                              {link.before}
+                              <a
+                                href={toHref(link.href)}
+                                className="font-medium text-oneui-text hover:underline"
+                              >
+                                {link.label}
+                              </a>
+                              {link.after}
+                            </span>
+                          ))}
+                        </p>
+                      )}
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {section.cards.map((card) => (
+                      <InstitutionCard key={card.path} card={card} />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((card) => (
+                <InstitutionCard key={card.path} card={card} />
+              ))}
+            </div>
+          )}
         </>
       ) : (
         <div className="rounded-2xl border border-line bg-surface p-6 text-center space-y-2">
@@ -399,8 +514,8 @@ export function PortalPage(): ReactElement {
             No institutions match that search in {portal.short}.
           </p>
           <p className="text-sm text-ink-2">
-            Try a different word — or search all 177 institutions from the
-            home page.
+            Try a different word — or search every portal from the home
+            page.
           </p>
           <button
             type="button"
@@ -418,10 +533,48 @@ export function PortalPage(): ReactElement {
       {/* Portal FAQs */}
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
-          Frequently asked questions about {portal.short} services
+          {portal.faqHeading ??
+            `Frequently asked questions about ${portal.short} services`}
         </h2>
         <FaqAccordion items={portal.faqs} />
       </section>
+
+      {/* Sources + last verified */}
+      {portal.sources && portal.sources.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+            Sources
+          </h2>
+          <ul className="list-disc pl-5 space-y-1 text-[15px] leading-relaxed text-ink-2">
+            {portal.sources.map((source) => (
+              <li key={source.href}>
+                <a
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-oneui-text hover:underline"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[15px] leading-relaxed text-ink-2">
+            Institution guides on this portal list their own official
+            sources on each page.
+            {portal.lastUpdated
+              ? ` Last updated ${new Date(
+                  `${portal.lastUpdated}T00:00:00`,
+                ).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}.`
+              : ""}{" "}
+            Check the official portal for the latest update.
+          </p>
+        </section>
+      )}
 
       {/* Independent-directory disclaimer */}
       <p className="text-xs leading-relaxed text-ink-3 border-t border-line pt-4">

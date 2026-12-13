@@ -291,91 +291,381 @@ const INSTITUTIONS: HubInstitution[] = [
     evidence: `${EVIDENCE}, Federal Ombudsman row`,
   },
   {
-    slug: "fbr-atl-filer-check",
+  slug: "fbr-atl-filer-check",
     diagram: "tax-fbr-atl",
-    path: "/institution/fbr-atl-filer-check/",
-    portal: "pak",
-    name: "FBR ATL & IRIS — Filer Status Check",
-    shortName: "FBR ATL / IRIS",
-    dept: "Federal Board of Revenue",
-    category: "tax",
-    mode: "B",
-    officialUrl: "https://iris.fbr.gov.pk",
-    officialLabel: "iris.fbr.gov.pk",
-    isNew: true,
-    blurb:
-      "Check whether you are on FBR's Active Taxpayer List (ATL) with your CNIC or NTN — no login — or log in to IRIS for returns.",
-    title: "FBR ATL Filer Check & IRIS — MyBillPak",
-    description:
-      "Check FBR Active Taxpayer List status free with CNIC or NTN on IRIS Online Verifications — no login. SMS ATL to 9966 also works.",
-    intro: [
-      "The Federal Board of Revenue's IRIS portal (IRIS 2.0) carries an Online Verifications panel where anyone can check the Active Taxpayer List — the ATL — with a CNIC or NTN and a captcha, without logging in. The same panel also offers NTN/STRN verification and Taxpayer Profile Inquiry.",
-      "The ATL is refreshed weekly, and a new yearly list is published on 1 March. Filing income tax returns themselves needs an IRIS login with your CNIC or NTN and password. A quick alternative is SMS: send ATL followed by your CNIC to 9966.",
-      "Timing explains most surprising results. The list refreshes weekly and a new yearly list appears on 1 March, so a return filed days ago may not be reflected yet, and a status that was correct last year is not a promise about this year's list. If the result disagrees with what you filed, re-check after the weekly refresh and confirm the return sits on the correct CNIC or NTN before assuming something is broken — and use the SMS check to 9966 when you need a quick second reading from your phone.",
-      "The ATL sits in the tax and business cluster with the SECP company search, RAAST instant payments and National Savings Digital. NTN/STRN verification and Taxpayer Profile Inquiry live in the same IRIS Online Verifications panel, while filing itself needs the IRIS login. MyBillPak does not hold taxpayer data — the check runs on iris.fbr.gov.pk, and this page shows you where in that portal to click.",
-    ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kasuri_Tower%2C_Fane_Road%2C_Lahore_%28Sales_Tax_House%29_-_panoramio.jpg/960px-Kasuri_Tower%2C_Fane_Road%2C_Lahore_%28Sales_Tax_House%29_-_panoramio.jpg",
-      alt: "Sales Tax House building on Fane Road, Lahore",
-      caption: "Sales Tax House, Fane Road, Lahore. Photo: Sunni Person, CC BY-SA 3.0, via Wikimedia Commons.",
-      width: 900,
-      height: 670,
-      variant: "card",
-      after: 1,
+  path: "/institution/fbr-atl-filer-check/",
+  portal: "pak",
+  name: "FBR ATL & IRIS — Filer Status Check",
+  shortName: "FBR ATL / IRIS",
+  dept: "Federal Board of Revenue",
+  category: "tax",
+  mode: "B",
+  officialUrl: "https://iris.fbr.gov.pk",
+  officialLabel: "iris.fbr.gov.pk",
+  isNew: true,
+  blurb: "Check your FBR Active Taxpayer List (ATL) filer status by CNIC on IRIS or by SMS to 9966, become a filer, and see filer vs non-filer rates.",
+  title: "FBR ATL Filer Check by CNIC & IRIS Guide | MyBillPak",
+  description: "Check FBR Active Taxpayer List status free by CNIC on IRIS or SMS ATL to 9966. Become a filer, late-filer surcharge, Form ATL-U and 2026-27 rates explained.",
+  h1: "FBR ATL Filer Status Check by CNIC — IRIS, SMS 9966 & How to Become a Filer",
+  ctaLabel: "Check ATL status on FBR IRIS",
+  ctaNote: "You are leaving MyBillPak and opening the Federal Board of Revenue's own IRIS portal in a new tab. The ATL check is free and needs no login.",
+  hideCtaUrl: true,
+  ogImage: "/og-tax-business.png",
+  lastUpdated: "2026-12-13",
+  dateLabel: "Last updated",
+  faqHeading: "FBR filer and ATL questions, answered",
+  quickFacts: [
+    {
+      label: "Check online",
+      value: "iris.fbr.gov.pk — Online Verifications, CNIC/NTN, no login"
     },
-    stepsEn: [
-      "Open the FBR IRIS portal at iris.fbr.gov.pk and go to Online Verifications.",
-      "Choose the Active Taxpayer List (ATL) check.",
-      "Enter your 13-digit CNIC or NTN and the captcha shown, then submit.",
-      "The result shows whether you are on the Active Taxpayer List.",
-      "For a quick check by phone, send an SMS with ATL followed by your CNIC to 9966.",
-    ],
-    stepsUr: [
-      "FBR IRIS portal iris.fbr.gov.pk kholein aur Online Verifications par jayein.",
-      "Active Taxpayer List (ATL) check muntakhib karein.",
-      "Apna 13-digit CNIC ya NTN aur captcha darj karke submit karein.",
-      "Natija bataye ga ke aap Active Taxpayer List mein hain ya nahi.",
-      "Jaldi check ke liye SMS mein ATL likh kar apna CNIC 9966 par bhej dein.",
-    ],
-    inputs: [
-      "ATL check (no login): 13-digit CNIC or NTN, plus captcha",
-      "IRIS login (returns): CNIC or NTN and password",
-      "SMS check: ATL followed by your CNIC, sent to 9966",
-    ],
-    warnings: [
-      "Use only iris.fbr.gov.pk and fbr.gov.pk. Fake FBR sites ask for payments or passwords — the ATL check itself is free and needs no payment.",
-      "Being on the ATL matters for tax rates (for example on bank transactions and property). Check your status after filing, and remember the list refreshes weekly.",
-    ],
-    faqs: [
-      {
-        q: "How do I check if I am a filer?",
-        a: "Open iris.fbr.gov.pk, go to Online Verifications, choose the ATL check, and enter your 13-digit CNIC or NTN with the captcha. No login is needed. You can also SMS ATL followed by your CNIC to 9966.",
-      },
-      {
-        q: "How often is the Active Taxpayer List updated?",
-        a: "The ATL refreshes weekly, and a new yearly list is published on 1 March.",
-      },
-      {
-        q: "What is the difference between ATL and IRIS login?",
-        a: "The ATL check is a public, no-login verification of filer status. IRIS login (CNIC or NTN plus password) is for filing income tax returns and using the full taxpayer services.",
-      },
-      {
-        q: "What else is in the Online Verifications panel?",
-        a: "Besides the ATL, the panel offers NTN/STRN verification and Taxpayer Profile Inquiry on the same IRIS portal.",
-      },
-      {
-        q: "I filed my return but I am not on the ATL. Why?",
-        a: "The list refreshes weekly, so a very recent filing may not show yet. Check again after the weekly refresh, and confirm the return was filed on the correct CNIC or NTN.",
-      },
-    ],
-    related: [
-      "secp-company-search",
-      "pakistan-citizen-portal",
-      "raast-sbp",
-    ],
-    keywords: "FBR ATL filer check IRIS NTN CNIC 9966 active taxpayer",
-    evidence: `${EVIDENCE}, FBR IRIS & ATL row`,
-  },
+    {
+      label: "Check by SMS",
+      value: "Type ATL, a space, then your 13-digit CNIC — send to 9966"
+    },
+    {
+      label: "ATL updates",
+      value: "Daily since October 2024; on-time filing lists you immediately"
+    },
+    {
+      label: "Late-filer surcharge",
+      value: "Rs 25,000 individual (Finance Act 2026) or Form ATL-U undertaking"
+    },
+    {
+      label: "Registration",
+      value: "IRIS online for individuals; your CNIC is your registration number"
+    },
+    {
+      label: "Helpline",
+      value: "051-111-772-772 · helpline@fbr.gov.pk"
+    }
+  ],
+  intro: [
+    "Your name on the Federal Board of Revenue's Active Taxpayer List — the ATL — is what makes you a \"filer\" in Pakistan, and it decides the withholding tax rate you pay on bank profit, property, vehicles and cash withdrawals. You can check your status free in under a minute, online on IRIS with your CNIC or by SMS to 9966. This guide covers the check, how to become a filer through IRIS, the current filer vs non-filer rates, and the new late-filer surcharge and Form ATL-U undertaking."
+  ],
+  sections: [
+    {
+      type: "heading",
+      level: 2,
+      text: "FBR ATL filer status check by CNIC"
+    },
+    {
+      type: "paragraph",
+      text: "There are two quick ways to check, and neither needs a login or a fee. Online: open iris.fbr.gov.pk, go to Online Verifications, choose the Active Taxpayer List check, and enter your 13-digit CNIC (or NTN) with the captcha. The result confirms whether you are on the list. The same panel also offers NTN/STRN verification and Taxpayer Profile Inquiry."
+    },
+    {
+      type: "list",
+      items: [
+        "By SMS: type ATL, a space, then your 13-digit CNIC without dashes, and send it to 9966.",
+        "For an association of persons or a company, type ATL, a space, then the 7-digit NTN, and send to 9966.",
+        "For AJ&K, the format is AJKATL followed by the CNIC (or 11-digit NTN), sent to 9966."
+      ]
+    },
+    {
+      type: "paragraph",
+      text: "Timing explains most surprising results. Since an October 2024 rule change the ATL is updated daily rather than weekly, and a return filed by the due date (or any extended date) puts you on the list immediately. So if you filed on time and still do not appear, check that the return was actually submitted — not left in draft — and filed against the correct CNIC, then re-check. A status from last year proves nothing about this year's list: the ATL follows the latest tax year's return."
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Become a filer — IRIS registration and return filing"
+    },
+    {
+      type: "paragraph",
+      text: "Registering alone does not make you a filer; filing a return does. Online registration on IRIS is available to individuals — associations of persons and companies register through a tax office. Before you start, you need a mobile SIM registered against your own CNIC and a personal email address, because verification codes go to both. For an individual, the 13-digit CNIC itself becomes the NTN or registration number used to log in to IRIS."
+    },
+    {
+      type: "list",
+      items: [
+        "Open iris.fbr.gov.pk and choose the registration option for an unregistered person.",
+        "Enter your CNIC, mobile number and email, and complete the verification codes sent to them.",
+        "Set your password and complete your taxpayer profile — address, occupation and bank details where asked.",
+        "File the income tax return (and wealth statement where required) for the latest tax year, and submit it — a saved draft does not count.",
+        "Re-check your ATL status by CNIC or SMS 9966 to confirm your name is on the list."
+      ],
+      ordered: true
+    },
+    {
+      type: "paragraph",
+      text: "If you already have an NTN from the old system but no IRIS login, use the e-enrollment option for registered persons instead of registering again — a duplicate registration creates a mess that only a tax office can untangle. For Tax Year 2026, FBR Circular No. 3 of 2026-27 extended the filing deadline to 15 October 2026 — check the official FBR website for any further extension; a return filed after the due or extended date is a late return, with the consequences in the surcharge section below."
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Filer vs non-filer tax rates (Tax Year 2027)"
+    },
+    {
+      type: "paragraph",
+      text: "The practical difference is withholding tax. As a rule, a person not on the ATL pays double the filer rate on most withholding, and far more on property. The headline rates on FBR's withholding tax rate card for Tax Year 2027 (updated to 30 June 2026 under the Finance Act 2026) are:"
+    },
+    {
+      type: "table",
+      headers: [
+        "Transaction",
+        "On ATL (filer)",
+        "Not on ATL (non-filer)"
+      ],
+      rows: [
+        [
+          "Profit on bank deposits (s.151)",
+          "20%",
+          "40%"
+        ],
+        [
+          "Dividends (s.150)",
+          "15%",
+          "30%"
+        ],
+        [
+          "Buying property (s.236K)",
+          "1.25% flat",
+          "10.5% to 18.5% by value"
+        ],
+        [
+          "Selling property (s.236C)",
+          "2.75% flat",
+          "11.5% flat"
+        ],
+        [
+          "Cash withdrawal over Rs 50,000/day (s.231AB)",
+          "Nil",
+          "0.8%"
+        ]
+      ]
+    },
+    {
+      type: "paragraph",
+      text: "The Finance Act 2026 also abolished the separate, higher \"late filer\" property rates: on the transaction date you are either on the ATL (filer rate) or not (non-filer rate). Confirm the current FBR rate card before a large transaction."
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "ATL surcharge and late filer status — including Form ATL-U"
+    },
+    {
+      type: "paragraph",
+      text: "Filing late does not by itself put you on the ATL. Under section 182A of the Income Tax Ordinance, a person who files after the due date is included in the list only on paying a surcharge — and the Finance Act 2026 raised it sharply (Income Tax Ordinance as amended up to 30 June 2026):"
+    },
+    {
+      type: "table",
+      headers: [
+        "Person",
+        "Surcharge for ATL inclusion"
+      ],
+      rows: [
+        [
+          "Individual",
+          "Rs 25,000"
+        ],
+        [
+          "Association of persons",
+          "Rs 50,000"
+        ],
+        [
+          "Company",
+          "Rs 100,000"
+        ]
+      ]
+    },
+    {
+      type: "paragraph",
+      text: "Individuals now have an alternative. Since 10 November 2026, an individual who has filed the latest tax year's return late can furnish Form ATL-U through IRIS — an undertaking not to purchase or acquire any property, or any beneficial interest in property, for six months from the date of the IRIS acknowledgement — and be included in the ATL without paying the surcharge. Breach the undertaking and the benefit is withdrawn, leaving the surcharge route. Companies and AOPs have no undertaking option. Note that the surcharge (or undertaking) deals only with ATL inclusion; any penalty for late filing under section 182 is a separate matter."
+    },
+    {
+      type: "callout",
+      tone: "warning",
+      text: "Old guides still quote the Rs 1,000 individual surcharge. That amount ended on 30 June 2026 — anyone collecting Rs 1,000 from you today to \"restore filer status\" is not FBR."
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "IRIS password and profile correction"
+    },
+    {
+      type: "list",
+      items: [
+        "Forgot password: click Forgot Password on the IRIS login screen and enter the required details; codes are sent to your registered email and mobile number, after which you can set a new password.",
+        "Changed password while logged in: use Change Password at the top right of IRIS.",
+        "No access to the registered mobile or email: use the account recovery route on IRIS to update the mobile number registered against your CNIC, or visit your nearest tax office — FBR does not update contact details without verifying the taxpayer.",
+        "Wrong particulars in your registration (name, address, business details): file a modification form of registration in IRIS. The Commissioner examines it and grants or refuses the change; a representation against a refusal can be filed within thirty days."
+      ]
+    },
+    {
+      type: "paragraph",
+      text: "Never share your IRIS password or verification codes with anyone — including someone claiming to be from FBR. The ATL check itself never asks for a password or a payment."
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Federal vs provincial tax — FBR, PRA, SRB, KPRA and BRA"
+    },
+    {
+      type: "paragraph",
+      text: "FBR is the federal authority: income tax, the ATL and IRIS, and sales tax on goods. Sales tax on services belongs to the provinces, each with its own authority, registration and return — being on FBR's ATL does not register you for provincial services tax, and a provincial registration does not make you an income-tax filer. If you provide services, check the authority for the province where the service is provided:"
+    },
+    {
+      type: "links",
+      items: [
+        {
+          label: "PRA — Punjab Revenue Authority sales tax e-filing",
+          href: "/institution/pra-sales-tax-efiling/"
+        },
+        {
+          label: "SRB — Sindh Revenue Board sales tax e-filing",
+          href: "/institution/srb-sindh-sales-tax-efiling/"
+        },
+        {
+          label: "KPRA — KP Revenue Authority sales tax e-filing",
+          href: "/institution/kpra-sales-tax-efiling/"
+        },
+        {
+          label: "BRA — Balochistan Revenue Authority sales tax",
+          href: "/institution/bra-balochistan-sales-tax/"
+        }
+      ]
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "FBR helpline, tax office route and fraud warnings"
+    },
+    {
+      type: "paragraph",
+      text: "The FBR helpline is 051-111-772-772 (Monday to Friday, 8:00 a.m. to 11:30 p.m.), with an exclusive line for women on 051-9107025 during office hours, and email at helpline@fbr.gov.pk. For registration problems the helpline cannot fix — a duplicate NTN, a profile locked to someone else's mobile, an AOP or company registration — the route is your Regional Tax Office facilitation counter with your original CNIC."
+    },
+    {
+      type: "list",
+      items: [
+        "Use only fbr.gov.pk and iris.fbr.gov.pk. Fake FBR sites and social-media pages ask for payments or passwords; the real ATL check is free.",
+        "FBR does not restore filer status through Easypaisa or JazzCash transfers to a personal number. Surcharge payment goes through the official PSID system.",
+        "If a bank or registrar still charges the non-filer rate after you appear on the ATL, show the dated check result and ask them to re-verify before processing."
+      ]
+    }
+  ],
+  afterFaq: [
+    {
+      type: "heading",
+      level: 2,
+      text: "More federal tax and business services"
+    },
+    {
+      type: "richParagraph",
+      segments: [
+        {
+          text: "Browse federal services on the "
+        },
+        {
+          label: "Pakistan Portal hub",
+          href: "/pak-portal/"
+        },
+        {
+          text: ", including company verification and instant payments:"
+        }
+      ]
+    },
+    {
+      type: "links",
+      items: [
+        {
+          label: "SECP company name search — verify a registered company",
+          href: "/institution/secp-company-search/"
+        },
+        {
+          label: "RAAST instant payments (State Bank of Pakistan)",
+          href: "/institution/raast-sbp/"
+        }
+      ]
+    }
+  ],
+  sources: [
+    {
+      label: "FBR — Check Active Taxpayer Status (SMS 9966)",
+      href: "https://www.fbr.gov.pk/categ/check-active-taxpayer-status/51147/30859/71169"
+    },
+    {
+      label: "FBR IRIS portal",
+      href: "https://iris.fbr.gov.pk"
+    },
+    {
+      label: "FBR — Register for Income Tax",
+      href: "https://fbr.gov.pk/categ/register-income-tax/51147/30846/%2071150"
+    },
+    {
+      label: "FBR Circular No. 02 of 2026-27 (Finance Act 2026, s.182A)",
+      href: "https://www.fbr.gov.pk/Downloads/?id=90590&Type=Docs"
+    },
+    {
+      label: "FBR Withholding Tax Rates Card TY2027 (Finance Act 2026)",
+      href: "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf"
+    },
+    {
+      label: "FBR Circular No. 3 of 2026-27 (TY2026 deadline to 15 Oct 2026)",
+      href: "https://download1.fbr.gov.pk/Docs/2026930229176620Extension.pdf"
+    },
+    {
+      label: "Income Tax Ordinance 2001 (amended to 30 Jun 2026, s.182A)",
+      href: "https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf"
+    },
+    {
+      label: "FBR contact and helpline",
+      href: "https://fbr.gov.pk/contact-us/142252/173964"
+    }
+  ],
+  stepsEn: [],
+  stepsUr: [],
+  inputs: [],
+  warnings: [],
+  helpline: "051-111-772-772",
+  faqs: [
+    {
+      q: "How do I check if I am a filer?",
+      a: "Online: open iris.fbr.gov.pk, go to Online Verifications, choose the ATL check and enter your 13-digit CNIC with the captcha — no login needed. By phone: SMS ATL, a space, then your CNIC without dashes to 9966."
+    },
+    {
+      q: "Does registering on IRIS make me a filer?",
+      a: "No. Registration gives you an NTN or registration number and an IRIS login. You become a filer only when you file an income tax return and your name appears on the Active Taxpayer List."
+    },
+    {
+      q: "How often is the Active Taxpayer List updated?",
+      a: "Daily, since an October 2024 rule change replaced weekly updates. A return filed by the due or extended date puts you on the list immediately."
+    },
+    {
+      q: "I filed my return but I am not on the ATL. Why?",
+      a: "Check the return was submitted, not left in draft, and filed against the correct CNIC for the latest tax year. If you filed after the due date, you also need the section 182A surcharge — or, for individuals, the Form ATL-U undertaking — before inclusion."
+    },
+    {
+      q: "How much is the ATL surcharge for a late filer now?",
+      a: "Under the Finance Act 2026 (Ordinance amended up to 30 June 2026): Rs 25,000 for an individual, Rs 50,000 for an association of persons and Rs 100,000 for a company. The old Rs 1,000 individual amount no longer applies."
+    },
+    {
+      q: "What is Form ATL-U?",
+      a: "An undertaking an individual files through IRIS after a late return, promising not to acquire any property or beneficial interest in property for six months. In return, the person is included in the ATL without paying the surcharge. It was notified on 10 November 2026."
+    },
+    {
+      q: "Is there still a separate late-filer tax rate on property?",
+      a: "No. The Finance Act 2026 abolished the higher late-filer property rates. On the transaction date you either are on the ATL and pay the filer rate, or you are not and pay the non-filer rate."
+    },
+    {
+      q: "What is the difference between ATL check and IRIS login?",
+      a: "The ATL check is a public, no-login verification of filer status by CNIC or NTN. IRIS login, with your registration number and password, is for filing returns and managing your taxpayer profile."
+    },
+    {
+      q: "I forgot my IRIS password and lost my registered mobile. What now?",
+      a: "Use the account recovery route on IRIS to update the mobile number registered against your CNIC, or visit your nearest tax office. FBR will not update contact details without verifying you."
+    },
+    {
+      q: "Does FBR filer status cover provincial sales tax on services?",
+      a: "No. Services tax is provincial — PRA in Punjab, SRB in Sindh, KPRA in Khyber Pakhtunkhwa and BRA in Balochistan — with separate registration and returns."
+    }
+  ],
+  related: [
+    "secp-company-search",
+    "raast-sbp",
+    "pakistan-citizen-portal"
+  ],
+  keywords: "FBR ATL filer check CNIC IRIS 9966 active taxpayer list surcharge Form ATL-U non-filer rates",
+  evidence: "Pilot rewrite 2026-12-13; verified against fbr.gov.pk ATL/SMS, registration and helpline pages and IRIS (crawled official, 2026-12-13), FBR Circular 02 of 2026-27 and SRO 2097(I)/2026; surcharge and Tax Year 2027 rates corroborated against Finance Act 2026 reporting — see fbr-atl-filer-check.facts.md"
+},
   {
     slug: "secp-company-search",
     path: "/institution/secp-company-search/",
@@ -1501,161 +1791,424 @@ INSTITUTIONS.push(
     officialLabel: "8171.bisp.gov.pk",
     isNew: true,
     blurb:
-      "Check your BISP / Ehsaas eligibility and payment with your CNIC on the official 8171 portal — or by free SMS to 8171.",
-    title: "BISP 8171 Eligibility & Payment Check — MyBillPak",
+      "Check BISP Kafalat eligibility and payment status free on the official 8171 portal or by SMS — current amount Rs 14,500 per quarter.",
+    title: "BISP 8171 Eligibility & Payment Check 2026 — Rs 14,500",
     description:
-      "Check BISP 8171 eligibility and payment free with your CNIC on 8171.bisp.gov.pk or by SMS to 8171. Only the official portal is genuine.",
+      "Check BISP 8171 eligibility and Kafalat payment status free by CNIC or SMS. Current quarterly amount Rs 14,500, digital wallet and helpline 0800-26477.",
+    h1: "BISP 8171 — Eligibility, Payment Status & Rs 14,500 Kafalat",
+    ctaLabel: "Check eligibility on the official 8171 portal",
+    ctaNote:
+      "You are leaving MyBillPak for BISP's own website; enter your CNIC only there, never on a lookalike page.",
+    hideCtaUrl: true,
+    ogImage: "/og-welfare-support.png",
+    lastUpdated: "2026-12-13",
+    dateLabel: "Last verified",
+    faqHeading: "BISP 8171 questions beneficiaries ask most",
+    quickFacts: [
+      { label: "Quarterly Kafalat amount", value: "Rs 14,500 (raised March 2026)" },
+      { label: "Eligibility check", value: "8171.bisp.gov.pk or SMS CNIC to 8171" },
+      { label: "Only official BISP number", value: "8171" },
+      { label: "Helpline", value: "0800-26477" },
+      { label: "Payment route", value: "Digital wallet on free Benazir SIM" },
+      { label: "Registration", value: "Free survey at BISP tehsil centres" },
+    ],
     intro: [
-      "The Benazir Income Support Programme's official 8171 portal shows eligibility, the PMT score, and the payment amount and date. Check it with your 13-digit CNIC (without dashes) and a captcha — or send your CNIC by SMS to 8171, free.",
-      "The current installment is Rs 14,500 per quarter (October–December 2026). The scam warning matters most here: many lookalike \"8171\" websites exist. Only 8171.bisp.gov.pk and SMS 8171 are genuine — never pay anyone to check.",
-      "Searches for BISP 8171 usually mean one of three things: a family wants to know whether it qualifies, a beneficiary wants the payment amount and date, or someone has received a message and wants to know whether it is genuine. The official 8171 portal answers the first two together, because the same CNIC check that shows eligibility also shows the PMT score behind the decision and the payment details attached to the household.",
-      "The PMT score is worth reading rather than skipping. It is the score the programme itself displays against your CNIC, so if your result is not what you expected, that score — not a shopkeeper's or agent's opinion — is the starting point for any follow-up through official BISP channels. Keep the CNIC entry exact: thirteen digits, no dashes, typed by you on the official address, because a single wrong digit returns somebody else's position or no result at all.",
-      "BISP eligibility also connects to other welfare checks on this portal. Punjab's Sehat Sahulat cover is tied to BISP/NSER-identified families, so a household checking 8171 often needs the Sehat Sahulat SMS check next, while Pakistan Bait-ul-Mal handles separate paper-based assistance for education, medical and general need. MyBillPak cannot check your CNIC or release a payment — it explains the official route and links you to 8171.bisp.gov.pk or the free 8171 SMS.",
+      "BISP's 8171 service answers the two questions beneficiary families ask most: are we eligible for Benazir Kafalat, and has the quarterly payment been released? The check is free on the official portal at 8171.bisp.gov.pk, where you enter the woman's CNIC number and the code shown in the image, or by sending the CNIC by SMS to 8171. BISP states that 8171 is its only official number and that messages from any other number are fake, so treat every other “8171” website or sender with suspicion.",
     ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg/960px-Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg",
-      alt: "Portrait of Benazir Bhutto",
-      caption: "Benazir Bhutto, after whom the Benazir Income Support Programme is named. Photo: Oliver Mark, CC BY-SA 4.0, via Wikimedia Commons.",
-      width: 900,
-      height: 1123,
-      variant: "inset",
-      after: 1,
-    },
-    stepsEn: [
-      "Open the official portal at 8171.bisp.gov.pk.",
-      "Enter your 13-digit CNIC without dashes, plus the captcha shown.",
-      "Submit to see your eligibility, PMT score, and payment amount and date.",
-      "Alternatively, send your CNIC by SMS to 8171 (free) and read the reply.",
+    sections: [
+      { type: "heading", level: 2, text: "Checking payment and eligibility status" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open 8171.bisp.gov.pk by typing the address yourself.",
+          "Enter the beneficiary's CNIC number and the code shown in the image, then submit.",
+          "Read the household eligibility result shown for that CNIC.",
+          "Without internet, send the CNIC by SMS to 8171 and read the reply; BISP services, including registration, are free.",
+        ],
+      },
+      {
+        type: "table",
+        headers: ["Channel", "What you need", "Use it for"],
+        rows: [
+          ["8171.bisp.gov.pk portal", "CNIC number + image code", "Household eligibility result"],
+          ["SMS to 8171", "CNIC sent from your phone", "Eligibility reply without internet"],
+          ["Digital wallet SMS", "Free Benazir SIM in your phone", "Payment credited and withdrawal confirmation"],
+          ["Helpline 0800-26477", "CNIC details for the call", "Deductions, complaints and guidance"],
+          ["BISP tehsil office", "Original CNIC", "Survey, SIM collection and unresolved cases"],
+        ],
+      },
+      { type: "heading", level: 2, text: "How much Kafalat pays, and when" },
+      {
+        type: "paragraph",
+        text: "In its official release of 10 March 2026, BISP raised the Benazir Kafalat quarterly stipend from Rs 13,500 to Rs 14,500 for eligible women, with disbursement of the new instalment starting that day; Benazir Taleemi Wazaif and Benazir Nashonuma stipends were also raised by Rs 500 each. Payments follow the quarterly cycle rather than a fixed date for every family, so the wallet SMS and the 8171 check — not a date circulating on social media — tell you whether your household's instalment has actually been released.",
+      },
+      { type: "heading", level: 2, text: "Collecting the payment through the digital wallet" },
+      {
+        type: "paragraph",
+        text: "BISP has moved Kafalat payments to a digital wallet linked to a free Benazir SIM, and announced that from July 2026 all payments would be made through these wallets. Collect the SIM only from a BISP office, taking your original CNIC and your own mobile phone so staff can insert and activate it. Once money is credited you receive an SMS, the funds stay safely in the wallet until you withdraw, and authorised bank retailers or agents can pay it out after biometric verification with your original CNIC.",
+      },
+      {
+        type: "list",
+        items: [
+          "Never hand your mobile phone or SIM to a retailer or agent; only your original CNIC and biometric verification are needed.",
+          "Count the cash against the SMS amount before leaving, and keep the confirmation SMS as proof.",
+          "If fingerprints cannot be verified, BISP advises obtaining a facial recognition certificate from NADRA.",
+          "A SIM bought from a shop is not the official Benazir SIM — replace it at a BISP office.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Eligibility rules in brief" },
+      {
+        type: "paragraph",
+        text: "Kafalat beneficiaries are identified through the Proxy Means Test (PMT) using the National Socio-Economic Registry (NSER) survey, which scores household welfare from 0 to 100. BISP's programme page records a PMT cut-off of 32 approved by its board in September 2021, with a cut-off of 37 for families with a differently abled person, and relaxed cut-off restrictions for transgender persons who complete the survey with a CNIC showing their gender. Because cut-offs are set by the BISP board against available funds, the 8171 result for your own CNIC is the answer that counts for your household.",
+      },
+      { type: "heading", level: 2, text: "Registration for new applicants" },
+      {
+        type: "paragraph",
+        text: "New and missed households enter through the NSER dynamic registry: registration centres at tehsil level keep enrolment open on demand, so a family whose circumstances change can register or update its information instead of waiting for a one-off census. BISP repeatedly states there is no registration form and no fee — the survey is completely free. Take the woman's original CNIC to the nearest BISP tehsil office, complete the survey there, and then use 8171 to follow the eligibility result; anyone charging for a form or a place in the survey is not acting for BISP.",
+      },
+      { type: "heading", level: 2, text: "Payment stopped, short or deducted — what to do" },
+      {
+        type: "list",
+        items: [
+          "No wallet SMS yet: confirm eligibility on 8171 first; the instalment may not have been released for your household.",
+          "No Benazir SIM collected: visit the nearest BISP office with original CNIC and phone — payments go to the wallet linked to the official SIM.",
+          "Agent paid less than the SMS amount: demand the full amount on the spot, then report the deduction to BISP staff or on 0800-26477.",
+          "Biometric failure: ask the BISP office about the NADRA facial recognition certificate route instead of paying an intermediary.",
+          "Eligibility changed after a survey update: re-check on 8171 and raise the case at the tehsil office with your CNIC.",
+        ],
+      },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "Punjab households often compare federal Kafalat with provincial support such as the " },
+          { label: "Punjab Rashan Card for registered workers", href: "/institution/punjab-rashan-card/" },
+          { text: " and the " },
+          { label: "Himmat Card Punjab disability payment", href: "/institution/himmat-card-punjab/" },
+          { text: ". Health cover is separate again: read the " },
+          { label: "Sehat Sahulat eligibility check", href: "/institution/sehat-sahulat-eligibility/" },
+          { text: " before assuming a Kafalat result also settles hospital cover." },
+        ],
+      },
+      { type: "heading", level: 2, text: "Fraud warnings for 8171" },
+      {
+        type: "list",
+        items: [
+          "8171 is the only official BISP number; eligibility or payment messages from any other number are fake.",
+          "Lookalike “8171 check” websites harvest CNICs — the genuine portal is 8171.bisp.gov.pk.",
+          "Registration, the survey and the Benazir SIM are free; never pay for enrolment, a SIM or faster payment.",
+          "No agent can raise your PMT-based result or increase the Rs 14,500 instalment for a fee.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Roman Urdu mein rehnumai" },
+      {
+        type: "paragraph",
+        text: "Eligibility jaanchne ke liye sirf 8171.bisp.gov.pk kholein ya apna CNIC SMS karke 8171 par bhejein; kisi aur number se aane wala message jaali samjhein. Kafalat ki sah-mahi qist ab Rs 14,500 hai aur raqam muft Benazir SIM se jure digital wallet mein aati hai. SIM sirf BISP office se asal CNIC aur apne mobile ke saath lein, phone agent ko hargiz na dein, aur katoti ho to foran 0800-26477 par shikayat karein.",
+      },
     ],
-    stepsUr: [
-      "Official portal 8171.bisp.gov.pk kholein.",
-      "Apna 13-digit CNIC baghair dash ke aur captcha darj karein.",
-      "Submit karein — aapki eligibility, PMT score, aur payment ki raqam aur tareekh nazar aaye gi.",
-      "Muthbadil ke tor par apna CNIC SMS karke 8171 par bhej dein (muft) aur jawab parh lein.",
+    afterFaq: [
+      { type: "heading", level: 2, text: "Related federal and provincial support" },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "More nationwide services are listed on the " },
+          { label: "Pakistan Portal hub of federal services", href: "/pak-portal/" },
+          { text: ". Families checking Kafalat often need these pages next:" },
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Pakistan Bait-ul-Mal — individual financial assistance", href: "/institution/pakistan-bait-ul-mal-assistance/" },
+          { label: "Sehat Sahulat — health cover eligibility", href: "/institution/sehat-sahulat-eligibility/" },
+          { label: "Punjab Rashan Card — provincial worker support", href: "/institution/punjab-rashan-card/" },
+        ],
+      },
     ],
-    inputs: [
-      "13-digit CNIC, without dashes, plus captcha",
-      "SMS alternative: CNIC sent to 8171 (free)",
+    sources: [
+      { label: "BISP press release 10 March 2026 — Kafalat raised to Rs 14,500; 8171 only official number", href: "https://www.bisp.gov.pk/SiteImage/Misc/files/20(1).pdf" },
+      { label: "BISP digital wallet release, July 2026 — Benazir SIM and retailer withdrawal", href: "https://bisp.gov.pk/SiteImage/Misc/files/56%281%29.pdf" },
+      { label: "BISP Benazir Kafalat programme — PMT eligibility criteria", href: "https://www.bisp.gov.pk/Detail/YTgzNjkxM2YtN2ViMC00MjA5LWI0MDMtNzM4ZWJmMGVlNzc5" },
+      { label: "BISP NSER dynamic registry", href: "https://www.bisp.gov.pk/Detail/NzI5YTMyYTMtYjE1My00NGUwLTgwYTItZWUwYTZkYWZjYmNj" },
+      { label: "Official 8171 eligibility portal", href: "https://8171.bisp.gov.pk" },
     ],
-    warnings: [
-      "Many lookalike \"8171\" websites exist. Only 8171.bisp.gov.pk and SMS 8171 are genuine — never pay to check your eligibility.",
-      "No agent can increase your BISP payment or add your name for a fee. Anyone asking for money is running a scam.",
-    ],
+    stepsEn: [],
+    stepsUr: [],
+    inputs: [],
+    warnings: [],
     helpline: "0800-26477",
     faqs: [
-      {
-        q: "How do I check my BISP eligibility?",
-        a: "On 8171.bisp.gov.pk with your 13-digit CNIC (no dashes) and the captcha — or by sending your CNIC by SMS to 8171, free. The result shows eligibility, PMT score, and payment amount and date.",
-      },
-      {
-        q: "What is the current BISP installment?",
-        a: "Rs 14,500 per quarter (October–December 2026).",
-      },
-      {
-        q: "Is the BISP check free?",
-        a: "Yes — both the portal check and the SMS to 8171 are free. Never pay anyone to check it for you.",
-      },
-      {
-        q: "How do I know the 8171 site is real?",
-        a: "Only 8171.bisp.gov.pk is genuine. Lookalike \"8171\" websites are scams — check the address carefully before entering your CNIC.",
-      },
-      {
-        q: "What is the BISP helpline?",
-        a: "0800-26477 is the published BISP helpline.",
-      },
+      { q: "How do I check BISP eligibility by CNIC?", a: "Enter the CNIC number and the image code on 8171.bisp.gov.pk, or send the CNIC by SMS to 8171. Both routes are free." },
+      { q: "What is the current Benazir Kafalat amount?", a: "Rs 14,500 per quarter. BISP raised it from Rs 13,500 in its official release of 10 March 2026." },
+      { q: "Is 8171 the only official BISP number?", a: "Yes. BISP states 8171 is its only official number and messages from any other number should be treated as fake." },
+      { q: "What PMT score qualifies for Kafalat?", a: "BISP's programme page records a cut-off of 32, and 37 for families with a differently abled person. Your own 8171 result is the deciding answer for your household." },
+      { q: "How do new families register?", a: "Through the NSER dynamic registry survey at BISP tehsil registration centres. There is no form and no fee; take the woman's original CNIC." },
+      { q: "Where do I collect my payment now?", a: "Payments go to the digital wallet linked to your free Benazir SIM. After the credit SMS, withdraw from an authorised bank retailer or agent with your original CNIC and biometric verification." },
+      { q: "I have not collected a Benazir SIM. What happens?", a: "Visit the nearest BISP office with your original CNIC and personal mobile phone to collect and activate the free official SIM, since payments are transferred to its wallet." },
+      { q: "An agent deducted money from my payment. What should I do?", a: "Demand the full amount shown in the SMS, then report the deduction to BISP staff or the helpline 0800-26477 immediately." },
+      { q: "My fingerprints do not verify. Is there another way?", a: "BISP advises women with biometric difficulties to obtain a facial recognition certificate from NADRA and to seek help at the BISP office rather than paying an intermediary." },
+      { q: "Can someone increase my payment or add my name for a fee?", a: "No. Eligibility follows the NSER PMT survey, all BISP services are free, and anyone charging for enrolment or a higher amount is running a scam." },
+      { q: "What is the BISP helpline for complaints?", a: "0800-26477. You can also visit the nearest BISP tehsil office for deductions, survey and SIM problems." },
     ],
-    related: [
-      "sehat-sahulat-eligibility",
-      "pakistan-citizen-portal",
-      "pta-dirbs-imei-check",
-    ],
-    keywords: "BISP 8171 Ehsaas eligibility payment CNIC PMT",
-    evidence: `${EVIDENCE}, BISP / Ehsaas 8171 row`,
+    related: ["sehat-sahulat-eligibility", "pakistan-bait-ul-mal-assistance"],
+    keywords: "BISP 8171 eligibility check payment status Benazir Kafalat 14500 CNIC SMS dynamic registry",
+    evidence: "Verified 2026-12-13 against bisp.gov.pk official releases (crawled official copies): 10 Mar 2026 Kafalat Rs 14,500, 8171 only official number, helpline 0800-26477, free services; Jul–Aug 2026 digital wallet/Benazir SIM releases; Kafalat PMT criteria and NSER dynamic registry programme pages; 8171.bisp.gov.pk portal fields via crawled copy dated 2026-12-13.",
+    governmentService: {
+      serviceType: "Benazir Kafalat eligibility and payment check",
+      areaServed: "Pakistan",
+      providerUrl: "https://www.bisp.gov.pk",
+    },
   },
   {
     slug: "sehat-sahulat-eligibility",
     diagram: "cnic-card",
     path: "/institution/sehat-sahulat-eligibility/",
     portal: "pak",
-    name: "Sehat Sahulat Program — Eligibility",
+    name: "Sehat Sahulat Program — Federal Eligibility",
     shortName: "Sehat Sahulat",
-    dept: "Sehat Sahulat Program (State Life / Ministry of NHSR&C)",
+    dept: "Federal Sehat Sahulat Program (Ministry of NHSR&C; administered by State Life Insurance Corporation)",
     category: "health",
     mode: "B",
-    officialUrl: "https://sehatsahulat.com.pk",
-    officialLabel: "sehatsahulat.com.pk",
+    officialUrl: "https://www.statehealth.com.pk/social-plans/",
+    officialLabel: "statehealth.com.pk",
     isNew: true,
     blurb:
-      "Check Sehat Sahulat health-card eligibility by SMS — CNIC to 8500 (or 9780 in KP) — and find panel hospitals on the site.",
-    title: "Sehat Sahulat Eligibility Check — MyBillPak",
+      "Federal Sehat Sahulat covers permanent-resident families of Islamabad, AJK and Gilgit-Baltistan — check eligibility by SMS to 8500 and find an empanelled hospital.",
+    title: "Sehat Sahulat Eligibility Check by CNIC — MyBillPak",
     description:
-      "Check Sehat Sahulat eligibility by SMS: CNIC to 8500 (federal/Punjab) or 9780 (KP). Up to Rs 1,000,000 per family per year.",
-    intro: [
-      "The Sehat Sahulat Program gives inpatient hospital cover of up to Rs 1,000,000 per family per year. Eligibility is checked by SMS: send your 13-digit CNIC to 8500 (federal and Punjab) or to 9780 (KP Sehat Card Plus). The hospital list is on sehatsahulat.com.pk, and you show your CNIC at the hospital for treatment.",
-      "Coverage varies by province: KP and Gilgit-Baltistan are universal, Punjab has narrowed since 2024 to BISP/NSER-identified families, and Sindh and Balochistan run their own variants. Punjab also has its own portal at psehatsahulat.punjab.gov.pk.",
-      "Families usually check Sehat Sahulat eligibility in a hurry — an admission is being discussed, a relative is already in a ward, or a hospital desk has asked whether the patient is covered. That is why the SMS check matters: it needs nothing but the patient's CNIC and works from any phone, without an account, an app or a visit to an office. Knowing the correct code for your province before the emergency is the difference between a one-minute check and a stressful search at the hospital gate.",
-      "Eligibility and treatment are two separate steps, and confusing them causes most of the disappointment around this programme. The SMS reply tells you whether the family is covered; the panel-hospital list then tells you where that cover can be used, and the CNIC is what you present at the hospital. A covered family that walks into a non-panel hospital, or a patient who arrives without the CNIC, can still face a bill — so check both the reply and the hospital list before travelling.",
-      "Sehat Sahulat connects directly to BISP, since Punjab's narrowed cover follows BISP/NSER identification, making the 8171 check its natural companion; Pakistan Bait-ul-Mal is the related paper-based medical-assistance route.",
+      "Federal Sehat Sahulat eligibility for Islamabad, AJK and Gilgit-Baltistan: SMS your CNIC to 8500, find empanelled hospitals and use free inpatient treatment.",
+    h1: "Sehat Sahulat Eligibility — Federal Programme, SMS 8500 & Empanelled Hospitals",
+    ctaLabel: "Open State Life social health programmes",
+    ctaNote:
+      "State Life Insurance Corporation administers the programme; its State Health site lists the federal, KP and Balochistan programmes. MyBillPak does not check your CNIC.",
+    hideCtaUrl: true,
+    ogImage: "/og-health-cover.png",
+    usesUrdu: true,
+    lastUpdated: "2026-12-13",
+    dateLabel: "Last updated",
+    faqHeading: "Sehat Sahulat questions families ask at the hospital gate",
+    quickFacts: [
+      { label: "Federal areas", value: "Islamabad (ICT), Azad Jammu & Kashmir, Gilgit-Baltistan" },
+      { label: "Eligibility check", value: "SMS 13-digit CNIC to 8500 (federal programme only)" },
+      { label: "At the hospital", value: "Original CNIC; B-Form for children" },
+      { label: "Treatment", value: "Cashless inpatient care at empanelled hospitals" },
+      { label: "Federal helpline", value: "0800-09009" },
+      { label: "KP check instead", value: "SMS CNIC to 9780; helpline 0800-89898" },
     ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/DHQ_Mirpur_Accident_and_Emegency_Ward.jpg/960px-DHQ_Mirpur_Accident_and_Emegency_Ward.jpg",
-      alt: "Accident and Emergency entrance of DHQ Teaching Hospital Mirpur",
-      caption: "The Accident & Emergency entrance of DHQ Teaching Hospital, Mirpur. Photo: Faheem Ahmed Chaudhry, Public domain, via Wikimedia Commons.",
-      width: 900,
-      height: 489,
-      variant: "wide",
-      after: 2,
-    },
+    intro: [
+      "The federal Sehat Sahulat Program gives free, cashless inpatient hospital treatment to permanent-resident families of Islamabad Capital Territory, Azad Jammu & Kashmir and Gilgit-Baltistan. There is no application form and no card to buy: eligibility follows your family's NADRA record, you confirm it by sending your 13-digit CNIC by SMS to 8500, and at an empanelled hospital your CNIC itself is presented at the programme counter. Punjab, KP, Sindh and Balochistan run separate provincial arrangements, so the first step is always identifying which programme your permanent address belongs to.",
+    ],
+    sections: [
+      { type: "heading", level: 2, text: "Which Sehat programme covers you? Federal, KP or Balochistan" },
+      {
+        type: "paragraph",
+        text: "Health cover in Pakistan is no longer one nationwide card. The federal programme was restored for Islamabad, AJK and Gilgit-Baltistan from 16 January 2026, with funding approved to 30 June 2027, while provinces run their own schemes. Sending an SMS to the wrong code, or arriving at a hospital panelled for a different programme, is the commonest reason a covered family is turned away — so route yourself by permanent address first.",
+      },
+      {
+        type: "table",
+        headers: ["Programme", "Who it covers", "Eligibility check", "Helpline"],
+        rows: [
+          ["Federal Sehat Sahulat / PM National Health Program", "Permanent-resident families of ICT, AJK and Gilgit-Baltistan", "SMS CNIC to 8500", "0800-09009"],
+          ["Sehat Card Plus KP", "Permanent residents of Khyber Pakhtunkhwa; children through a parent's B-Form", "SMS CNIC to 9780", "0800-89898"],
+          ["Balochistan Health Card", "Population with a permanent address in Balochistan, family unit including spouse and unmarried children", "Verified at the panel-hospital counter with CNIC or B-Form — check the official programme page", "Check the official programme page"],
+          ["Punjab / Sindh residents", "Separate provincial arrangements, not the federal programme", "Do not rely on 8500 for Punjab — check the official provincial portal", "Check the official provincial portal"],
+        ],
+      },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "KP residents should use the dedicated " },
+          { label: "KP Sehat Card Plus eligibility guide", href: "/institution/kp-sehat-card-plus-eligibility/" },
+          { text: " and Balochistan residents the " },
+          { label: "Balochistan Health Card guide", href: "/institution/balochistan-health-card/" },
+          { text: "; both programmes are administered by State Life alongside the federal one, which is why their counters and helplines differ." },
+        ],
+      },
+      { type: "heading", level: 2, text: "Federal eligibility: permanent-resident families, no income test stated" },
+      {
+        type: "paragraph",
+        text: "The January 2026 restoration decision covers all permanent-resident families of ICT, AJK and Gilgit-Baltistan under a universal health coverage model — eligibility is tied to the permanent address on the NADRA family record, not to a poverty score or a separate registration queue. That also means a family that has moved to Islamabad for work but whose permanent address remains in a province is not brought under the federal programme by residence alone; its home province's arrangement is the one to check.",
+      },
+      {
+        type: "list",
+        items: [
+          "Permanent address in ICT, AJK or Gilgit-Baltistan on the NADRA record",
+          "Valid CNIC for the patient; children are covered through the family record and B-Form",
+          "Treatment must be inpatient care at a hospital empanelled for the programme",
+          "No premium, registration fee or purchased card is part of the federal route",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "Older guides quote cover of up to Rs 1,000,000 per family per year. That figure comes from a December 2021 announcement and is not stated as the current federal limit on the official programme pages checked for this guide, so do not plan treatment around it — confirm your remaining cover through the SMS reply, the hospital counter or helpline 0800-09009.",
+      },
+      { type: "heading", level: 2, text: "Check eligibility by SMS: CNIC to 8500 (federal only)" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Type the patient's 13-digit CNIC number, without dashes, in a new SMS.",
+          "Send it to 8500 and wait for the programme's reply on eligibility status.",
+          "If the reply says the family is not found, re-check the CNIC digits and the permanent address on the NADRA record before travelling.",
+          "Keep the reply on your phone, but remember the hospital counter verifies eligibility again in its own system.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "8500 is the federal programme's code. It is not the KP code — KP uses 9780 — and official Punjab material checked in our audit did not confirm a current 8500 route for Punjab, so Punjab families should not treat an 8500 reply, or the absence of one, as their provincial position. A missing SMS reply also proves little on its own: network delays happen, and the empanelled hospital's counter performs a live eligibility lookup from the CNIC.",
+      },
+      { type: "heading", level: 2, text: "Empanelled hospitals: how cashless treatment actually starts" },
+      {
+        type: "paragraph",
+        text: "State Life, the administering insurer, describes the same flow across its social programmes: present the original CNIC or B-Form at the designated panel-hospital counter, the desk officer runs a real-time NADRA-based eligibility lookup, the medical officer assesses the case, and the hospital logs a cashless admission request for pre-authorisation before treatment proceeds without an upfront deposit. Find empanelled hospitals through State Life's programme pages or app and confirm the hospital is panelled for your programme before a planned admission; in an emergency, go to the nearest suitable hospital first and raise cover at the counter.",
+      },
+      {
+        type: "list",
+        items: [
+          "Carry the patient's original CNIC — a photocopy or a relative's card can stall verification",
+          "For a child, carry the B-Form linking the child to the family record",
+          "Ask the counter to confirm pre-authorisation before a planned procedure, not after discharge",
+          "Keep discharge papers and any bill the hospital issues, in case a charge is later disputed",
+        ],
+      },
+      { type: "heading", level: 2, text: "What the cover pays for — and what to confirm before admission" },
+      {
+        type: "paragraph",
+        text: "The federal programme is a hospitalisation framework: free secondary and tertiary inpatient care at empanelled public and private hospitals, with indoor medical services, surgical procedures and essential medicines handled through the programme rather than paid by the family at the counter. Routine outpatient visits are a different matter — KP, for example, describes OPD only as a pilot in selected districts — so do not assume a clinic consultation or pharmacy purchase outside an admission is covered. Exact treatment packages and any remaining family limit are confirmed by the hospital's pre-authorisation, which is why a planned admission should always start with that check.",
+      },
+      { type: "heading", level: 2, text: "If a hospital turns you away: complaint and failure routes" },
+      {
+        type: "list",
+        items: [
+          "Ask the counter which programme it checked and whether the hospital is empanelled for that programme — a panel mismatch is fixable by moving to a listed hospital",
+          "Call the federal helpline 0800-09009 from the hospital and note the time, hospital name and the reason given",
+          "KP families call 0800-89898 instead; using the federal number for a KP case wastes the critical hour",
+          "If the NADRA record itself is wrong — old permanent address, missing spouse or child — the correction route is NADRA's family record, after which eligibility should be re-checked",
+          "Never pay an agent, broker or hospital tout to 'activate' a Sehat card; eligibility checking by SMS is free and no activation fee exists in the official route",
+        ],
+      },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "Families whose cover has lapsed or who fall outside every programme sometimes look at cash support instead: the " },
+          { label: "BISP 8171 eligibility check", href: "/institution/bisp-8171-eligibility/" },
+          { text: " covers the federal cash programme, and Punjab patients disputing a facility's conduct can read the " },
+          { label: "Punjab Healthcare Commission guide", href: "/institution/punjab-healthcare-commission/" },
+          { text: ". Workers should also check whether employer social security applies through the " },
+          { label: "EOBI pension and registration guide", href: "/institution/eobi-pension-check/" },
+          { text: "." },
+        ],
+      },
+      { type: "heading", level: 2, text: "Roman Urdu guide — sehat card check karne ka tareeqa" },
+      {
+        type: "paragraph",
+        text: "Agar aapke CNIC par mustaqil pata Islamabad, Azad Kashmir ya Gilgit-Baltistan ka hai to aap wafaqi Sehat Sahulat programme ke tehat aate hain: apna 13-digit CNIC baghair dash ke SMS karke 8500 par bhej dein aur jawab ka intezar karein. KP ke rehne walon ke liye code 9780 hai, 8500 nahi. Hospital jate waqt mareez ka asal CNIC aur bachon ke liye B-Form lazmi saath rakhein, aur pehle tasdeeq kar lein ke hospital programme ke panel par hai. Kisi agent ko card banwane ya activate karwane ke paise hargiz na dein.",
+      },
+      { type: "heading", level: 3, text: "صحت سہولت اہلیت کی جانچ", lang: "ur" },
+      {
+        type: "paragraph",
+        text: "وفاقی پروگرام اسلام آباد، آزاد کشمیر اور گلگت بلتستان کے مستقل رہائشی خاندانوں کے لیے ہے۔ اہلیت جانچنے کے لیے اپنا شناختی کارڈ نمبر 8500 پر ایس ایم ایس کریں، جبکہ خیبر پختونخوا کے لیے کوڈ 9780 ہے۔",
+        lang: "ur",
+      },
+    ],
+    afterFaq: [
+      { type: "heading", level: 2, text: "Related federal services" },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "This page sits in the " },
+          { label: "Pakistan federal services portal", href: "/pak-portal/" },
+          { text: " alongside other nationwide checks. While a family member is admitted, the household bills still arrive — the " },
+          { label: "electricity bill guides", href: "/electricity-bills/" },
+          { text: " explain how to check and understand a DISCO bill from home." },
+        ],
+      },
+    ],
+    sources: [
+      { label: "State Life — social health programmes (administering insurer)", href: "https://www.statehealth.com.pk/social-plans/" },
+      { label: "State Life — Sehat Card Plus KP", href: "https://www.statehealth.com.pk/sehat-card-plus-kp/" },
+      { label: "State Life — Balochistan Health Card programme", href: "https://statehealth.com.pk/balochistan-health-card-program.php" },
+      { label: "Press Information Department — Sehat Sahulat SMS 8500 and helpline", href: "https://pid.gov.pk/site/press_detail/11242" },
+    ],
     stepsEn: [
-      "Send your 13-digit CNIC by SMS to 8500 (federal and Punjab) or to 9780 (KP Sehat Card Plus) to check eligibility.",
-      "Read the SMS reply for your eligibility status.",
-      "Find a panel hospital on sehatsahulat.com.pk.",
-      "At the hospital, show your CNIC for treatment under the programme.",
+      "Confirm your permanent address is in ICT, AJK or Gilgit-Baltistan for the federal programme (KP: 9780; Balochistan: its own card).",
+      "SMS the patient's 13-digit CNIC, without dashes, to 8500 and read the eligibility reply.",
+      "Choose a hospital empanelled for the federal programme and confirm it before a planned admission.",
+      "At the hospital counter, present the original CNIC (B-Form for children) for the live eligibility lookup and pre-authorisation.",
+      "If refused, call 0800-09009 from the hospital and record the reason given.",
     ],
     stepsUr: [
-      "Eligibility check ke liye apna 13-digit CNIC SMS karke 8500 par bhej dein (federal aur Punjab) ya 9780 par (KP Sehat Card Plus).",
-      "SMS jawab mein apni eligibility dekhein.",
-      "Panel hospital sehatsahulat.com.pk par talash karein.",
-      "Hospital mein ilaaj ke liye apna CNIC dikhayein.",
+      "Pehle tasdeeq karein ke mustaqil pata ICT, AJK ya Gilgit-Baltistan ka hai (KP ke liye 9780, Balochistan ka apna card hai).",
+      "Mareez ka 13-digit CNIC baghair dash ke 8500 par SMS karein aur jawab parhein.",
+      "Wafaqi programme ke panel hospital ka intikhab karein aur dakhlay se pehle tasdeeq kar lein.",
+      "Hospital counter par asal CNIC (bachon ke liye B-Form) dikhayein taake eligibility aur pre-authorisation ho sake.",
+      "Inkaar ki surat mein hospital se hi 0800-09009 par call karein aur wajah note kar lein.",
     ],
     inputs: [
-      "Eligibility SMS: 13-digit CNIC to 8500 (federal/Punjab) or 9780 (KP)",
-      "Treatment: CNIC at the panel hospital",
+      "Patient's original CNIC (13 digits, no dashes for the SMS)",
+      "B-Form for a child patient",
+      "Permanent address in ICT, AJK or Gilgit-Baltistan on the NADRA record",
+      "Name of an empanelled hospital for the federal programme",
     ],
     warnings: [
-      "Coverage varies by province — KP and Gilgit-Baltistan are universal, while Punjab has narrowed since 2024 to BISP/NSER-identified families. Check your own province's position before assuming cover.",
-      "Never pay anyone for a Sehat Card. Eligibility is checked free by SMS.",
+      "8500 is the federal code only — KP uses 9780, and a current 8500 route for Punjab was not confirmed in official Punjab material.",
+      "The Rs 1,000,000 per family figure is from 2021 and is not confirmed as the current federal limit; confirm remaining cover at the counter or on 0800-09009.",
+      "Never pay anyone to make or activate a Sehat card — the SMS check is free.",
     ],
     helpline: "0800-09009",
     faqs: [
       {
-        q: "How do I check Sehat Sahulat eligibility?",
-        a: "Send your 13-digit CNIC by SMS to 8500 (federal and Punjab) or to 9780 (KP Sehat Card Plus) and read the reply.",
+        q: "Who is eligible for the federal Sehat Sahulat Program?",
+        a: "Permanent-resident families of Islamabad Capital Territory, Azad Jammu & Kashmir and Gilgit-Baltistan, under the programme restored from 16 January 2026 with funding approved to 30 June 2027. Eligibility follows the permanent address on the NADRA family record.",
       },
       {
-        q: "How much cover does Sehat Sahulat give?",
-        a: "Up to Rs 1,000,000 per family per year for inpatient treatment.",
+        q: "How do I check Sehat Sahulat eligibility by CNIC?",
+        a: "Send the patient's 13-digit CNIC number, without dashes, by SMS to 8500 for the federal programme and read the reply. KP residents use 9780 instead.",
       },
       {
-        q: "Does Sehat Sahulat cover everyone in Punjab?",
-        a: "No — Punjab has narrowed since 2024 to BISP/NSER-identified families. KP and Gilgit-Baltistan remain universal, and Sindh and Balochistan run their own variants.",
+        q: "Does 8500 work for Punjab or KP?",
+        a: "No. 8500 is the federal code. KP Sehat Card Plus uses SMS to 9780 with helpline 0800-89898, and official Punjab material checked for this guide did not confirm a current 8500 route for Punjab — check the official provincial portal.",
       },
       {
-        q: "How do I find a panel hospital?",
-        a: "The hospital list is on sehatsahulat.com.pk. Show your CNIC at the hospital for treatment.",
+        q: "How much cover does the federal programme give?",
+        a: "The official programme pages checked describe free secondary and tertiary hospitalisation without stating a current per-family rupee limit. The widely quoted Rs 1,000,000 figure dates from December 2021, so confirm your remaining cover through the hospital counter or helpline 0800-09009 rather than relying on it.",
       },
       {
-        q: "What are the Sehat Sahulat helplines?",
-        a: "0800-09009 for the federal programme and 0800-89898 for KP. Punjab also has its own portal at psehatsahulat.punjab.gov.pk.",
+        q: "Do I need a physical Sehat card?",
+        a: "The official flow verifies you at the panel-hospital counter from your original CNIC, or B-Form for children, with a live NADRA-based lookup. Nobody needs to sell or activate a card for you.",
+      },
+      {
+        q: "How do I find an empanelled hospital?",
+        a: "Through State Life's programme pages or its Health Plus app, which lists empanelled hospitals. Confirm the hospital is panelled for your programme — federal, KP or Balochistan — before a planned admission.",
+      },
+      {
+        q: "What happens at the hospital counter?",
+        a: "The desk officer verifies eligibility in real time, a medical officer assesses the case, and the hospital logs a cashless admission request for pre-authorisation. Once approved, covered inpatient treatment proceeds without an upfront deposit.",
+      },
+      {
+        q: "Are outpatient visits and medicines covered?",
+        a: "The programme is built around inpatient hospitalisation. Outpatient cover is not the general rule — KP describes OPD only as a pilot in selected districts — so confirm with the counter before assuming a clinic visit is covered.",
+      },
+      {
+        q: "The SMS says we are not eligible. What next?",
+        a: "Re-check the CNIC digits and the permanent address on the NADRA record, try the hospital counter's live lookup, and call 0800-09009. If the family record itself is outdated, correct it through NADRA and then re-check.",
+      },
+      {
+        q: "Which helpline do I call to complain?",
+        a: "0800-09009 for the federal programme and 0800-89898 for Sehat Card Plus KP. Call from the hospital if you can, and note the hospital name, time and reason given for any refusal.",
       },
     ],
-    related: [
-      "bisp-8171-eligibility",
-      "pakistan-citizen-portal",
-      "wafaqi-mohtasib-complaint",
-    ],
-    keywords: "Sehat Sahulat health card eligibility 8500 9780 hospital",
-    evidence: `${EVIDENCE}, Sehat Sahulat Program row`,
+    related: ["bisp-8171-eligibility", "eobi-pension-check", "pakistan-citizen-portal"],
+    keywords:
+      "sehat sahulat eligibility check CNIC 8500 federal Islamabad AJK Gilgit Baltistan empanelled hospital sehat card",
+    governmentService: {
+      serviceType: "Federal health insurance / cashless inpatient treatment",
+      areaServed: "Islamabad Capital Territory, Azad Jammu & Kashmir and Gilgit-Baltistan",
+      providerUrl: "https://www.statehealth.com.pk/social-plans/",
+    },
+    evidence:
+      "Pilot rewrite 2026-12-13; claim-by-claim sources in sehat-sahulat-eligibility.facts.md (State Life programme pages, PID).",
   },
 );
 

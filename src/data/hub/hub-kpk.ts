@@ -614,80 +614,258 @@ const INSTITUTIONS: HubInstitution[] = [
     officialUrl: "https://kppsc.gov.pk",
     officialLabel: "kppsc.gov.pk",
     isNew: true,
-    indexVerified: true,
     blurb:
-      "Apply for KP government jobs on the KPPSC portal — online applications only, fee Rs 500 via 1Bill.",
-    title: "KPPSC Jobs — Apply Online — MyBillPak",
+      "KPPSC jobs for Khyber Pakhtunkhwa government posts: apply online only, Rs 500 fee via 1Bill, then test, interview, merit list and recommendation.",
+    title: "KPPSC Jobs — Apply Online, Fee, Test & Merit List",
     description:
-      "KPPSC jobs: apply online only on kppsc.gov.pk / apply.kppsc.gov.pk — CNIC account, fee Rs 500 via 1Bill. No documents at submission.",
-    intro: [
-      "The Khyber Pakhtunkhwa Public Service Commission (KPPSC) recruits for KP government posts. Applications are online only — \"Applications other than online will not be accepted\" (Ad 10/2026). Apply on kppsc.gov.pk, with the apply portal at apply.kppsc.gov.pk.",
-      "A candidate account needs your CNIC and password. Each advertisement needs the education and domicile details for that post, and the fee is Rs 500 via 1Bill (bank apps, JazzCash, Easypaisa or UPaisa). No documents are needed at submission. The office is at 2 Fort Road, Peshawar Cantt.",
-      "Most KPPSC applicants arrive here at one of three moments: a new advertisement has just appeared and they want the apply route, the closing date is near and they need the fee and deadline details fast, or they have applied and want to know what happens next. The single most useful habit is to read the advertisement for the exact post first — education and domicile requirements are set per advertisement and per serial, and the online form simply collects what that advertisement asks for. Applying against the wrong serial is a self-inflicted rejection no helpline can undo.",
-      "Timing and payment are the other two traps. The form must be submitted before 5pm on the closing date, so leaving account creation to the final afternoon risks both the OTP and the payment step; and the Rs 500 fee is paid through 1Bill — bank apps, JazzCash, Easypaisa or UPaisa — so keep the payment confirmation with your application record. Since no documents are uploaded at submission, accuracy in the typed education and domicile details carries the whole application: a mistake there surfaces later, when it is hardest to fix. The commission's office at 2 Fort Road, Peshawar Cantt remains the in-person fallback for queries the portal cannot answer.",
+      "KPPSC jobs explained: online application with KP domicile, Rs 500 fee via 1Bill, call letter, test, interview, quota allocation and merit recommendation.",
+    h1: "KPPSC Jobs — From Advertisement to Recommendation in KP",
+    ctaLabel: "See current advertisements on kppsc.gov.pk",
+    ctaNote:
+      "You are leaving MyBillPak and opening the commission's own official website in a new tab. Applications are accepted there only.",
+    hideCtaUrl: true,
+    ogImage: "/og-jobs-courses.png",
+    lastUpdated: "2026-12-13",
+    dateLabel: "Last verified",
+    faqHeading: "KPPSC application and merit questions candidates ask",
+    quickFacts: [
+      { label: "Commission", value: "Khyber Pakhtunkhwa Public Service Commission (KPPSC)" },
+      { label: "Who can apply", value: "Pakistani citizens with Khyber Pakhtunkhwa domicile" },
+      { label: "Application", value: "Online only at kppsc.gov.pk — paper forms are not accepted" },
+      { label: "Fee", value: "Rs 500 per application, excluding service charges, via 1Bill" },
+      { label: "Documents at apply stage", value: "None — submitted later, when the commission asks" },
+      { label: "Office", value: "2 Fort Road, Peshawar Cantt — 091-9214131" },
     ],
-    photo: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Peshawar_Cantonment%2C_Peshawar%2C_Pakistan_-_panoramio.jpg/960px-Peshawar_Cantonment%2C_Peshawar%2C_Pakistan_-_panoramio.jpg",
-      alt: "Peshawar Cantonment railway station",
-      caption: "Peshawar Cantonment — the KPPSC office is at 2 Fort Road, Peshawar Cantt, though applications themselves are online only. Photo: franek2 / Wikimedia Commons, CC BY-SA 3.0.",
-      width: 900,
-      height: 675,
-      variant: "wide",
-      after: 1,
+    governmentService: {
+      serviceType: "Recruitment to Khyber Pakhtunkhwa government posts",
+      areaServed: "Khyber Pakhtunkhwa",
+      providerUrl: "https://kppsc.gov.pk",
     },
-    stepsEn: [
-      "Open kppsc.gov.pk and read the advertisement for the post you want.",
-      "Create a candidate account with your CNIC and password (apply portal: apply.kppsc.gov.pk).",
-      "Select the advertisement and serial, fill in the education and domicile details, and submit before 5pm on the closing date.",
-      "Pay the fee of Rs 500 via 1Bill — bank apps, JazzCash, Easypaisa or UPaisa.",
+    intro: [
+      "KPPSC recruits for Khyber Pakhtunkhwa government departments and the Provincial Management Service — it is the provincial commission, separate from the federal FPSC. Every post follows the same cycle: advertisement, online application with a Rs 500 fee, call letter, test, interview, provisional merit list and tentative recommendation. This guide walks that cycle using the commission's own advertisement conditions.",
     ],
-    stepsUr: [
-      "kppsc.gov.pk kholein aur us post ka ishtehar parhein jis ke liye darkhwast deni hai.",
-      "CNIC aur password se candidate account banayein (apply portal: apply.kppsc.gov.pk).",
-      "Ishtehar aur serial muntakhib karein, taleem aur domicile ki tafseel bhar dein, aur closing date ko shaam 5 baje se pehle submit karein.",
-      "Rs 500 fee 1Bill se ada karein — bank apps, JazzCash, Easypaisa ya UPaisa se.",
+    sections: [
+      {
+        type: "heading",
+        level: 2,
+        text: "KP PSC jobs through KPPSC — the complete cycle",
+      },
+      {
+        type: "paragraph",
+        text: "The Khyber Pakhtunkhwa Public Service Commission fills provincial posts in departments such as education, health, finance, forestry, law and police, plus competitive examinations like PMS. It does not recruit for federal ministries — that is FPSC — and a KPPSC advertisement is open to Pakistani citizens holding a Khyber Pakhtunkhwa domicile. Each advertisement carries its own serials, and each serial is a separate post with its own qualification, age limit, gender, BPS and allocation, so the advertisement text for your serial, not a summary on a jobs site, decides whether you are eligible.",
+      },
+      {
+        type: "table",
+        headers: ["Stage", "What happens", "Your deadline or document"],
+        rows: [
+          ["Advertisement", "Serials published with qualification, age, BPS and allocation", "Read your serial in full before applying"],
+          ["Apply online", "Form on kppsc.gov.pk; preview before submitting", "Closing date, till 5:00 PM; fee Rs 500 via 1Bill"],
+          ["Call letter / roll slip", "Uploaded on the commission website before the test", "Print it; carry it with original CNIC"],
+          ["Test / written exam", "Ability, screening, CBT or written papers per the schedule", "Reach the centre within 30 minutes of reporting time"],
+          ["Interview", "Qualified candidates called after scrutiny of documents", "Attested copies of degrees and domicile when asked"],
+          ["Merit & recommendation", "Provisional merit list, then tentative recommendation to government", "Report any error within 10 days of the result"],
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Advertisement, eligibility and quota allocation",
+      },
+      {
+        type: "paragraph",
+        text: "Eligibility is judged on the closing date: only the qualification you possess by that date counts, age is reckoned as the advertisement states, and degrees from unrecognized institutions are not accepted. A candidate may hold only one domicile — holding more makes you ineligible — and the domicile produced is final, with no later alteration of its entries accepted. Government servants additionally need a departmental permission certificate to reach the commission within the period the advertisement allows.",
+      },
+      {
+        type: "paragraph",
+        text: "Allocation is where KPPSC differs most from a simple merit list. Posts are distributed across open merit and Zones I to VI, with separate female, minority and disabled quotas where the serial shows them. In Advertisement No. 10/2026, for example, 49 Sub Accountant posts are split across merit, the six zones and the three reserved quotas, while a single-post serial may be merit-only or reserved for one quota. Read the allocation row for your serial before applying: your zone and quota decide the pool you actually compete in, and posts are filled strictly in accordance with the advertised allocation.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Apply online, pay the Rs 500 fee, keep the proof",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Open kppsc.gov.pk and read the current advertisement and your serial's conditions end to end.",
+          "Fill the online application carefully and preview it for correction before submitting — entries must be documentarily provable, because you are called for the examination on the basis of what you typed.",
+          "Deposit the application fee of Rs 500, excluding service charges, through the 1Bill option in a banking app (such as NBP, HBL, ABL, Bank of Khyber or Bank of Punjab) or a microfinance app (Easypaisa, JazzCash or Upaisa).",
+          "Submit before 5:00 PM on the closing date and save the application and payment confirmation; late or paper applications are not accepted.",
+          "Give an active mobile number and email, and keep checking messages, email and the commission website — once an intimation is sent through any of these channels, delayed receipt is not grounds for relaxation.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "No documents are required at submission; they are submitted when the commission asks, with attested copies of original degrees and certificates required at scrutiny. That makes typed accuracy the whole application: a wrong qualification, domicile district or date of birth surfaces at scrutiny, where an ineligible candidate is not called for interview even after qualifying the test, and candidature can be cancelled at any stage if a discrepancy is found.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Call letter, test centre and syllabus",
+      },
+      {
+        type: "paragraph",
+        text: "Test schedules are published on kppsc.gov.pk by advertisement and post, and call letters (roll number slips) are uploaded on the commission website — in written-examination schedules, 15 days before the examination. Print your call letter and take it with your original CNIC: without both, no candidate is allowed into the test centre. Confirm your roll number and centre location one day before the test, reach within 30 minutes of the reporting time before the main gate closes, and leave mobile phones and electronic gadgets behind — carrying them is strictly prohibited and can lead to disqualification.",
+      },
+      {
+        type: "paragraph",
+        text: "Your centre is the one printed on your call letter, not an assumed city: schedules are subject to availability of halls and IT labs, and computer-based tests have been held in the commission's own labs at 2 Fort Road, Peshawar Cantt, an area with limited parking and security restrictions. For preparation, the prescribed syllabus for the examination may be downloaded from the KPPSC website, as the advertisements themselves note — prepare from that syllabus and the schedule's stated test pattern for your post rather than from a coaching centre's guess.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Written result, interview, merit list and recommendation",
+      },
+      {
+        type: "paragraph",
+        text: "After the test or written examination, shortlisted candidates' applications are scrutinized before they proceed; where applications are very large, a screening test may be held before scrutiny, but ineligibility found afterwards still removes the candidate before interview. Qualified candidates are then interviewed, and the commission publishes a provisional merit list showing the components behind the total — academic marks, test marks, interview marks and any higher-qualification or Hifz marks — followed by tentative recommendations to the government, arranged by merit, zone and quota.",
+      },
+      {
+        type: "list",
+        items: [
+          "Tentative recommendation is not appointment: it is subject to verification of documents and domicile and to meeting the advertised criteria, and confers no right if a discrepancy appears.",
+          "Errors or omissions in a result must be intimated to the commission within 10 days of its announcement.",
+          "A re-totaling request must reach the commission within 15 days after announcement of the test or examination result; later requests are not entertained.",
+          "If a discrepancy is found after selection, the recommendation can be cancelled before appointment; after appointment the matter goes to the department for disciplinary action.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        text: "The only money KPPSC asks for is the Rs 500 application fee through 1Bill. No agent, officer or website can sell a post, a quota seat or interview marks — anyone demanding payment beyond the official fee is running a fraud. Apply and check results only on kppsc.gov.pk, and confirm anything doubtful on 091-9214131, 9213563, 9213750 or 9212897.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Common mistakes that end a KPPSC application",
+      },
+      {
+        type: "list",
+        items: [
+          "Applying against the wrong serial or a quota you do not belong to, instead of reading the allocation row.",
+          "Leaving the form and 1Bill payment to the closing afternoon, when the 5:00 PM deadline leaves no room for a failed transaction.",
+          "Typing a qualification, domicile or date of birth that documents cannot prove — scrutiny cancels such candidature even after a passed test.",
+          "Waiting for a posted call letter instead of downloading it from the website, or arriving without the printed letter and original CNIC.",
+          "Treating a tentative recommendation as a job offer and resigning or paying someone before the department issues appointment.",
+          "Missing the short correction windows: 10 days to intimate a result error, 15 days to seek re-totaling.",
+        ],
+      },
     ],
-    inputs: [
-      "Candidate account: CNIC and password",
-      "Education and domicile details, as the KPPSC advertisement states",
-      "Fee: Rs 500 via 1Bill (bank apps, JazzCash, Easypaisa, UPaisa)",
-      "No documents at submission",
+    afterFaq: [
+      { type: "heading", level: 2, text: "Other commissions and KP services" },
+      {
+        type: "richParagraph",
+        segments: [
+          { text: "KP government services are grouped on the " },
+          { label: "KPK Portal hub", href: "/kpk-portal/" },
+          {
+            text: ". Candidates comparing commissions should keep the level straight — federal posts sit with FPSC, and each province has its own commission:",
+          },
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          {
+            label: "FPSC jobs — federal posts, apply online and written result",
+            href: "/institution/fpsc-apply-result/",
+          },
+          {
+            label: "PPSC apply and merit list — Punjab government jobs",
+            href: "/institution/ppsc-apply-merit-list/",
+          },
+          {
+            label: "SPSC jobs — Sindh Public Service Commission advertisements",
+            href: "/institution/spsc-jobs/",
+          },
+          {
+            label: "BPSC jobs — Balochistan Public Service Commission posts",
+            href: "/institution/bpsc-jobs/",
+          },
+          {
+            label: "BISE Peshawar result — Matric and Inter gazette check",
+            href: "/institution/bise-peshawar-result/",
+          },
+          {
+            label: "PESCO bill check — KP electricity bill by reference number",
+            href: "/pesco-bill/",
+          },
+        ],
+      },
     ],
-    warnings: [
-      "Applications other than online will not be accepted (Ad 10/2026).",
-      "Submit before 5pm on the closing date.",
-      "Verification note: the portal is confirmed by indexed official advertisement text, but the direct fetch could not be completed — a live-browser re-check is recommended.",
+    sources: [
+      { label: "KPPSC Advertisement No. 10/2026 (online-only, Rs 500 via 1Bill, allocation)", href: "https://www.kppsc.gov.pk/advertisement" },
+      {
+        label: "KPPSC Advertisement No. 5/2026 (general conditions, scrutiny, re-totaling)",
+        href: "https://www.kppsc.gov.pk/public/assets/adarchive/files/Advertisement_no_05_2026_DSP_SI_ASI.pdf",
+      },
+      {
+        label: "KPPSC examination schedule (call letters 15 days before, CNIC and centre rules)",
+        href: "https://www.kppsc.gov.pk/public/assets/schedule/files/3rd_Schedule_2027_Assistant_Sub_Inspector_Traffic_Warden_System_February_07_2026_01.pdf",
+      },
+      {
+        label: "KPPSC interview result and provisional merit list (tentative recommendation, 10-day error window)",
+        href: "https://www.kppsc.gov.pk/interview/interview_details/3469",
+      },
     ],
+    stepsEn: [],
+    stepsUr: [],
+    inputs: [],
+    warnings: [],
     helpline: "091-9214131",
     faqs: [
       {
-        q: "How do I apply for a KPPSC job?",
-        a: "Online only, on kppsc.gov.pk (apply portal: apply.kppsc.gov.pk). Create a candidate account with your CNIC and password, select the advertisement, fill in the education and domicile details, and pay Rs 500 via 1Bill.",
+        q: "Who can apply for KPPSC jobs?",
+        a: "Pakistani citizens having domicile of Khyber Pakhtunkhwa, including merged districts, who meet the qualification, age and other conditions of the serial by the closing date. A candidate may hold only one domicile.",
       },
       {
-        q: "What is the KPPSC application fee?",
-        a: "Rs 500 via 1Bill — bank apps, JazzCash, Easypaisa or UPaisa.",
+        q: "How do I apply — is a paper form accepted?",
+        a: "No. Applications other than online will not be accepted. Apply on kppsc.gov.pk, preview the form for correction, and submit before 5:00 PM on the closing date.",
       },
       {
-        q: "Do I need documents when I apply?",
-        a: "No documents are needed at submission — just the education and domicile details for the post.",
+        q: "What is the KPPSC application fee and how is it paid?",
+        a: "Rs 500 excluding service charges, deposited through the 1Bill option in banking apps such as NBP, HBL, ABL, Bank of Khyber and Bank of Punjab, or microfinance apps such as Easypaisa, JazzCash and Upaisa.",
       },
       {
-        q: "Where is the KPPSC office?",
-        a: "2 Fort Road, Peshawar Cantt. Phones: 091-9214131, 9212897, 9213563, 9213750 (extensions 143/105).",
+        q: "Do I upload documents with the application?",
+        a: "No documents are required at submission. They are submitted when the commission asks, and attested copies of original degrees and certificates are required at scrutiny — so every typed entry must be provable.",
       },
       {
-        q: "Can I apply on paper?",
-        a: "No — applications other than online will not be accepted (Ad 10/2026).",
+        q: "How does quota allocation work in KPPSC?",
+        a: "Posts are filled strictly as advertised: open merit plus Zones I to VI, with female, minority and disabled quotas where the serial shows them. Your zone and quota decide the pool you compete in, so read the allocation row for your serial.",
+      },
+      {
+        q: "Where is my roll number slip or call letter?",
+        a: "Uploaded on kppsc.gov.pk before the test — in written-examination schedules, 15 days before the examination. Print it and carry it with your original CNIC; without both you will not be allowed into the centre.",
+      },
+      {
+        q: "Where do I get the syllabus for my post?",
+        a: "The prescribed syllabus may be downloaded from the KPPSC website, as the advertisements note. Follow the schedule's stated pattern for your post rather than unofficial summaries.",
+      },
+      {
+        q: "I qualified the test but was not called for interview. Why?",
+        a: "Applications are scrutinized before interview, and a candidate found ineligible — wrong qualification, domicile or age on the closing date — is not called even after qualifying the examination or test.",
+      },
+      {
+        q: "Does a tentative recommendation mean I have the job?",
+        a: "No. It is subject to verification of documents and domicile and to meeting the advertised criteria, and confers no right of appointment. Wait for the department's appointment process, and report any result error within 10 days.",
+      },
+      {
+        q: "How is KPPSC different from FPSC?",
+        a: "KPPSC recruits for Khyber Pakhtunkhwa provincial departments and requires KP domicile; FPSC recruits for federal posts across Pakistan. Applying to the wrong commission for a post wastes the fee and the attempt.",
       },
     ],
     related: [
-      "bise-peshawar-result",
-      "kp-land-record-efard",
-      "zama-kp",
+      "fpsc-apply-result",
+      "ppsc-apply-merit-list",
+      "spsc-jobs",
+      "bpsc-jobs",
     ],
-    keywords: "KPPSC jobs apply Peshawar advertisement 1Bill",
-    evidence: `${EVIDENCE}, K12 KPPSC row (INDEX)`,
+    keywords:
+      "kppsc jobs apply online advertisement fee 1bill roll number slip merit list recommendation kpk",
+    evidence:
+      "Pilot rewrite 2026-12-13; verified against kppsc.gov.pk/advertisement (Ad 10/2026), Ad 5/2026 PDF general conditions, official examination schedule PDF and interview/merit-list pages (crawled official copies).",
   },
   {
     slug: "bise-peshawar-result",
