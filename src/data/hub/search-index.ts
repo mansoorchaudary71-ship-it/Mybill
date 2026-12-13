@@ -270,7 +270,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "welfare",
     mode: "B",
-    keywords: "Akhuwat interest free loan Qarz-e-Hasna branch guarantor",
+    keywords: "Akhuwat interest free loan Qarz-e-Hasna branch guarantor akhuwat interest-free loan apply",
   },
   {
     name: "EOBI — Pension & Contribution Check",
@@ -290,7 +290,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "welfare",
     mode: "B",
-    keywords: "Pakistan Bait-ul-Mal financial assistance IFA forms case tracking",
+    keywords: "Pakistan Bait-ul-Mal financial assistance IFA forms case tracking pakistan bait-ul-mal individual financial assistance",
   },
   {
     name: "NAVTTC — Free Courses (PM Youth Skills Development Programme)",
@@ -833,7 +833,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Apni Chhat Apna Ghar ACAG PHATA housing loan 1.5 million",
+    keywords: "Apni Chhat Apna Ghar ACAG PHATA housing loan 1.5 million apni chhat apna ghar apply online",
   },
   {
     name: "Apni Zameen Apna Ghar (AZAG) — Free 3-Marla Plot",
@@ -853,7 +853,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Punjab Bait-ul-Maal registration cash help marriage grant medical",
+    keywords: "Punjab Bait-ul-Maal registration cash help marriage grant medical punjab bait-ul-maal online registration",
   },
   {
     name: "Himmat Card Punjab",
@@ -883,7 +883,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Rehmat Card Punjab widows orphans 100000 Zakat 1077",
+    keywords: "Rehmat Card Punjab widows orphans 100000 Zakat 1077 rehmat card punjab phase 2 status",
   },
   {
     name: "Punjab Green Tractor Scheme",
@@ -893,7 +893,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Green Tractor Scheme Punjab subsidy 10 lakh Hi-Power gts",
+    keywords: "Green Tractor Scheme Punjab subsidy 10 lakh Hi-Power gts punjab green tractor scheme subsidy eligibility",
   },
   {
     name: "Punjab Livestock Card",
@@ -953,7 +953,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Punjab solar panel scheme free 550W 1100W 8800 ballot",
+    keywords: "Punjab solar panel scheme free 550W 1100W 8800 ballot cm punjab free solar panel scheme eligibility",
   },
   {
     name: "Maryam Nawaz Ration Card (Punjab Rashan Card)",
@@ -1549,7 +1549,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "welfare",
     mode: "B",
-    keywords: "KP Sahara Card widow search ZMIS Zakat beneficiary CNIC",
+    keywords: "KP Sahara Card widow search ZMIS Zakat beneficiary CNIC kp sahara card widow search by cnic",
   },
   {
     name: "KP Sehat Card Plus — Eligibility Check",
@@ -1579,7 +1579,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "welfare",
     mode: "B",
-    keywords: "KP Ehsaas Naujawan loan interest-free youth Bank of Khyber Akhuwat",
+    keywords: "KP Ehsaas Naujawan loan interest-free youth Bank of Khyber Akhuwat kp ehsaas naujawan loan apply online",
   },
   {
     name: "Dastak KP — Citizen Portal",
@@ -1810,7 +1810,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "welfare",
     mode: "B",
-    keywords: "Benazir Kissan Card Balochistan farmer registration CNIC HBL Konnect",
+    keywords: "Benazir Kissan Card Balochistan farmer registration CNIC HBL Konnect benazir kissan card balochistan registration",
   },
 
 ];

@@ -145,7 +145,9 @@ export const HUB_PORTALS: HubPortalMeta[] = [
         { before: "", label: "Sehat Sahulat eligibility guide", href: "/institution/sehat-sahulat-eligibility/", after: " for treatment cover, and use the " },
         { before: "", label: "EOBI pension record check", href: "/institution/eobi-pension-check/", after: " for a retired worker's pension. Homebuyers compare the " },
         { before: "", label: "Apna Ghar housing loan guide", href: "/institution/apna-ghar-housing-loan/", after: ", and young entrepreneurs the " },
-        { before: "", label: "PM Youth Business Loan tiers and application", href: "/institution/pm-youth-business-loan/", after: "." },
+        { before: "", label: "PM Youth Business Loan tiers and application", href: "/institution/pm-youth-business-loan/", after: ", households in hardship the " },
+        { before: "", label: "Pakistan Bait-ul-Mal individual financial assistance", href: "/institution/pakistan-bait-ul-mal-assistance/", after: ", and borrowers who must avoid interest the " },
+        { before: "", label: "Akhuwat interest-free loan branch guide", href: "/institution/akhuwat-interest-free-loan/", after: "." },
       ],
       },
       {
@@ -281,7 +283,11 @@ export const HUB_PORTALS: HubPortalMeta[] = [
         { before: "", label: "Himmat Card Punjab disability payment", href: "/institution/himmat-card-punjab/", after: ". Landless families read the " },
         { before: "", label: "Apni Zameen Apna Ghar free plot guide", href: "/institution/apni-zameen-apna-ghar/", after: ", businesses compare " },
         { before: "", label: "Asaan Karobar Card and Finance", href: "/institution/asaan-karobar-card-finance/", after: ", and livestock farmers the " },
-        { before: "", label: "Punjab Livestock Card 8070 registration", href: "/institution/punjab-livestock-card/", after: "." },
+        { before: "", label: "Punjab Livestock Card 8070 registration", href: "/institution/punjab-livestock-card/", after: ". Households check the " },
+        { before: "", label: "CM Punjab Free Solar Panel Scheme eligibility", href: "/institution/punjab-solar-panel-scheme/", after: ", farmers the " },
+        { before: "", label: "Punjab Green Tractor Scheme subsidy and balloting", href: "/institution/punjab-green-tractor-scheme/", after: ", widows and orphans the " },
+        { before: "", label: "Rehmat Card Punjab phase 2 status", href: "/institution/rehmat-card-punjab/", after: ", and plot owners the " },
+        { before: "", label: "Apni Chhat Apna Ghar housing loan", href: "/institution/apni-chhat-apna-ghar/", after: "." },
       ],
       },
       {
@@ -539,7 +545,9 @@ export const HUB_PORTALS: HubPortalMeta[] = [
         heading: "Sehat Card Plus, zakat and youth support in KP",
         description: "Sehat Card Plus eligibility first, with the Zakat Sahara Card widow search, Ehsaas Naujawan interest-free loans and KP-RETP youth grants beside it.",
       anchorLinks: [
-        { before: "Families start with ", label: "KP Sehat Card Plus eligibility", href: "/institution/kp-sehat-card-plus-eligibility/", after: " for treatment cover." },
+        { before: "Families start with ", label: "KP Sehat Card Plus eligibility", href: "/institution/kp-sehat-card-plus-eligibility/", after: " for treatment cover, widows the " },
+        { before: "", label: "KP Sahara Card widow search by CNIC", href: "/institution/kp-zakat-sahara-card-widow-search/", after: ", and young people the " },
+        { before: "", label: "KP Ehsaas Naujawan interest-free loan", href: "/institution/kp-ehsaas-naujawan-loan/", after: "." },
       ],
       },
       {
@@ -658,7 +666,8 @@ export const HUB_PORTALS: HubPortalMeta[] = [
         heading: "Balochistan Health Card and welfare support",
         description: "Health Card eligibility first, with Social Welfare KUMAK support, Workers Welfare Fund grants and the Benazir Kissan Card for farmers.",
       anchorLinks: [
-        { before: "Families start with the ", label: "Balochistan Health Card guide", href: "/institution/balochistan-health-card/", after: "." },
+        { before: "Families start with the ", label: "Balochistan Health Card guide", href: "/institution/balochistan-health-card/", after: ", and farmers the " },
+        { before: "", label: "Benazir Kissan Card Balochistan registration", href: "/institution/benazir-kissan-card-balochistan/", after: "." },
       ],
       },
       {
