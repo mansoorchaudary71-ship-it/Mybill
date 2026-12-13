@@ -260,7 +260,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "welfare",
     mode: "B",
-    keywords: "PM Youth Business Loan PMYB&ALS Digital Youth Hub pmyp business loan agriculture loan",
+    keywords: "PM Youth Business Loan PMYB&ALS Digital Youth Hub pmyp business loan agriculture loan pm youth business loan apply online",
   },
   {
     name: "Akhuwat Interest-Free Loans (Qarz-e-Hasna)",
@@ -823,7 +823,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Asaan Karobar Card Finance Punjab business loan 1 million akc akf",
+    keywords: "Asaan Karobar Card Finance Punjab business loan 1 million akc akf asaan karobar card apply online",
   },
   {
     name: "Apni Chhat Apna Ghar (ACAG) — Punjab Housing Loan",
@@ -843,7 +843,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Apni Zameen Apna Ghar AZAG free plot 3 marla ballot PHATA",
+    keywords: "Apni Zameen Apna Ghar AZAG free plot 3 marla ballot PHATA apni zameen apna ghar free plot",
   },
   {
     name: "Punjab Bait-ul-Maal — Online Registration",
@@ -903,7 +903,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Punjab Livestock Card PLC 8070 9211 feed silage",
+    keywords: "Punjab Livestock Card PLC 8070 9211 feed silage punjab livestock card 8070",
   },
   {
     name: "PEC Grade 5 & 8 Results (PECTAA)",

@@ -143,7 +143,9 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       anchorLinks: [
         { before: "Start with the ", label: "BISP 8171 eligibility check", href: "/institution/bisp-8171-eligibility/", after: " if your household is not yet on Kafalat, compare the " },
         { before: "", label: "Sehat Sahulat eligibility guide", href: "/institution/sehat-sahulat-eligibility/", after: " for treatment cover, and use the " },
-        { before: "", label: "EOBI pension record check", href: "/institution/eobi-pension-check/", after: " for a retired worker's pension." },
+        { before: "", label: "EOBI pension record check", href: "/institution/eobi-pension-check/", after: " for a retired worker's pension. Homebuyers compare the " },
+        { before: "", label: "Apna Ghar housing loan guide", href: "/institution/apna-ghar-housing-loan/", after: ", and young entrepreneurs the " },
+        { before: "", label: "PM Youth Business Loan tiers and application", href: "/institution/pm-youth-business-loan/", after: "." },
       ],
       },
       {
@@ -276,7 +278,10 @@ export const HUB_PORTALS: HubPortalMeta[] = [
       anchorLinks: [
         { before: "Registered workers start with the ", label: "Maryam Nawaz Ration Card (Rashan) guide", href: "/institution/punjab-rashan-card/", after: ", families compare " },
         { before: "", label: "Punjab Bait-ul-Maal help", href: "/institution/punjab-bait-ul-maal/", after: " and the " },
-        { before: "", label: "Himmat Card Punjab disability payment", href: "/institution/himmat-card-punjab/", after: "." },
+        { before: "", label: "Himmat Card Punjab disability payment", href: "/institution/himmat-card-punjab/", after: ". Landless families read the " },
+        { before: "", label: "Apni Zameen Apna Ghar free plot guide", href: "/institution/apni-zameen-apna-ghar/", after: ", businesses compare " },
+        { before: "", label: "Asaan Karobar Card and Finance", href: "/institution/asaan-karobar-card-finance/", after: ", and livestock farmers the " },
+        { before: "", label: "Punjab Livestock Card 8070 registration", href: "/institution/punjab-livestock-card/", after: "." },
       ],
       },
       {
@@ -310,7 +315,8 @@ export const HUB_PORTALS: HubPortalMeta[] = [
         heading: "Driving licence, vehicle verification and e-challan",
         description: "DLIMS licence verification, MTMIS vehicle verification, Punjab e-Challan and route permits, each opening on the official Punjab system.",
       anchorLinks: [
-        { before: "New drivers start with the ", label: "DLIMS driving licence guide", href: "/institution/dlims-driving-licence/", after: " before applying." },
+        { before: "New drivers start with the ", label: "DLIMS driving licence guide", href: "/institution/dlims-driving-licence/", after: " before applying, and commercial operators check the " },
+        { before: "", label: "Punjab route permit application and renewal", href: "/institution/punjab-route-permit/", after: "." },
       ],
       },
       {
