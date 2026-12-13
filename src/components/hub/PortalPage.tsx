@@ -5,17 +5,23 @@
  * institution card (new hub pages + already-live pages, linked — never
  * rebuilt).
  *
- * Interactive: the 7 category filter tabs + a live search that filters
+ * Interactive: the category filter tabs + a live search that filters
  * the portal's own cards instantly (client-side, no network). The
  * homepage HubSearch covers the all-portal global search.
  */
 
 import { useMemo, useState, type ReactElement } from "react";
 import {
+  BadgeCheck,
   Briefcase,
-  Building2,
   Car,
+  ClipboardList,
+  GraduationCap,
+  HandHeart,
+  HeartPulse,
+  IdCard,
   Landmark,
+  Megaphone,
   Receipt,
   Search,
   X,
@@ -67,13 +73,43 @@ const CATEGORY_STYLE: Record<
     label: "text-oneui-amber-text",
     icon: Zap,
   },
+  welfare: {
+    bar: "bg-oneui-pink",
+    tile: "bg-oneui-pink-soft text-oneui-pink-text",
+    label: "text-oneui-pink-text",
+    icon: HandHeart,
+  },
+  health: {
+    bar: "bg-oneui-red",
+    tile: "bg-oneui-red-soft text-oneui-red-text",
+    label: "text-oneui-red-text",
+    icon: HeartPulse,
+  },
+  boards: {
+    bar: "bg-oneui-violet",
+    tile: "bg-oneui-violet-soft text-oneui-violet-text",
+    label: "text-oneui-violet-text",
+    icon: ClipboardList,
+  },
+  scholarships: {
+    bar: "bg-oneui-sky",
+    tile: "bg-oneui-sky-soft text-oneui-sky-text",
+    label: "text-oneui-sky-text",
+    icon: GraduationCap,
+  },
+  jobs: {
+    bar: "bg-oneui-orange",
+    tile: "bg-oneui-orange-soft text-oneui-orange-text",
+    label: "text-oneui-orange-text",
+    icon: Briefcase,
+  },
   land: {
     bar: "bg-oneui-green",
     tile: "bg-oneui-green-soft text-oneui-green-text",
     label: "text-oneui-green-text",
     icon: Landmark,
   },
-  excise: {
+  transport: {
     bar: "bg-oneui-sky",
     tile: "bg-oneui-sky-soft text-oneui-sky-text",
     label: "text-oneui-sky-text",
@@ -85,17 +121,23 @@ const CATEGORY_STYLE: Record<
     label: "text-oneui-navy-text",
     icon: Receipt,
   },
-  jobs: {
-    bar: "bg-oneui-violet",
-    tile: "bg-oneui-violet-soft text-oneui-violet-text",
-    label: "text-oneui-violet-text",
-    icon: Briefcase,
-  },
-  municipal: {
+  services: {
     bar: "bg-oneui-teal",
     tile: "bg-oneui-teal-soft text-oneui-teal-text",
     label: "text-oneui-teal-text",
-    icon: Building2,
+    icon: IdCard,
+  },
+  complaints: {
+    bar: "bg-oneui-orange",
+    tile: "bg-oneui-orange-soft text-oneui-orange-text",
+    label: "text-oneui-orange-text",
+    icon: Megaphone,
+  },
+  verification: {
+    bar: "bg-oneui-navy",
+    tile: "bg-oneui-navy-soft text-oneui-navy-text",
+    label: "text-oneui-navy-text",
+    icon: BadgeCheck,
   },
 };
 
@@ -306,7 +348,9 @@ export function PortalPage(): ReactElement {
         aria-label="Filter institutions by category"
         className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {HUB_CATEGORIES.map((cat) => {
+        {HUB_CATEGORIES.filter(
+          (cat) => cat.id === "all" || (tabCounts.get(cat.id) ?? 0) > 0,
+        ).map((cat) => {
           const active = tab === cat.id;
           const count =
             cat.id === "all" ? cards.length : (tabCounts.get(cat.id) ?? 0);

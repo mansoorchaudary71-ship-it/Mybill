@@ -327,16 +327,30 @@ export function getPortalMeta(id: HubPortalId): HubPortalMeta {
 }
 
 /* ------------------------------------------------------------------ */
-/* Categories (the 7 filter tabs)                                      */
+/* Categories (the filter tabs + on-page badge)                        */
 /* ------------------------------------------------------------------ */
 
+/**
+ * One category per topical cluster (2026-12-13 taxonomy fix). The
+ * label is the short, plain badge shown on the institution page, the
+ * portal card and the search result — it must say what the service
+ * actually is (a welfare card is "Welfare & Cash Support", never
+ * "Municipal & Citizen Portals"; a BISE result is "Board Results",
+ * never "Jobs"). `short` is the filter-tab wording.
+ */
 export type HubCategory =
   | "utilities"
-  | "land"
-  | "excise"
-  | "tax"
+  | "welfare"
+  | "health"
+  | "boards"
+  | "scholarships"
   | "jobs"
-  | "municipal";
+  | "land"
+  | "transport"
+  | "tax"
+  | "services"
+  | "complaints"
+  | "verification";
 
 /** In-content schematic diagram ids (inline SVG, src/data/hub/diagrams.ts).
  * One per institution page at most, only where it helps the user find the
@@ -444,12 +458,18 @@ export const HUB_CATEGORIES: Array<{
   short: string;
 }> = [
   { id: "all", label: "All Institutions", short: "All" },
-  { id: "utilities", label: "Electricity, Gas & Water", short: "Utilities" },
-  { id: "land", label: "Land & Revenue (Fard / e-Stamp)", short: "Land & Revenue" },
-  { id: "excise", label: "Excise, Vehicle & e-Challan", short: "Vehicle & Challan" },
-  { id: "tax", label: "Tax, FBR & Corporate", short: "Tax & Corporate" },
-  { id: "jobs", label: "Jobs, PPSC / FPSC & Boards", short: "Jobs & Boards" },
-  { id: "municipal", label: "Municipal & Citizen Portals", short: "Citizen Portals" },
+  { id: "utilities", label: "Utility Bills", short: "Utility Bills" },
+  { id: "welfare", label: "Welfare & Cash Support", short: "Welfare" },
+  { id: "health", label: "Health & Insurance", short: "Health" },
+  { id: "boards", label: "Board Results", short: "Boards" },
+  { id: "scholarships", label: "Scholarships & Students", short: "Scholarships" },
+  { id: "jobs", label: "Jobs & Courses", short: "Jobs & Courses" },
+  { id: "land", label: "Land & Revenue", short: "Land & Revenue" },
+  { id: "transport", label: "Transport & Vehicle", short: "Transport" },
+  { id: "tax", label: "Tax, Business & Payments", short: "Tax & Business" },
+  { id: "services", label: "ID & Everyday Services", short: "Everyday Services" },
+  { id: "complaints", label: "Complaints & Helplines", short: "Complaints" },
+  { id: "verification", label: "Professional Verification", short: "Verification" },
 ];
 
 export function categoryLabel(id: HubCategory): string {
@@ -575,7 +595,18 @@ export interface HubInstitution extends HubCard {
    * and the sitemap <lastmod>. Honest dates only.
    */
   lastUpdated?: string;
-  /** Hide the category badge (e.g. "Municipal & Citizen Portals"). */
+  /** Visible date wording; defaults to "Last updated". */
+  dateLabel?: "Last updated" | "Last verified";
+  /**
+   * Opt-in GovernmentService JSON-LD. Set only where the provider,
+   * service type and served area are verified from official sources.
+   */
+  governmentService?: {
+    serviceType: string;
+    areaServed: string;
+    providerUrl?: string;
+  };
+  /** Hide the category badge (e.g. "Welfare & Cash Support"). */
   hideCategoryBadge?: boolean;
   /** Custom CTA button label (drops the generic CTA heading). */
   ctaLabel?: string;
@@ -633,7 +664,7 @@ function sourcesBlock(inst: HubInstitution): ContentBlock | null {
   });
   segments.push({
     text:
-      `.${inst.lastUpdated ? ` Last updated ${formatIsoDate(inst.lastUpdated)}.` : ""}` +
+      `.${inst.lastUpdated ? ` ${inst.dateLabel ?? "Last updated"} ${formatIsoDate(inst.lastUpdated)}.` : ""}` +
       " Check the official portal for the latest update.",
   });
   return { type: "richParagraph", segments };
@@ -783,6 +814,23 @@ export function buildInstitutionJsonLd(
       inLanguage: "en-PK",
       dateModified: inst.lastUpdated,
       isPartOf: { "@type": "WebSite", name: "MyBillPak", url: `${SITE_URL}/` },
+    });
+  }
+  if (inst.governmentService) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "GovernmentService",
+      name: inst.name,
+      serviceType: inst.governmentService.serviceType,
+      areaServed: inst.governmentService.areaServed,
+      provider: {
+        "@type": "GovernmentOrganization",
+        name: inst.dept,
+        ...(inst.governmentService.providerUrl
+          ? { url: inst.governmentService.providerUrl }
+          : {}),
+      },
+      ...(inst.officialUrl ? { url: inst.officialUrl } : {}),
     });
   }
   if (inst.stepsEn.length > 0) {

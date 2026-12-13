@@ -5,7 +5,7 @@
  *
  * Client-side, over the light search index
  * (src/data/hub/search-index.ts), which is dynamic-imported on first
- * use — the index never enters the main chunk. The 7 category tabs
+ * use — the index never enters the main chunk. The category tabs
  * filter the results. Used on the home page; portal pages filter their
  * own card grid locally (PortalPage) instead.
  */
