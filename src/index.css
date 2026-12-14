@@ -312,6 +312,33 @@
   background-image: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
 }
 
+/* Portal cards (Pakistan + 4 provinces) — deep-green header band with
+ * gold rules, cream body, gold CTA (user direction 2026-12-14,
+ * modelled on the Wazir-e-Azam Apna Ghar programme banner). Same
+ * scheme in light and dark mode so all five cards stay uniform. */
+.portal-card {
+  background: #fffdf4;
+  border: 1px solid rgba(11, 61, 30, 0.18);
+  box-shadow: 0 18px 40px -22px rgba(11, 61, 30, 0.45);
+}
+.portal-card-header {
+  background: linear-gradient(180deg, #0e4a24 0%, #0b3d1e 100%);
+  border-top: 3px solid #c9a227;
+  border-bottom: 4px solid #c9a227;
+}
+.portal-card-badge {
+  background: linear-gradient(180deg, #dcb84a 0%, #c9a227 100%);
+  color: #0b3d1e;
+}
+.portal-card-cta {
+  background: linear-gradient(180deg, #dcb84a 0%, #c9a227 100%);
+  color: #14301c;
+  box-shadow: 0 8px 20px -10px rgba(201, 162, 39, 0.8);
+}
+.group:hover .portal-card-cta {
+  filter: brightness(1.06);
+}
+
 /* Frosted glass (Ronin-style transparency, measured from ronin.pk
  * 2026-12-05: Ronin's header is roughly rgba(255,255,255,0.10-0.25)
  * with a ~16-24px blur, and its dropdown panel roughly

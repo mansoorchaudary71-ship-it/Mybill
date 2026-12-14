@@ -1066,38 +1066,38 @@ export function HomeView({
             <a
               key={portal.href}
               href={toHref(portal.href)}
-              className="disco-card group rounded-2xl border border-slate-200/80 dark:border-line p-6 space-y-3 text-left"
-              style={{
-                background:
-                  "linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 50%, #99F6E4 100%)",
-                boxShadow:
-                  "inset 0 0 0 1px rgba(255,255,255,0.6), 0 18px 40px -18px rgba(13,148,136,0.45)",
-              }}
+              className="portal-card disco-card group flex flex-col overflow-hidden rounded-2xl text-left"
             >
-              <span className="flex items-start justify-between gap-2">
-                {/* Original state/provincial emblem on a white badge —
-                    the art is dark green, so never a dark-green chip. */}
-                <span className="inline-flex h-20 items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-900/10">
+              {/* Deep-green header band with gold rules (BBB scheme):
+                  emblem on a white chip (the art is dark green, so
+                  never directly on the green), title in white, gold
+                  institution-count badge. */}
+              <span className="portal-card-header flex items-center gap-3 px-5 py-4">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/10">
                   <img
                     src={publicAsset(portal.emblem)}
                     alt={`${portal.title} government emblem`}
                     loading="lazy"
-                    className="h-16 w-auto max-w-[96px] object-contain"
+                    className="h-full w-full object-contain"
                   />
                 </span>
-                <span className="banner-gradient inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm">
-                  {portal.count} institutions
+                <span className="min-w-0 flex-1">
+                  <h3 className="font-display text-lg font-extrabold tracking-tight text-white">
+                    {portal.title}
+                  </h3>
+                  <span className="portal-card-badge mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+                    {portal.count} institutions
+                  </span>
                 </span>
               </span>
-              <h3 className="text-lg font-extrabold tracking-tight text-ink group-hover:text-oneui-text transition-colors">
-                {portal.title}
-              </h3>
-              <p className="text-sm text-ink-2 leading-relaxed">
-                {portal.text}
-              </p>
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-oneui-text pt-1">
-                Open portal
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              <span className="flex flex-1 flex-col gap-4 px-5 py-4">
+                <p className="flex-1 text-sm leading-relaxed text-[#33523c]">
+                  {portal.text}
+                </p>
+                <span className="portal-card-cta inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold transition-[filter]">
+                  Open portal
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
               </span>
             </a>
           ))}
