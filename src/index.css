@@ -364,15 +364,21 @@
   color: #0b3d1e;
 }
 .portal-card-cta {
-  background: linear-gradient(180deg, #f7e8bd 0%, #f3dfa7 100%);
-  color: #0b3d1e;
-  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: rgba(201, 162, 39, 0.12);
+  color: #14532d;
+  border: 1px solid transparent;
   border-radius: 999px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px -8px rgba(201, 162, 39, 0.55);
+  font-weight: 500;
+  box-shadow: none;
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 .group:hover .portal-card-cta {
-  filter: brightness(1.06);
+  background: rgba(201, 162, 39, 0.22);
+  transform: scale(1.02);
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-card-cta { transition: none; }
+  .group:hover .portal-card-cta { transform: none; }
 }
 
 /* Frosted glass (Ronin-style transparency, measured from ronin.pk
@@ -747,18 +753,19 @@ h3 {
   border-color: rgba(201, 162, 39, 0.28);
 }
 .inst-card-open {
-  background: linear-gradient(180deg, #f7e8bd 0%, #f3dfa7 100%);
-  color: #0b3d1e;
-  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: rgba(201, 162, 39, 0.12);
+  color: #14532d;
+  border: 1px solid transparent;
   border-radius: 999px;
-  padding: 0.15rem 0.7rem;
-  font-weight: 600;
-  transition: transform 0.25s ease, filter 0.25s ease;
+  padding: 0.3rem 0.9rem;
+  font-weight: 500;
+  box-shadow: none;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 @media (hover: hover) {
   .group:hover .inst-card-open {
     transform: scale(1.05);
-    filter: brightness(1.06);
+    background: rgba(201, 162, 39, 0.22);
   }
 }
 @media (prefers-reduced-motion: reduce) {
