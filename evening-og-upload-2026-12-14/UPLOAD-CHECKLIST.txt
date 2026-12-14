@@ -1,0 +1,13 @@
+Evening upload — 15 images, 2 repos (14 Dec 2026)
+
+1) MyBill repo (mansoorchaudary71-ship-it/Mybill) -> public/ folder
+   Upload all 14 files from MyBill-public/ (og-*.png, each 1200x630)
+   Add file -> Upload files -> commit to main
+   Check after deploy: https://mybillpak.com/og-portal-punjab.png
+
+2) JustWordCount repo -> public/ folder
+   Upload og-image.png from JustWordCount-public/ (1200x630)
+   Add file -> Upload files -> commit to main
+   Check after deploy: https://justwordcount.com/og-image.png
+
+Do not upload from repo root — open public/ first so paths stay public/<file>.
