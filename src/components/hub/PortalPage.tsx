@@ -47,9 +47,7 @@ function ModeBadge({ mode }: { mode: "A" | "B" }) {
   return (
     <span
       className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${
-        mode === "A"
-          ? "bg-oneui-green-soft text-oneui-green-text"
-          : "bg-oneui-teal-soft text-oneui-teal-text"
+        mode === "A" ? "bbb-badge-gold" : "bbb-chip-light"
       }`}
     >
       {mode === "A" ? "Instant Check" : "Official Portal"}
@@ -148,22 +146,19 @@ function InstitutionCard({ card }: { card: HubCard }) {
   return (
     <a
       href={toHref(card.path)}
-      className="disco-card group overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm text-left flex flex-col dark:border-line"
+      className="disco-card inst-card group overflow-hidden rounded-3xl shadow-sm text-left flex flex-col"
     >
-      {/* Coloured top accent bar (SESSI structure, category colour). */}
-      <span aria-hidden="true" className={`block h-1.5 w-full shrink-0 ${style.bar}`} />
-      <span className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
-        <span className="flex items-start justify-between gap-3">
-          <span
-            className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${style.tile}`}
-          >
-            <Icon className="h-7 w-7" aria-hidden="true" />
-          </span>
-          <ModeBadge mode={card.mode} />
+      {/* BBB header band: deep green, gold rules, white title. */}
+      <span className="bbb-header flex items-start gap-3 px-5 py-4 sm:px-6">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#0b3d1e]">
+          <Icon className="h-6 w-6" aria-hidden="true" />
         </span>
-        <span className="text-lg font-extrabold leading-snug tracking-[-0.01em] text-ink group-hover:text-oneui-text transition-colors">
+        <span className="min-w-0 flex-1 text-lg font-extrabold leading-snug tracking-[-0.01em] text-white">
           {card.shortName}
         </span>
+        <ModeBadge mode={card.mode} />
+      </span>
+      <span className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
         <span className="text-xs font-medium text-ink-3">{card.dept}</span>
         {/* Full blurb — no line-clamp: the mobile "..." truncation is gone. */}
         <span className="text-sm text-ink-2 leading-relaxed">{card.blurb}</span>
@@ -178,7 +173,7 @@ function InstitutionCard({ card }: { card: HubCard }) {
               New
             </span>
           ) : null}
-          <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 font-semibold whitespace-nowrap text-ink-3 group-hover:text-oneui-text">
+          <span className="inst-card-open ml-auto inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap">
             Open →
           </span>
         </span>
@@ -294,16 +289,8 @@ export function PortalPage(): ReactElement {
       {/* Header — HeroShowcase gradient panel with the portal's
           original emblem on a white badge (the art is dark green, so
           never a dark-green chip) and the name in bold display type. */}
-      <section
-        className="rounded-[28px] p-6 sm:p-8"
-        style={{
-          background:
-            "linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 45%, #0D9488 100%)",
-          boxShadow:
-            "inset 0 0 0 1px rgba(255,255,255,0.6), 0 18px 40px -18px rgba(13,148,136,0.45)",
-        }}
-      >
-        <div className="flex items-start gap-4 sm:gap-5">
+      <section className="bbb-panel overflow-hidden rounded-[28px]">
+        <div className="bbb-header flex items-center gap-4 sm:gap-5 px-6 py-5 sm:px-8">
           <span className="inline-flex h-20 sm:h-24 shrink-0 items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-900/10">
             <img
               src={publicAsset(portal.emblem)}
@@ -311,15 +298,14 @@ export function PortalPage(): ReactElement {
               className="h-16 sm:h-20 w-auto max-w-[104px] object-contain"
             />
           </span>
-          <div className="min-w-0 space-y-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-slate-900">
-              {portal.name}
-            </h1>
-            <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch]">
-              {portal.intro[0]}
-            </p>
-          </div>
+          <h1 className="min-w-0 text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-white">
+            {portal.name}
+          </h1>
         </div>
+        <div className="px-6 py-5 sm:px-8">
+        <p className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch]">
+          {portal.intro[0]}
+        </p>
         {/* Portal photo (verified Commons image, credited) between the
             two intro paragraphs. Figure/img/caption classes mirror the
             ContentBlocks image variants (wide/card/inset). */}
@@ -349,8 +335,8 @@ export function PortalPage(): ReactElement {
               <figcaption
                 className={
                   portal.photo.variant === "inset"
-                    ? "text-xs text-slate-600"
-                    : "text-xs text-slate-600 text-center"
+                    ? "text-xs text-ink-2"
+                    : "text-xs text-ink-2 text-center"
                 }
               >
                 {portal.photo.caption}
@@ -361,13 +347,13 @@ export function PortalPage(): ReactElement {
         {portal.intro.slice(1).map((p, i) => (
           <p
             key={i}
-            className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3"
+            className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch] mt-3"
           >
             {p}
           </p>
         ))}
         {portal.introLink && (
-          <p className="text-[15px] leading-relaxed text-slate-600 max-w-[72ch] mt-3">
+          <p className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch] mt-3">
             {portal.introLink.before}
             <a
               href={toHref(portal.introLink.href)}
@@ -378,11 +364,12 @@ export function PortalPage(): ReactElement {
             {portal.introLink.after}
           </p>
         )}
-        <p className="text-sm font-medium text-slate-600 mt-3">
+        <p className="text-sm font-medium text-ink-2 mt-3">
           {cards.length} services listed ·{" "}
           {cards.filter((c) => c.mode === "A").length} instant bill checks ·{" "}
           {cards.filter((c) => c.mode === "B").length} official-portal guides
         </p>
+        </div>
       </section>
 
       {/* Live search (this portal) */}
@@ -435,7 +422,7 @@ export function PortalPage(): ReactElement {
               onClick={() => setTab(cat.id)}
               className={`flex-none inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
                 active
-                  ? "banner-gradient text-white shadow-sm"
+                  ? "bbb-tab-active shadow-sm"
                   : "text-ink-2 hover:text-ink hover:bg-white dark:hover:bg-surface-2"
               }`}
             >
@@ -465,7 +452,7 @@ export function PortalPage(): ReactElement {
               {clusterSections(portal, visible).map((section) => (
                 <section key={section.key} className="space-y-4">
                   <div className="space-y-1">
-                    <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.01em] text-ink">
+                    <h2 className="bbb-h2 text-xl sm:text-2xl font-semibold tracking-[-0.01em] text-ink">
                       {section.heading}
                     </h2>
                     {section.description && (
@@ -532,7 +519,7 @@ export function PortalPage(): ReactElement {
 
       {/* Portal FAQs */}
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+        <h2 className="bbb-h2 text-2xl font-semibold tracking-[-0.01em] text-ink">
           {portal.faqHeading ??
             `Frequently asked questions about ${portal.short} services`}
         </h2>
@@ -542,7 +529,7 @@ export function PortalPage(): ReactElement {
       {/* Sources + last verified */}
       {portal.sources && portal.sources.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
+          <h2 className="bbb-h2 text-2xl font-semibold tracking-[-0.01em] text-ink">
             Sources
           </h2>
           <ul className="list-disc pl-5 space-y-1 text-[15px] leading-relaxed text-ink-2">
