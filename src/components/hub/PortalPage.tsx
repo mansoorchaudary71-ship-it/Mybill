@@ -150,10 +150,10 @@ function InstitutionCard({ card }: { card: HubCard }) {
     >
       {/* BBB header band: deep green, gold rules, white title. */}
       <span className="bbb-header flex items-start gap-3 px-5 py-4 sm:px-6">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#0b3d1e]">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/80 text-[#14532d] ring-1 ring-[#0b3d1e]/10">
           <Icon className="h-6 w-6" aria-hidden="true" />
         </span>
-        <span className="min-w-0 flex-1 text-lg font-extrabold leading-snug tracking-[-0.01em] text-white">
+        <span className="min-w-0 flex-1 text-lg font-extrabold leading-snug tracking-[-0.01em] text-[#0b3d1e] dark:text-[#e6f4e8]">
           {card.shortName}
         </span>
         <ModeBadge mode={card.mode} />
@@ -291,14 +291,14 @@ export function PortalPage(): ReactElement {
           never a dark-green chip) and the name in bold display type. */}
       <section className="bbb-panel overflow-hidden rounded-[28px]">
         <div className="bbb-header flex items-center gap-4 sm:gap-5 px-6 py-5 sm:px-8">
-          <span className="inline-flex h-20 sm:h-24 shrink-0 items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-900/10">
+          <span className="inline-flex h-20 sm:h-24 shrink-0 items-center justify-center rounded-2xl bg-white/80 px-3 py-2 ring-1 ring-[#0b3d1e]/10">
             <img
               src={publicAsset(portal.emblem)}
               alt={`${portal.short} government emblem`}
               className="h-16 sm:h-20 w-auto max-w-[104px] object-contain"
             />
           </span>
-          <h1 className="min-w-0 text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-white">
+          <h1 className="min-w-0 text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-[#0b3d1e] dark:text-[#e6f4e8]">
             {portal.name}
           </h1>
         </div>
@@ -428,7 +428,7 @@ export function PortalPage(): ReactElement {
             >
               {cat.short}
               <span
-                className={`text-[11px] font-bold ${active ? "text-white/85" : "text-ink-3"}`}
+                className={`text-[11px] font-bold ${active ? "text-[#14532d] dark:text-[#cfe8d4]" : "text-ink-3"}`}
               >
                 {count}
               </span>

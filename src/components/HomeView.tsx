@@ -1073,7 +1073,7 @@ export function HomeView({
                   never directly on the green), title in white, gold
                   institution-count badge. */}
               <span className="portal-card-header flex items-center gap-3 px-5 py-4">
-                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/10">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/80 p-1.5 ring-1 ring-[#0b3d1e]/10">
                   <img
                     src={publicAsset(portal.emblem)}
                     alt={`${portal.title} government emblem`}
@@ -1082,7 +1082,7 @@ export function HomeView({
                   />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <h3 className="font-display text-lg font-extrabold tracking-tight text-white">
+                  <h3 className="font-display text-lg font-extrabold tracking-tight text-[#0b3d1e] dark:text-[#e6f4e8]">
                     {portal.title}
                   </h3>
                   <span className="portal-card-badge mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold">

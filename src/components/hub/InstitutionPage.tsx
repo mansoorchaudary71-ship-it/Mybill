@@ -79,7 +79,7 @@ export function InstitutionPage(): ReactElement {
       {/* Header: H1 + badges + owning department */}
       <section className="bbb-panel overflow-hidden rounded-[28px]">
         <div className="bbb-header px-6 py-5 sm:px-8 space-y-3">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-[#0b3d1e] dark:text-[#e6f4e8]">
             {inst.h1 ?? inst.name}
           </h1>
           <div className="flex flex-wrap items-center gap-2">
@@ -95,7 +95,7 @@ export function InstitutionPage(): ReactElement {
                 {categoryLabel(inst.category)}
               </span>
             )}
-            <span className="inline-flex items-center rounded-full bg-white/10 border border-white/25 px-3 py-1 text-xs font-medium text-white">
+            <span className="inline-flex items-center rounded-full bg-white/50 dark:bg-white/10 border border-[#0b3d1e]/15 dark:border-white/20 px-3 py-1 text-xs font-medium text-[#14532d] dark:text-[#d9efdd]">
               {inst.dept}
             </span>
           </div>
