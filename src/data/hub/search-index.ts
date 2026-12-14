@@ -661,7 +661,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Kissan Card Punjab agriculture subsidy loan 8070 digiBOP",
+    keywords: "punjab kissan card, kisan card registration punjab, kissan card balance check, pkc 8070, kissan card loan limit per acre, cm punjab kissan card, punjab kissan card registration 8070",
   },
   {
     name: "LESCO — Electricity Bill",
@@ -873,7 +873,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "welfare",
     mode: "B",
-    keywords: "Punjab Zakat Ushr assistance rashan marriage stipend Local Zakat Committee",
+    keywords: "punjab zakat online apply, guzara allowance punjab, zakat rashan card punjab, punjab zakat marriage grant, local zakat committee application, zakat payment status punjab, punjab zakat assistance apply",
   },
   {
     name: "CM Punjab Rehmat Card",
@@ -1246,7 +1246,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "welfare",
     mode: "B",
-    keywords: "Sindh Guzara Allowance Zakat Ushr istehqaq Local Zakat Committee",
+    keywords: "Sindh Guzara Allowance, Sindh Zakat, istehqaq certificate, Local Zakat and Ushr Committee, guzara allowance apply, sindh guzara allowance how to apply",
   },
   {
     name: "Benazir Hari Card — Sindh Agriculture",
@@ -1256,7 +1256,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "welfare",
     mode: "B",
-    keywords: "Benazir Hari Card Sindh agriculture grower subsidy interest-free loan",
+    keywords: "Benazir Hari Card Sindh, hari card online registration, hari card helpline, Sindh farmer subsidy, interest-free loan Sindh growers, benazir hari card sindh online registration",
   },
   {
     name: "Sindh Peoples Housing — Flood Affectees Status",
@@ -1266,7 +1266,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "welfare",
     mode: "B",
-    keywords: "SPHF Sindh housing flood affectees beneficiary status grant",
+    keywords: "SPHF, Sindh Peoples Housing for Flood Affectees, SPHF status check CNIC, flood housing grant Sindh, SPHF instalments, beneficiary platform, sphf housing status check by cnic",
   },
   {
     name: "Sindh Revenue Board — Sales Tax e-Filing",
@@ -1296,7 +1296,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "welfare",
     mode: "B",
-    keywords: "Sindh Worker Welfare Card WWCS EOBI SESSI industrial worker",
+    keywords: "Sindh Worker Welfare Card, WWCS, Workers Welfare Board Sindh, WWBS, worker marriage grant Sindh, worker death grant, scholarship children of workers, sindh worker welfare card registration",
   },
   {
     name: "SESSI — Benazir Mazdoor Card",
@@ -1316,7 +1316,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "welfare",
     mode: "B",
-    keywords: "Sindh Youth Card apply age 15-29 domicile NADRA biometric Zindigi",
+    keywords: "Sindh Youth Card, sindh youth card apply online, sindhyouthcard.gos.pk, Sindh youth card registration, youth card benefits Sindh, sindh youth card apply online",
   },
 // ---------- Khyber Pakhtunkhwa — 29 ----------
   {
@@ -1539,7 +1539,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "welfare",
     mode: "B",
-    keywords: "KP RETP youth grant KP-TEVTA startup grant technical graduates",
+    keywords: "KP-RETP youth grant, KP RETP grant apply online, KP-TEVTA grant, retp.kptevta.gov.pk, startup capital KP technical graduates, kp-retp youth grant apply online",
   },
   {
     name: "KP Zakat — Sahara Card (Widow) Search",
@@ -1740,7 +1740,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "welfare",
     mode: "B",
-    keywords: "Balochistan KUMAK Programme Social Welfare disability registration",
+    keywords: "balochistan kumak programme, kumak program balochistan, disability support balochistan, social welfare department balochistan, persons with disabilities fund balochistan, balochistan kumak programme",
   },
   {
     name: "Balochistan Workers Welfare Fund — Worker Grants",
@@ -1750,7 +1750,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "welfare",
     mode: "B",
-    keywords: "BWWF Balochistan worker grants scholarship marriage death Hajj housing",
+    keywords: "bwwf balochistan, balochistan workers welfare fund, worker marriage grant balochistan, worker death grant balochistan, bwwf scholarship apply online, bwwf balochistan worker grants",
   },
   {
     name: "Balochistan Health Card (Sehat Sahulat)",
