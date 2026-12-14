@@ -331,9 +331,12 @@
   color: #0b3d1e;
 }
 .portal-card-cta {
-  background: linear-gradient(180deg, #dcb84a 0%, #c9a227 100%);
-  color: #14301c;
-  box-shadow: 0 8px 20px -10px rgba(201, 162, 39, 0.8);
+  background: linear-gradient(180deg, #f7e8bd 0%, #f3dfa7 100%);
+  color: #0b3d1e;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px -8px rgba(201, 162, 39, 0.55);
 }
 .group:hover .portal-card-cta {
   filter: brightness(1.06);
