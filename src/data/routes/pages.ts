@@ -123,10 +123,10 @@ function PageView(): ReactElement {
           createElement(ContentBlocks, { blocks: content }),
         )
       : null,
-    path === "/about/" || path === "/contact/"
+    path === "/about" || path === "/contact"
       ? createElement(FounderCard)
       : null,
-    path === "/contact/" ? createElement(ContactForm) : null,
+    path === "/contact" ? createElement(ContactForm) : null,
   );
 }
 
