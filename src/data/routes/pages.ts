@@ -28,7 +28,7 @@
  * own H1 + content through ContentBlocks.
  */
 
-import { createElement, type ReactElement } from "react";
+import { createElement, useState, type ReactElement } from "react";
 import { ContentBlocks } from "../../components/ContentBlocks";
 import { HelpCenter } from "../../components/HelpCenter";
 import {
@@ -43,6 +43,47 @@ import { SITE_URL, useRouteLocation } from "../../router/router";
  * the router context, so SSR prerender and client agree) and renders its
  * H1 + content blocks.
  */
+
+const ENTITY = {
+  founder: "Muhammad Mansoor Haider",
+  email: "support@mybillpak.com",
+  phoneDisplay: "03409290101",
+  phoneIntl: "+92 340 9290101",
+  tel: "tel:+923409290101",
+  wa: "https://wa.me/923409290101",
+  address: "H3, Johar Town, Lahore, Pakistan",
+};
+function FounderCard(): ReactElement {
+  const btn = "btn-soft inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium";
+  return createElement("section",{className:"bbb-panel rounded-[28px] border border-line bg-white dark:bg-surface p-6 sm:p-8 space-y-3"},
+    createElement("h2",{className:"text-xl font-semibold text-ink"},"Founder & Editorial Transparency"),
+    createElement("p",{className:"text-[15px] leading-[1.7] text-ink-2"},`${ENTITY.founder} — Founder & Lead Operator, MyBillPak. 10 years of hands-on experience in Pakistani utility billing systems, civic/municipal portals and consumer digital e-services.`),
+    createElement("ul",{className:"text-[15px] leading-[1.7] text-ink-2 space-y-1"},
+      createElement("li",null,`Address: ${ENTITY.address}`),
+      createElement("li",null,`Call / WhatsApp: ${ENTITY.phoneDisplay} (${ENTITY.phoneIntl})`),
+      createElement("li",null,`Email: ${ENTITY.email}`),
+      createElement("li",null,"Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT")),
+    createElement("div",{className:"flex flex-wrap gap-3 pt-1"},
+      createElement("a",{href:ENTITY.tel,className:btn},"Call now"),
+      createElement("a",{href:ENTITY.wa,target:"_blank",rel:"noopener noreferrer",className:btn},"WhatsApp"),
+      createElement("a",{href:`mailto:${ENTITY.email}`,className:btn},"Email us")));
+}
+function ContactForm(): ReactElement {
+  const [name,setName]=useState(""); const [email,setEmail]=useState("");
+  const [subject,setSubject]=useState("General Inquiry"); const [msg,setMsg]=useState("");
+  const field="w-full rounded-2xl border border-line bg-white dark:bg-surface px-4 py-3 text-[15px] text-ink";
+  const href=`mailto:${ENTITY.email}?subject=${encodeURIComponent(subject+" — MyBillPak")}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`)}`;
+  return createElement("section",{className:"bbb-panel rounded-[28px] border border-line bg-white dark:bg-surface p-6 sm:p-8 space-y-4"},
+    createElement("h2",{className:"text-xl font-semibold text-ink"},"Send a message"),
+    createElement("p",{className:"text-[15px] leading-[1.7] text-ink-2"},"This form opens your own email app with the message addressed to support@mybillpak.com — MyBillPak has no form server and stores nothing you type here."),
+    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Name",createElement("input",{className:field,value:name,onChange:(e:any)=>setName(e.target.value),autoComplete:"name"})),
+    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Email",createElement("input",{className:field,type:"email",value:email,onChange:(e:any)=>setEmail(e.target.value),autoComplete:"email"})),
+    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Subject",createElement("select",{className:field,value:subject,onChange:(e:any)=>setSubject(e.target.value)},
+      ["Bill Lookup Issue","Broken Portal Link","Tariff & Calculator Query","General Inquiry"].map(o=>createElement("option",{key:o,value:o},o)))),
+    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Message",createElement("textarea",{className:field,rows:5,value:msg,onChange:(e:any)=>setMsg(e.target.value)})),
+    createElement("a",{href,className:"btn-soft inline-flex min-h-[48px] items-center justify-center rounded-full px-6 py-2.5 text-[15px] font-medium"},"Open email app & send"));
+}
+
 function PageView(): ReactElement {
   const { path } = useRouteLocation();
   const route = getRoute(path);
@@ -67,7 +108,7 @@ function PageView(): ReactElement {
         "p",
         {
           className:
-            "text-[15px] leading-relaxed text-ink-2 max-w-[68ch]",
+            "text-[15px] leading-[1.7] text-ink-2 max-w-[68ch]",
         },
         route?.description ?? "",
       ),
@@ -82,6 +123,10 @@ function PageView(): ReactElement {
           createElement(ContentBlocks, { blocks: content }),
         )
       : null,
+    path === "/about/" || path === "/contact/"
+      ? createElement(FounderCard)
+      : null,
+    path === "/contact/" ? createElement(ContactForm) : null,
   );
 }
 
@@ -208,6 +253,31 @@ function pageRoute(spec: PageSpec): RouteRecord {
         name: spec.label,
         url: `${SITE_URL}${spec.path}`,
         description: spec.description,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "MyBillPak",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/favicon.svg`,
+        email: "support@mybillpak.com",
+        telephone: "+92-340-9290101",
+        founder: { "@type": "Person", name: "Muhammad Mansoor Haider" },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "H3, Johar Town",
+          addressLocality: "Lahore",
+          addressCountry: "PK",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: "support@mybillpak.com",
+          telephone: "+92-340-9290101",
+          areaServed: "PK",
+          availableLanguage: ["en", "ur"],
+        },
+        sameAs: [`${SITE_URL}/`],
       },
       ...(spec.howTo
         ? [
@@ -339,10 +409,10 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/about/",
     label: "About MyBillPak",
-    heading: "About MyBillPak",
-    title: "About MyBillPak 2026 — Who Runs This Site | MyBillPak",
+    heading: "About MyBillPak: Pakistan’s Independent Utility Bill & Digital E-Services Directory",
+    title: "About MyBillPak — Independent Utility Directory",
     description:
-      "MyBillPak is a free, independent bill checker for 35 Pakistani utilities and vehicle checks, run by Muhammad Mansoor Haidar. No sign-up, no account.",
+      "About MyBillPak, Pakistan’s independent utility bill and e-services directory by Muhammad Mansoor Haider — free duplicate bill checks, no sign-up.",
     pageType: "AboutPage",
     howTo: {
       name: "How a DISCO bill check works, step by step",
@@ -355,7 +425,7 @@ export const routes: RouteRecord[] = [
       ],
     },
     content: [
-      { type: "heading", level: 2, text: "What MyBillPak is" },
+      { type: "heading", level: 2, text: "Our Mission & What We Offer" },
       {
         type: "paragraph",
         text: "MyBillPak is a free, independent checker for Pakistani utility bills. It covers 35 providers — electricity, gas, water, telecom, cellular, sanitation, vehicle record and traffic e-challan — and shows you the real bill or record from the official source, not a sample and not a guess. There is no sign-up, no account and no payment: open the site, enter the number from your bill, and check it.",
@@ -377,10 +447,10 @@ export const routes: RouteRecord[] = [
           "Download it as a PDF, print it, or save the reference number for next month.",
         ],
       },
-      { type: "heading", level: 2, text: "Who runs MyBillPak" },
+      { type: "heading", level: 2, text: "10 Years of Industry Experience & Verification Standards" },
       {
         type: "paragraph",
-        text: "MyBillPak is run by Muhammad Mansoor Haidar, a building inspector in Punjab, Pakistan. He built it because checking a duplicate electricity bill meant a trip to the office or a confusing portal — this site puts the real bill on one page, for free. Questions about the site itself can be emailed to support@mybillpak.com.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haider (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com), with 10 years of hands-on experience in Pakistani utility billing systems, civic/municipal portals and consumer digital e-services. Reference-number guides, tariff calculators and official portal links are verified against authoritative sources — PITC, DISCO, NEPRA, OGRA and provincial portal publications — before they are published, and corrected when a source changes.",
       },
       { type: "heading", level: 2, text: "Independent — not affiliated" },
       {
@@ -415,8 +485,16 @@ export const routes: RouteRecord[] = [
       {
         type: "links",
         items: [
-          { label: "Check your electricity bill", href: "/" },
-          { label: "Bill guides", href: "/guides/" },
+          { label: "Electricity Bills", href: "/electricity-bills/" },
+          { label: "Gas Bills", href: "/gas-bills/" },
+          { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
+          { label: "Peak Hours", href: "/tools/peak-hours/" },
+          { label: "Helplines & Complaints", href: "/help-center/" },
+          { label: "Pakistan Portal", href: "/pak-portal/" },
+          { label: "Punjab Portal", href: "/punjab-portal/" },
+          { label: "Sindh Portal", href: "/sindh-portal/" },
+          { label: "KPK Portal", href: "/kpk-portal/" },
+          { label: "Balochistan Portal", href: "/balochistan-portal/" },
           { label: "Contact MyBillPak", href: "/contact/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },
           { label: "Terms of Use", href: "/terms/" },
@@ -432,13 +510,21 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/contact/",
     label: "Contact",
-    heading: "Contact MyBillPak",
-    title: "Contact MyBillPak 2026 — Get in Touch | MyBillPak",
+    heading: "Contact MyBillPak – Support, Corrections & Portal Inquiries",
+    title: "Contact MyBillPak — Support & Corrections",
     description:
-      "How to contact MyBillPak — email support@mybillpak.com for site questions. For bill problems, use the helpline numbers listed here.",
+      "Contact MyBillPak: call or WhatsApp 03409290101, email support@mybillpak.com, H3 Johar Town Lahore. Mon–Sat 9am–6pm PKT for support and corrections.",
     pageType: "ContactPage",
     siblingHeading: "More bills in this category — Contact MyBillPak",
     faq: [
+      {
+        q: "How do I find my 14-digit reference number?",
+        a: "It is printed on any previous electricity bill, usually near the top under Reference No. Type all 14 digits without spaces or dashes. For gas, water and internet bills, use the consumer/account ID printed on that bill instead.",
+      },
+      {
+        q: "Can MyBillPak change or correct my bill?",
+        a: "No. MyBillPak is an independent directory — it cannot alter utility bills, readings or payments. Only your utility can, via helpline 118 for electricity, 1199 for gas, or 1334 for WASA.",
+      },
       {
         q: "When will you hear back?",
         a: "Every email is read and answered as soon as possible. There is one person behind this site, so there is no fixed response-time promise — but no email goes unread. If your problem is urgent, such as a wrong bill or a disconnection, do not wait for an email reply: call helpline 118.",
@@ -447,12 +533,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "MyBillPak is a one-person project run by Muhammad Mansoor Haidar. There is no support team and no call centre.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan. Call or WhatsApp 03409290101 (+92 340 9290101), email support@mybillpak.com. Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT.",
       },
       {
         type: "callout",
         tone: "warning",
-        text: "The only way to contact MyBillPak is email: support@mybillpak.com. MyBillPak has no phone number of its own — the numbers on this site (118, 1199, 1334 and the rest) belong to the utilities, not to MyBillPak.",
+        text: "For site support, corrections and portal inquiries: call/WhatsApp 03409290101 or email support@mybillpak.com. Utility helplines (118, 1199, 1334) belong to the utilities — MyBillPak cannot alter your utility bill directly.",
       },
       {
         type: "heading",
@@ -514,7 +600,7 @@ export const routes: RouteRecord[] = [
         src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Polish_Post%2C_mailbox.jpg/960px-Polish_Post%2C_mailbox.jpg",
         variant: "inset",
         alt: "A post box for letters",
-        caption: "Email is the only way to reach MyBillPak \u2014 there is no phone number. Photo: Zalasem1, CC BY 4.0, via Wikimedia Commons.",
+        caption: "Call, WhatsApp or email MyBillPak for support and corrections. Photo: Zalasem1, CC BY 4.0, via Wikimedia Commons.",
         width: 900,
         height: 675,
       },
@@ -535,10 +621,10 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/privacy-policy/",
     label: "Privacy Policy",
-    heading: "Privacy Policy",
-    title: "Privacy Policy 2026 | MyBillPak",
+    heading: "Privacy Policy – MyBillPak",
+    title: "Privacy Policy – MyBillPak",
     description:
-      "Privacy Policy: what MyBillPak stores — saved bills and reference numbers live only in your browser. No accounts, no database, no tracking cookies.",
+      "MyBillPak Privacy Policy: bill reference numbers and Saved Bills stay only in your browser. No server storage, no accounts, full cookie disclosure.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "Privacy at a glance" },
@@ -579,7 +665,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Third parties" },
       {
         type: "paragraph",
-        text: "Three other services are involved, and nothing else: the official PITC portal at bill.pitc.com.pk, which supplies the bill; Cloudflare, which runs the Worker that fetches it; and the font services Google Fonts and cdnfonts, from which your browser downloads the site's fonts. Your browser fetches those font files directly — MyBillPak sends those services nothing about you. No other third party receives your data.",
+        text: "Three other services are involved, and nothing else: the official PITC portal at bill.pitc.com.pk, which supplies the bill; Cloudflare, which runs the Worker that fetches it; Fonts are self-hosted on mybillpak.com. No other third party receives your data.",
       },
       {
         type: "image",
@@ -589,6 +675,21 @@ export const routes: RouteRecord[] = [
         caption: "Saved bills stay locked in your own browser \u2014 nothing is kept on a server. Photo: ImagePerson, CC BY-SA 4.0, via Wikimedia Commons.",
         width: 900,
         height: 615,
+      },
+      { type: "heading", level: 2, text: "Third-Party Advertising & Cookies (Google AdSense)" },
+      {
+        type: "paragraph",
+        text: "MyBillPak does not currently run advertising or an analytics service, and sets no advertising cookies today. If Google AdSense or a similar ad network is enabled in future, Google and its partners may use cookies (including the DoubleClick DART cookie) to serve ads based on your visits to this and other sites; you will be able to opt out of personalised advertising in Google Ads Settings, and this policy and the Cookie Policy will be updated before any such change takes effect. Standard hosting server logs (GitHub Pages / Cloudflare) and Google Search Console aggregate search data may be used to keep the site working and measure search performance.",
+      },
+      { type: "heading", level: 2, text: "External Government & Utility Portals" },
+      {
+        type: "paragraph",
+        text: "Clicking an official lookup link (such as PITC or a provincial portal) takes you to an external official endpoint governed by that organisation's own privacy policy. MyBillPak does not control those sites.",
+      },
+      { type: "heading", level: 2, text: "Data Privacy Contact" },
+      {
+        type: "paragraph",
+        text: "Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan — call/WhatsApp 03409290101, email support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Cookies" },
       {
@@ -613,7 +714,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This policy was last updated on 5 Dec 2026.",
+        text: "This policy was last updated in December 2026.",
       },
       {
         type: "links",
@@ -629,10 +730,10 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/terms/",
     label: "Terms of Use",
-    heading: "Terms of Use",
-    title: "Terms of Use 2026 — MyBillPak Utility Bills",
+    heading: "Terms of Use – MyBillPak",
+    title: "Terms of Use – MyBillPak",
     description:
-      "MyBillPak is a free, independent tool provided as-is. Bills come from the official PITC portal; estimates are estimates only. Read the full terms here.",
+      "MyBillPak Terms of Use: free personal duplicate bill checks, no scraping, calculator estimates explained, Pakistan law and Lahore jurisdiction apply.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "The service" },
@@ -640,7 +741,7 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "MyBillPak is a free, independent tool for checking duplicate utility bills in Pakistan. It covers 35 providers: the 11 PITC electricity distribution companies, checked directly on this site, and 24 other providers (K-Electric, gas, water, telecom, cellular, sanitation, vehicle record and traffic e-challan), checked by opening each provider's own official portal. The service is provided as-is, with no sign-up, no account and no payment.",
       },
-      { type: "heading", level: 2, text: "Acceptable use" },
+      { type: "heading", level: 2, text: "Permitted Personal Use vs. Automated Scraping" },
       {
         type: "list",
         items: [
@@ -650,7 +751,7 @@ export const routes: RouteRecord[] = [
           "Do not use the site to mislead anyone about a bill, a payment, or a meter reading.",
         ],
       },
-      { type: "heading", level: 2, text: "Accuracy — verify before you pay" },
+      { type: "heading", level: 2, text: "Accuracy of Estimates & Calculators" },
       {
         type: "paragraph",
         text: "Bills shown are fetched live from the official portals and displayed exactly as returned. MyBillPak does not create, alter, or guarantee any figure on a bill — the amount, due date, units or surcharges. Always verify on the official portal or with your utility before paying. The bill calculator, the estimator, the meter tracker and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own readings: an estimate is not your bill.",
@@ -673,7 +774,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Governing law" },
       {
         type: "paragraph",
-        text: "These terms are governed by the laws of Pakistan.",
+        text: "Original guides, UI and custom tools belong to MyBillPak (Muhammad Mansoor Haider). These terms are governed by the laws of Pakistan, with Lahore jurisdiction. Effective / last updated: December 2026. Contact: H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Changes to these terms" },
       {
@@ -683,7 +784,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "These terms were last updated on 5 Dec 2026.",
+        text: "These terms were last updated in December 2026.",
       },
       { type: "heading", level: 2, text: "These terms in plain words" },
       {
@@ -718,16 +819,16 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/disclaimer/",
     label: "Disclaimer",
-    heading: "Disclaimer",
-    title: "Disclaimer 2026 — MyBillPak Utility Bill Checker",
+    heading: "Official Disclaimer – MyBillPak",
+    title: "Official Disclaimer – MyBillPak",
     description:
-      "MyBillPak is an independent tool, not an official portal. Bills come from bill.pitc.com.pk; figures are not guaranteed and estimates are estimates only.",
+      "MyBillPak Disclaimer: independent directory, not affiliated with PITC, NEPRA, DISCOs or government. Bills come from official utility portals only.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "Not an official portal" },
       {
         type: "paragraph",
-        text: "MyBillPak is an independent, free tool. It is not run by, affiliated with, or endorsed by PITC, WAPDA, NEPRA, OGRA, or any electricity, gas, water or telecom company. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and gas, water and telecom bills are checked on those utilities' own official portals — MyBillPak does not issue any bill itself.",
+        text: "MyBillPak is an independent informational and utility facilitation directory operated by Muhammad Mansoor Haider (H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com). It is not affiliated with, endorsed by, or an official agency of PITC, NEPRA, OGRA, MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, K-Electric, SNGPL, SSGC, WASA, PTCL, or any Federal/Provincial Government department of Pakistan. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and gas, water and telecom bills are checked on those utilities' own official portals — MyBillPak does not issue any bill itself.",
       },
       { type: "heading", level: 2, text: "Bill figures are not guaranteed" },
       {
@@ -739,7 +840,7 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "The bill calculator, the estimator and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own meter readings. An estimate is not your bill: fuel and quarterly adjustments, surcharges, taxes and your meter's actual reading can move the real total. Tariffs change by government notification, so a figure on this site can go out of date — your bill is always the final word.",
       },
-      { type: "heading", level: 2, text: "Late fees and disconnection" },
+      { type: "heading", level: 2, text: "No Liability for Payment Delays or Disconnections" },
       {
         type: "paragraph",
         text: "MyBillPak is not responsible for late fees, surcharges or disconnection. Due dates and surcharges come from the bill itself — pay by the due date shown on the official bill. If a bill arrived late, ask your sub-divisional officer for a date extension before the due date passes.",
@@ -766,7 +867,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This disclaimer was last updated on 5 Dec 2026.",
+        text: "This disclaimer was last updated in December 2026.",
       },
       {
         type: "faq",
@@ -818,13 +919,13 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/cookie-policy/",
     label: "Cookie Policy",
-    heading: "Cookie Policy",
-    title: "Cookie Policy 2026 | MyBillPak",
+    heading: "Cookie Policy – MyBillPak",
+    title: "Cookie Policy – MyBillPak",
     description:
-      "MyBillPak sets no cookies. Your saved reference numbers, meter readings and tracked bills live only in your browser — every key listed here.",
+      "MyBillPak Cookie Policy: essential local storage for Saved Bills and theme, analytics and advertising cookies explained, with clear/delete steps.",
     pageType: "WebPage",
     content: [
-      { type: "heading", level: 2, text: "Cookies at a glance" },
+      { type: "heading", level: 2, text: "What Are Cookies & Local Storage" },
       {
         type: "paragraph",
         text: "MyBillPak sets no cookies at all — no tracking cookies, no advertising cookies, no analytics cookies. What the site does use is your browser's local storage and session storage: small pieces of data kept on your own device, listed in full below. Nothing in that list is ever sent to MyBillPak's servers.",
@@ -852,13 +953,13 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Third-party cookies" },
       {
         type: "paragraph",
-        text: "There are none through this site. MyBillPak sets no cookies, and no third party sets a tracking or advertising cookie through mybillpak.com. The site does load font files from Google Fonts and cdnfonts, and bill images and styles from bill.pitc.com.pk — those are plain file downloads, and MyBillPak does not use them to store anything about you.",
+        text: "There are none through this site. MyBillPak sets no cookies, and no third party sets a tracking or advertising cookie through mybillpak.com. Bill images and styles load from bill.pitc.com.pk; fonts are self-hosted — those are plain file downloads, and MyBillPak does not use them to store anything about you.",
       },
-      { type: "heading", level: 2, text: "How to clear or block them" },
+      { type: "heading", level: 2, text: "How to Manage or Clear Cookies" },
       {
         type: "list",
         items: [
-          "Clear everything at once: in your browser settings, clear site data (or cookies and site data) for mybillpak.com.",
+          "Chrome/Edge: Settings → Privacy → Clear browsing data → Cookies and other site data (or Site settings → mybillpak.com → Clear data). Safari: Settings → Safari → Clear History and Website Data. Mobile browsers: site settings for mybillpak.com → Clear & reset. This clears cookies and local storage together.",
           "Remove one saved number: use the delete button next to it in the saved-numbers bar or on the provider page.",
           "Remove one meter reading or tracked bill: use the delete button on the Meter Reading Tracker or in Saved Bills.",
           "Block them entirely: turn off local storage for this site in your browser settings. The bill checker still works — you just re-enter the number every time, and nothing is remembered.",
@@ -877,7 +978,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This policy was last updated on 5 Dec 2026.",
+        text: "This policy was last updated in December 2026.",
       },
       {
         type: "links",
