@@ -108,7 +108,7 @@ export function HubSearch(): ReactElement {
       <div
         role="tablist"
         aria-label="Filter search results by category"
-        className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-2.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {HUB_CATEGORIES.map((cat) => {
           const active = tab === cat.id;
@@ -119,10 +119,8 @@ export function HubSearch(): ReactElement {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(cat.id)}
-              className={`flex-none inline-flex items-center h-9 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
-                active
-                  ? "banner-gradient text-white shadow-sm"
-                  : "text-ink-2 hover:text-ink hover:bg-white dark:hover:bg-surface-2"
+              className={`bbb-tab flex-none inline-flex items-center gap-1.5 whitespace-nowrap ${
+                active ? "bbb-tab-active" : ""
               }`}
             >
               {cat.short}

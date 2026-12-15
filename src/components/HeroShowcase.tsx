@@ -51,7 +51,7 @@ function BillSheet({
         fontSize="11"
         fontWeight="700"
         fill="#FFFFFF"
-        fontFamily="Inter, sans-serif"
+        fontFamily="'Mona Sans', Inter, sans-serif"
       >
         {label}
       </text>
@@ -80,7 +80,7 @@ function BillSheet({
         fontSize="12"
         fontWeight="600"
         fill="#64748B"
-        fontFamily="Inter, sans-serif"
+        fontFamily="'Mona Sans', Inter, sans-serif"
       >
         Amount due
       </text>
@@ -91,7 +91,7 @@ function BillSheet({
         fontSize="13"
         fontWeight="800"
         fill="#0F172A"
-        fontFamily="Inter, sans-serif"
+        fontFamily="'Mona Sans', Inter, sans-serif"
       >
         {amount}
       </text>
