@@ -100,6 +100,7 @@ export function InstitutionPage(): ReactElement {
             </span>
           </div>
         </div>
+        <div className="hatch-band" aria-hidden="true" />
         <p className="px-6 py-5 sm:px-8 text-[15px] leading-relaxed text-ink-2 max-w-[68ch]">
           {inst.sections ? (inst.intro[0] ?? inst.blurb) : inst.blurb}
         </p>
@@ -156,7 +157,7 @@ export function InstitutionPage(): ReactElement {
           <div className="pt-2">
             <a
               href={inst.ctaInternal.href}
-              className="btn-gradient inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2 text-sm font-semibold text-white shadow-oneui transition-all hover:brightness-[1.06]"
+              className="btn-soft inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-7 py-2 text-[15px]"
             >
               <span>{inst.ctaLabel ?? inst.ctaInternal.label}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -180,7 +181,7 @@ export function InstitutionPage(): ReactElement {
               href={inst.officialUrl}
               target="_blank"
               rel="nofollow noopener noreferrer"
-              className="btn-gradient inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2 text-sm font-semibold text-white shadow-oneui transition-all hover:brightness-[1.06]"
+              className="btn-soft inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-7 py-2 text-[15px]"
             >
               <span>
                 {inst.ctaLabel ??

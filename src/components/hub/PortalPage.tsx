@@ -158,6 +158,7 @@ function InstitutionCard({ card }: { card: HubCard }) {
         </span>
         <ModeBadge mode={card.mode} />
       </span>
+      <span className="hatch-band" aria-hidden="true" />
       <span className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
         <span className="text-xs font-medium text-ink-3">{card.dept}</span>
         {/* Full blurb — no line-clamp: the mobile "..." truncation is gone. */}
@@ -302,6 +303,7 @@ export function PortalPage(): ReactElement {
             {portal.name}
           </h1>
         </div>
+        <div className="hatch-band" aria-hidden="true" />
         <div className="px-6 py-5 sm:px-8">
         <p className="text-[15px] leading-relaxed text-ink-2 max-w-[72ch]">
           {portal.intro[0]}
@@ -405,7 +407,7 @@ export function PortalPage(): ReactElement {
       <div
         role="tablist"
         aria-label="Filter institutions by category"
-        className="flex gap-1 overflow-x-auto rounded-xl bg-[#F1F5F9] dark:bg-white/5 border border-line p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-2.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {HUB_CATEGORIES.filter(
           (cat) => cat.id === "all" || (tabCounts.get(cat.id) ?? 0) > 0,
@@ -420,15 +422,13 @@ export function PortalPage(): ReactElement {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(cat.id)}
-              className={`flex-none inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
-                active
-                  ? "bbb-tab-active shadow-sm"
-                  : "text-ink-2 hover:text-ink hover:bg-white dark:hover:bg-surface-2"
+              className={`bbb-tab flex-none inline-flex items-center gap-1.5 whitespace-nowrap ${
+                active ? "bbb-tab-active" : ""
               }`}
             >
               {cat.short}
               <span
-                className={`text-[11px] font-bold ${active ? "text-[#14532d] dark:text-[#cfe8d4]" : "text-ink-3"}`}
+                className={`text-[11px] font-bold ${active ? "text-[#0b3d1e] dark:text-[#cfe8d4]" : "text-[#0e6b34]/70 dark:text-[#86efac]/70"}`}
               >
                 {count}
               </span>
@@ -510,7 +510,7 @@ export function PortalPage(): ReactElement {
               setQuery("");
               setTab("all");
             }}
-            className="btn-gradient min-h-[40px] px-5 rounded-full text-sm font-medium inline-flex items-center justify-center"
+            className="btn-soft min-h-[44px] px-6 rounded-full text-sm inline-flex items-center justify-center"
           >
             Show all {portal.short} institutions
           </button>

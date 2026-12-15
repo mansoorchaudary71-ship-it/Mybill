@@ -348,12 +348,12 @@
 /* Portal cards (Pakistan + 4 provinces) — D-soft design chosen by
  * user 2026-12-15 (mockup variant-d-soft): modern app-card structure
  * with soft gradient header wash, gold-ring medallion emblem, arrow
- * disc, stats row, cream body, rounded-28, soft layered shadows,
+ * disc, stats row, white body, rounded-28, soft layered shadows,
  * soft pill button. Uniform across all 5 portals; institution cards
  * and hub/institution headers harmonised to the same system. */
 .portal-card {
-  background: linear-gradient(180deg, #fffef9 0%, #fffdf2 100%);
-  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: #ffffff;
+  border: 1px solid rgba(20, 83, 45, 0.14);
   border-radius: 28px;
   box-shadow: 0 18px 38px -18px rgba(11, 61, 30, 0.35), 0 3px 10px rgba(11, 61, 30, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -361,24 +361,18 @@
 @media (hover: hover) {
   .portal-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(201, 162, 39, 0.45);
+    border-color: rgba(20, 83, 45, 0.28);
     box-shadow: 0 2px 4px rgba(11, 61, 30, 0.06), 0 20px 38px -18px rgba(11, 61, 30, 0.42), 0 32px 56px -32px rgba(11, 61, 30, 0.3);
   }
 }
 .portal-card:focus-visible { outline: 3px solid rgba(201, 162, 39, 0.55); outline-offset: 3px; }
 .portal-card-header {
   position: relative;
-  background:
-    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.38) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(135deg, rgba(20, 83, 45, 0.3) 0%, rgba(20, 83, 45, 0.13) 60%, rgba(201, 162, 39, 0.16) 100%);
-  border-bottom: 1px solid rgba(201, 162, 39, 0.55);
+  background: #ffffff;
   color: #0b3d1e;
 }
 .dark .portal-card-header {
-  background:
-    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.2) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(135deg, rgba(20, 83, 45, 0.62) 0%, rgba(20, 83, 45, 0.42) 60%, rgba(201, 162, 39, 0.18) 100%);
-  border-bottom-color: rgba(201, 162, 39, 0.4);
+  background: #14231a;
   color: #e6f4e8;
 }
 /* D-soft diagonal sheen over header wash; content sits above it. */
@@ -386,37 +380,37 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 9px);
+  background: repeating-linear-gradient(115deg, rgba(20, 83, 45, 0.07) 0 2px, transparent 2px 9px, rgba(201, 162, 39, 0.1) 9px 11px, transparent 11px 18px);
   pointer-events: none;
 }
 .portal-card-header > *, .bbb-header > * { position: relative; z-index: 1; }
 .dark .portal-card-header::after, .dark .bbb-header::after {
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 9px);
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 9px, rgba(201, 162, 39, 0.07) 9px 11px, transparent 11px 18px);
 }
 /* Gold-ring medallion for emblems/icons (D-soft). */
 .medallion {
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f6efd8 100%);
+  background: #ffffff;
   border: 2px solid #c9a227;
   box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.22), 0 8px 18px rgba(11, 61, 30, 0.2);
 }
 .medallion-sm {
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f6efd8 100%);
+  background: #ffffff;
   border: 1.5px solid #c9a227;
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2), 0 6px 14px rgba(11, 61, 30, 0.16);
 }
 /* Soft cream/gold arrow disc (D-soft). */
 .arrow-disc {
   border-radius: 9999px;
-  background: rgba(255, 254, 249, 0.72);
-  border: 1px solid rgba(201, 162, 39, 0.55);
-  color: #14532d;
-  box-shadow: 0 6px 14px rgba(11, 61, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(20, 83, 45, 0.09);
+  border: 1px solid transparent;
+  color: #0e6b34;
+  box-shadow: none;
   transition: transform 0.25s ease, background 0.25s ease;
 }
-.group:hover .arrow-disc { transform: translateX(2px); background: rgba(255, 254, 249, 0.95); }
-.dark .arrow-disc { background: rgba(20, 35, 26, 0.72); color: #f3dfa7; }
+.group:hover .arrow-disc { transform: translateX(2px); background: rgba(20, 83, 45, 0.16); }
+.dark .arrow-disc { background: rgba(74, 222, 128, 0.14); color: #86efac; }
 .eyebrow-gold {
   font-size: 10.5px;
   font-weight: 800;
@@ -428,22 +422,24 @@
 .dark .eyebrow-gold { color: #e3c96b; }
 /* Portal card stats row (real counts from hub data). */
 .portal-stat {
-  background: linear-gradient(180deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.05) 100%);
-  border: 1px solid rgba(201, 162, 39, 0.35);
+  min-width: 0;
+  overflow: hidden;
+  background: rgba(20, 83, 45, 0.05);
+  border: 1px solid transparent;
   border-radius: 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 .dark .portal-stat {
-  background: linear-gradient(180deg, rgba(201, 162, 39, 0.14) 0%, rgba(201, 162, 39, 0.06) 100%);
-  box-shadow: none;
+  background: rgba(74, 222, 128, 0.08);
 }
 .portal-stat b { display: block; font-size: 19px; line-height: 1.15; color: #0b3d1e; }
 .dark .portal-stat b { color: #e6f4e8; }
 .portal-stat span {
-  font-size: 10px;
+  display: block;
+  font-size: 8.6px;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  letter-spacing: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
   color: #7c8a7f;
 }
@@ -463,19 +459,19 @@
   color: #f3dfa7;
 }
 .portal-card-cta {
-  background: rgba(201, 162, 39, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  color: #14532d;
+  background: rgba(20, 83, 45, 0.09);
+  color: #0e6b34;
   border: 1px solid transparent;
   border-radius: 999px;
   font-weight: 700;
   transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 .group:hover .portal-card-cta {
-  background: rgba(201, 162, 39, 0.24);
+  background: rgba(20, 83, 45, 0.16);
   transform: scale(1.02);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 18px -10px rgba(107, 82, 0, 0.45);
 }
+.dark .portal-card-cta { background: rgba(74, 222, 128, 0.14); color: #86efac; }
+.dark .group:hover .portal-card-cta { background: rgba(74, 222, 128, 0.22); }
 @media (prefers-reduced-motion: reduce) {
   .portal-card, .portal-card-cta { transition: none; }
   .portal-card:hover, .group:hover .portal-card-cta { transform: none; }
@@ -807,11 +803,11 @@ h3 {
 
 /* D-soft system across hub + institution pages (user 2026-12-15):
  * same gradient header wash + sheen as portal cards, gold-ring
- * medallions, cream body, rounded panels, soft layered shadows.
+ * medallions, white body, rounded panels, soft layered shadows.
  * Primary CTAs keep .btn-gradient with its hover zoom. */
 .bbb-panel {
-  background: linear-gradient(180deg, #fffef9 0%, #fffdf2 100%);
-  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: #ffffff;
+  border: 1px solid rgba(20, 83, 45, 0.14);
   box-shadow: 0 18px 38px -20px rgba(11, 61, 30, 0.35), 0 3px 10px rgba(11, 61, 30, 0.08);
 }
 .dark .bbb-panel {
@@ -820,17 +816,11 @@ h3 {
 }
 .bbb-header {
   position: relative;
-  background:
-    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.38) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(135deg, rgba(20, 83, 45, 0.3) 0%, rgba(20, 83, 45, 0.13) 60%, rgba(201, 162, 39, 0.16) 100%);
-  border-bottom: 1px solid rgba(201, 162, 39, 0.55);
+  background: #ffffff;
   color: #0b3d1e;
 }
 .dark .bbb-header {
-  background:
-    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.2) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(135deg, rgba(20, 83, 45, 0.62) 0%, rgba(20, 83, 45, 0.42) 60%, rgba(201, 162, 39, 0.18) 100%);
-  border-bottom-color: rgba(201, 162, 39, 0.4);
+  background: #14231a;
   color: #e6f4e8;
 }
 .bbb-badge-gold {
@@ -844,33 +834,81 @@ h3 {
   color: #f3dfa7;
 }
 .bbb-chip-light {
-  background: rgba(201, 162, 39, 0.12);
-  color: #14532d;
-  border: 1px solid rgba(201, 162, 39, 0.25);
+  background: rgba(20, 83, 45, 0.08);
+  color: #0e6b34;
+  border: 1px solid transparent;
   border-radius: 999px;
 }
 .dark .bbb-chip-light {
-  background: rgba(201, 162, 39, 0.16);
-  color: #f3dfa7;
-  border-color: rgba(201, 162, 39, 0.3);
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+  border-color: transparent;
 }
 .bbb-h2 {
   border-bottom: 3px solid rgba(201, 162, 39, 0.55);
   padding-bottom: 0.35rem;
   display: inline-block;
 }
+.bbb-tab {
+  background: rgba(20, 83, 45, 0.08);
+  color: #0e6b34;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+@media (hover: hover) {
+  .bbb-tab:hover { background: rgba(20, 83, 45, 0.14); transform: scale(1.03); }
+}
+.dark .bbb-tab { background: rgba(74, 222, 128, 0.12); color: #86efac; }
+.dark .bbb-tab:hover { background: rgba(74, 222, 128, 0.2); }
 .bbb-tab-active {
-  background: rgba(20, 83, 45, 0.12);
+  background: rgba(20, 83, 45, 0.2);
   color: #0b3d1e;
-  box-shadow: inset 0 -2px 0 rgba(201, 162, 39, 0.6);
 }
 .dark .bbb-tab-active {
-  background: rgba(20, 83, 45, 0.45);
+  background: rgba(74, 222, 128, 0.26);
   color: #e6f4e8;
 }
+/* Golden bar below logo + name zone (user 2026-12-15): replaced
+ * the diagonal hatch band/border with an elegant gold bar. The
+ * diagonal lines stay in the header background (sheen ::after). */
+.hatch-band {
+  display: block;
+  height: 4px;
+  flex: none;
+  background: linear-gradient(90deg, #a9821d 0%, #e6c65c 28%, #c9a227 52%, #f0d98a 76%, #b08a1e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.75), inset 0 -1px 0 rgba(107, 82, 0, 0.35), 0 1px 3px rgba(201, 162, 39, 0.35);
+}
+.dark .hatch-band {
+  background: linear-gradient(90deg, #8a6a17 0%, #d4af37 28%, #b08a1e 52%, #e6c65c 76%, #96741a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.4), 0 1px 3px rgba(201, 162, 39, 0.25);
+}
+/* V1 ultra-soft green primary CTA (portal/institution pages). */
+.btn-soft {
+  background: rgba(20, 83, 45, 0.14);
+  color: #0b3d1e;
+  border: 1px solid transparent;
+  font-weight: 700;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.btn-soft svg { transition: transform 0.25s ease; }
+@media (hover: hover) {
+  .btn-soft:hover { background: rgba(20, 83, 45, 0.2); transform: scale(1.03); }
+  .btn-soft:hover svg { transform: translate(2px, -2px); }
+}
+.btn-soft:active { transform: scale(0.99); }
+.dark .btn-soft { background: rgba(74, 222, 128, 0.18); color: #e6f4e8; }
+.dark .btn-soft:hover { background: rgba(74, 222, 128, 0.26); }
+@media (prefers-reduced-motion: reduce) {
+  .bbb-tab, .btn-soft, .btn-soft svg { transition: none; }
+  .bbb-tab:hover, .btn-soft:hover, .btn-soft:active, .btn-soft:hover svg { transform: none; }
+}
 .inst-card {
-  background: linear-gradient(180deg, #fffef9 0%, #fffdf2 100%);
-  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: #ffffff;
+  border: 1px solid rgba(20, 83, 45, 0.14);
   border-radius: 28px;
   box-shadow: 0 18px 38px -18px rgba(11, 61, 30, 0.35), 0 3px 10px rgba(11, 61, 30, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -878,7 +916,7 @@ h3 {
 @media (hover: hover) {
   .inst-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(201, 162, 39, 0.45);
+    border-color: rgba(20, 83, 45, 0.28);
     box-shadow: 0 2px 4px rgba(11, 61, 30, 0.06), 0 20px 38px -18px rgba(11, 61, 30, 0.42), 0 32px 56px -32px rgba(11, 61, 30, 0.3);
   }
 }
@@ -888,23 +926,25 @@ h3 {
   border-color: rgba(201, 162, 39, 0.28);
 }
 .inst-card-open {
-  background: rgba(201, 162, 39, 0.14);
-  color: #14532d;
+  background: rgba(20, 83, 45, 0.09);
+  color: #0e6b34;
   border: 1px solid transparent;
   border-radius: 999px;
-  padding: 0.3rem 0.9rem;
-  font-weight: 500;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  padding: 0.65rem 1.2rem;
+  font-size: 14.5px;
+  font-weight: 700;
   transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 @media (hover: hover) {
   .group:hover .inst-card-open {
     transform: scale(1.05);
-    background: rgba(201, 162, 39, 0.24);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 18px -10px rgba(107, 82, 0, 0.45);
+    background: rgba(20, 83, 45, 0.16);
   }
+  .dark .group:hover .inst-card-open { background: rgba(74, 222, 128, 0.22); }
 }
 @media (prefers-reduced-motion: reduce) {
   .inst-card, .inst-card-open { transition: none; }
   .inst-card:hover, .group:hover .inst-card-open { transform: none; }
 }
+
+.dark .inst-card-open { background: rgba(74, 222, 128, 0.14); color: #86efac; }

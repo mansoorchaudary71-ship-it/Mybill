@@ -1106,20 +1106,21 @@ export function HomeView({
                   <ArrowRight className="h-[18px] w-[18px]" />
                 </span>
               </span>
+              <span className="hatch-band" aria-hidden="true" />
               <span className="flex flex-1 flex-col px-5 py-4">
                 <p className="flex-1 text-[15px] leading-relaxed text-[#33473a] dark:text-ink-2">
                   {portal.text}
                 </p>
-                <span className="mt-4 flex gap-2.5">
-                  <span className="portal-stat flex-1 px-3 py-2.5">
+                <span className="mt-4 grid grid-cols-3 gap-2">
+                  <span className="portal-stat min-w-0 px-2 py-2.5">
                     <b>{portal.count}</b>
                     <span>Institutions</span>
                   </span>
-                  <span className="portal-stat flex-1 px-3 py-2.5">
+                  <span className="portal-stat min-w-0 px-2 py-2.5">
                     <b>{portal.categories}</b>
                     <span>Categories</span>
                   </span>
-                  <span className="portal-stat flex-1 px-3 py-2.5">
+                  <span className="portal-stat min-w-0 px-2 py-2.5">
                     <b>Free</b>
                     <span>No sign-up</span>
                   </span>
