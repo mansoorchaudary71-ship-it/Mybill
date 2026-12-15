@@ -41,7 +41,6 @@ import {
   type SavedRef,
 } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
-import { HeroShowcase } from "./HeroShowcase";
 // HubSearch is lazy: its code (and the search index it loads on first
 // use) stays out of the client main chunk. The Suspense fallback mirrors
 // the search bar, so the prerendered home page still shows it.
@@ -316,8 +315,8 @@ const FAQ_ITEMS: Array<{ q: string; body: ReactNode }> = [
   ...GUIDES,
 ];
 
-/** Centred section heading: banner pill eyebrow (HeroShowcase), H2 with a
- * teal accent word, short intro. */
+/** Centred section heading: pill eyebrow, H2 with a teal accent word,
+ * short intro. */
 function SectionHead({
   eyebrow,
   title,
@@ -961,9 +960,6 @@ export function HomeView({
           </div>
         </div>
       </section>
-
-      {/* 2. Hero showcase — Ronin-style banner with the pile of bills */}
-      <HeroShowcase />
 
       {/* Saved reference numbers — label a number once, one-tap lookup after */}
       <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
