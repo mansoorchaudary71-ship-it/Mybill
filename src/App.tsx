@@ -23,6 +23,7 @@ const GuidesView = lazy(() =>
 );
 import { SiteHeader } from "./components/Header";
 import { SiteFooter } from "./components/Footer";
+import { CookieConsent } from "./components/CookieConsent";
 import { PageShell } from "./components/PageShell";
 import { GenericRoutePage } from "./components/GenericRoutePage";
 import { ContentBlocks } from "./components/ContentBlocks";
@@ -403,6 +404,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         </main>
 
         <SiteFooter onNavigateTab={handleNavigateTab} />
+        <CookieConsent />
       </div>
     </RouteContext.Provider>
   );

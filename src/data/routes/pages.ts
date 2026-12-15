@@ -214,6 +214,11 @@ const STORAGE_TABLE: ContentBlock = {
       "So the site keeps the look you picked",
     ],
     [
+      "mybill_cookie_consent_v1",
+      "Whether you accepted or declined the cookie banner",
+      "So the banner is shown only once",
+    ],
+    [
       "mbp-chunk-reload-at (session storage)",
       "The time of the last automatic reload after a site update",
       "Stops the page reloading in a loop if a file is missing after an update; gone when you close the tab",
