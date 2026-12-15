@@ -1107,18 +1107,28 @@ export function HomeView({
           <HubSearch />
         </Suspense>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {PORTAL_CARDS.map((portal) => (
+          {PORTAL_CARDS.map((portal, i) => (
             <a
               key={portal.href}
               href={toHref(portal.href)}
-              className="portal-card disco-card group flex flex-col overflow-hidden text-left"
+              className="portal-card portal-4c disco-card group relative flex flex-col overflow-hidden text-left"
             >
-              {/* D-soft (user 2026-12-15): soft gradient header wash
-                  with sheen, emblem in gold-ring medallion, eyebrow +
-                  title, soft arrow disc; cream body, real stats row,
-                  full-width soft pill button. */}
-              <span className="portal-card-header flex items-center gap-3.5 px-5 py-5">
-                <span className="medallion inline-flex h-[72px] w-[72px] shrink-0 items-center justify-center p-2.5">
+              {/* 4C Vertical Index Rail (user 2026-12-15): rotated
+                  index rail, centred emblem watermark, ruled stats,
+                  underlined CTA. Hover: lift, gold border, rail
+                  turns gold. */}
+              <span className="portal-4c-rail" aria-hidden="true">
+                <span>{String(i + 1).padStart(2, "0")} — {portal.eyebrow}</span>
+              </span>
+              <img
+                src={publicAsset(portal.emblem)}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="portal-4c-wm"
+              />
+              <span className="portal-4c-body relative z-[2] flex flex-1 flex-col">
+                <span className="medallion inline-flex h-16 w-16 shrink-0 items-center justify-center p-2">
                   <img
                     src={publicAsset(portal.emblem)}
                     alt={`${portal.title} government emblem`}
@@ -1126,38 +1136,30 @@ export function HomeView({
                     className="h-full w-full object-contain"
                   />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="eyebrow-gold block">{portal.eyebrow}</span>
-                  <h3 className="font-display mt-0.5 text-[26px] font-extrabold leading-tight tracking-tight text-[#0b3d1e] dark:text-[#e6f4e8]">
-                    {portal.title}
-                  </h3>
-                </span>
-                <span className="arrow-disc inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center" aria-hidden="true">
-                  <ArrowRight className="h-[18px] w-[18px]" />
-                </span>
-              </span>
-              <span className="hatch-band" aria-hidden="true" />
-              <span className="flex flex-1 flex-col px-5 py-4">
-                <p className="flex-1 text-[15px] leading-relaxed text-[#33473a] dark:text-ink-2">
+                <h3 className="font-display mt-3.5 text-[30px] font-extrabold leading-tight tracking-tight text-[#0b2e1f] dark:text-[#e6f4e8]">
+                  {portal.title}
+                </h3>
+                <span className="portal-4c-rule" aria-hidden="true" />
+                <p className="flex-1 text-[15px] leading-relaxed text-[#3d4a41] dark:text-ink-2">
                   {portal.text}
                 </p>
-                <span className="mt-4 grid grid-cols-3 gap-2">
-                  <span className="portal-stat min-w-0 px-2 py-2.5">
+                <span className="portal-4c-stats mt-4 grid grid-cols-3">
+                  <span className="portal-4c-stat min-w-0">
                     <b>{portal.count}</b>
                     <span>Institutions</span>
                   </span>
-                  <span className="portal-stat min-w-0 px-2 py-2.5">
+                  <span className="portal-4c-stat min-w-0">
                     <b>{portal.categories}</b>
                     <span>Categories</span>
                   </span>
-                  <span className="portal-stat min-w-0 px-2 py-2.5">
+                  <span className="portal-4c-stat min-w-0">
                     <b>Free</b>
                     <span>No sign-up</span>
                   </span>
                 </span>
-                <span className="portal-card-cta mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base">
-                  Open portal
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <span className="portal-4c-cta mt-4 inline-flex items-center gap-2.5 text-[17px] font-extrabold text-[#0b2e1f] dark:text-[#e6f4e8]">
+                  <u>Open portal</u>
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </span>
             </a>
