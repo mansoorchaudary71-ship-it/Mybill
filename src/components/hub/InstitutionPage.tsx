@@ -18,9 +18,44 @@ import { getRoute } from "../../router/routes";
 import { useRouteLocation } from "../../router/router";
 import {
   HUB_DISCLAIMER,
+  HUB_PORTALS,
   categoryLabel,
   type DiagramId,
 } from "../../data/hub/hubTypes";
+import { SEARCH_INDEX } from "../../data/hub/search-index";
+
+/**
+ * Related services (internal-link depth fix, 2026-12-15): institution
+ * pages were linked almost only from their portal hub (61 pages had
+ * ≤3 inlinks). Each page now links 6 siblings — same portal + same
+ * category first, then same portal — rotated by the page's position
+ * in the index so inlinks spread evenly instead of clustering on the
+ * first entries. Descriptive anchors (full service name), no footer
+ * dump. SEARCH_INDEX is already in the hub chunk, so no new weight.
+ */
+function relatedServices(rawPath: string) {
+  const path = rawPath.endsWith("/") ? rawPath : `${rawPath}/`;
+  const selfIdx = SEARCH_INDEX.findIndex((e) => e.path === path);
+  const self = SEARCH_INDEX[selfIdx];
+  if (!self) return [];
+  const pool = SEARCH_INDEX.filter(
+    (e) => e.path !== path && e.path.startsWith("/institution/"),
+  );
+  const sameCat = pool.filter(
+    (e) => e.portal === self.portal && e.category === self.category,
+  );
+  const samePortal = pool.filter(
+    (e) => e.portal === self.portal && e.category !== self.category,
+  );
+  const ordered = [...sameCat, ...samePortal];
+  if (ordered.length === 0) return [];
+  const start = selfIdx % ordered.length;
+  const rotated = [...ordered.slice(start), ...ordered.slice(0, start)];
+  const seen = new Set<string>();
+  return rotated
+    .filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true)))
+    .slice(0, 8);
+}
 
 /**
  * In-content schematic diagram (src/data/hub/diagrams.ts), loaded
@@ -239,6 +274,47 @@ export function InstitutionPage(): ReactElement {
           <ContentBlocks blocks={inst.afterFaq} />
         </section>
       )}
+
+      {/* Related services — contextual sibling links (link-depth fix) */}
+      {(() => {
+        const related = relatedServices(path);
+        const portal = HUB_PORTALS.find(
+          (p) => p.id === SEARCH_INDEX.find((e) => e.path === (path.endsWith("/") ? path : `${path}/`))?.portal,
+        );
+        if (related.length === 0) return null;
+        return (
+          <section aria-label="Related services" className="space-y-3">
+            <h2 className="bbb-h2 text-2xl font-semibold tracking-[-0.01em] text-ink">
+              Related {portal?.short ?? ""} services
+            </h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {related.map((e) => (
+                <li key={e.path}>
+                  <a
+                    href={e.path}
+                    className="bbb-panel flex min-h-[52px] items-center justify-between gap-3 rounded-2xl px-5 py-3 text-[15px] font-medium text-ink hover:underline"
+                  >
+                    <span>{e.name}</span>
+                    <ArrowUpRight
+                      className="w-4 h-4 shrink-0 text-ink-3"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {portal && (
+              <p className="text-sm text-ink-2">
+                Browse every service on the{" "}
+                <a href={portal.path} className="font-semibold underline">
+                  {portal.name} portal
+                </a>
+                .
+              </p>
+            )}
+          </section>
+        );
+      })()}
 
       {/* Independent-directory disclaimer (every handoff page). */}
       <p className="text-xs leading-relaxed text-ink-3 border-t border-line pt-4">
