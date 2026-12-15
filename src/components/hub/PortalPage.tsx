@@ -375,11 +375,7 @@ export function PortalPage(): ReactElement {
       </section>
 
       {/* Live search (this portal) */}
-      <div className="search-bar flex min-w-0 items-center gap-2.5 rounded-full px-4 py-1.5 transition-shadow">
-        <Search
-          className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400"
-          aria-hidden="true"
-        />
+      <div className="search-bar flex min-w-0 items-center gap-1 rounded-full py-1.5 pl-6 pr-1.5">
         <label className="sr-only" htmlFor="portal-search">
           Search {portal.short} institutions
         </label>
@@ -389,7 +385,7 @@ export function PortalPage(): ReactElement {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={`Search ${portal.short} — try "Fard", "Vehicle", "e-Stamp"…`}
-          className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] font-semibold text-ink placeholder:font-medium placeholder:text-ink-3 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-3 text-base font-medium text-ink placeholder:font-normal placeholder:text-ink-3 focus:outline-none"
         />
         {query.length > 0 && (
           <button
@@ -401,6 +397,31 @@ export function PortalPage(): ReactElement {
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
+        <label className="sr-only" htmlFor="portal-search-category">
+          Search category
+        </label>
+        <select
+          id="portal-search-category"
+          value={tab}
+          onChange={(e) => setTab(e.target.value as HubCategory | "all")}
+          className="search-bar-seg hidden min-[420px]:block"
+        >
+          {HUB_CATEGORIES.filter(
+            (cat) => cat.id === "all" || (tabCounts.get(cat.id) ?? 0) > 0,
+          ).map((cat) => (
+            <option key={cat.id} value={cat.id}>
+              {cat.short}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          aria-label="Search"
+          onClick={() => document.getElementById("portal-search")?.focus()}
+          className="search-bar-btn"
+        >
+          <Search className="h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
 
       {/* Category filter tabs */}
