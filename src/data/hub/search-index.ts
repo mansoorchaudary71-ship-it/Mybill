@@ -280,7 +280,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "health",
     mode: "B",
-    keywords: "EOBI pension check insured person contribution claim status",
+    keywords: "eobi pension check, eobi check online by cnic, eobi insured person details, eobi pension claim status, eobi contribution check, employees old-age benefits institution, eobi pension check by cnic",
   },
   {
     name: "Pakistan Bait-ul-Mal — Individual Financial Assistance",
@@ -401,7 +401,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "PULSE land verification RoD khasra map PLRA urban",
+    keywords: "pulse.gop.pk, rod pulse registry download, pulse parcel map punjab, khasra map online punjab, pulse vs plra fard, urban land record punjab, pulse punjab land verification",
   },
   {
     name: "Board of Revenue Punjab",
@@ -421,7 +421,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "e-Stamp Punjab Challan 32-A stamp paper verify 8100",
+    keywords: "e-stamping punjab, challan 32-a online, e stamp verify punjab, stamp paper online punjab, plra e-stamp, e stamp paper price punjab, e stamp paper punjab challan 32-a",
   },
   {
     name: "LDA — Approved & Illegal Schemes Check",
@@ -441,7 +441,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "FDA Faisalabad approved illegal scheme housing society check",
+    keywords: "fda illegal schemes faisalabad, fda approved societies list, faisalabad housing society approval check, fda under process schemes, fda plot verification, fda faisalabad approved housing schemes",
   },
   {
     name: "RDA — Approved & Illegal Schemes Check",
@@ -461,7 +461,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "MDA Multan approved illegal scheme housing society check",
+    keywords: "mda illegal schemes multan, mda approved schemes list, multan housing society approval check, mda under approval schemes, mda multan plot verification, mda multan approved housing schemes",
   },
   {
     name: "GDA — Approved & Illegal Schemes Check",
@@ -471,7 +471,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "GDA Gujranwala Wazirabad approved illegal scheme housing society",
+    keywords: "gda approved schemes gujranwala, gda illegal housing schemes, gujranwala development authority, housing society approval check gujranwala, wazirabad housing scheme approval, gda noc transfer, gda gujranwala approved housing schemes list",
   },
   {
     name: "eBiz Punjab — Building Plan Approval",
@@ -481,7 +481,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "eBiz Punjab building plan approval construction RLCO",
+    keywords: "ebiz punjab, building plan approval punjab online, naqsha approval punjab, ebiz building construction, map approval punjab online, ebiz punjab building plan approval",
   },
   {
     name: "e-Pay Punjab — Government Payments",
@@ -993,7 +993,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "health",
     mode: "B",
-    keywords: "PESSI social security Punjab employer registration 6 percent medical",
+    keywords: "pessi, pessi registration punjab, pessi benefits for workers, pessi ehrmis, social security hospital punjab, pessi sickness maternity injury benefit, pessi social security card punjab",
   },
   {
     name: "Punjab Food Authority — Complaint & Licence Tracking",
@@ -1013,7 +1013,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "health",
     mode: "B",
-    keywords: "Punjab Healthcare Commission PHC registration complaint hospital lab",
+    keywords: "punjab healthcare commission, phc registration check, phc complaint online, check hospital registered punjab, report a quack punjab, phc licence hospital clinic lab, punjab healthcare commission registration check",
   },
   {
     name: "Punjab Revenue Authority — e-PRA Sales Tax e-Filing",
@@ -1034,7 +1034,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "land",
     mode: "B",
-    keywords: "Sindh Zameen land record LARMIS Fard VII-A deh",
+    keywords: "sindh land record online check, sindhzameen.gos.pk, village form vii-a vii-b, sindh fard, larmis sindh, land record sindh cnic, sindh zameen land record search",
   },
   {
     name: "e-Stamping Sindh — Challan 32-A",
@@ -1286,7 +1286,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "land",
     mode: "B",
-    keywords: "KDA Karachi complaint portal allotment land forms tracking",
+    keywords: "kda complaint online, cc.kda.gos.pk, kda complaint tracking, kda allotment check, kda transfer form, karachi development authority complaint, kda karachi complaint portal",
   },
   {
     name: "Sindh Worker Welfare Card (WWCS)",
@@ -1306,7 +1306,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "health",
     mode: "B",
-    keywords: "SESSI Benazir Mazdoor Card EHRMIS employer registration worker benefits",
+    keywords: "benazir mazdoor card, sessi card, mazdoor card sindh, sessi registration worker, sessi cash benefits, benazir mazdoor card benefits, sessi benazir mazdoor card",
   },
   {
     name: "Sindh Youth Card",
@@ -1357,7 +1357,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "land",
     mode: "B",
-    keywords: "KP eFard land record KPLR SDC Fard mutation thumbprint",
+    keywords: "e-fard kpk, kp land record check, fard online kpk, efard.kplr.gkp.pk, kplr land record, fard download kp, kp efard land record online",
   },
   {
     name: "KP Excise — Vehicle Verification & Token Tax",
@@ -1559,7 +1559,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "health",
     mode: "B",
-    keywords: "KP Sehat Card Plus eligibility CNIC SMS 8500 9780 health card",
+    keywords: "sehat card plus eligibility, sehat card check by cnic kpk, sehat card plus sms check, sehat card plus hospitals list, sehat card plus coverage limit, khyber pakhtunkhwa health card, kp sehat card plus eligibility check by cnic",
   },
   {
     name: "KP e-Stamping & e-Registry",
@@ -1569,7 +1569,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "land",
     mode: "B",
-    keywords: "KP e-Stamping e-Registry Challan 32-A stamp verification Bank of Khyber",
+    keywords: "e stamp kpk, kp e-stamping, challan 32-a kp, e-stamp verification kpk, kp e-registry, estamping kp gov pk, kp e-stamping challan 32-a",
   },
   {
     name: "KP Ehsaas Naujawan Programme — Interest-Free Loan",
@@ -1599,7 +1599,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "land",
     mode: "B",
-    keywords: "PDA Peshawar housing schemes approved illegal societies plots",
+    keywords: "pda approved societies list, illegal housing schemes peshawar, pda noc check, housing society approved peshawar, pda.kp.gov.pk, pda peshawar approved housing societies",
   },
   {
     name: "KP Revenue Authority — Sales Tax e-Filing",
@@ -1630,7 +1630,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "land",
     mode: "B",
-    keywords: "Balochistan land record Fard Arazi Record Centre BLRMIS",
+    keywords: "balochistan land record online, fard balochistan, BLRMIS, balochistan zameen, arazi record centre balochistan, mutation balochistan, markaz e sahooliyat, balochistan land record fard",
   },
   {
     name: "Balochistan Excise — Vehicle Verification & Tax",
@@ -1760,7 +1760,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "health",
     mode: "B",
-    keywords: "Balochistan Health Card Sehat Sahulat SMS 8500 State Life eligibility",
+    keywords: "balochistan health card, sehat sahulat balochistan, balochistan health card hospitals, health card balochistan check, sehat card balochistan, balochistan health card eligibility",
   },
   {
     name: "Balochistan e-Stamping",
@@ -1770,7 +1770,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "land",
     mode: "B",
-    keywords: "Balochistan e-Stamping Challan 32-A stamp verification Bank of Punjab",
+    keywords: "estamping balochistan, challan 32-a balochistan, stamp duty balochistan, e stamp verification balochistan, dc valuation quetta, balochistan stamp paper online, balochistan e-stamping challan 32-a",
   },
   {
     name: "Balochistan Revenue Authority — Sales Tax e-Filing",
@@ -1800,7 +1800,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "land",
     mode: "B",
-    keywords: "GDA Gwadar Development Authority master plan building plan transfer form",
+    keywords: "gda gwadar, gwadar development authority plot transfer, gda building plan approval, gwadar master plan 2050, gda approved housing schemes gwadar, plot verification gwadar, gwadar development authority gda",
   },
   {
     name: "Benazir Kissan Card Balochistan",
