@@ -10,6 +10,7 @@ import { AlertTriangle, Info } from "lucide-react";
 import type { ContentBlock } from "../router/routes";
 import { toHref, publicAsset } from "../router/router";
 import { PortalHandoff } from "./PortalHandoff";
+import { WhatsAppIcon, EmailIcon } from "./ContactIcons";
 
 function CtaLink({ href, label }: { href: string; label: string }) {
   // Internal route paths go through the router (client-side nav);
@@ -18,8 +19,9 @@ function CtaLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={internal ? toHref(href) : href}
-      className="btn-gradient inline-flex min-h-[40px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium text-white shadow-oneui transition-all hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      className="btn-gradient inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium text-white shadow-oneui transition-all hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
+      {href.startsWith("mailto:") ? <EmailIcon /> : href.includes("wa.me") ? <WhatsAppIcon /> : null}
       {label}
     </a>
   );
@@ -335,8 +337,9 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                               target: "_blank",
                               rel: "noopener noreferrer",
                             })}
-                        className="font-medium text-oneui-text hover:underline"
+                        className="inline-flex items-center gap-1.5 font-medium text-oneui-text hover:underline"
                       >
+                        {item.href.startsWith("mailto:") ? <EmailIcon className="h-4 w-4" /> : item.href.includes("wa.me") ? <WhatsAppIcon className="h-4 w-4" /> : null}
                         {block.lang === "ur" ? (
                           <>
                             <UrduInline text={item.label} /> ←

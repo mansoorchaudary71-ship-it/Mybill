@@ -8,6 +8,7 @@
  */
 
 import { LogoLockup } from "./Logo";
+import { EmailIcon } from "./ContactIcons";
 import { toHref } from "../router/router";
 
 type ActiveTab = "home" | "check" | "status" | "help";
@@ -109,8 +110,9 @@ export function SiteFooter({
                 Email:{" "}
                 <a
                   href="mailto:support@mybillpak.com"
-                  className="font-medium text-green-400"
+                  className="inline-flex items-center gap-1.5 font-medium text-green-400"
                 >
+                  <EmailIcon className="h-4 w-4" />
                   support@mybillpak.com
                 </a>
                 {" · "}Electricity complaints:{" "}

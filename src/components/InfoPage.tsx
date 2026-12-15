@@ -20,6 +20,7 @@
 
 import type { ReactElement } from "react";
 import { ContentBlocks } from "./ContentBlocks";
+import { WhatsAppIcon } from "./ContactIcons";
 import { CompanyTabs } from "./CompanyTabs";
 import { PortalHandoff } from "./PortalHandoff";
 import { getRoute } from "../router/routes";
@@ -82,8 +83,9 @@ export function InfoPage(): ReactElement {
               href={shareHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-gradient inline-flex min-h-[40px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium text-white shadow-oneui transition-all hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+              className="btn-gradient inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium text-white shadow-oneui transition-all hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
             >
+              <WhatsAppIcon />
               Share on WhatsApp
             </a>
           </section>
