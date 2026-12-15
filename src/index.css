@@ -345,14 +345,17 @@
   background-image: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
 }
 
-/* Portal cards (Pakistan + 4 provinces) — soft green header wash
- * (opacity raised a little 2026-12-14), refined gold rules, cream
- * body, layered soft shadow, hover lift. Uniform 5 portals. */
+/* Portal cards (Pakistan + 4 provinces) — D-soft design chosen by
+ * user 2026-12-15 (mockup variant-d-soft): modern app-card structure
+ * with soft gradient header wash, gold-ring medallion emblem, arrow
+ * disc, stats row, cream body, rounded-28, soft layered shadows,
+ * soft pill button. Uniform across all 5 portals; institution cards
+ * and hub/institution headers harmonised to the same system. */
 .portal-card {
-  background: linear-gradient(180deg, #fffef9 0%, #fffdf4 100%);
-  border: 1px solid rgba(11, 61, 30, 0.14);
-  border-radius: 24px;
-  box-shadow: 0 1px 2px rgba(11, 61, 30, 0.05), 0 12px 28px -18px rgba(11, 61, 30, 0.35), 0 24px 48px -32px rgba(11, 61, 30, 0.28);
+  background: linear-gradient(180deg, #fffef9 0%, #fffdf2 100%);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 28px;
+  box-shadow: 0 18px 38px -18px rgba(11, 61, 30, 0.35), 0 3px 10px rgba(11, 61, 30, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 @media (hover: hover) {
@@ -364,20 +367,90 @@
 }
 .portal-card:focus-visible { outline: 3px solid rgba(201, 162, 39, 0.55); outline-offset: 3px; }
 .portal-card-header {
+  position: relative;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(201, 162, 39, 0.14) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(180deg, rgba(20, 83, 45, 0.19) 0%, rgba(20, 83, 45, 0.13) 100%);
-  border-top: 2px solid rgba(201, 162, 39, 0.55);
-  border-bottom: 2px solid rgba(201, 162, 39, 0.5);
+    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.38) 0%, rgba(201, 162, 39, 0) 55%),
+    linear-gradient(135deg, rgba(20, 83, 45, 0.3) 0%, rgba(20, 83, 45, 0.13) 60%, rgba(201, 162, 39, 0.16) 100%);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.55);
   color: #0b3d1e;
 }
 .dark .portal-card-header {
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(201, 162, 39, 0.12) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(180deg, rgba(20, 83, 45, 0.5) 0%, rgba(20, 83, 45, 0.38) 100%);
-  border-top-color: rgba(201, 162, 39, 0.4);
-  border-bottom-color: rgba(201, 162, 39, 0.38);
+    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.2) 0%, rgba(201, 162, 39, 0) 55%),
+    linear-gradient(135deg, rgba(20, 83, 45, 0.62) 0%, rgba(20, 83, 45, 0.42) 60%, rgba(201, 162, 39, 0.18) 100%);
+  border-bottom-color: rgba(201, 162, 39, 0.4);
   color: #e6f4e8;
+}
+/* D-soft diagonal sheen over header wash; content sits above it. */
+.portal-card-header::after, .bbb-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 9px);
+  pointer-events: none;
+}
+.portal-card-header > *, .bbb-header > * { position: relative; z-index: 1; }
+.dark .portal-card-header::after, .dark .bbb-header::after {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 9px);
+}
+/* Gold-ring medallion for emblems/icons (D-soft). */
+.medallion {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f6efd8 100%);
+  border: 2px solid #c9a227;
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.22), 0 8px 18px rgba(11, 61, 30, 0.2);
+}
+.medallion-sm {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f6efd8 100%);
+  border: 1.5px solid #c9a227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2), 0 6px 14px rgba(11, 61, 30, 0.16);
+}
+/* Soft cream/gold arrow disc (D-soft). */
+.arrow-disc {
+  border-radius: 9999px;
+  background: rgba(255, 254, 249, 0.72);
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  color: #14532d;
+  box-shadow: 0 6px 14px rgba(11, 61, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.group:hover .arrow-disc { transform: translateX(2px); background: rgba(255, 254, 249, 0.95); }
+.dark .arrow-disc { background: rgba(20, 35, 26, 0.72); color: #f3dfa7; }
+.eyebrow-gold {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #8a6d14;
+}
+.dark .eyebrow-gold { color: #e3c96b; }
+/* Portal card stats row (real counts from hub data). */
+.portal-stat {
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.05) 100%);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.dark .portal-stat {
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.14) 0%, rgba(201, 162, 39, 0.06) 100%);
+  box-shadow: none;
+}
+.portal-stat b { display: block; font-size: 19px; line-height: 1.15; color: #0b3d1e; }
+.dark .portal-stat b { color: #e6f4e8; }
+.portal-stat span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #7c8a7f;
+}
+.dark .portal-stat span { color: #a9bfae; }
+.dark .portal-card {
+  background: linear-gradient(180deg, #16281c 0%, #14231a 100%);
+  border-color: rgba(201, 162, 39, 0.35);
 }
 .portal-card-badge {
   background: rgba(201, 162, 39, 0.2);
@@ -390,12 +463,12 @@
   color: #f3dfa7;
 }
 .portal-card-cta {
-  background: rgba(201, 162, 39, 0.14);
+  background: rgba(201, 162, 39, 0.15);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
   color: #14532d;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-weight: 500;
+  font-weight: 700;
   transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 .group:hover .portal-card-cta {
@@ -732,33 +805,32 @@ h3 {
   }
 }
 
-/* Uniform soft scheme across hub + institution pages (user
- * 2026-12-14): pale-green header wash, thin soft-gold rules, cream
- * body, light-wash badges, pill-round light secondary buttons.
+/* D-soft system across hub + institution pages (user 2026-12-15):
+ * same gradient header wash + sheen as portal cards, gold-ring
+ * medallions, cream body, rounded panels, soft layered shadows.
  * Primary CTAs keep .btn-gradient with its hover zoom. */
 .bbb-panel {
-  background: linear-gradient(180deg, #fffef9 0%, #fffdf4 100%);
-  border: 1px solid rgba(11, 61, 30, 0.14);
-  box-shadow: 0 1px 2px rgba(11, 61, 30, 0.05), 0 16px 36px -22px rgba(11, 61, 30, 0.4), 0 28px 52px -36px rgba(11, 61, 30, 0.28);
+  background: linear-gradient(180deg, #fffef9 0%, #fffdf2 100%);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  box-shadow: 0 18px 38px -20px rgba(11, 61, 30, 0.35), 0 3px 10px rgba(11, 61, 30, 0.08);
 }
 .dark .bbb-panel {
   background: #14231a;
   border-color: rgba(201, 162, 39, 0.28);
 }
 .bbb-header {
+  position: relative;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(201, 162, 39, 0.14) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(180deg, rgba(20, 83, 45, 0.19) 0%, rgba(20, 83, 45, 0.13) 100%);
-  border-top: 2px solid rgba(201, 162, 39, 0.55);
-  border-bottom: 2px solid rgba(201, 162, 39, 0.5);
+    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.38) 0%, rgba(201, 162, 39, 0) 55%),
+    linear-gradient(135deg, rgba(20, 83, 45, 0.3) 0%, rgba(20, 83, 45, 0.13) 60%, rgba(201, 162, 39, 0.16) 100%);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.55);
   color: #0b3d1e;
 }
 .dark .bbb-header {
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(201, 162, 39, 0.12) 0%, rgba(201, 162, 39, 0) 55%),
-    linear-gradient(180deg, rgba(20, 83, 45, 0.5) 0%, rgba(20, 83, 45, 0.38) 100%);
-  border-top-color: rgba(201, 162, 39, 0.4);
-  border-bottom-color: rgba(201, 162, 39, 0.38);
+    radial-gradient(120% 160% at 0% 0%, rgba(201, 162, 39, 0.2) 0%, rgba(201, 162, 39, 0) 55%),
+    linear-gradient(135deg, rgba(20, 83, 45, 0.62) 0%, rgba(20, 83, 45, 0.42) 60%, rgba(201, 162, 39, 0.18) 100%);
+  border-bottom-color: rgba(201, 162, 39, 0.4);
   color: #e6f4e8;
 }
 .bbb-badge-gold {
@@ -797,10 +869,10 @@ h3 {
   color: #e6f4e8;
 }
 .inst-card {
-  background: linear-gradient(180deg, #fffef9 0%, #fffdf4 100%);
-  border: 1px solid rgba(11, 61, 30, 0.14);
-  border-radius: 24px;
-  box-shadow: 0 1px 2px rgba(11, 61, 30, 0.05), 0 12px 28px -18px rgba(11, 61, 30, 0.35), 0 24px 48px -32px rgba(11, 61, 30, 0.28);
+  background: linear-gradient(180deg, #fffef9 0%, #fffdf2 100%);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 28px;
+  box-shadow: 0 18px 38px -18px rgba(11, 61, 30, 0.35), 0 3px 10px rgba(11, 61, 30, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 @media (hover: hover) {

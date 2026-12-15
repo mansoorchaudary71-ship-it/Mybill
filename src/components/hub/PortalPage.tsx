@@ -146,11 +146,11 @@ function InstitutionCard({ card }: { card: HubCard }) {
   return (
     <a
       href={toHref(card.path)}
-      className="disco-card inst-card group overflow-hidden rounded-3xl shadow-sm text-left flex flex-col"
+      className="disco-card inst-card group overflow-hidden text-left flex flex-col"
     >
-      {/* BBB header band: deep green, gold rules, white title. */}
+      {/* D-soft header: gradient wash + sheen, gold-ring medallion. */}
       <span className="bbb-header flex items-start gap-3 px-5 py-4 sm:px-6">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/80 text-[#14532d] ring-1 ring-[#0b3d1e]/10">
+        <span className="medallion-sm inline-flex h-12 w-12 shrink-0 items-center justify-center text-[#14532d]">
           <Icon className="h-6 w-6" aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1 text-lg font-extrabold leading-snug tracking-[-0.01em] text-[#0b3d1e] dark:text-[#e6f4e8]">
@@ -291,11 +291,11 @@ export function PortalPage(): ReactElement {
           never a dark-green chip) and the name in bold display type. */}
       <section className="bbb-panel overflow-hidden rounded-[28px]">
         <div className="bbb-header flex items-center gap-4 sm:gap-5 px-6 py-5 sm:px-8">
-          <span className="inline-flex h-20 sm:h-24 shrink-0 items-center justify-center rounded-2xl bg-white/80 px-3 py-2 ring-1 ring-[#0b3d1e]/10">
+          <span className="medallion inline-flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center p-3">
             <img
               src={publicAsset(portal.emblem)}
               alt={`${portal.short} government emblem`}
-              className="h-16 sm:h-20 w-auto max-w-[104px] object-contain"
+              className="h-full w-full object-contain"
             />
           </span>
           <h1 className="min-w-0 text-2xl sm:text-3xl font-extrabold tracking-[-0.01em] text-[#0b3d1e] dark:text-[#e6f4e8]">

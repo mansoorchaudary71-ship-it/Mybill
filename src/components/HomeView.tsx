@@ -628,6 +628,11 @@ const PORTAL_CARDS: Array<{
   title: string;
   text: string;
   count: number;
+  /** Distinct institution categories in this portal (counted from
+   * src/data/hub/hub-<portal>{,-v2}.ts, verified 2026-12-15:
+   * pak 35/10, punjab 64/11, sindh 29/9, kpk 29/9, balochistan 20/9). */
+  categories: number;
+  eyebrow: string;
   /** Local original emblem, e.g. "/emblems/punjab.svg". */
   emblem: string;
 }> = [
@@ -636,6 +641,8 @@ const PORTAL_CARDS: Array<{
     title: "Pakistan",
     text: "Federal & nationwide — FBR filer check, PTA IMEI, BISP 8171, HEC attestation, FPSC and more.",
     count: 35,
+    categories: 10,
+    eyebrow: "Federal Portal",
     emblem: "/emblems/pakistan.svg",
   },
   {
@@ -643,6 +650,8 @@ const PORTAL_CARDS: Array<{
     title: "Punjab",
     text: "PLRA land record & Fard, e-Stamping, DLIMS licence, Dastak, PPSC and all 9 BISE boards.",
     count: 64,
+    categories: 11,
+    eyebrow: "Provincial Portal",
     emblem: "/emblems/punjab.svg",
   },
   {
@@ -650,6 +659,8 @@ const PORTAL_CARDS: Array<{
     title: "Sindh",
     text: "Sindh Zameen land record, TRACS e-challan, driving licence, SPSC and the 5 BISE boards.",
     count: 29,
+    categories: 9,
+    eyebrow: "Provincial Portal",
     emblem: "/emblems/sindh.svg",
   },
   {
@@ -657,6 +668,8 @@ const PORTAL_CARDS: Array<{
     title: "Khyber Pakhtunkhwa",
     text: "eFard land record, Zama KP tax app, e-challan, driving licence, KPPSC and 8 BISE boards.",
     count: 29,
+    categories: 9,
+    eyebrow: "Provincial Portal",
     emblem: "/emblems/khyber-pakhtunkhwa.svg",
   },
   {
@@ -664,6 +677,8 @@ const PORTAL_CARDS: Array<{
     title: "Balochistan",
     text: "Q-WASA water, land record guide, excise vehicle verification, BPSC and BBISE results.",
     count: 20,
+    categories: 9,
+    eyebrow: "Provincial Portal",
     emblem: "/emblems/balochistan.svg",
   },
 ];
@@ -1066,14 +1081,14 @@ export function HomeView({
             <a
               key={portal.href}
               href={toHref(portal.href)}
-              className="portal-card disco-card group flex flex-col overflow-hidden rounded-2xl text-left"
+              className="portal-card disco-card group flex flex-col overflow-hidden text-left"
             >
-              {/* Deep-green header band with gold rules (BBB scheme):
-                  emblem on a white chip (the art is dark green, so
-                  never directly on the green), title in white, gold
-                  institution-count badge. */}
-              <span className="portal-card-header flex items-center gap-3 px-5 py-4">
-                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/80 p-1.5 ring-1 ring-[#0b3d1e]/10">
+              {/* D-soft (user 2026-12-15): soft gradient header wash
+                  with sheen, emblem in gold-ring medallion, eyebrow +
+                  title, soft arrow disc; cream body, real stats row,
+                  full-width soft pill button. */}
+              <span className="portal-card-header flex items-center gap-3.5 px-5 py-5">
+                <span className="medallion inline-flex h-[72px] w-[72px] shrink-0 items-center justify-center p-2.5">
                   <img
                     src={publicAsset(portal.emblem)}
                     alt={`${portal.title} government emblem`}
@@ -1082,19 +1097,34 @@ export function HomeView({
                   />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <h3 className="font-display text-lg font-extrabold tracking-tight text-[#0b3d1e] dark:text-[#e6f4e8]">
+                  <span className="eyebrow-gold block">{portal.eyebrow}</span>
+                  <h3 className="font-display mt-0.5 text-[26px] font-extrabold leading-tight tracking-tight text-[#0b3d1e] dark:text-[#e6f4e8]">
                     {portal.title}
                   </h3>
-                  <span className="portal-card-badge mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold">
-                    {portal.count} institutions
-                  </span>
+                </span>
+                <span className="arrow-disc inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center" aria-hidden="true">
+                  <ArrowRight className="h-[18px] w-[18px]" />
                 </span>
               </span>
-              <span className="flex flex-1 flex-col gap-4 px-5 py-4">
-                <p className="flex-1 text-sm leading-relaxed text-[#33523c]">
+              <span className="flex flex-1 flex-col px-5 py-4">
+                <p className="flex-1 text-[15px] leading-relaxed text-[#33473a] dark:text-ink-2">
                   {portal.text}
                 </p>
-                <span className="portal-card-cta inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-2.5 text-sm font-medium">
+                <span className="mt-4 flex gap-2.5">
+                  <span className="portal-stat flex-1 px-3 py-2.5">
+                    <b>{portal.count}</b>
+                    <span>Institutions</span>
+                  </span>
+                  <span className="portal-stat flex-1 px-3 py-2.5">
+                    <b>{portal.categories}</b>
+                    <span>Categories</span>
+                  </span>
+                  <span className="portal-stat flex-1 px-3 py-2.5">
+                    <b>Free</b>
+                    <span>No sign-up</span>
+                  </span>
+                </span>
+                <span className="portal-card-cta mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base">
                   Open portal
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
