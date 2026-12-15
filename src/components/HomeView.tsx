@@ -804,11 +804,7 @@ export function HomeView({
       <section id="bill-checker" className="hero-premium relative scroll-mt-20 overflow-hidden rounded-[32px] border border-line">
         <div className="relative grid items-center gap-8 p-5 sm:p-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-4 lg:p-12">
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[rgba(20,83,45,0.09)] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#0e6b34] dark:bg-[rgba(74,222,128,0.14)] dark:text-[#4ade80]">
-              <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-[#16a34a] shadow-[0_0_0_4px_rgba(22,163,74,0.18)]" />
-              Free · No account needed
-            </p>
-            <h1 className="mt-4 text-[32px] sm:mt-5 font-extrabold leading-[1.06] tracking-[-0.025em] text-ink sm:text-5xl">
+            <h1 className="text-[32px] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink sm:text-5xl">
               Check your duplicate electricity bill{" "}
               <span className="text-[#0e6b34] dark:text-[#4ade80]">in seconds.</span>
             </h1>

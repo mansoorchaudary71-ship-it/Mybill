@@ -8,7 +8,7 @@
  * blurred. 64px desktop / 56px mobile. Logo left, desktop nav
  * center (dropdowns for Electricity DISCOs, WASA cities, Cellular
  * and Government Portals — all built from the existing registry and routes,
- * no new data), search trigger + Saved Bills badge right, and a
+ * no new data), search trigger right, and a
  * hamburger slide-over drawer under 768px. The dark-mode toggle is
  * kept working; the glass classes carry their own dark variants.
  */
@@ -20,7 +20,6 @@ import {
   X,
   Sun,
   Moon,
-  Bookmark,
   ChevronDown,
 } from "lucide-react";
 import {
@@ -29,7 +28,7 @@ import {
   getProviderIdentity,
   type ProviderInfo,
 } from "../utils/providers";
-import { loadSavedRefs, type TrackedBill } from "../utils/billStorage";
+import type { TrackedBill } from "../utils/billStorage";
 import { LogoLockup } from "./Logo";
 import { toHref } from "../router/router";
 import { ProviderLogo } from "./ProviderIdentity";
@@ -143,7 +142,6 @@ function NavLink({ href, label }: { href: string; label: string }) {
 }
 
 export function SiteHeader({
-  trackedBills,
   onNavigateTab,
   onOpenProvider,
   theme,
@@ -162,22 +160,6 @@ export function SiteHeader({
   useEffect(() => { setCurrentPath(window.location.pathname); }, []);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Saved reference numbers (mybill_saved_refs_v1) are managed outside
-  // App state, so re-read them whenever the tab regains focus; the
-  // tracked bills come in as a prop and are always live.
-  const [savedRefCount, setSavedRefCount] = useState(
-    () => loadSavedRefs().length,
-  );
-  useEffect(() => {
-    const refresh = () => setSavedRefCount(loadSavedRefs().length);
-    window.addEventListener("focus", refresh);
-    window.addEventListener("storage", refresh);
-    return () => {
-      window.removeEventListener("focus", refresh);
-      window.removeEventListener("storage", refresh);
-    };
-  }, []);
-  const savedCount = trackedBills.length + savedRefCount;
 
   // Lock body scroll while the search modal or drawer is open; ESC closes.
   useEffect(() => {
@@ -291,7 +273,6 @@ export function SiteHeader({
                 <DropdownItem key={p.id} provider={p} />
               ))}
             </NavDropdown>
-            <NavLink href="/internet-bills/" label="Telecom & PTCL" />
             <NavDropdown label="Cellular">
               {CELLULAR_PROVIDERS.map((p) => (
                 <DropdownItem key={p.id} provider={p} />
@@ -316,7 +297,7 @@ export function SiteHeader({
                       className={
                         selected
                           ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100 shadow-sm transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
-                          : "rounded-full bg-[rgba(20,83,45,0.08)] px-3.5 py-2 text-[13px] font-medium text-[#0e6b34] opacity-55 transition hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:bg-white/10 dark:text-emerald-300"
+                          : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.20)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:bg-white/15 dark:text-emerald-200"
                       }
                     >
                       {tab.label}
@@ -324,13 +305,13 @@ export function SiteHeader({
                   );
                 })}
               </div>
-              <p className="px-3 pb-2 pt-1 text-xs text-ink-3">
+              <p className="px-3 pb-2 pt-1 text-xs font-medium text-ink-2">
                 Federal and provincial government services, schemes and results.
               </p>
             </NavDropdown>
           </nav>
 
-          {/* Right: search, saved, theme, hamburger */}
+          {/* Right: search, theme, hamburger */}
           <div className="flex shrink-0 items-center gap-1 max-[379px]:gap-0.5 sm:gap-1.5 md:gap-2">
             <button
               type="button"
@@ -342,20 +323,6 @@ export function SiteHeader({
               <span className="hidden text-[13px] 2xl:inline">
                 Search provider or city...
               </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateTab("status")}
-              aria-label={`Saved bills (${savedCount} saved)`}
-              title="Saved Bills"
-              className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-white/70 backdrop-blur px-2 text-ink-2 transition-colors hover:border-surface-3 hover:text-ink dark:bg-white/10"
-            >
-              <Bookmark className="h-5 w-5" aria-hidden="true" />
-              {savedCount > 0 && (
-                <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-teal-600 px-1 text-[11px] font-bold text-white">
-                  {savedCount}
-                </span>
-              )}
             </button>
             <button
               type="button"
@@ -478,24 +445,6 @@ export function SiteHeader({
               <Search className="h-4 w-4" aria-hidden="true" />
               Search provider or city...
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                closeAll();
-                onNavigateTab("status");
-              }}
-              className="mt-3 flex w-full items-center justify-between rounded-2xl border border-white/60 bg-white/60 dark:border-white/10 dark:bg-white/5 px-3.5 py-2.5 text-sm font-medium text-ink"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Bookmark className="h-4 w-4" aria-hidden="true" />
-                Saved Bills
-              </span>
-              {savedCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-teal-600 px-1.5 text-[11px] font-bold text-white">
-                  {savedCount}
-                </span>
-              )}
-            </button>
             <nav aria-label="Mobile navigation" className="mt-5 space-y-5">
               <div>
                 <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
@@ -566,7 +515,7 @@ export function SiteHeader({
                     const selected = currentPath.startsWith(tab.match);
                     return (
                       <a key={tab.href} href={toHref(tab.href)} onClick={() => setDrawerOpen(false)} aria-current={selected ? "page" : undefined}
-                        className={selected ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100" : "rounded-full bg-[rgba(20,83,45,0.08)] px-3.5 py-2 text-[13px] font-medium text-[#0e6b34] opacity-55 transition hover:opacity-100 dark:bg-white/10 dark:text-emerald-300"}>
+                        className={selected ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100" : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.20)] dark:bg-white/15 dark:text-emerald-200"}>
                         {tab.label}
                       </a>
                     );
@@ -579,7 +528,6 @@ export function SiteHeader({
                 </p>
                 {[
                   { label: "Gas Bills", href: "/gas-bills/" },
-                  { label: "Telecom & PTCL", href: "/internet-bills/" },
                 ].map((link) => (
                   <a
                     key={link.href}
