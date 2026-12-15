@@ -1106,7 +1106,7 @@ export function HomeView({
         >
           <HubSearch />
         </Suspense>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {PORTAL_CARDS.map((portal, i) => (
             <a
               key={portal.href}
@@ -1129,7 +1129,7 @@ export function HomeView({
               />
               <span className="portal-4c-body relative z-[2] flex flex-1 flex-col">
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <span className="medallion inline-flex h-9 w-9 shrink-0 items-center justify-center p-1.5">
+                  <span className="medallion inline-flex h-11 w-11 shrink-0 items-center justify-center p-2">
                     <img
                       src={publicAsset(portal.emblem)}
                       alt={`${portal.title} government emblem`}
@@ -1137,15 +1137,15 @@ export function HomeView({
                       className="h-full w-full object-contain"
                     />
                   </span>
-                  <h3 className="font-display min-w-0 text-[21px] font-extrabold leading-tight tracking-tight text-[#0b2e1f] dark:text-[#e6f4e8]">
+                  <h3 className="font-display min-w-0 text-[24px] font-extrabold leading-tight tracking-tight text-[#0b2e1f] dark:text-[#e6f4e8]">
                     {portal.title}
                   </h3>
                 </span>
                 <span className="portal-4c-rule" aria-hidden="true" />
-                <p className="flex-1 text-[13px] leading-snug line-clamp-3 text-[#3d4a41] dark:text-ink-2">
+                <p className="flex-1 text-[14px] leading-relaxed line-clamp-3 text-[#3d4a41] dark:text-ink-2">
                   {portal.text}
                 </p>
-                <span className="portal-4c-stats mt-2 grid grid-cols-3">
+                <span className="portal-4c-stats mt-3 grid grid-cols-3">
                   <span className="portal-4c-stat min-w-0">
                     <b>{portal.count}</b>
                     <span>Services</span>
@@ -1159,7 +1159,7 @@ export function HomeView({
                     <span>No login</span>
                   </span>
                 </span>
-                <span className="portal-4c-cta mt-2 inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#0b2e1f] dark:text-[#e6f4e8]">
+                <span className="portal-4c-cta mt-3 inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#0b2e1f] dark:text-[#e6f4e8]">
                   <u>Open portal</u>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
@@ -1168,12 +1168,12 @@ export function HomeView({
           ))}
           <a
             href={toHref("/disclaimer/")}
-            className="disco-card group bg-surface rounded-[22px] border border-slate-200/80 dark:border-line shadow-sm p-4 space-y-1 text-left"
+            className="disco-card group bg-surface rounded-[22px] border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
           >
-            <h3 className="text-[15px] font-semibold text-ink group-hover:text-oneui-text transition-colors">
+            <h3 className="text-[17px] font-semibold text-ink group-hover:text-oneui-text transition-colors">
               Independent directory
             </h3>
-            <p className="text-[13px] text-ink-2 leading-snug line-clamp-4">
+            <p className="text-[14px] text-ink-2 leading-relaxed line-clamp-4">
               MyBillPak is an independent information &amp; utility platform —
               not affiliated with any federal or provincial government
               department. Every portal link opens the department&apos;s own
