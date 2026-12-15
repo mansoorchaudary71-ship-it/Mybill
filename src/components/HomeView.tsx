@@ -1032,7 +1032,7 @@ export function HomeView({
             <a
               key={hub.href}
               href={toHref(hub.href)}
-              className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
+              className="disco-card group bg-surface rounded-[22px] border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1.5 text-left"
             >
               <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
                 {hub.title}
@@ -1046,7 +1046,7 @@ export function HomeView({
           ))}
           <a
             href={toHref("/help-center/")}
-            className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
+            className="disco-card group bg-surface rounded-[22px] border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1.5 text-left"
           >
             <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
               Help Center
@@ -1106,7 +1106,7 @@ export function HomeView({
         >
           <HubSearch />
         </Suspense>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {PORTAL_CARDS.map((portal, i) => (
             <a
               key={portal.href}
@@ -1128,7 +1128,7 @@ export function HomeView({
                 className="portal-4c-wm"
               />
               <span className="portal-4c-body relative z-[2] flex flex-1 flex-col">
-                <span className="medallion inline-flex h-16 w-16 shrink-0 items-center justify-center p-2">
+                <span className="medallion inline-flex h-11 w-11 shrink-0 items-center justify-center p-2">
                   <img
                     src={publicAsset(portal.emblem)}
                     alt={`${portal.title} government emblem`}
@@ -1136,28 +1136,28 @@ export function HomeView({
                     className="h-full w-full object-contain"
                   />
                 </span>
-                <h3 className="font-display mt-3.5 text-[30px] font-extrabold leading-tight tracking-tight text-[#0b2e1f] dark:text-[#e6f4e8]">
+                <h3 className="font-display mt-2.5 text-[24px] font-extrabold leading-tight tracking-tight text-[#0b2e1f] dark:text-[#e6f4e8]">
                   {portal.title}
                 </h3>
                 <span className="portal-4c-rule" aria-hidden="true" />
-                <p className="flex-1 text-[15px] leading-relaxed text-[#3d4a41] dark:text-ink-2">
+                <p className="flex-1 text-[13.5px] leading-snug line-clamp-4 text-[#3d4a41] dark:text-ink-2">
                   {portal.text}
                 </p>
-                <span className="portal-4c-stats mt-4 grid grid-cols-3">
+                <span className="portal-4c-stats mt-3 grid grid-cols-3">
                   <span className="portal-4c-stat min-w-0">
                     <b>{portal.count}</b>
-                    <span>Institutions</span>
+                    <span>Services</span>
                   </span>
                   <span className="portal-4c-stat min-w-0">
                     <b>{portal.categories}</b>
-                    <span>Categories</span>
+                    <span>Groups</span>
                   </span>
                   <span className="portal-4c-stat min-w-0">
                     <b>Free</b>
-                    <span>No sign-up</span>
+                    <span>No login</span>
                   </span>
                 </span>
-                <span className="portal-4c-cta mt-4 inline-flex items-center gap-2.5 text-[17px] font-extrabold text-[#0b2e1f] dark:text-[#e6f4e8]">
+                <span className="portal-4c-cta mt-3 inline-flex items-center gap-2 text-[15px] font-extrabold text-[#0b2e1f] dark:text-[#e6f4e8]">
                   <u>Open portal</u>
                   <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
@@ -1166,7 +1166,7 @@ export function HomeView({
           ))}
           <a
             href={toHref("/disclaimer/")}
-            className="disco-card group bg-surface rounded-2xl border border-slate-200/80 dark:border-line shadow-sm p-6 space-y-2 text-left"
+            className="disco-card group bg-surface rounded-[22px] border border-slate-200/80 dark:border-line shadow-sm p-5 space-y-1.5 text-left"
           >
             <h3 className="text-base font-semibold text-ink group-hover:text-oneui-text transition-colors">
               Independent directory
