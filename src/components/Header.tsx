@@ -54,7 +54,7 @@ function DropdownItem({ provider }: { provider: ProviderInfo }) {
   return (
     <a
       href={toHref(provider.route)}
-      className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/10"
+      className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25"
     >
       <ProviderLogo provider={provider} size={28} />
       <span className="min-w-0">
@@ -116,7 +116,7 @@ function NavDropdown({
             requestAnimationFrame(() => rootRef.current?.querySelector<HTMLElement>("[data-dropdown-panel] a")?.focus());
           }
         }}
-        className={`inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${open ? "bg-[rgba(20,83,45,0.10)] text-ink" : "text-ink-2 hover:bg-[#f3f3f4] hover:text-ink dark:hover:bg-white/10"}`}
+        className={`inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${open ? "bg-[rgba(20,83,45,0.22)] text-[#062e17] dark:bg-emerald-400/25 dark:text-white" : "text-ink-2 hover:bg-[rgba(20,83,45,0.18)] hover:text-[#062e17] dark:hover:bg-emerald-400/25 dark:hover:text-white"}`}
       >
         {label}
         <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -134,7 +134,7 @@ function NavLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={toHref(href)}
-      className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-ink-2 transition-colors hover:bg-[#f3f3f4] hover:text-ink dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+      className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] hover:text-[#062e17] dark:hover:bg-emerald-400/25 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
     >
       {label}
     </a>
@@ -222,7 +222,7 @@ export function SiteHeader({
                 closeAll();
                 onOpenProvider(p.id);
               }}
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/70 dark:hover:bg-white/10"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25"
             >
               <ProviderLogo provider={p} size={32} />
               <span className="min-w-0">
@@ -296,8 +296,8 @@ export function SiteHeader({
                       aria-current={selected ? "page" : undefined}
                       className={
                         selected
-                          ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100 shadow-sm transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
-                          : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.20)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:bg-white/15 dark:text-emerald-200"
+                          ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100 shadow-sm transition hover:bg-[#0b4d26] hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
+                          : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.34)] hover:text-[#062e17] focus-visible:bg-[rgba(20,83,45,0.34)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:bg-white/15 dark:text-emerald-200 dark:hover:bg-emerald-400/40 dark:hover:text-white"
                       }
                     >
                       {tab.label}
@@ -383,7 +383,7 @@ export function SiteHeader({
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
-                className="rounded-full p-1 text-ink-3 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
+                className="rounded-full p-1 text-ink-3 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -418,7 +418,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close menu"
-              className="rounded-full p-2 text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10"
+              className="rounded-full p-2 text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -455,7 +455,7 @@ export function SiteHeader({
                     key={p.id}
                     href={toHref(p.route)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
                   >
                     {p.name} Bill
                   </a>
@@ -470,7 +470,7 @@ export function SiteHeader({
                     key={p.id}
                     href={toHref(p.route)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
                   >
                     {p.name} Bill
                   </a>
@@ -485,7 +485,7 @@ export function SiteHeader({
                     key={p.id}
                     href={toHref(p.route)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
                   >
                     {p.name} Bill
                   </a>
@@ -500,7 +500,7 @@ export function SiteHeader({
                     key={p.id}
                     href={toHref(p.route)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
                   >
                     {p.name}
                   </a>
@@ -515,7 +515,7 @@ export function SiteHeader({
                     const selected = currentPath.startsWith(tab.match);
                     return (
                       <a key={tab.href} href={toHref(tab.href)} onClick={() => setDrawerOpen(false)} aria-current={selected ? "page" : undefined}
-                        className={selected ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100" : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.20)] dark:bg-white/15 dark:text-emerald-200"}>
+                        className={selected ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100" : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.34)] hover:text-[#062e17] dark:bg-white/15 dark:text-emerald-200 dark:hover:bg-emerald-400/40 dark:hover:text-white"}>
                         {tab.label}
                       </a>
                     );
@@ -533,7 +533,7 @@ export function SiteHeader({
                     key={link.href}
                     href={toHref(link.href)}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
                   >
                     {link.label}
                   </a>
