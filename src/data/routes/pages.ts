@@ -31,7 +31,7 @@
 import { createElement, useState, type ReactElement } from "react";
 import { ContentBlocks } from "../../components/ContentBlocks";
 import { HelpCenter } from "../../components/HelpCenter";
-import { WhatsAppIcon, EmailIcon } from "../../components/ContactIcons";
+import { EmailIcon, ContactIconButtons } from "../../components/ContactIcons";
 import {
   getRoute,
   type ContentBlock,
@@ -55,7 +55,6 @@ const ENTITY = {
   address: "H3, Johar Town, Lahore, Pakistan",
 };
 function FounderCard(): ReactElement {
-  const btn = "btn-soft inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium";
   return createElement("section",{className:"bbb-panel rounded-[28px] border border-line bg-white dark:bg-surface p-6 sm:p-8 space-y-3"},
     createElement("h2",{className:"text-xl font-semibold text-ink"},"Founder & Editorial Transparency"),
     createElement("p",{className:"text-[15px] leading-[1.7] text-ink-2"},`${ENTITY.founder} — Founder & Lead Operator, MyBillPak. 10 years of hands-on experience in Pakistani utility billing systems, civic/municipal portals and consumer digital e-services.`),
@@ -64,10 +63,8 @@ function FounderCard(): ReactElement {
       createElement("li",null,`Call / WhatsApp: ${ENTITY.phoneDisplay} (${ENTITY.phoneIntl})`),
       createElement("li",null,`Email: ${ENTITY.email}`),
       createElement("li",null,"Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT")),
-    createElement("div",{className:"flex flex-wrap gap-3 pt-1"},
-      createElement("a",{href:ENTITY.tel,className:btn},"Call now"),
-      createElement("a",{href:ENTITY.wa,target:"_blank",rel:"noopener noreferrer",className:btn},createElement(WhatsAppIcon),"WhatsApp"),
-      createElement("a",{href:`mailto:${ENTITY.email}`,className:btn},createElement(EmailIcon),"Email us")));
+    createElement("div",{className:"pt-1"},
+      createElement(ContactIconButtons,{email:ENTITY.email,tel:ENTITY.tel,wa:ENTITY.wa,phoneDisplay:ENTITY.phoneDisplay})));
 }
 function ContactForm(): ReactElement {
   const [name,setName]=useState(""); const [email,setEmail]=useState("");
@@ -82,7 +79,7 @@ function ContactForm(): ReactElement {
     createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Subject",createElement("select",{className:field,value:subject,onChange:(e:any)=>setSubject(e.target.value)},
       ["Bill Lookup Issue","Broken Portal Link","Tariff & Calculator Query","General Inquiry"].map(o=>createElement("option",{key:o,value:o},o)))),
     createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Message",createElement("textarea",{className:field,rows:5,value:msg,onChange:(e:any)=>setMsg(e.target.value)})),
-    createElement("a",{href,className:"btn-soft inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-medium"},createElement(EmailIcon),"Open email app & send"));
+    createElement("a",{href,className:"btn-soft inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-medium"},createElement(EmailIcon,{className:"h-5 w-5"}),"Open email app & send"));
 }
 
 function PageView(): ReactElement {

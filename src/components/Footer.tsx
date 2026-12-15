@@ -8,7 +8,7 @@
  */
 
 import { LogoLockup } from "./Logo";
-import { EmailIcon } from "./ContactIcons";
+import { ContactIconButtons } from "./ContactIcons";
 import { toHref } from "../router/router";
 
 type ActiveTab = "home" | "check" | "status" | "help";
@@ -106,16 +106,17 @@ export function SiteFooter({
                 Check duplicate bills for every Pakistani utility — free, no
                 sign-up, from the official portal.
               </p>
+              <div className="pt-1">
+                <ContactIconButtons
+                  email="support@mybillpak.com"
+                  tel="tel:+923409290101"
+                  wa="https://wa.me/923409290101"
+                  phoneDisplay="03409290101"
+                  dark
+                />
+              </div>
               <p>
-                Email:{" "}
-                <a
-                  href="mailto:support@mybillpak.com"
-                  className="inline-flex items-center gap-1.5 font-medium text-green-400"
-                >
-                  <EmailIcon className="h-4 w-4" />
-                  support@mybillpak.com
-                </a>
-                {" · "}Electricity complaints:{" "}
+                Electricity complaints:{" "}
                 <a href="tel:118" className="font-medium text-green-400">
                   118
                 </a>

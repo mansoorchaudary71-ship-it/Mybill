@@ -10,18 +10,20 @@ import { AlertTriangle, Info } from "lucide-react";
 import type { ContentBlock } from "../router/routes";
 import { toHref, publicAsset } from "../router/router";
 import { PortalHandoff } from "./PortalHandoff";
-import { WhatsAppIcon, EmailIcon } from "./ContactIcons";
+import { WhatsAppIcon, EmailIcon, ContactIconButton } from "./ContactIcons";
 
 function CtaLink({ href, label }: { href: string; label: string }) {
   // Internal route paths go through the router (client-side nav);
   // absolute URLs are plain links.
   const internal = href.startsWith("/") && !href.startsWith("//");
+  if (href.startsWith("mailto:") || href.includes("wa.me") || href.startsWith("tel:")) {
+    return <ContactIconButton href={href} label={label} />;
+  }
   return (
     <a
       href={internal ? toHref(href) : href}
       className="btn-gradient inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium text-white shadow-oneui transition-all hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
     >
-      {href.startsWith("mailto:") ? <EmailIcon /> : href.includes("wa.me") ? <WhatsAppIcon /> : null}
       {label}
     </a>
   );
@@ -339,7 +341,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
                             })}
                         className="inline-flex items-center gap-1.5 font-medium text-oneui-text hover:underline"
                       >
-                        {item.href.startsWith("mailto:") ? <EmailIcon className="h-4 w-4" /> : item.href.includes("wa.me") ? <WhatsAppIcon className="h-4 w-4" /> : null}
+                        {item.href.startsWith("mailto:") ? <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0d0c22] text-white"><EmailIcon className="h-[18px] w-[18px]" /></span> : item.href.includes("wa.me") ? <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#128c4a] text-white"><WhatsAppIcon className="h-[18px] w-[18px]" /></span> : null}
                         {block.lang === "ur" ? (
                           <>
                             <UrduInline text={item.label} /> ←
