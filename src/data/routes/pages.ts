@@ -45,7 +45,7 @@ import { SITE_URL, useRouteLocation } from "../../router/router";
  */
 
 const ENTITY = {
-  founder: "Muhammad Mansoor Haider",
+  founder: "Muhammad Mansoor Haidar",
   email: "support@mybillpak.com",
   phoneDisplay: "03409290101",
   phoneIntl: "+92 340 9290101",
@@ -262,7 +262,7 @@ function pageRoute(spec: PageSpec): RouteRecord {
         logo: `${SITE_URL}/favicon.svg`,
         email: "support@mybillpak.com",
         telephone: "+92-340-9290101",
-        founder: { "@type": "Person", name: "Muhammad Mansoor Haider" },
+        founder: { "@type": "Person", name: "Muhammad Mansoor Haidar" },
         address: {
           "@type": "PostalAddress",
           streetAddress: "H3, Johar Town",
@@ -412,7 +412,7 @@ export const routes: RouteRecord[] = [
     heading: "About MyBillPak: Pakistan’s Independent Utility Bill & Digital E-Services Directory",
     title: "About MyBillPak — Independent Utility Directory",
     description:
-      "About MyBillPak, Pakistan’s independent utility bill and e-services directory by Muhammad Mansoor Haider — free duplicate bill checks, no sign-up.",
+      "About MyBillPak, Pakistan’s independent utility bill and e-services directory by Muhammad Mansoor Haidar — free duplicate bill checks, no sign-up.",
     pageType: "AboutPage",
     howTo: {
       name: "How a DISCO bill check works, step by step",
@@ -450,7 +450,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "10 Years of Industry Experience & Verification Standards" },
       {
         type: "paragraph",
-        text: "MyBillPak is founded and operated by Muhammad Mansoor Haider (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com), with 10 years of hands-on experience in Pakistani utility billing systems, civic/municipal portals and consumer digital e-services. Reference-number guides, tariff calculators and official portal links are verified against authoritative sources — PITC, DISCO, NEPRA, OGRA and provincial portal publications — before they are published, and corrected when a source changes.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com), with 10 years of hands-on experience in Pakistani utility billing systems, civic/municipal portals and consumer digital e-services. Reference-number guides, tariff calculators and official portal links are verified against authoritative sources — PITC, DISCO, NEPRA, OGRA and provincial portal publications — before they are published, and corrected when a source changes.",
       },
       { type: "heading", level: 2, text: "Independent — not affiliated" },
       {
@@ -533,7 +533,7 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "MyBillPak is founded and operated by Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan. Call or WhatsApp 03409290101 (+92 340 9290101), email support@mybillpak.com. Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan. Call or WhatsApp 03409290101 (+92 340 9290101), email support@mybillpak.com. Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT.",
       },
       {
         type: "callout",
@@ -689,7 +689,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Data Privacy Contact" },
       {
         type: "paragraph",
-        text: "Muhammad Mansoor Haider, H3, Johar Town, Lahore, Pakistan — call/WhatsApp 03409290101, email support@mybillpak.com.",
+        text: "Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call/WhatsApp 03409290101, email support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Cookies" },
       {
@@ -774,7 +774,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Governing law" },
       {
         type: "paragraph",
-        text: "Original guides, UI and custom tools belong to MyBillPak (Muhammad Mansoor Haider). These terms are governed by the laws of Pakistan, with Lahore jurisdiction. Effective / last updated: December 2026. Contact: H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com.",
+        text: "Original guides, UI and custom tools belong to MyBillPak (Muhammad Mansoor Haidar). These terms are governed by the laws of Pakistan, with Lahore jurisdiction. Effective / last updated: December 2026. Contact: H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Changes to these terms" },
       {
@@ -828,7 +828,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Not an official portal" },
       {
         type: "paragraph",
-        text: "MyBillPak is an independent informational and utility facilitation directory operated by Muhammad Mansoor Haider (H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com). It is not affiliated with, endorsed by, or an official agency of PITC, NEPRA, OGRA, MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, K-Electric, SNGPL, SSGC, WASA, PTCL, or any Federal/Provincial Government department of Pakistan. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and gas, water and telecom bills are checked on those utilities' own official portals — MyBillPak does not issue any bill itself.",
+        text: "MyBillPak is an independent informational and utility facilitation directory operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com). It is not affiliated with, endorsed by, or an official agency of PITC, NEPRA, OGRA, MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, K-Electric, SNGPL, SSGC, WASA, PTCL, or any Federal/Provincial Government department of Pakistan. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and gas, water and telecom bills are checked on those utilities' own official portals — MyBillPak does not issue any bill itself.",
       },
       { type: "heading", level: 2, text: "Bill figures are not guaranteed" },
       {
