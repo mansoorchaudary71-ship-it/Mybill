@@ -7,7 +7,7 @@
  * glass-panel treatment, so the page behind shows through softly
  * blurred. 64px desktop / 56px mobile. Logo left, desktop nav
  * center (dropdowns for Electricity DISCOs, WASA cities, Cellular
- * and Calculators — all built from the existing registry and routes,
+ * and Government Portals — all built from the existing registry and routes,
  * no new data), search trigger + Saved Bills badge right, and a
  * hamburger slide-over drawer under 768px. The dark-mode toggle is
  * kept working; the glass classes carry their own dark variants.
@@ -36,11 +36,12 @@ import { ProviderLogo } from "./ProviderIdentity";
 
 type ActiveTab = "home" | "check" | "status" | "help";
 
-const CALCULATOR_LINKS = [
-  { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
-  { label: "Meter Reading Tracker", href: "/tools/meter-reading-tracker/" },
-  { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
-  { label: "Peak Hours", href: "/tools/peak-hours/" },
+const PORTAL_TABS = [
+  { label: "Pakistan", href: "/pak-portal/", match: "/pak-portal" },
+  { label: "Punjab", href: "/punjab-portal/", match: "/punjab-portal" },
+  { label: "Sindh", href: "/sindh-portal/", match: "/sindh-portal" },
+  { label: "KPK", href: "/kpk-portal/", match: "/kpk-portal" },
+  { label: "Balochistan", href: "/balochistan-portal/", match: "/balochistan-portal" },
 ];
 
 const WATER_PROVIDERS = PROVIDERS.filter((p) => p.category === "water");
@@ -74,25 +75,55 @@ function DropdownItem({ provider }: { provider: ProviderInfo }) {
 function NavDropdown({
   label,
   children,
+  wide = false,
 }: {
   label: string;
   children: ReactNode;
+  wide?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const btnRef = useRef<HTMLButtonElement | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const show = () => { if (timer.current) clearTimeout(timer.current); setOpen(true); };
+  const hideSoon = () => { timer.current = setTimeout(() => setOpen(false), 250); };
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    return () => document.removeEventListener("mousedown", onDoc);
+  }, [open ]);
   return (
-    <div className="group relative">
+    <div
+      ref={rootRef}
+      className="group relative"
+      onMouseEnter={show}
+      onMouseLeave={hideSoon}
+      onFocus={show}
+      onBlur={(e) => { if (!rootRef.current?.contains(e.relatedTarget as Node)) setOpen(false); }}
+    >
       <button
+        ref={btnRef}
         type="button"
         aria-haspopup="true"
-        className="relative inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:text-ink after:absolute after:bottom-0.5 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-teal-600 after:origin-left after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") { setOpen(false); btnRef.current?.focus(); }
+          if (e.key === "ArrowDown") {
+            e.preventDefault(); setOpen(true);
+            requestAnimationFrame(() => rootRef.current?.querySelector<HTMLElement>("[data-dropdown-panel] a")?.focus());
+          }
+        }}
+        className={`inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${open ? "bg-[rgba(20,83,45,0.10)] text-ink" : "text-ink-2 hover:bg-[#f3f3f4] hover:text-ink dark:hover:bg-white/10"}`}
       >
         {label}
-        <ChevronDown
-          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180"
-          aria-hidden="true"
-        />
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
-      <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="glass-panel max-h-[70vh] overflow-y-auto rounded-2xl p-2">
+      <div data-dropdown-panel className={`absolute left-1/2 top-full z-50 ${wide ? "w-[340px]" : "w-72"} -translate-x-1/2 pt-2 transition-all duration-150 ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
+        <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-[#e7e7e9] bg-white p-2 shadow-[0_24px_48px_-20px_rgba(13,12,34,0.25)] dark:border-white/10 dark:bg-[#101511]">
           {children}
         </div>
       </div>
@@ -104,7 +135,7 @@ function NavLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={toHref(href)}
-      className="relative inline-flex min-h-[36px] items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:text-ink after:absolute after:bottom-0.5 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-teal-600 after:origin-left after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100"
+      className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-ink-2 transition-colors hover:bg-[#f3f3f4] hover:text-ink dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
     >
       {label}
     </a>
@@ -127,6 +158,8 @@ export function SiteHeader({
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [currentPath, setCurrentPath] = useState("");
+  useEffect(() => { setCurrentPath(window.location.pathname); }, []);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   // Saved reference numbers (mybill_saved_refs_v1) are managed outside
@@ -269,18 +302,32 @@ export function SiteHeader({
                 <DropdownItem key={p.id} provider={p} />
               ))}
             </NavDropdown>
-            <NavDropdown label="Calculators">
-              {CALCULATOR_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={toHref(link.href)}
-                  className="block truncate rounded-xl px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-ink"
-                >
-                  {link.label}
-                </a>
-              ))}
+            <NavDropdown label="Government Portals" wide>
+              <div className="flex flex-wrap gap-1.5 p-1.5" role="tablist" aria-label="Government portals">
+                {PORTAL_TABS.map((tab) => {
+                  const selected = currentPath.startsWith(tab.match);
+                  return (
+                    <a
+                      key={tab.href}
+                      href={toHref(tab.href)}
+                      role="tab"
+                      aria-selected={selected}
+                      aria-current={selected ? "page" : undefined}
+                      className={
+                        selected
+                          ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100 shadow-sm transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
+                          : "rounded-full bg-[rgba(20,83,45,0.08)] px-3.5 py-2 text-[13px] font-medium text-[#0e6b34] opacity-55 transition hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:bg-white/10 dark:text-emerald-300"
+                      }
+                    >
+                      {tab.label}
+                    </a>
+                  );
+                })}
+              </div>
+              <p className="px-3 pb-2 pt-1 text-xs text-ink-3">
+                Federal and provincial government services, schemes and results.
+              </p>
             </NavDropdown>
-            <NavLink href="/help-center/" label="Help" />
           </nav>
 
           {/* Right: search, saved, theme, hamburger */}
@@ -512,13 +559,27 @@ export function SiteHeader({
               </div>
               <div>
                 <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
+                  Government Portals
+                </p>
+                <div className="flex flex-wrap gap-1.5 px-1 pb-2">
+                  {PORTAL_TABS.map((tab) => {
+                    const selected = currentPath.startsWith(tab.match);
+                    return (
+                      <a key={tab.href} href={toHref(tab.href)} onClick={() => setDrawerOpen(false)} aria-current={selected ? "page" : undefined}
+                        className={selected ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100" : "rounded-full bg-[rgba(20,83,45,0.08)] px-3.5 py-2 text-[13px] font-medium text-[#0e6b34] opacity-55 transition hover:opacity-100 dark:bg-white/10 dark:text-emerald-300"}>
+                        {tab.label}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+              <div>
+                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
                   More
                 </p>
                 {[
                   { label: "Gas Bills", href: "/gas-bills/" },
                   { label: "Telecom & PTCL", href: "/internet-bills/" },
-                  { label: "Calculators", href: "/tools/electricity-bill-calculator/" },
-                  { label: "Help Center", href: "/help-center/" },
                 ].map((link) => (
                   <a
                     key={link.href}

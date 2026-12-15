@@ -904,13 +904,6 @@ export function HomeView({
             <span className="search-bar-seg hidden cursor-default sm:block" aria-hidden="true">
               {lookupProvider.name}
             </span>
-            <button
-              type="submit"
-              aria-label="Check bill"
-              className="search-bar-btn"
-            >
-              <Search className="h-5 w-5" aria-hidden="true" />
-            </button>
           </div>
           <button
             type="submit"
