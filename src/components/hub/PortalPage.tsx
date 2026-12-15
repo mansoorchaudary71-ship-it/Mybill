@@ -154,24 +154,24 @@ function InstitutionCard({ card, index = 0 }: { card: HubCard; index?: number })
         <span>{String(index + 1).padStart(2, "0")} — {categoryLabel(card.category)}</span>
       </span>
       <Icon className="inst-4c-wm" aria-hidden="true" />
-      <span className="relative z-[2] block pt-4 pl-[52px] pr-4">
-        <span className="flex items-center gap-2.5">
-          <span className="medallion-sm inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#14532d]">
-            <Icon className="h-5 w-5" aria-hidden="true" />
+      <span className="relative z-[2] block pt-3 pl-[46px] pr-3.5">
+        <span className="flex items-center gap-2">
+          <span className="medallion-sm inline-flex h-9 w-9 shrink-0 items-center justify-center text-[#14532d]">
+            <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
           </span>
-          <span className="ml-auto"><ModeBadge mode={card.mode} /></span>
+          <span className="ml-auto shrink-0"><ModeBadge mode={card.mode} /></span>
         </span>
-        <span className="mt-2.5 block text-[17px] font-extrabold leading-snug tracking-[-0.01em] text-[#0b3d1e] dark:text-[#e6f4e8]">
+        <span className="mt-2 block min-w-0 text-[16px] font-extrabold leading-snug tracking-[-0.01em] text-[#0b3d1e] [overflow-wrap:anywhere] line-clamp-2 dark:text-[#e6f4e8]">
           {card.shortName}
         </span>
       </span>
-      <span className="relative z-[2] flex flex-1 flex-col gap-1.5 pb-4 pl-[52px] pr-4">
+      <span className="relative z-[2] flex flex-1 flex-col gap-1 pb-3 pl-[46px] pr-3.5">
         <span className="portal-4c-rule inst-4c-rule" aria-hidden="true" />
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-3">{card.dept}</span>
-        <span className="text-[13px] text-ink-2 leading-snug">{card.blurb}</span>
+        <span className="min-w-0 text-[11px] font-semibold uppercase tracking-wide text-ink-3 line-clamp-1">{card.dept}</span>
+        <span className="min-w-0 text-[13px] text-ink-2 leading-snug line-clamp-3">{card.blurb}</span>
         {/* Footer: category label flexes and wraps on its own; "Open →"
             is shrink-0 + nowrap + ml-auto, so it can never be clipped. */}
-        <span className="mt-auto flex items-center gap-2 border-t border-b border-[#e6e2d2] dark:border-[rgba(231,198,90,.28)] py-2.5 text-xs">
+        <span className="mt-auto flex items-center gap-2 border-t border-b border-[#e6e2d2] dark:border-[rgba(231,198,90,.28)] py-2 text-xs">
           <span className={`min-w-0 flex-1 font-medium ${style.label}`}>
             {categoryLabel(card.category)}
           </span>
@@ -466,8 +466,9 @@ export function PortalPage(): ReactElement {
 
       {/* Cards. Unfiltered view groups cards under real cluster
           headings (2026-12-13 hub rewrite); search/filter shows one
-          flat grid. One card per row on phones, two from sm, three
-          from lg. */}
+          flat grid. Responsive (user 2026-12-15): one card per row
+          on phones, two on tablet (sm), three wider cards on
+          desktop (lg) — never four, so text fits at lower height. */}
       {visible.length > 0 ? (
         <>
           <p className="text-sm text-ink-3 -mt-4" role="status">
@@ -506,7 +507,7 @@ export function PortalPage(): ReactElement {
                         </p>
                       )}
                   </div>
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                     {section.cards.map((card, i) => (
                       <InstitutionCard key={card.path} card={card} index={i} />
                     ))}
@@ -515,7 +516,7 @@ export function PortalPage(): ReactElement {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
               {visible.map((card, i) => (
                 <InstitutionCard key={card.path} card={card} index={i} />
               ))}
