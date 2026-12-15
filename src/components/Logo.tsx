@@ -1,73 +1,59 @@
 /**
- * MYBILLPAK logo — Concept A (Unified Electricity Bill + Checkmark).
+ * MYBILLPAK logo — Shield + Receipt + Check (chosen 2026-12-15).
  *
- * Icon mark: a soft-rounded bill document (Electric Royal Blue #2563EB
- * outline, white paper fill) with a folded top-right corner, a Solar Amber
- * #F59E0B lightning bolt in the upper-middle, two summary bars underneath
- * (billing units + payable amount), and a Verified Emerald #10B981 circular
- * checkmark badge overlapping the bottom-right corner with a white cutout
- * ring so it separates crisply from the bill border.
+ * Icon mark: deep-green (#0B3D1E) shield with gold (#C9A227) border and
+ * inner rule, gold star at the crest, cream receipt with green/gold
+ * summary bars, and a gold check badge overlapping the bottom-right.
+ * Official-emblem style, original artwork (not a government logo).
+ * Same artwork as public/favicon.svg.
  *
- * Wordmark: MYBILLPAK in Inter ExtraBold (800), tight tracking (-0.03em).
- * MY in the site ink token (#0F172A in light mode), B in #2563EB with
- * the I picked out in amber #F59E0B as the energy accent, LL in #2563EB
- * and PAK in the brand green #2FB457.
- *
- * The document stays white-filled in both themes (it is a paper bill);
- * the wordmark's MY uses text-ink so it stays legible in dark mode too.
+ * Wordmark: MYBILLPAK ExtraBold, tight tracking (-0.03em). MY in the
+ * site ink token, BILL in deep green, PAK in gold to match the shield.
  */
 
-const ARIA_LABEL = "MYBILLPAK - Pakistan Electricity Bill Checker";
+const ARIA_LABEL = "MYBILLPAK - Pakistan Bill Checker";
 
 export function IconMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 36 36"
+      viewBox="0 0 240 240"
       role="img"
       aria-label={ARIA_LABEL}
       className={className}
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
     >
-      {/* Bill document: rounded corners (r 6) with a folded top-right corner */}
       <path
-        d="M11 4 H20 L27 11 V26 A6 6 0 0 1 21 32 H11 A6 6 0 0 1 5 26 V10 A6 6 0 0 1 11 4 Z"
-        fill="#FFFFFF"
-        stroke="#2563EB"
+        d="M120,14 L198,42 V112 C198,168 164,204 120,226 C76,204 42,168 42,112 V42 Z"
+        fill="#0B3D1E"
+        stroke="#C9A227"
+        strokeWidth="8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M120,32 L182,54 V112 C182,158 155,188 120,206 C85,188 58,158 58,112 V54 Z"
+        fill="none"
+        stroke="#C9A227"
         strokeWidth="2.5"
+        opacity="0.75"
       />
-      {/* Folded corner flap + crease */}
-      <path d="M20 4 L27 11 L20 11 Z" fill="#DBEAFE" />
-      <path
-        d="M20 11 H27"
-        stroke="#2563EB"
-        strokeWidth="1.5"
-        opacity="0.45"
-      />
-      {/* Lightning bolt */}
-      <path
-        d="M17 7.5 L11.5 16.5 H15 L13.8 22.5 L20 14.5 H16.5 L17 7.5 Z"
-        fill="#F59E0B"
-        stroke="#F59E0B"
-        strokeWidth="1"
-      />
-      {/* Summary bars: billing units + payable amount */}
-      <path d="M9.5 25.5 H18.5" stroke="#60A5FA" strokeWidth="2" />
-      <path d="M9.5 28.5 H15.5" stroke="#60A5FA" strokeWidth="2" />
-      {/* Verification badge: emerald disc + white cutout ring + white check */}
-      <circle
-        cx="26.5"
-        cy="26.5"
-        r="7.5"
-        fill="#10B981"
-        stroke="#FFFFFF"
-        strokeWidth="2"
+      <polygon
+        points="120.0,39.0 123.4,47.3 132.4,48.0 125.6,53.8 127.6,62.5 120.0,57.9 112.4,62.5 114.4,53.8 107.6,48.0 116.6,47.3"
+        fill="#C9A227"
       />
       <path
-        d="M22.5 26.5 L25.5 29.5 L31 23.5"
-        stroke="#FFFFFF"
-        strokeWidth="2.5"
+        d="M86,74 h68 v88 l-5.7,-9 l-5.7,9 l-5.7,-9 l-5.7,9 l-5.7,-9 l-5.7,9 l-5.7,-9 l-5.7,9 l-5.7,-9 l-5.7,9 l-5.7,-9 l-5.7,9 Z"
+        fill="#FFFEF9"
+      />
+      <rect x="97" y="92" width="29" height="8" rx="4" fill="#14532d" />
+      <rect x="97" y="109" width="36" height="8" rx="4" fill="#C9A227" />
+      <rect x="97" y="126" width="23" height="8" rx="4" fill="#14532d" />
+      <circle cx="156" cy="156" r="27" fill="#C9A227" stroke="#FFFEF9" strokeWidth="5" />
+      <path
+        d="M144,156 l9,9 l16,-17"
+        fill="none"
+        stroke="#0B3D1E"
+        strokeWidth="8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -88,10 +74,8 @@ export function LogoLockup({
       <span className="text-left leading-none">
         <span className={`block ${wordmarkClassName} font-extrabold tracking-[-0.03em] whitespace-nowrap`}>
           <span className="text-ink">MY</span>
-          <span className="text-[#2563EB]">B</span>
-          <span className="text-[#F59E0B]">I</span>
-          <span className="text-[#2563EB]">LL</span>
-          <span className="text-oneui-green-text">PAK</span>
+          <span className="text-[#14532d] dark:text-[#7fc98f]">BILL</span>
+          <span className="text-[#C9A227]">PAK</span>
         </span>
       </span>
     </span>
