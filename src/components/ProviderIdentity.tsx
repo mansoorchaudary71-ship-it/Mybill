@@ -6,6 +6,7 @@ import {
   providerInitials,
 } from "../utils/providers";
 import { publicAsset } from "../router/router";
+import { DISCO_LANDMARKS } from "./DiscoLandmarks";
 
 /** Append a two-digit hex alpha to a 6-digit hex color (e.g. '#0373FC' + '14'). */
 function withAlpha(hex: string, alpha: string): string {
@@ -99,58 +100,110 @@ interface CompanyIdentityCardProps {
 }
 
 /**
- * Company card for the home category grid: logo centered on a
- * brand-tinted background on top, name + service-area caption below.
- * A missing logo falls back to the initials monogram.
+ * Company card for the home category grid — H1 refined landmark
+ * strip (user-approved 2026-12-16): dusk gradient, the provider
+ * city's real landmark silhouette on the right, real logo
+ * medallion + name + city + Check bill pill on the left. Slim
+ * 122px strip; grid is 1 per row mobile, 2 tablet, 3 desktop.
+ * Non-electricity providers (no landmark) get the same strip in
+ * their brand gradient so every category tab stays uniform.
  */
 export function CompanyIdentityCard({
   provider,
   onOpen,
 }: CompanyIdentityCardProps) {
   const identity = getProviderIdentity(provider);
-  const caption = identity.scopeLabel;
+  const landmark = DISCO_LANDMARKS[provider.id];
+  const caption =
+    provider.id === "tesco" ? "Tribal Districts" : identity.scopeLabel;
+  const gradient =
+    landmark?.gradient ??
+    `linear-gradient(100deg, ${identity.brandColor}, ${withAlpha(identity.brandColor, "b3")} 55%, #e8a33d)`;
 
   return (
     <button
       type="button"
       onClick={() => onOpen(provider.id)}
-      className="group disco-card aspect-square sm:aspect-auto min-h-[150px] sm:min-h-[180px] flex flex-col overflow-hidden rounded-[12px] bg-surface border border-slate-200/80 shadow-oneui hover:border-oneui text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui"
+      aria-label={`Check ${provider.name} bill${caption ? ` — ${caption}` : ""}`}
+      className="group disco-card relative flex h-[122px] w-full items-center overflow-hidden rounded-[20px] px-4 sm:px-5 text-left text-white shadow-[0_14px_30px_rgba(16,45,28,0.18)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oneui focus-visible:ring-offset-2"
+      style={{ background: gradient }}
     >
-      <div
-        className="relative flex h-[52%] sm:h-auto sm:aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden"
+      {/* Left scrim so name/city stay legible over the landmark */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0"
         style={{
-          // Understated radial wash in the brand tint — the logo pops
-          // without the zone shouting. Faint inner top highlight for
-          // crisp spatial depth.
-          background: `radial-gradient(circle at 50% 38%, ${withAlpha(identity.brandColor, "16")}, ${withAlpha(identity.brandColor, "07")} 55%, transparent 78%)`,
-          boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.6)",
+          background:
+            "linear-gradient(90deg, rgba(6,30,18,0.55), rgba(6,30,18,0.08) 55%, transparent)",
         }}
-      >
-        <ProviderLogo
-          provider={provider}
-          size={76}
-          alt={`${provider.name} logo`}
-          elevated
-          className="scale-[0.58] sm:scale-100"
+      />
+      {/* Dusk sun */}
+      <span
+        aria-hidden="true"
+        className="absolute right-[54px] top-[14px] h-[34px] w-[34px] rounded-full"
+        style={{
+          background: "radial-gradient(circle,#ffe9a8,#f6b73c)",
+          boxShadow: "0 0 34px 12px rgba(246,183,60,0.45)",
+        }}
+      />
+      {landmark ? (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 right-0 h-[122px] w-[196px] sm:w-[220px]"
+          dangerouslySetInnerHTML={{ __html: landmark.svg }}
         />
-      </div>
-      <div className="flex-1 px-2 py-2 sm:px-3 sm:py-3">
-        <div className="truncate font-display text-sm font-bold text-[#111827] dark:text-ink group-hover:text-oneui-teal-text transition-colors sm:font-bold sm:text-ink">
+      ) : (
+        /* Generic dusk skyline for non-electricity providers */
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 320 122"
+          className="absolute bottom-0 right-0 h-[122px] w-[196px] sm:w-[220px]"
+        >
+          <g fill="#0e2418" opacity="0.85">
+            <path d="M120 122V78h26v44zM152 122V58h30v64zM188 122V84h24v38zM218 122V46h32v76zM256 122V70h28v52zM288 122V90h32v32z" />
+            <path d="M164 58l3-14 3 14zM231 46l3-16 3 16z" />
+          </g>
+          <g fill="#ffe9a8">
+            <rect x="160" y="70" width="5" height="7" />
+            <rect x="170" y="84" width="5" height="7" />
+            <rect x="228" y="60" width="5" height="7" />
+            <rect x="238" y="76" width="5" height="7" />
+            <rect x="266" y="84" width="5" height="7" />
+          </g>
+        </svg>
+      )}
+      <ProviderLogo
+        provider={provider}
+        size={54}
+        alt={`${provider.name} logo`}
+        elevated
+        className="relative z-[2] ring-[3px] ring-[rgba(245,197,66,0.9)]"
+      />
+      <span className="relative z-[2] ml-3.5 min-w-0">
+        <span className="block truncate font-display text-[20px] font-extrabold leading-tight tracking-[0.01em] [text-shadow:0_2px_8px_rgba(0,0,0,0.35)]">
           {provider.name}
-        </div>
+        </span>
         {caption && (
-          <div className="mt-0.5 text-[11px] text-[#4B5563] dark:text-ink-3 line-clamp-1 sm:text-ink-3">
+          <span className="mt-0.5 block truncate text-[13px] opacity-95">
             {caption}
-          </div>
+          </span>
         )}
-        <div className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-oneui-teal-text sm:text-[12.5px]">
+        <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-extrabold text-[#0b3d20] shadow-[0_8px_18px_rgba(0,0,0,0.22)]">
           Check bill
           <ArrowRight
             className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
             aria-hidden="true"
           />
-        </div>
-      </div>
+        </span>
+      </span>
+      {landmark && (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-[7px] right-2.5 z-[3] max-w-[46%] truncate rounded-full bg-[rgba(8,28,16,0.55)] px-2 py-[3px] text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#ffe9a8]"
+        >
+          {landmark.caption}
+        </span>
+      )}
     </button>
   );
 }

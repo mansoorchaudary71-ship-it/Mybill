@@ -1004,7 +1004,9 @@ export function HomeView({
           })}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(158px,1fr))]">
+        {/* H1 landmark strips (user 2026-12-16): 1 per row mobile,
+            2 tablet, 3 desktop */}
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           {categoryProviders.map((provider) => (
             <CompanyIdentityCard
               key={provider.id}
