@@ -40,6 +40,7 @@ import {
   type SavedRef,
 } from "../utils/billStorage";
 import { CompanyIdentityCard, ProviderLogo } from "./ProviderIdentity";
+import { TelecomCompanies } from "./TelecomCompanies";
 // HubSearch is lazy: its code (and the search index it loads on first
 // use) stays out of the client main chunk. The Suspense fallback mirrors
 // the search bar, so the prerendered home page still shows it.
@@ -695,6 +696,7 @@ export function HomeView({
   );
 
   const providerById = (id: string) => PROVIDERS.find((p) => p.id === id);
+  const [telecomOpen, setTelecomOpen] = useState(false);
 
   // Saved bills from before the site became electricity-only may name a
   // company that no longer exists — never render those cards.
@@ -977,10 +979,12 @@ export function HomeView({
         {/* Telecommunications Companies — M1 Final dark tab (user
             2026-12-16), full width below the DISCO grid, no company
             names on the tab; opens the existing telecom/internet hub. */}
-        <a
-          href={toHref("/internet-bills/")}
+        <button
+          type="button"
+          onClick={() => setTelecomOpen((v) => !v)}
+          aria-expanded={telecomOpen}
           aria-label="Telecommunications Companies — mobile, internet and fibre bills"
-          className="group relative mt-4 flex h-[148px] items-center gap-3 overflow-hidden rounded-[22px] border border-[#f5c542]/40 p-4 text-white shadow-[0_20px_42px_rgba(0,0,0,0.5)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:p-6"
+          className="group relative mt-4 flex h-[148px] w-full items-center gap-3 overflow-hidden rounded-[22px] border border-[#f5c542]/40 p-4 text-left text-white shadow-[0_20px_42px_rgba(0,0,0,0.5)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:p-6"
           style={{
             background:
               "radial-gradient(90% 180% at 92% -10%, #0d3a4a 0%, transparent 55%), linear-gradient(115deg, #020d07, #07281c 55%, #04101f)",
@@ -1094,9 +1098,15 @@ export function HomeView({
             </span>
           </span>
           <span className="relative z-[3] ml-auto flex-none rounded-full bg-gradient-to-r from-[#ffe27a] via-[#f5c542] to-[#e8a812] px-3 py-2 text-[12.5px] font-extrabold text-[#231a00] shadow-[0_10px_24px_rgba(232,168,18,0.4)] transition-transform group-hover:translate-x-0.5 sm:px-[17px] sm:py-[11px]">
-            Open →
+            {telecomOpen ? "Close ↑" : "View companies ↓"}
           </span>
-        </a>
+        </button>
+        {telecomOpen && (
+          <div className="mt-4 rounded-[22px] border border-line bg-surface p-4 sm:p-5">
+            <TelecomCompanies />
+            <a href={toHref("/internet-bills/")} className="mt-4 inline-flex text-[13px] font-bold text-teal-700 dark:text-teal-300">Open Telecommunications Companies hub →</a>
+          </div>
+        )}
       </section>
 
 

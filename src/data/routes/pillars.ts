@@ -36,6 +36,7 @@ import type { ContentBlock, RouteRecord } from "../../router/routes";
 import { SITE_URL, toHref, useRouteLocation } from "../../router/router";
 import { getRoute } from "../../router/routes";
 import { ContentBlocks } from "../../components/ContentBlocks";
+import { TelecomCompanies } from "../../components/TelecomCompanies";
 
 const HUBS = [
   { path: "/electricity-bills/", label: "Electricity Bills" },
@@ -230,16 +231,15 @@ const HUB_LINKS: Record<string, HubLink[]> = {
     },
   ],
   "/internet-bills/": [
-    {
-      label: "PTCL bill",
-      note: "How to check and helpline 1218.",
-      href: "/ptcl-bill/",
-    },
-    {
-      label: "Nayatel bill",
-      note: "How to check and helpline 1441.",
-      href: "/nayatel-bill/",
-    },
+    { label: "Jazz bill", note: "Postpaid bill check and helpline 111.", href: "/jazz-bill/" },
+    { label: "Ufone bill", note: "Postpaid bill check and helpline 333.", href: "/ufone-bill/" },
+    { label: "Telenor bill", note: "Postpaid bill check and helpline 345.", href: "/telenor-bill/" },
+    { label: "Zong bill", note: "Postpaid bill check and helpline 310.", href: "/zong-bill/" },
+    { label: "PTCL bill", note: "How to check and helpline 1218.", href: "/ptcl-bill/" },
+    { label: "Nayatel bill", note: "How to check and helpline 1441.", href: "/nayatel-bill/" },
+    { label: "StormFiber bill", note: "How to check on the official portal.", href: "/stormfiber-bill/" },
+    { label: "Transworld bill", note: "How to check and helpline 1837.", href: "/transworld-bill/" },
+    { label: "WorldCall bill", note: "How to check and helpline 111-111-965.", href: "/worldcall-bill/" },
   ],
   "/suthra-punjab/": [
     {
@@ -296,7 +296,7 @@ const LINK_HEADINGS: Record<string, string> = {
   "/electricity-bills/": "Check a DISCO bill — tools and guides",
   "/gas-bills/": "SNGPL & SSGC bill pages",
   "/water-bills/": "Water bill pages by city",
-  "/internet-bills/": "Internet bill pages",
+  "/internet-bills/": "Telecommunications Companies",
   "/suthra-punjab/": "Suthra Punjab — bill check, tools and help",
   "/vehicle-challan/": "Vehicle and e-challan checks",
 };
@@ -341,7 +341,9 @@ function HubPage(): ReactElement {
           { className: "text-lg font-semibold text-ink" },
           LINK_HEADINGS[route.path] ?? "Where to check",
         ),
-        createElement(
+        route.path === "/internet-bills/"
+          ? createElement(TelecomCompanies)
+          : createElement(
           "div",
           { className: "grid gap-3 sm:grid-cols-2" },
           links.map((l) =>
