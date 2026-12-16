@@ -22,7 +22,6 @@ import {
 import {
   FETCH_PROVIDERS,
   PROVIDERS,
-  ProviderCategory,
   ProviderInfo,
   formatPKR,
   getProviderIdentity,
@@ -688,30 +687,12 @@ export function HomeView({
   trackedBills,
   recentRefs,
 }: HomeViewProps) {
-  // Provider grid: every company in the registry, filtered by the
-  // category tabs below. DISCOs fetch the bill in-site; every other
-  // provider hands off to its own verified portal from its page.
-  const [providerTab, setProviderTab] = useState<"all" | ProviderCategory>(
-    "all",
+  // Provider grid (user 2026-12-16): electricity only — the 11 DISCOs
+  // + K-Electric. WASA/province/other utility cards removed from this
+  // grid; their pages and the portal section below are untouched.
+  const categoryProviders: ProviderInfo[] = PROVIDERS.filter(
+    (p) => p.category === "electricity",
   );
-  const PROVIDER_TABS: Array<{
-    key: "all" | ProviderCategory;
-    label: string;
-  }> = [
-    { key: "all", label: "All Utilities" },
-    { key: "electricity", label: "Electricity" },
-    { key: "gas", label: "Gas" },
-    { key: "water", label: "Water & WASA" },
-    { key: "internet", label: "Telecom & Internet" },
-    { key: "cellular", label: "Cellular" },
-    { key: "sanitation", label: "Sanitation" },
-    { key: "vehicle", label: "Vehicle Record" },
-    { key: "challan", label: "Traffic e-Challan" },
-  ];
-  const categoryProviders: ProviderInfo[] =
-    providerTab === "all"
-      ? PROVIDERS
-      : PROVIDERS.filter((p) => p.category === providerTab);
 
   const providerById = (id: string) => PROVIDERS.find((p) => p.id === id);
 
@@ -964,12 +945,12 @@ export function HomeView({
       {/* Saved reference numbers — label a number once, one-tap lookup after */}
       <SavedRefsBar trackedBills={visibleTrackedBills} onOpenProvider={onOpenProvider} />
 
-      {/* 2. All providers — category filter tabs above the grid */}
-      <section id="providers" aria-label="All providers" className="scroll-mt-20">
+      {/* 2. Electricity providers — DISCOs + K-Electric only */}
+      <section id="providers" aria-label="Electricity providers" className="scroll-mt-20">
         <div className="flex items-baseline justify-between gap-3 mx-1 mb-[14px]">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">
-              All providers
+              Electricity providers
             </h2>
             <p className="text-[13.5px] font-normal text-ink-3 mt-0.5">
               Tap a provider to check its bill
@@ -980,29 +961,6 @@ export function HomeView({
           </span>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter providers by category"
-          className="flex gap-2.5 overflow-x-auto py-1 mb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {PROVIDER_TABS.map((tab) => {
-            const active = tab.key === providerTab;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setProviderTab(tab.key)}
-                className={`bbb-tab flex-none inline-flex items-center gap-1.5 whitespace-nowrap ${
-                  active ? "bbb-tab-active" : ""
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
 
         {/* H1 landmark strips (user 2026-12-16): 1 per row mobile,
             2 tablet, 3 desktop */}
