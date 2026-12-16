@@ -984,7 +984,7 @@ export function HomeView({
           onClick={() => setTelecomOpen((v) => !v)}
           aria-expanded={telecomOpen}
           aria-label="Telecommunications Companies — mobile, internet and fibre bills"
-          className="group relative mt-4 flex h-[172px] w-full items-center gap-3 overflow-hidden rounded-[22px] border border-[#bae6fd] p-4 text-left text-[#082f49] shadow-[0_16px_36px_rgba(2,132,199,0.14)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:p-6"
+          className="group relative mt-10 flex h-[172px] w-full items-center gap-3 overflow-hidden rounded-[22px] border border-[#bae6fd] p-4 text-left text-[#082f49] shadow-[0_16px_36px_rgba(2,132,199,0.14)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:p-6"
           style={{
             background:
               "linear-gradient(180deg, #e0f2fe, #f0f9ff 65%, #ffffff)",
