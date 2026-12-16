@@ -1290,3 +1290,37 @@ hr { border-color: rgba(15, 23, 42, 0.07); }
 }
 .dark .inst-4c-wm { color: #f3d27a; opacity: .07; }
 @media (prefers-reduced-motion: reduce) { .inst-4c-rail { transition: none; } }
+
+/* Telecommunications Companies tab — refined signal glare (user 2026-12-16).
+   Slow soft sweep + packets on trails + radiating arcs; transform/opacity
+   only, zero layout shift. Reduced motion = clean static M1 tab. */
+.telecom-glare { position: absolute; top: -50%; bottom: -50%; left: 0; width: 48%; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, transparent 0%, rgba(34,211,238,.045) 28%, rgba(255,255,255,.13) 48%, rgba(245,197,66,.09) 60%, transparent 100%);
+  filter: blur(16px); transform: translateX(-150%) skewX(-10deg);
+  animation: telecom-glare-sweep 8s cubic-bezier(.4,0,.2,1) infinite; }
+.telecom-glare-second { width: 24%; animation-delay: 1.1s;
+  background: linear-gradient(100deg, transparent, rgba(46,230,168,.11) 50%, transparent); }
+@keyframes telecom-glare-sweep {
+  0% { transform: translateX(-155%) skewX(-10deg); opacity: 0; }
+  12% { opacity: 1; }
+  52% { transform: translateX(330%) skewX(-10deg); opacity: 1; }
+  62%, 100% { transform: translateX(355%) skewX(-10deg); opacity: 0; } }
+.telecom-pulse { opacity: .82; filter: drop-shadow(0 0 9px currentColor); }
+.telecom-arc { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
+  animation: telecom-arc-out 5.4s cubic-bezier(.25,.6,.35,1) infinite; }
+.telecom-arc-2 { animation-delay: 1.8s; }
+.telecom-arc-3 { animation-delay: 3.6s; }
+@keyframes telecom-arc-out {
+  0% { opacity: 0; transform: scale(.6); }
+  28% { opacity: .5; }
+  72% { opacity: .22; }
+  100% { opacity: 0; transform: scale(1.22); } }
+.telecom-beacon { animation: telecom-beacon-breathe 3.4s ease-in-out infinite; }
+@keyframes telecom-beacon-breathe { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
+.telecom-trail-glow { animation: telecom-trail-breathe 8s ease-in-out infinite; }
+@keyframes telecom-trail-breathe { 0%, 100% { opacity: .72; } 42% { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) {
+  .telecom-glare, .telecom-arc, .telecom-beacon, .telecom-trail-glow { animation: none !important; }
+  .telecom-glare, .telecom-pulse { display: none; }
+  .telecom-arc { opacity: .5; transform: none; }
+}
