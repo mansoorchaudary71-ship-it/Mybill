@@ -976,7 +976,7 @@ export function HomeView({
           ))}
         </div>
 
-        {/* Telecommunications Companies — M1 Final dark tab (user
+        {/* Telecommunications Companies — L7 White Bento Signal light tab (user
             2026-12-16), full width below the DISCO grid, no company
             names on the tab; opens the existing telecom/internet hub. */}
         <button
@@ -984,10 +984,10 @@ export function HomeView({
           onClick={() => setTelecomOpen((v) => !v)}
           aria-expanded={telecomOpen}
           aria-label="Telecommunications Companies — mobile, internet and fibre bills"
-          className="group relative mt-4 flex h-[148px] w-full items-center gap-3 overflow-hidden rounded-[22px] border border-[#f5c542]/40 p-4 text-left text-white shadow-[0_20px_42px_rgba(0,0,0,0.5)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:p-6"
+          className="group relative mt-4 flex h-[148px] w-full items-center gap-3 overflow-hidden rounded-[22px] border border-[#e7e7e9] p-4 text-left text-[#0d0c22] shadow-[0_10px_28px_rgba(13,12,34,0.07)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:p-6"
           style={{
             background:
-              "radial-gradient(90% 180% at 92% -10%, #0d3a4a 0%, transparent 55%), linear-gradient(115deg, #020d07, #07281c 55%, #04101f)",
+              "linear-gradient(115deg, #ffffff, #f8fafc)",
           }}
         >
           <svg
@@ -1005,67 +1005,67 @@ export function HomeView({
                 </feMerge>
               </filter>
             </defs>
-            <g fill="#a5f3fc">
+            <g fill="#cbd5e1">
               <circle cx="90" cy="18" r="1.4" />
               <circle cx="210" cy="11" r="1.2" />
               <circle cx="310" cy="20" r="1.5" />
               <circle cx="470" cy="14" r="1.2" />
             </g>
             <g className="telecom-trail-glow" fill="none" strokeLinecap="round" filter="url(#telecom-glow)">
-              <path d="M-10 124 C150 46,300 154,510 50" stroke="#f5c542" strokeWidth="2.8" opacity=".95" />
-              <path d="M-10 140 C180 84,340 164,510 86" stroke="#ffe27a" strokeWidth="2.2" opacity=".7" />
-              <path d="M-10 106 C140 24,300 128,510 28" stroke="#2ee6a8" strokeWidth="1.6" opacity=".45" />
+              <path d="M-10 124 C150 46,300 154,510 50" stroke="#0e6b34" strokeWidth="2.4" opacity=".8" />
+              <path d="M-10 140 C180 84,340 164,510 86" stroke="#f59e0b" strokeWidth="2" opacity=".75" />
+              <path d="M-10 106 C140 24,300 128,510 28" stroke="#0e6b34" strokeWidth="1.6" opacity=".55" />
             </g>
             {/* Signal packets gliding along the fibre trails (refined
                 glare demo 2026-12-16); hidden under reduced motion. */}
-            <circle className="telecom-pulse" r="3" fill="#ffe27a" color="#f5c542">
+            <circle className="telecom-pulse" r="3" fill="#0e6b34" color="#0e6b34">
               <animateMotion dur="7.6s" repeatCount="indefinite" path="M-10 124 C150 46,300 154,510 50" />
               <animate attributeName="opacity" values="0;.85;.85;0" keyTimes="0;.14;.86;1" dur="7.6s" repeatCount="indefinite" />
             </circle>
-            <circle className="telecom-pulse" r="2.4" fill="#a7f3d0" color="#2ee6a8">
+            <circle className="telecom-pulse" r="2.4" fill="#f59e0b" color="#d97706">
               <animateMotion dur="7.6s" begin="2.4s" repeatCount="indefinite" path="M-10 140 C180 84,340 164,510 86" />
               <animate attributeName="opacity" begin="2.4s" values="0;.85;.85;0" keyTimes="0;.14;.86;1" dur="7.6s" repeatCount="indefinite" />
             </circle>
-            <circle className="telecom-pulse" r="2.5" fill="#a5f3fc" color="#22d3ee">
+            <circle className="telecom-pulse" r="2.5" fill="#0899bd" color="#0899bd">
               <animateMotion dur="6.4s" begin="1.6s" repeatCount="indefinite" path="M-10 106 C140 24,300 128,510 28" />
               <animate attributeName="opacity" begin="1.6s" values="0;.85;.85;0" keyTimes="0;.14;.86;1" dur="6.4s" repeatCount="indefinite" />
             </circle>
-            <circle className="telecom-pulse" r="2.2" fill="#ffe27a" color="#f5c542">
+            <circle className="telecom-pulse" r="2.2" fill="#0e6b34" color="#0e6b34">
               <animateMotion dur="7.6s" begin="4.6s" repeatCount="indefinite" path="M-10 124 C150 46,300 154,510 50" />
               <animate attributeName="opacity" begin="4.6s" values="0;.85;.85;0" keyTimes="0;.14;.86;1" dur="7.6s" repeatCount="indefinite" />
             </circle>
-            <g fill="#010806">
+            <g fill="#eef2f7">
               <rect x="272" y="96" width="36" height="52" />
               <rect x="314" y="108" width="26" height="40" />
               <rect x="446" y="84" width="40" height="64" />
               <rect x="0" y="126" width="500" height="22" />
             </g>
-            <g fill="#67e8f9">
+            <g fill="#cbd5e1">
               <rect x="282" y="106" width="5" height="6" />
               <rect x="294" y="120" width="5" height="6" />
               <rect x="456" y="96" width="5" height="6" />
               <rect x="470" y="112" width="5" height="6" />
               <rect x="456" y="124" width="5" height="6" />
             </g>
-            <g fill="#ffe27a">
+            <g fill="#fde68a">
               <rect x="322" y="118" width="4" height="5" />
               <rect x="282" y="134" width="4" height="5" />
             </g>
-            <g fill="none" stroke="#000" strokeWidth="4.2" strokeLinecap="round">
+            <g fill="none" stroke="#0d0c22" strokeWidth="3.2" strokeLinecap="round">
               <path d="M392 148 L412 54 L432 148 M398 118 H426 M403 90 H421 M407 66 H417 M398 118 L421 90 M426 118 L403 90" />
             </g>
-            <circle className="telecom-beacon" cx="412" cy="49" r="5.5" fill="#22d3ee" filter="url(#telecom-glow)" />
+            <circle className="telecom-beacon" cx="412" cy="49" r="5.5" fill="#f59e0b" filter="url(#telecom-glow)" />
             <g fill="none" strokeLinecap="round" filter="url(#telecom-glow)">
               <path className="telecom-arc" d="M392 34a28 28 0 0 1 40 0" stroke="#22d3ee" strokeWidth="1.6" />
-              <path className="telecom-arc telecom-arc-2" d="M380 20a45 45 0 0 1 64 0" stroke="#2ee6a8" strokeWidth="1.6" />
-              <path className="telecom-arc telecom-arc-3" d="M368 6a62 62 0 0 1 88 0" stroke="#f5c542" strokeWidth="1.6" />
+              <path className="telecom-arc telecom-arc-2" d="M380 20a45 45 0 0 1 64 0" stroke="#f59e0b" strokeWidth="1.6" />
+              <path className="telecom-arc telecom-arc-3" d="M368 6a62 62 0 0 1 88 0" stroke="#0899bd" strokeWidth="1.6" />
             </g>
           </svg>
           <span
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(2,13,7,.78), rgba(2,13,7,.34) 52%, transparent 76%)",
+                "linear-gradient(90deg, rgba(255,255,255,.88), rgba(255,255,255,.45) 52%, transparent 76%)",
             }}
             aria-hidden="true"
           />
@@ -1073,31 +1073,31 @@ export function HomeView({
               soft band + mint echo; off under reduced motion). */}
           <span className="telecom-glare" aria-hidden="true" />
           <span className="telecom-glare telecom-glare-second" aria-hidden="true" />
-          <span className="relative z-[3] grid h-[52px] w-[52px] flex-none place-items-center rounded-[16px] border border-[#22d3ee]/55 bg-[#22d3ee]/10 shadow-[0_10px_24px_rgba(0,0,0,0.4)] sm:h-[60px] sm:w-[60px] sm:rounded-[19px]">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <span className="relative z-[3] grid h-[52px] w-[52px] flex-none place-items-center rounded-[16px] border border-[#e7e7e9] bg-white shadow-[0_4px_12px_rgba(0,0,0,0.06)] sm:h-[60px] sm:w-[60px] sm:rounded-[19px]">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0e6b34" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M12 21 8 8h8l-4 13M9.4 14h5.2M10.4 10.5h3.2" />
               <path d="M5.5 5.5a9 9 0 0 1 13 0" />
             </svg>
           </span>
-          <span className="relative z-[3] min-w-0 [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]">
-            <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#2ee6a8]">
+          <span className="relative z-[3] min-w-0 ">
+            <span className="mb-1 block whitespace-nowrap text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#6e6d7a]">
               Check bill · Free
             </span>
-            <span className="block text-[17px] font-bold leading-[1.12] tracking-[-0.02em] sm:text-[23px]">
+            <span className="block text-[15px] sm:text-[23px] font-bold leading-[1.12] tracking-[-0.02em]">
               Telecommunications Companies
             </span>
             <span className="mt-2.5 flex flex-nowrap gap-1.5">
               {["Mobile", "Internet", "Fibre"].map((chip) => (
                 <span
                   key={chip}
-                  className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[10px] sm:px-2.5 sm:text-[10.5px] font-bold text-[#e8f3ec]"
+                  className="rounded-[12px] border border-[#e7e7e9] bg-white px-2.5 py-2 text-[10px] sm:px-3 sm:text-[10.5px] font-bold text-[#0d0c22] shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
                 >
                   {chip}
                 </span>
               ))}
             </span>
           </span>
-          <span className="relative z-[3] ml-auto flex-none rounded-full bg-gradient-to-r from-[#ffe27a] via-[#f5c542] to-[#e8a812] px-3 py-2 text-[12.5px] font-extrabold text-[#231a00] shadow-[0_10px_24px_rgba(232,168,18,0.4)] transition-transform group-hover:translate-x-0.5 sm:px-[17px] sm:py-[11px]">
+          <span className="relative z-[3] ml-auto flex-none rounded-full bg-[#0e6b34] whitespace-nowrap px-2.5 py-2 text-[11px] sm:text-[12.5px] font-extrabold text-white shadow-[0_8px_18px_rgba(14,107,52,0.3)] transition-transform group-hover:translate-x-0.5 sm:px-[17px] sm:py-[11px]">
             {telecomOpen ? "Close ↑" : "View companies ↓"}
           </span>
         </button>
