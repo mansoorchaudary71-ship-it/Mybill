@@ -78,7 +78,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "tax",
     mode: "B",
-    keywords: "SECP company search name eServices incorporation CRO registration",
+    keywords: "secp name reservation online, secp company incorporation eservices, secp company verification, secp annual return form a, secp director search, secp company name search",
   },
   {
     name: "RAAST — Instant Payments (SBP)",
@@ -118,7 +118,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "transport",
     mode: "B",
-    keywords: "NHMP motorway police challan travel advisory fog 130",
+    keywords: "motorway police challan payment, nhmp travel advisory, motorway speed limit pakistan, motorway police complaint, nhmp fine check, nhmp motorway police helpline",
   },
   {
     name: "Pakistan Railways — e-Ticket & Train Status",
@@ -350,7 +350,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "complaints",
     mode: "B",
-    keywords: "NEPRA electricity complaint DISCO 15 working days consumer affairs",
+    keywords: "nepra complaint online, overbilling complaint pakistan, nepra asaan approach app, electricity meter complaint, nepra tariff fuel adjustment, nepra electricity complaint",
   },
   {
     name: "OGRA — Gas Consumer Complaint",
@@ -411,7 +411,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "Board of Revenue Punjab BoR PLRA revenue court",
+    keywords: "bor punjab, senior member board of revenue, punjab revenue department, board of revenue appeal, plra vs board of revenue, board of revenue punjab",
   },
   {
     name: "e-Stamping Punjab — Challan 32-A",
@@ -431,7 +431,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "LDA Lahore approved illegal scheme housing society check",
+    keywords: "lda illegal schemes list, lda lahore scheme approval check, is this society lda approved, lda building approval, lda plot transfer, lda approved housing schemes lahore",
   },
   {
     name: "FDA — Approved & Illegal Schemes Check",
@@ -451,7 +451,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "land",
     mode: "B",
-    keywords: "RDA Rawalpindi approved illegal scheme housing society check",
+    keywords: "rda illegal housing societies, rawalpindi housing society approval check, is this society rda approved, rda plot transfer, rda noc check, rda approved housing schemes rawalpindi",
   },
   {
     name: "MDA — Approved & Illegal Schemes Check",
@@ -491,7 +491,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "tax",
     mode: "B",
-    keywords: "e-Pay Punjab PSID token tax challan property tax payment",
+    keywords: "epay punjab token tax, epay punjab traffic challan pay, epay punjab property tax, generate psid punjab, epay punjab receipt verify, epay punjab psid challan",
   },
   {
     name: "DLIMS Punjab — Driving Licence Verification",
@@ -1023,7 +1023,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "tax",
     mode: "B",
-    keywords: "PRA e-PRA Punjab sales tax PSTRN PSID 16 percent e-filing",
+    keywords: "pra registration online, punjab sales tax return, pra challan psid, pra withholding services, e.pra.punjab.gov.pk login, pra punjab sales tax e filing",
   },
 // ---------- Sindh — 29 ----------
   {
@@ -1054,7 +1054,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "transport",
     mode: "B",
-    keywords: "Sindh e-challan TRACS CTPL traffic fine Karachi 1915",
+    keywords: "tracs sindh e challan, karachi e challan check by vehicle number, sindh police e ticket payment, tracs challan dispute, sindh traffic fine list, sindh e challan check online",
   },
   {
     name: "Driving Licence Sindh — Verification",
@@ -1064,7 +1064,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "transport",
     mode: "B",
-    keywords: "DLS Sindh driving licence verify CNIC track",
+    keywords: "dls sindh licence verification by cnic, driving license sindh online check, sindh learner licence online, dls licence renewal, sindh international driving permit, sindh driving licence verification",
   },
   {
     name: "e-Pay Sindh — Government Payments",
@@ -1074,7 +1074,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "tax",
     mode: "B",
-    keywords: "e-Pay Sindh epay GoS PSID vehicle property tax 1LINK",
+    keywords: "e-pay sindh online payment, sindh government tax pay online, epay gos psid, sindh challan verify receipt, epay sindh vs epay punjab, epay sindh challan payment",
   },
   {
     name: "SPSC — Jobs, Apply & Results",
@@ -1236,7 +1236,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "scholarships",
     mode: "B",
-    keywords: "SEF Sindh scholarship SSESP apply Sindh Education Foundation",
+    keywords: "sindh school education scholarship program, sef scholarship application 2026-27, ssesp eligibility sindh students, sef scholarship merit list, scholarship@sef.org.pk, sef sindh scholarship ssesp apply",
   },
   {
     name: "Sindh Zakat — Guzara Allowance",
@@ -1276,7 +1276,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "tax",
     mode: "B",
-    keywords: "SRB Sindh sales tax e-filing SST-03 PSID NTN",
+    keywords: "srb registration sntn, sindh sales tax return online, srb challan psid, srb withholding tax services, sindh revenue board login, srb sindh sales tax e filing",
   },
   {
     name: "Karachi Development Authority — Complaint",
@@ -1367,7 +1367,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "transport",
     mode: "B",
-    keywords: "KP Excise vehicle verification token tax Zama",
+    keywords: "kpk vehicle verification by registration number, kp excise vehicle record check, mtmis kpk verification, kp token tax check, vehicle transfer kpk excise, kp vehicle verification online",
   },
   {
     name: "KP Traffic Police — e-Challan Verification",
@@ -1377,7 +1377,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "transport",
     mode: "B",
-    keywords: "KP e-challan Peshawar traffic police challan verification 1915",
+    keywords: "peshawar traffic challan verification, kpk e challan by vehicle number, kp traffic fine codes, ptpkp challan verification, kp challan payment, kp e challan check online",
   },
   {
     name: "KP Driving Licence Verification",
@@ -1609,7 +1609,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "kpk",
     category: "tax",
     mode: "B",
-    keywords: "KPRA sales tax e-filing KST-03 PSID NTN KNTN taxpayer search",
+    keywords: "kpra e-filing return, kpra registration kp, kpra challan payment, kp sales tax rate services, kpra withholding appeal, kpra sales tax on services",
   },
 // ---------- Balochistan — 20 ----------
   {
@@ -1640,7 +1640,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "transport",
     mode: "B",
-    keywords: "Balochistan Excise vehicle verification token tax PSID",
+    keywords: "excise balochistan vehicle check, quetta vehicle verification online, balochistan token tax check, vehicle transfer balochistan, mtmis balochistan, balochistan vehicle verification",
   },
   {
     name: "Quetta Traffic Police — Driving Licence Verification",
@@ -1650,7 +1650,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "transport",
     mode: "B",
-    keywords: "Quetta driving licence verification CNIC traffic police",
+    keywords: "balochistan driving licence verification by cnic, qtp licence verification, quetta learner permit, quetta permanent licence, duplicate driving licence quetta, quetta driving licence verification",
   },
   {
     name: "BPSC — Jobs, Apply & Results",
@@ -1780,7 +1780,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "tax",
     mode: "B",
-    keywords: "BRA Balochistan sales tax e-filing BST-03 PSID ATL taxpayer list",
+    keywords: "bra e-filing return, bst-01 registration balochistan, bra challan psid cpr, balochistan sales tax rate services, bra appeal audit, bra balochistan sales tax on services",
   },
   {
     name: "Quetta Development Authority — Housing Schemes",
@@ -1790,7 +1790,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "land",
     mode: "B",
-    keywords: "QDA Quetta housing schemes approved illegal Enclave balloting NOC",
+    keywords: "qda illegal schemes quetta, quetta development authority noc, quetta housing society approval check, qda under process schemes, qda plot verification, qda approved housing schemes quetta",
   },
   {
     name: "Gwadar Development Authority",
