@@ -607,6 +607,7 @@ const LAZY_ROUTE_GROUP_BY_PATH: Record<string, LazyRouteGroup> = {
   "/terms": "pages",
   "/disclaimer": "pages",
   "/cookie-policy": "pages",
+  "/methodology": "pages",
   "/tools/meter-reading-tracker": "tools",
   "/tools/electricity-bill-calculator": "tools",
   "/tools/net-metering-calculator": "tools",

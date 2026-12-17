@@ -2405,7 +2405,7 @@ export const routes: RouteRecord[] = [
   /* (verified from the portal's own page source, Dec 2026). Payment:  */
   /* PSID via e-Pay Punjab / banking / ATM / JazzCash / Easypaisa.     */
   /* Helpline 15 option 6 (PakWheels); genuine SMS only from 9915      */
-  /* (PSCA advisory Sep 2026). SMS 8119/9988 from the brief could NOT  */
+  /* (PSCA advisory Sep 2026). An SMS code from the brief could NOT   */
   /* be verified for e-challan (8119 is K-Electric's SMS) — not used.  */
   /* ---------------------------------------------------------------- */
   infoRoute({

@@ -1,0 +1,7 @@
+# MyBillPak does not currently authorise any seller to sell advertising
+# inventory on mybillpak.com. The placeholder record below is the ads.txt
+# specification's way of stating that no advertising system is authorised.
+# If advertising is enabled, this file will list the authorised seller
+# before any ad runs.
+placeholder.example.com, placeholder, DIRECT, placeholder
+OWNERDOMAIN=mybillpak.com

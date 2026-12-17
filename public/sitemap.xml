@@ -771,12 +771,15 @@
   </url>
   <url>
     <loc>https://mybillpak.com/about/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://mybillpak.com/contact/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://mybillpak.com/privacy-policy/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://mybillpak.com/terms/</loc>
@@ -786,6 +789,11 @@
   </url>
   <url>
     <loc>https://mybillpak.com/cookie-policy/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://mybillpak.com/methodology/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://mybillpak.com/tools/meter-reading-tracker/</loc>

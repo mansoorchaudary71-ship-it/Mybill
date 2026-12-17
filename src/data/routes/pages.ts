@@ -1,8 +1,8 @@
 /**
  * Site pages (Wave 2D): About, Contact, Privacy Policy, Terms of Use,
- * Disclaimer, Cookie Policy.
+ * Disclaimer, Cookie Policy, Methodology.
  *
- * 6 pages, all kind 'info', lookup 'informational'. Plain, honest
+ * 7 pages, all kind 'info', lookup 'informational'. Plain, honest
  * content: who runs MyBillPak, that it is independent and not affiliated
  * with PITC or any DISCO, how bills are fetched from the official
  * portal, that the security code is typed by the visitor (never solved
@@ -57,7 +57,7 @@ const ENTITY = {
 function FounderCard(): ReactElement {
   return createElement("section",{className:"bbb-panel rounded-[28px] border border-line bg-white dark:bg-surface p-6 sm:p-8 space-y-3"},
     createElement("h2",{className:"text-xl font-semibold text-ink"},"Founder & Editorial Transparency"),
-    createElement("p",{className:"text-[15px] leading-[1.7] text-ink-2"},`${ENTITY.founder} — Founder & Lead Operator, MyBillPak. 10 years of hands-on experience in Pakistani utility billing systems, civic/municipal portals and consumer digital e-services.`),
+    createElement("p",{className:"text-[15px] leading-[1.7] text-ink-2"},`${ENTITY.founder} — Founder & Lead Operator, MyBillPak.`),
     createElement("ul",{className:"text-[15px] leading-[1.7] text-ink-2 space-y-1"},
       createElement("li",null,`Address: ${ENTITY.address}`),
       createElement("li",null,`Call / WhatsApp: ${ENTITY.phoneDisplay} (${ENTITY.phoneIntl})`),
@@ -146,6 +146,12 @@ interface PageSpec {
   howTo?: { name: string; steps: string[] };
   /** Optional override for the sibling-pills section heading. */
   siblingHeading?: string;
+  /**
+   * Honest last-content-change date (YYYY-MM-DD). When set it is the
+   * sitemap <lastmod> and the JSON-LD dateModified; the page content
+   * must show the same date in words.
+   */
+  lastmod?: string;
 }
 
 const PAGE_SIBLINGS = [
@@ -156,6 +162,7 @@ const PAGE_SIBLINGS = [
   { label: "Disclaimer", href: "/disclaimer/" },
   { label: "Cookie Policy", href: "/cookie-policy/" },
   { label: "Help Center", href: "/help-center/" },
+  { label: "Methodology", href: "/methodology/" },
 ];
 
 /**
@@ -231,6 +238,7 @@ function pageRoute(spec: PageSpec): RouteRecord {
     canonical: `${SITE_URL}${spec.path}`,
     ogTitle: spec.title,
     ogDescription: spec.description,
+    ...(spec.lastmod ? { lastmod: spec.lastmod } : {}),
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -256,6 +264,7 @@ function pageRoute(spec: PageSpec): RouteRecord {
         name: spec.label,
         url: `${SITE_URL}${spec.path}`,
         description: spec.description,
+        ...(spec.lastmod ? { dateModified: spec.lastmod } : {}),
       },
       {
         "@context": "https://schema.org",
@@ -417,6 +426,7 @@ export const routes: RouteRecord[] = [
     description:
       "About MyBillPak, Pakistan’s independent utility bill and e-services directory by Muhammad Mansoor Haidar — free duplicate bill checks, no sign-up.",
     pageType: "AboutPage",
+    lastmod: "2026-12-17",
     howTo: {
       name: "How a DISCO bill check works, step by step",
       steps: [
@@ -450,10 +460,10 @@ export const routes: RouteRecord[] = [
           "Download it as a PDF, print it, or save the reference number for next month.",
         ],
       },
-      { type: "heading", level: 2, text: "10 Years of Industry Experience & Verification Standards" },
+      { type: "heading", level: 2, text: "Verification Standards" },
       {
         type: "paragraph",
-        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com), with 10 years of hands-on experience in Pakistani utility billing systems, civic/municipal portals and consumer digital e-services. Reference-number guides, tariff calculators and official portal links are verified against authoritative sources — PITC, DISCO, NEPRA, OGRA and provincial portal publications — before they are published, and corrected when a source changes.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com). Reference-number guides, tariff calculators and official portal links are verified against authoritative sources — PITC, DISCO, NEPRA, OGRA and provincial portal publications — before they are published, and corrected when a source changes.",
       },
       { type: "heading", level: 2, text: "Independent — not affiliated" },
       {
@@ -484,6 +494,11 @@ export const routes: RouteRecord[] = [
         caption: "Minar-e-Pakistan, Lahore. MyBillPak is built in Punjab, for bill-payers across Pakistan. Photo: Kamran Aslam, CC BY-SA 4.0, via Wikimedia Commons.",
         width: 900,
         height: 600,
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "This page was last updated on 17 December 2026.",
       },
       {
         type: "links",
@@ -518,6 +533,7 @@ export const routes: RouteRecord[] = [
     description:
       "Contact MyBillPak: call or WhatsApp 03409290101, email support@mybillpak.com, H3 Johar Town Lahore. Mon–Sat 9am–6pm PKT for support and corrections.",
     pageType: "ContactPage",
+    lastmod: "2026-12-17",
     siblingHeading: "More bills in this category — Contact MyBillPak",
     faq: [
       {
@@ -608,6 +624,11 @@ export const routes: RouteRecord[] = [
         height: 675,
       },
       {
+        type: "callout",
+        tone: "info",
+        text: "This page was last updated on 17 December 2026.",
+      },
+      {
         type: "links",
         items: [
           { label: "Email MyBillPak", href: "mailto:support@mybillpak.com" },
@@ -629,6 +650,7 @@ export const routes: RouteRecord[] = [
     description:
       "MyBillPak Privacy Policy: bill reference numbers and Saved Bills stay only in your browser. No server storage, no accounts, full cookie disclosure.",
     pageType: "WebPage",
+    lastmod: "2026-12-17",
     content: [
       { type: "heading", level: 2, text: "Privacy at a glance" },
       {
@@ -684,6 +706,16 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "MyBillPak does not currently run advertising or an analytics service, and sets no advertising cookies today. If Google AdSense or a similar ad network is enabled in future, Google and its partners may use cookies (including the DoubleClick DART cookie) to serve ads based on your visits to this and other sites; you will be able to opt out of personalised advertising in Google Ads Settings, and this policy and the Cookie Policy will be updated before any such change takes effect. Standard hosting server logs (GitHub Pages / Cloudflare) and Google Search Console aggregate search data may be used to keep the site working and measure search performance.",
       },
+      {
+        type: "richParagraph",
+        segments: [
+          {
+            text: "You can review and change how Google personalises ads for you, or turn personalised advertising off, at ",
+          },
+          { label: "Google Ads Settings (adssettings.google.com)", href: "https://adssettings.google.com" },
+          { text: "." },
+        ],
+      },
       { type: "heading", level: 2, text: "External Government & Utility Portals" },
       {
         type: "paragraph",
@@ -717,7 +749,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This policy was last updated in December 2026.",
+        text: "This policy was last updated on 17 December 2026.",
       },
       {
         type: "links",
@@ -927,6 +959,7 @@ export const routes: RouteRecord[] = [
     description:
       "MyBillPak Cookie Policy: essential local storage for Saved Bills and theme, analytics and advertising cookies explained, with clear/delete steps.",
     pageType: "WebPage",
+    lastmod: "2026-12-17",
     content: [
       { type: "heading", level: 2, text: "What Are Cookies & Local Storage" },
       {
@@ -958,6 +991,21 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "There are none through this site. MyBillPak sets no cookies, and no third party sets a tracking or advertising cookie through mybillpak.com. Bill images and styles load from bill.pitc.com.pk; fonts are self-hosted — those are plain file downloads, and MyBillPak does not use them to store anything about you.",
       },
+      { type: "heading", level: 2, text: "Advertising cookies and opting out" },
+      {
+        type: "paragraph",
+        text: "No advertising cookies are set through this site today, because MyBillPak does not currently run advertising. If an ad network such as Google AdSense is enabled in future, this policy will be updated before it takes effect, and the ads.txt file at mybillpak.com/ads.txt will list the authorised seller before any ad runs.",
+      },
+      {
+        type: "richParagraph",
+        segments: [
+          {
+            text: "You can review and change how Google personalises ads for you, or turn personalised advertising off, at ",
+          },
+          { label: "Google Ads Settings (adssettings.google.com)", href: "https://adssettings.google.com" },
+          { text: "." },
+        ],
+      },
       { type: "heading", level: 2, text: "How to Manage or Clear Cookies" },
       {
         type: "list",
@@ -981,7 +1029,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This policy was last updated in December 2026.",
+        text: "This policy was last updated on 17 December 2026.",
       },
       {
         type: "links",
@@ -990,6 +1038,130 @@ export const routes: RouteRecord[] = [
           { label: "Terms of Use", href: "/terms/" },
           { label: "About MyBillPak", href: "/about/" },
           { label: "Contact MyBillPak", href: "/contact/" },
+        ],
+      },
+    ],
+  }),
+  pageRoute({
+    path: "/methodology/",
+    label: "Methodology",
+    heading: "Methodology — How MyBillPak Checks Bills",
+    title: "Methodology — How MyBillPak Checks Bills",
+    description:
+      "How MyBillPak works: direct PITC bill checks for the 11 DISCOs with a security code you type yourself, official-portal handoffs for other utilities.",
+    pageType: "WebPage",
+    lastmod: "2026-12-17",
+    siblingHeading: "More bills in this category — Methodology",
+    faq: [
+      {
+        q: "Does MyBillPak solve the security code for me?",
+        a: "No. The 6-character security code is shown by the official PITC portal and you read and type it yourself. MyBillPak never solves, bypasses or guesses it.",
+      },
+      {
+        q: "Why do some bills open on another website?",
+        a: "Only the 11 electricity distribution companies served by the PITC portal are checked directly on this site. Every other utility is checked on its own official portal — this site prepares your ID and opens that portal, and never presents a made-up lookup as a real one.",
+      },
+      {
+        q: "What should I do if a figure on this site looks wrong?",
+        a: "Email support@mybillpak.com with the page address and the figure that looks wrong. The page is checked against the official source and corrected if the source says otherwise, and the page date is updated when a correction is made.",
+      },
+    ],
+    content: [
+      {
+        type: "paragraph",
+        text: "This page explains, in plain words, how a bill check on MyBillPak actually works, where the figures on this site come from, what the site cannot do, and how to report a mistake. MyBillPak is run by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call or WhatsApp +92 340 9290101, email support@mybillpak.com, Monday to Saturday, 9:00 AM to 6:00 PM PKT. It is independent: it is not run by, affiliated with, or endorsed by PITC, WAPDA, NEPRA, or any electricity, gas, water or telecom company.",
+      },
+      { type: "heading", level: 2, text: "Electricity bills: checked directly through the PITC portal" },
+      {
+        type: "paragraph",
+        text: "The 11 electricity distribution companies — IESCO, LESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO and TESCO — are checked directly on this site. Their bills are served by the official PITC portal at bill.pitc.com.pk, and MyBillPak fetches the bill from that portal when you ask for it. Nothing is stored on a server after the check: the reference number and security code are sent to the portal, the bill comes back to your browser, and that is the end of it.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Pick your electricity company and enter the 14-digit reference number printed on any previous bill, as digits only, without spaces.",
+          "The official PITC portal shows a 6-character security code (a CAPTCHA). You read those 6 characters and type them yourself.",
+          "Your reference number and the code you typed are sent to the PITC portal, and the live bill the portal returns is shown on this site, with print and download-PDF options.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "The security code is the portal's own lock, and it stays in place. MyBillPak never solves it, never bypasses it and never guesses it — if the code is typed wrong, the portal rejects the check and you type a fresh code, exactly as you would on the portal itself. The bill is shown exactly as the portal returns it: the amount, due date and units are the portal's figures, not figures worked out or adjusted by this site. If the portal cannot return a bill, this site shows nothing rather than inventing one.",
+      },
+      { type: "heading", level: 2, text: "Other utilities: handed off to the official portal" },
+      {
+        type: "paragraph",
+        text: "Every other service on this site works by portal handoff. That covers K-Electric, SNGPL and SSGC gas, the five WASA companies and KWSC Karachi for water, Suthra Punjab, internet providers such as PTCL, Nayatel, StormFiber, Transworld, WorldCall and Wi-Tribe, cellular postpaid bills for Jazz, Zong, Telenor and Ufone, and the traffic e-challan and vehicle verification pages. These utilities do not offer a public lookup this site can call, so MyBillPak does not pretend to check them here.",
+      },
+      {
+        type: "list",
+        items: [
+          "You type the consumer or account ID from your bill, and the site checks its format in your browser so a typing mistake is caught early.",
+          "If you ask, the ID is saved in your own browser for next month and copied to your clipboard.",
+          "The provider's own official portal opens in a new tab, and you check and pay the bill there, under that provider's own rules.",
+        ],
+      },
+      { type: "heading", level: 2, text: "How pages are checked before they are published" },
+      {
+        type: "paragraph",
+        text: "Guides, reference-number formats, helpline numbers, tariff figures and portal links are checked against the official source before they are published — PITC and DISCO publications for electricity, NEPRA for tariff and consumer rules, OGRA for gas, and the provincial and federal portals for government services. A fact that cannot be confirmed from an official source is left out, or the page says plainly to check the official portal, instead of printing a guessed number. When an official source changes, the page is corrected and its date is updated.",
+      },
+      { type: "heading", level: 2, text: "Calculators and estimates" },
+      {
+        type: "paragraph",
+        text: "The bill calculator, estimator, meter tracker and net metering tools work from the published tariff and the readings you enter. Their results are estimates to help you plan, not your bill. Fuel and quarterly adjustments, surcharges, taxes and the meter's actual reading can move the real total, and tariffs change by government notification. The bill issued by your utility is always the final word.",
+      },
+      { type: "heading", level: 2, text: "Limitations" },
+      {
+        type: "list",
+        items: [
+          "MyBillPak cannot change a bill amount, correct a meter reading, confirm a payment or speed up a complaint — only your utility can do that.",
+          "MyBillPak takes no payment. Bills are paid on the official portal, at a bank, or through JazzCash or Easypaisa.",
+          "A direct electricity check needs the 14-digit reference number and the 6-character security code typed by you. Without them, no bill can be fetched.",
+          "The official portals can be down, slow or late to update. When that happens this site cannot fix it, and a bill that the portal has not issued yet will not appear here.",
+          "Figures in guides can go out of date when a tariff or fee changes by notification. The date on each page shows when it was last checked and updated.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Corrections" },
+      {
+        type: "paragraph",
+        text: "If a figure, helpline number, link or step on this site looks wrong, email support@mybillpak.com with the page address, what the page says, and what you believe is correct. The page is checked against the official source; if the source confirms the mistake, the page is corrected and its last-updated date is changed. Never send a full reference number, a photo of a whole bill, passwords, bank details or a full CNIC number by email — the first few digits of a reference number are enough to describe a checker problem.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Does MyBillPak solve the security code for me?",
+            a: "No. The 6-character security code is shown by the official PITC portal and you read and type it yourself. MyBillPak never solves, bypasses or guesses it.",
+          },
+          {
+            q: "Why do some bills open on another website?",
+            a: "Only the 11 electricity distribution companies served by the PITC portal are checked directly on this site. Every other utility is checked on its own official portal — this site prepares your ID and opens that portal, and never presents a made-up lookup as a real one.",
+          },
+          {
+            q: "What should I do if a figure on this site looks wrong?",
+            a: "Email support@mybillpak.com with the page address and the figure that looks wrong. The page is checked against the official source and corrected if the source says otherwise, and the page date is updated when a correction is made.",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        tone: "info",
+        text: "This page was last updated on 17 December 2026.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "About MyBillPak", href: "/about/" },
+          { label: "Contact MyBillPak", href: "/contact/" },
+          { label: "Privacy Policy", href: "/privacy-policy/" },
+          { label: "Cookie Policy", href: "/cookie-policy/" },
+          { label: "Disclaimer", href: "/disclaimer/" },
+          {
+            label: "Official PITC bill portal",
+            href: "https://bill.pitc.com.pk",
+          },
         ],
       },
     ],

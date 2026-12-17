@@ -1050,8 +1050,8 @@ export const PROVIDERS: ProviderInfo[] = [
   // (traffic.islamabadpolice.gov.pk/Echallan), MTMIS guides + firewall
   // block (mtmis.excise.punjab.gov.pk — plate + registration date +
   // captcha), Sindh Excise official link (excise.gos.pk/online-services/
-  // vehicle-verification). SMS 8119/9988 from the brief could NOT be
-  // verified for e-challan (8119 is K-Electric's SMS) and are not used.
+  // vehicle-verification). An SMS code from the brief could NOT be
+  // verified for e-challan (8119 is K-Electric's SMS) and is not used.
   {
     id: 'punjab-echallan',
     name: 'Punjab e-Challan',
