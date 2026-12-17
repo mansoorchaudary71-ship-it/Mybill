@@ -38,7 +38,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "services",
     mode: "B",
-    keywords: "PTA DIRBS IMEI check mobile phone verify *#06# 8484 compliant",
+    keywords: "pta approved check, dirbs compliant meaning, imei verification pakistan, register imported phone pta, non-compliant device pakistan, pta dirbs, dirbs pta gov pk, pta dirbs login, pta dirbs registration online, pta dirbs imei check",
   },
   {
     name: "Pakistan Citizen Portal — Complaints",
@@ -98,7 +98,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "services",
     mode: "B",
-    keywords: "National Savings Digital account CDNS savings.gov.pk",
+    keywords: "open national savings account online, digital saving account pakistan, sarwa islamic saving account, digital micro saving account, account.nationalsavings.digital, national savings login, national savings internet banking, national savings digital account opening, national savings digital account",
   },
   {
     name: "Prize Bond Draw Search & Lists",
@@ -108,7 +108,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "services",
     mode: "B",
-    keywords: "Prize Bond draw search list number denomination savings",
+    keywords: "prize bond result check online, national savings prize bond draw, check prize bond number, prize bond draw list download, savings.gov.pk prize bonds, prize bond check online, national savings draw search, draw list of prize bond, prize bond draw search",
   },
   {
     name: "National Highways & Motorway Police (NHMP)",
@@ -138,7 +138,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "services",
     mode: "B",
-    keywords: "Pakistan Airports Authority PAA PCAA CAA flight airport",
+    keywords: "paa.gov.pk, pakistan airports authority headquarters, jinnah international airport karachi, allama iqbal international airport lahore, islamabad international airport paa, pakistan airports authority",
   },
   {
     name: "FPSC — Apply Online & Results",
@@ -300,7 +300,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "jobs",
     mode: "B",
-    keywords: "NAVTTC free courses PM Youth Skills NSIS NTS NVQF",
+    keywords: "navttc nsis portal registration, pmysdp free courses, navttc skills of tomorrow 2026, navttc eligibility age 18-35 matric, navttc helpline 0800-88866, navttc free courses apply online",
   },
   {
     name: "HEC Scholarships Portal",
@@ -310,7 +310,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "scholarships",
     mode: "B",
-    keywords: "HEC scholarships eportal overseas MS PhD Commonwealth need based",
+    keywords: "hec need based scholarship eligibility, hec balochistan fata undergraduate scholarship, hec overseas scholarship ms phd, hec eportal login, hec scholarship last date, hec scholarship portal, hec scholarships pakistan apply online",
   },
   {
     name: "PM Laptop Scheme — Application Status",
@@ -320,7 +320,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "scholarships",
     mode: "B",
-    keywords: "PM Laptop Scheme status check Phase IV registration closed",
+    keywords: "prime minister youth laptop scheme, laptop.pmyp.gov.pk login, pm laptop scheme eligibility, pm laptop merit list, hec laptop scheme students, pm laptop scheme status check",
   },
   {
     name: "DigiSkills.pk — Free Online Courses",
@@ -330,7 +330,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "jobs",
     mode: "B",
-    keywords: "DigiSkills free online courses e-certificate register batch",
+    keywords: "digiskills batch 06 enrollment 2027, digiskills courses list, digiskills lms login, digiskills certificate download, digiskills freelancing course, digiskills free courses apply online",
   },
   {
     name: "Pakistan Post — Parcel Tracking (EMTTS)",
@@ -370,7 +370,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "pak",
     category: "scholarships",
     mode: "B",
-    keywords: "Workers Welfare Fund scholarship WWF children EOBI stipend",
+    keywords: "workers welfare fund scholarship, mis.wwf.gov.pk registration, wwf scholarship stipend 3500 4500 5500, workers children scholarship documents, wwf educational claim status, mis worker welfare fund, worker welfare fund application form online, wwf scholarship workers children apply",
   },
   {
     name: "Wazir-e-Azam Apna Ghar Programme — Housing Loan",
@@ -521,7 +521,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "services",
     mode: "B",
-    keywords: "e-Khidmat domicile certificate Markaz Punjab Form-P",
+    keywords: "punjab domicile certificate apply, domicile documents punjab, domicile fee punjab, ekhidmat.punjab.gov.pk domicile, domicile tracking punjab, e khidmat domicile tracking, ekhidmat punjab, domicile tracking id, e-khidmat domicile punjab",
   },
   {
     name: "Maryam Ki Dastak — Doorstep Services",
@@ -541,7 +541,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "jobs",
     mode: "B",
-    keywords: "PPSC Punjab jobs apply merit list case number",
+    keywords: "punjab public service commission jobs, ppsc complete merit list case number, ppsc final recommendations, ppsc psid fee deposit online, ppsc important instructions candidates, ppsc apply online merit list",
   },
   {
     name: "BISE Lahore — Result Check",
@@ -641,7 +641,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "jobs",
     mode: "B",
-    keywords: "SED Punjab SIS school search EMIS PEF teacher transfer",
+    keywords: "sis punjab school information system, sis punjab e-transfer apply, sis punjab teacher data correction, schools punjab gov pk, sed punjab teacher transfer online, sed punjab sis login",
   },
   {
     name: "Punjab Irrigation — Canal Water & Complaints",
@@ -933,7 +933,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "scholarships",
     mode: "B",
-    keywords: "PEEF scholarship Punjab partner university financial aid office Masters",
+    keywords: "punjab educational endowment fund, peef outreach scholarship, peef special quota categories, peef scholarship eligibility 60 percent, peef student portal status, peef scholarship student portal, peef scholarship check online by peef code, peef scholarship apply online, peef scholarship status, peef scholarship punjab apply",
   },
   {
     name: "PEF Education Voucher Scheme (EVS)",
@@ -943,7 +943,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "scholarships",
     mode: "B",
-    keywords: "PEF Education Voucher Scheme EVS partner school B-Form",
+    keywords: "punjab education foundation education voucher scheme, evs partner school nomination, pef voucher amount 550 600 900 1100, pef complaint cell, nadra verified voucher student, school voucher, efc vouchers, pef voucher scheme free school",
   },
   {
     name: "CM Punjab Free Solar Panel Scheme",
@@ -973,7 +973,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "jobs",
     mode: "B",
-    keywords: "PSDF free courses Umeed Mein Digital SAGE stipend HUNAR",
+    keywords: "psdf advance tech eligibility, psdf hunarmand naujawan courses, psdf entry test merit list, psdf helpline 0800 hunar, psdf training options punjab, psdf org pk, psdf portal, psdf free courses punjab apply online",
   },
   {
     name: "TEVTA Punjab — Admissions",
@@ -983,7 +983,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "punjab",
     category: "jobs",
     mode: "B",
-    keywords: "TEVTA Punjab admission DAE vocational e-challan Bank of Punjab",
+    keywords: "tevta online admission form, tevta dae admission punjab, tevta course fee structure, tevta institute near me, portal tevta gop pk admission, tevta admission punjab apply online",
   },
   {
     name: "PESSI — Punjab Employees Social Security",
@@ -1084,7 +1084,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "sindh",
     category: "jobs",
     mode: "B",
-    keywords: "SPSC Sindh jobs apply CCE advertisement roll number slip",
+    keywords: "sindh public service commission jobs, spsc candidate portal documents, spsc advertisement apply, spsc written test results, spsc interview results, info@spsc.gov.pk, spsc jobs apply online",
   },
   {
     name: "BIEK Karachi — Inter Result",
@@ -1660,7 +1660,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "jobs",
     mode: "B",
-    keywords: "BPSC Balochistan jobs apply 1Link PSID",
+    keywords: "bpsc advertisement 10 2026, bpsc application fee 800 psid, bpsc roll number slip, bpsc domicile zonal allocation, bpsc jobs last date january 2027, bpsc jobs balochistan apply online",
   },
   {
     name: "BBISE Quetta — Result",
@@ -1720,7 +1720,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "scholarships",
     mode: "B",
-    keywords: "Balochistan Education Foundation BEF schools girls enrolment",
+    keywords: "balochistan education foundation bef, bef community schools enrolment, out of school children balochistan bef, bef.org.pk contact, girls education balochistan foundation, bef balochistan schools community schools",
   },
   {
     name: "Balochistan Education Endowment Fund — Scholarship",
@@ -1730,7 +1730,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     portal: "balochistan",
     category: "scholarships",
     mode: "B",
-    keywords: "BEEF Balochistan scholarship focal person out of province CMSPP PhD",
+    keywords: "balochistan education endowment fund, beef out of province scholarship, beef scholarship eligibility 60 percent 3 cgpa, beef special quota, beef scholarship documents focal person, beef balochistan scholarship apply",
   },
   {
     name: "Balochistan Social Welfare — KUMAK Programme",
