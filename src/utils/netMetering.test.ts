@@ -6,7 +6,11 @@ import {
   LEGACY_EXPORT_RATE_DEFAULT,
   NET_BILLING_EXPORT_RATE_DEFAULT,
 } from "./netMetering";
-import { calculateElectricityEstimate } from "./calculator";
+import {
+  calculateElectricityEstimate,
+  CURRENT_FPA_RATE,
+  CURRENT_QTA_RATE,
+} from "./calculator";
 
 const base = {
   consumerType: "unprotected" as const,
@@ -25,8 +29,8 @@ test("net billing: import bill minus export credit at Rs 8.13", () => {
     units: 300,
     consumerType: "unprotected",
     sanctionedLoadKw: 1,
-    fpaRatePerUnit: 2.3673,
-    qtaRatePerUnit: 0.5194,
+    fpaRatePerUnit: CURRENT_FPA_RATE,
+    qtaRatePerUnit: CURRENT_QTA_RATE,
     electricityDutyRate: 0,
     isFiler: true,
   }).totalEstimatedBill;
@@ -64,8 +68,8 @@ test("legacy net metering: units net one-for-one", () => {
       units: 100,
       consumerType: "unprotected",
       sanctionedLoadKw: 1,
-      fpaRatePerUnit: 2.3673,
-      qtaRatePerUnit: 0.5194,
+      fpaRatePerUnit: CURRENT_FPA_RATE,
+      qtaRatePerUnit: CURRENT_QTA_RATE,
       electricityDutyRate: 0,
       isFiler: true,
     }).totalEstimatedBill,
