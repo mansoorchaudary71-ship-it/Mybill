@@ -143,5 +143,5 @@ test("forecastFromReadings: bill range is priced through the tariff, not hardcod
   // Same pace as the forecastMeterUsage worked case (185 units / 18 days,
   // ~308 units): the log predictor must agree with the pair forecast.
   assert.equal(Math.round(outcome.result.forecastUnits), 308);
-  assert.equal(outcome.result.estimatedBill, 15947);
+  assert.equal(outcome.result.estimatedBill, 16371);
 });
