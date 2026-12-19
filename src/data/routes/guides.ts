@@ -13,11 +13,12 @@
  * these inline components can be deleted and the records left as data.
  *
  * SOURCES: every rate/tax figure is from src/utils/calculator.ts
- * (NEPRA uniform tariff S.R.O. 279(I)/2026, FPA 2.3673, QTA 0.5194,
- * GST 18%, duty defaults 0, PTV fee removed July 2025). The 200-vs-201
- * worked totals were computed by running calculateElectricityEstimate
- * (1 kW, FPA 2.3673, QTA 0.5194, duty 0, filer): 200 protected =
- * Rs 3,915; 201 unprotected = Rs 9,714; 200 unprotected = Rs 8,620.
+ * (NEPRA uniform tariff S.R.O. 279(I)/2026; Dec 2026–Feb 2027 fuel
+ * adjustment FFCA 2.86, QTA 1.1948; GST 18%, duty defaults 0, PTV fee
+ * removed July 2025). The 200-vs-201 worked totals were computed by
+ * running calculateElectricityEstimate (1 kW, FFCA 2.86, QTA 1.1948,
+ * duty 0, filer): 200 protected = Rs 4,191; 201 unprotected =
+ * Rs 9,991; 200 unprotected = Rs 8,896.
  * DISCO helplines/regions are from src/utils/providers.ts. Peak-hour
  * windows, the 6-month protected rule, ENC steps, KE's 13-digit account
  * number and the non-DISCO helplines were verified against public
@@ -305,7 +306,7 @@ const GUIDES: GuideDef[] = [
       { type: "heading", level: 2, text: "The 200-vs-201 unit jump, worked out" },
       {
         type: "paragraph",
-        text: "Assumptions for the worked example below: sanctioned load 1 kW, fuel price adjustment Rs 2.3673 per unit (November 2026 bills), quarterly tariff adjustment Rs 0.5194 per unit (September–November 2026 bills), no electricity duty, and a filer (so no income tax). The totals were computed with the same method as this site's bill estimator — energy, fixed charge, adjustments and surcharge first, then 18% GST on that subtotal.",
+        text: "Assumptions for the worked example below: sanctioned load 1 kW, fuel adjustment Rs 2.86 per unit and quarterly tariff adjustment Rs 1.1948 per unit (December 2026 to February 2027 bills), no electricity duty, and a filer (so no income tax). The totals were computed with the same method as this site's bill estimator — energy, fixed charge, adjustments and surcharge first, then 18% GST on that subtotal.",
       },
       {
         type: "table",
@@ -313,17 +314,17 @@ const GUIDES: GuideDef[] = [
         rows: [
           ["Energy charge", "Rs 2,355", "Rs 6,653", "Rs 5,782"],
           ["Fixed charge (1 kW)", "Rs 300", "Rs 350", "Rs 300"],
-          ["Fuel adjustment (FPA)", "Rs 473", "Rs 476", "Rs 473"],
-          ["Quarterly adjustment (QTA)", "Rs 104", "Rs 104", "Rs 104"],
+          ["Fuel adjustment (FFCA)", "Rs 572", "Rs 575", "Rs 572"],
+          ["Quarterly adjustment (QTA)", "Rs 239", "Rs 240", "Rs 239"],
           ["FC surcharge", "Rs 86", "Rs 649", "Rs 646"],
-          ["GST (18%)", "Rs 597", "Rs 1,482", "Rs 1,315"],
-          ["Total bill", "Rs 3,915", "Rs 9,714", "Rs 8,620"],
-          ["Effective rate per unit", "Rs 19.57", "Rs 48.33", "Rs 43.10"],
+          ["GST (18%)", "Rs 639", "Rs 1,524", "Rs 1,357"],
+          ["Total bill", "Rs 4,191", "Rs 9,991", "Rs 8,896"],
+          ["Effective rate per unit", "Rs 20.96", "Rs 49.71", "Rs 44.48"],
         ],
       },
       {
         type: "paragraph",
-        text: "One extra unit — from 200 to 201 — raises the bill by Rs 5,799, from Rs 3,915 to Rs 9,714. The unit itself costs almost nothing; what changes is the whole month: every unit is repriced from Rs 13.01 to Rs 33.10, the FC surcharge jumps from Rs 0.43 to Rs 3.23 per unit, and GST is then charged on the much larger subtotal. Even without crossing 200, losing protected status is expensive: the same 200 units cost Rs 8,620 unprotected — Rs 4,705 more than the protected Rs 3,915.",
+        text: "One extra unit — from 200 to 201 — raises the bill by Rs 5,800, from Rs 4,191 to Rs 9,991. The unit itself costs almost nothing; what changes is the whole month: every unit is repriced from Rs 13.01 to Rs 33.10, the FC surcharge jumps from Rs 0.43 to Rs 3.23 per unit, and GST is then charged on the much larger subtotal. Even without crossing 200, losing protected status is expensive: the same 200 units cost Rs 8,896 unprotected — Rs 4,705 more than the protected Rs 4,191.",
       },
       { type: "heading", level: 2, text: "Why the jump is so big" },
       {
@@ -378,7 +379,7 @@ const GUIDES: GuideDef[] = [
       },
       {
         q: "What happens if I use 201 units in one month?",
-        a: "That month is billed at unprotected rates: every unit is charged at the 201–300 slab rate of Rs 33.10, the FC surcharge rises to Rs 3.23 per unit, and GST is charged on the higher total. On a 1 kW connection the bill jumps from about Rs 3,915 at 200 protected units to about Rs 9,714 at 201 units.",
+        a: "That month is billed at unprotected rates: every unit is charged at the 201–300 slab rate of Rs 33.10, the FC surcharge rises to Rs 3.23 per unit, and GST is charged on the higher total. On a 1 kW connection the bill jumps from about Rs 4,191 at 200 protected units to about Rs 9,991 at 201 units.",
       },
       {
         q: "How do I get protected status back after losing it?",
@@ -406,7 +407,7 @@ const GUIDES: GuideDef[] = [
     title: "Electricity Tax, FCA & QTA on Your Bill 2026 | MyBillPak",
     description:
       "Electricity tax on your bill explained: FPA/FCA, QTA, FC surcharge, fixed charge, 18% GST and income tax — plus the PTV fee, removed in July 2025.",
-    modified: "2026-12-08",
+    modified: "2026-12-19",
     heading: "Electricity Bill Taxes, FCA & QTA Explained",
     intro:
       "The units you used are often less than half of what you pay. The rest is adjustments, surcharges and taxes — each with its own rule, and each changing on its own schedule. This guide goes through every line on a Pakistani electricity bill, with the current figures from the February 2026 NEPRA tariff and two worked examples.",
@@ -419,7 +420,7 @@ const GUIDES: GuideDef[] = [
       { type: "heading", level: 2, text: "Fuel Price Adjustment (FPA / FCA)" },
       {
         type: "paragraph",
-        text: "The FPA — also written FCA, fuel cost adjustment — is the gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. NEPRA sets it every month, so it changes every month and can be positive or, rarely, negative. On November 2026 bills it is Rs 2.3673 per unit, for September 2026 consumption (NEPRA notification of 6 November 2026). Because it moves monthly, never copy last month's FPA into an estimate — read it off your own bill.",
+        text: "The FPA — also written FCA, fuel cost adjustment — is the gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. NEPRA sets it every month, so it changes every month and can be positive or, rarely, negative. For December 2026 to February 2027 bills the fuel adjustment (FFCA) is Rs 2.86 per unit. Because it moves regularly, never copy an old FPA into an estimate — read it off your own bill.",
       },
       {
         type: "image",
@@ -433,7 +434,18 @@ const GUIDES: GuideDef[] = [
       { type: "heading", level: 2, text: "Quarterly Tariff Adjustment (QTA)" },
       {
         type: "paragraph",
-        text: "The QTA is a quarterly adjustment that passes through costs the tariff did not cover in the previous quarter, such as capacity payments. It changes once a quarter rather than monthly. For September to November 2026 bills it is Rs 0.5194 per unit (S.R.O. 1501(I)/2026, 7 September 2026). Like the FPA, it is charged per unit on top of the energy charge.",
+        text: "The QTA is a quarterly adjustment that passes through costs the tariff did not cover in the previous quarter, such as capacity payments. It changes once a quarter rather than monthly. For December 2026 to February 2027 bills it is Rs 1.1948 per unit, notified by NEPRA for the third quarter of calendar 2026. Lifeline, incremental-package and prepaid consumers do not pay it, and bills already issued before the notification pick it up the following month. Like the FPA, it is charged per unit on top of the energy charge. Together the fuel adjustment and QTA add Rs 4.0548 per unit before GST on December bills, against Rs 2.8867 per unit on November 2026 bills — about Rs 206 more on a 150-unit protected bill and about Rs 413 more on a 300-unit unprotected bill once 18% GST is added, as the worked examples below show.",
+      },
+      {
+        type: "paragraph",
+        text: "Source note: both December rates are verified from NEPRA's own documents (checked 19 December 2026) — the fuel adjustment (FFCA) of Rs 2.86 per unit approved in NEPRA's decision of 8 December 2026 (S.R.O. 2353(I)/2026), and the QTA of Rs 1.1948 per unit notified by NEPRA on 9 December 2026 (S.R.O. 2356(I)/2026) for the third quarter of calendar 2026. Still check the lines on your own bill, as a December bill issued before the notifications may carry them the following month.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "NEPRA — QTA notification S.R.O. 2356(I)/2026, 9 December 2026 (PDF)", href: "https://nepra.org.pk/tariff/Tariff/Notifications/2026/12%20Dec/SRO%202356(I)-2026%20Dated%2009-12-2026.pdf" },
+          { label: "NEPRA — FFCA decision, 8 December 2026 (PDF)", href: "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20FFCA%20OCT-DEC%202026%2008-12-2026%2023084-101.PDF" },
+        ],
       },
       { type: "heading", level: 2, text: "FC surcharge" },
       {
@@ -457,11 +469,11 @@ const GUIDES: GuideDef[] = [
         rows: [
           ["Energy charge", "100 × 10.54 + 50 × 13.01", "1,705"],
           ["Fixed charge", "1 kW × 300", "300"],
-          ["Fuel adjustment (FPA)", "150 × 2.3673", "355"],
-          ["Quarterly adjustment (QTA)", "150 × 0.5194", "78"],
+          ["Fuel adjustment (FFCA)", "150 × 2.86", "429"],
+          ["Quarterly adjustment (QTA)", "150 × 1.1948", "179"],
           ["FC surcharge", "150 × 0.43", "65"],
-          ["GST (18%)", "18% of 2,503", "451"],
-          ["Total bill", "", "2,954"],
+          ["GST (18%)", "18% of 2,678", "482"],
+          ["Total bill", "", "3,160"],
         ],
       },
       { type: "heading", level: 2, text: "Worked example 2: 300 units, unprotected, 2 kW" },
@@ -471,27 +483,27 @@ const GUIDES: GuideDef[] = [
         rows: [
           ["Energy charge", "300 × 33.10", "9,930"],
           ["Fixed charge", "2 kW × 350", "700"],
-          ["Fuel adjustment (FPA)", "300 × 2.3673", "710"],
-          ["Quarterly adjustment (QTA)", "300 × 0.5194", "156"],
+          ["Fuel adjustment (FFCA)", "300 × 2.86", "858"],
+          ["Quarterly adjustment (QTA)", "300 × 1.1948", "358"],
           ["FC surcharge", "300 × 3.23", "969"],
-          ["GST (18%)", "18% of 12,465", "2,244"],
-          ["Total bill", "", "14,709"],
+          ["GST (18%)", "18% of 12,815", "2,307"],
+          ["Total bill", "", "15,122"],
         ],
       },
       {
         type: "paragraph",
-        text: "Both examples use the November 2026 FPA and the September–November 2026 QTA, no electricity duty, and a filer (no income tax). Your own bill will differ when the FPA or QTA changes — that is expected, and it is why the estimator on this site lets you overwrite both rates from your bill.",
+        text: "Both examples use the December 2026 to February 2027 fuel adjustment (Rs 2.86) and QTA (Rs 1.1948), no electricity duty, and a filer (no income tax). Your own bill will differ when the FPA or QTA changes — that is expected, and it is why the estimator on this site lets you overwrite both rates from your bill.",
       },
       { type: "heading", level: 2, text: "The 200-unit cliff: 200 protected vs 201 unprotected" },
       {
         type: "paragraph",
-        text: "One extra unit can nearly triple a bill. A protected home using 200 units on a 1 kW load pays about Rs 3,915; the same home using 201 units pays about Rs 9,714 — because crossing 200 units loses protected status, and almost every line on the bill jumps at once: the slab rate, the fixed charge per kW and the FC surcharge (Rs 0.43 a unit protected, Rs 3.23 unprotected).",
+        text: "One extra unit can nearly triple a bill. A protected home using 200 units on a 1 kW load pays about Rs 4,191; the same home using 201 units pays about Rs 9,991 — because crossing 200 units loses protected status, and almost every line on the bill jumps at once: the slab rate, the fixed charge per kW and the FC surcharge (Rs 0.43 a unit protected, Rs 3.23 unprotected).",
       },
       {
         type: "table",
         headers: ["", "200 units, protected, 1 kW", "201 units, unprotected, 1 kW"],
         rows: [
-          ["Total bill", "About Rs 3,915", "About Rs 9,714"],
+          ["Total bill", "About Rs 4,191", "About Rs 9,991"],
           ["Slab rate", "Rs 10.54 / 13.01 per unit", "Rs 33.10 per unit (201–300 slab)"],
           ["FC surcharge", "Rs 0.43 per unit", "Rs 3.23 per unit"],
         ],
@@ -562,11 +574,11 @@ const GUIDES: GuideDef[] = [
       },
       {
         q: "What is FCA / FPA on an electricity bill?",
-        a: "The Fuel Price Adjustment (also called FCA, fuel cost adjustment) is the monthly gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. NEPRA sets it every month. On November 2026 bills it is Rs 2.3673 per unit, for September 2026 consumption.",
+        a: "The Fuel Price Adjustment (also called FCA, fuel cost adjustment) is the gap between what power plants actually spent on fuel and the fuel cost already built into the tariff. For December 2026 to February 2027 bills the fuel adjustment (FFCA) is Rs 2.86 per unit.",
       },
       {
         q: "What is QTA on an electricity bill?",
-        a: "The Quarterly Tariff Adjustment passes through costs the tariff did not cover in the previous quarter. It changes once a quarter. For September to November 2026 bills it is Rs 0.5194 per unit (S.R.O. 1501(I)/2026, 7 September 2026).",
+        a: "The Quarterly Tariff Adjustment passes through costs the tariff did not cover in the previous quarter. It changes once a quarter. For December 2026 to February 2027 bills it is Rs 1.1948 per unit; lifeline, incremental-package and prepaid consumers do not pay it.",
       },
       {
         q: "Why is GST charged on the fuel adjustment too?",
@@ -586,7 +598,7 @@ const GUIDES: GuideDef[] = [
       },
       {
         q: "Why did my bill double when I used only one more unit?",
-        a: "Because crossing 200 units loses protected status. A protected home on 200 units and a 1 kW load pays about Rs 3,915; the same home on 201 units pays about Rs 9,714 — the slab rate, the fixed charge and the FC surcharge (Rs 0.43 to Rs 3.23 a unit) all jump at once. Protection comes back only after six straight months at or below 200 units.",
+        a: "Because crossing 200 units loses protected status. A protected home on 200 units and a 1 kW load pays about Rs 4,191; the same home on 201 units pays about Rs 9,991 — the slab rate, the fixed charge and the FC surcharge (Rs 0.43 to Rs 3.23 a unit) all jump at once. Protection comes back only after six straight months at or below 200 units.",
       },
     ],
   },
@@ -3293,7 +3305,7 @@ const GUIDES: GuideDef[] = [
       { type: "heading", level: 2, text: "Lever 1: protected status is worth more than any gadget" },
       {
         type: "paragraph",
-        text: "A protected home is one that used 200 units or less in each of the previous six months. Protected homes pay Rs 10.54 a unit for the first 100 units and Rs 13.01 above that, with the previous-slab benefit; unprotected homes pay every unit at the slab rate of the month's total — Rs 22.44 up to 100 units, Rs 28.91 up to 200, Rs 33.10 up to 300. Worked out with the same method as this site's bill estimator (1 kW load, fuel adjustment Rs 2.3673, quarterly adjustment Rs 0.5194, no duty, filer), 200 units protected costs Rs 3,915 — and 201 units unprotected costs Rs 9,714. One extra unit, in the wrong month, can nearly triple the bill.",
+        text: "A protected home is one that used 200 units or less in each of the previous six months. Protected homes pay Rs 10.54 a unit for the first 100 units and Rs 13.01 above that, with the previous-slab benefit; unprotected homes pay every unit at the slab rate of the month's total — Rs 22.44 up to 100 units, Rs 28.91 up to 200, Rs 33.10 up to 300. Worked out with the same method as this site's bill estimator (1 kW load, fuel adjustment Rs 2.86, quarterly adjustment Rs 1.1948, no duty, filer), 200 units protected costs Rs 4,191 — and 201 units unprotected costs Rs 9,991. One extra unit, in the wrong month, can nearly triple the bill.",
       },
       {
         type: "callout",
@@ -3382,7 +3394,7 @@ const GUIDES: GuideDef[] = [
     faq: [
       {
         q: "What is the best way to reduce my electricity bill in Pakistan?",
-        a: "Stay at or below 200 units in every month to keep protected status — one month over 200 can nearly triple the bill, from Rs 3,915 for 200 protected units to Rs 9,714 for 201 unprotected units. Then cut the heaviest appliances: a 1,500-watt heater adds 180 units a month at four hours a day, and a 2,000-watt geyser adds 120 at two hours a day.",
+        a: "Stay at or below 200 units in every month to keep protected status — one month over 200 can nearly triple the bill, from Rs 4,191 for 200 protected units to Rs 9,991 for 201 unprotected units. Then cut the heaviest appliances: a 1,500-watt heater adds 180 units a month at four hours a day, and a 2,000-watt geyser adds 120 at two hours a day.",
       },
       {
         q: "How many units does a room heater use in a month?",
@@ -3439,7 +3451,7 @@ const GUIDES: GuideDef[] = [
       { type: "heading", level: 2, text: "The real cost: one winter month can break protected status" },
       {
         type: "paragraph",
-        text: "A protected home pays Rs 10.54 a unit for the first 100 units and Rs 13.01 above that; an unprotected home pays every unit at the slab rate of the month's total. Worked out with the same method as this site's bill estimator, 200 units protected costs Rs 3,915 — and 201 units unprotected costs Rs 9,714. The danger is the six-month rule: protected status needs 200 units or less in each of the previous six months, and a heavy month stays inside that window until it rolls out. So a January of 260 units does not just make January expensive — it makes the next five months expensive too, because every one of them is judged against a window that still contains January.",
+        text: "A protected home pays Rs 10.54 a unit for the first 100 units and Rs 13.01 above that; an unprotected home pays every unit at the slab rate of the month's total. Worked out with the same method as this site's bill estimator, 200 units protected costs Rs 4,191 — and 201 units unprotected costs Rs 9,991. The danger is the six-month rule: protected status needs 200 units or less in each of the previous six months, and a heavy month stays inside that window until it rolls out. So a January of 260 units does not just make January expensive — it makes the next five months expensive too, because every one of them is judged against a window that still contains January.",
       },
       {
         type: "callout",
@@ -3511,7 +3523,7 @@ const GUIDES: GuideDef[] = [
       },
       {
         q: "Can one winter month make my bills expensive for months?",
-        a: "Yes. Protected status needs 200 units or less in each of the previous six months, and a heavy month stays inside that window until it rolls out. A January of 260 units makes the next five months unprotected too — 201 unprotected units cost Rs 9,714 against Rs 3,915 for 200 protected units.",
+        a: "Yes. Protected status needs 200 units or less in each of the previous six months, and a heavy month stays inside that window until it rolls out. A January of 260 units makes the next five months unprotected too — 201 unprotected units cost Rs 9,991 against Rs 4,191 for 200 protected units.",
       },
       {
         q: "Is it cheaper to heat water with gas or electricity in winter?",

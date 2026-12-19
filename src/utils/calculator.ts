@@ -38,13 +38,17 @@ export interface ElectricityEstimateResult {
 
 /**
  * Current adjustment defaults, dated so a stale value is visible, not silent.
- * FPA Rs 2.3673/unit on November 2026 bills (NEPRA notification 6 Nov 2026,
- * for September 2026 consumption). QTA Rs 0.5194/unit for September–November
- * 2026 bills (S.R.O. 1501(I)/2026, 7 Sep 2026). Both change — the estimator
- * UI lets the visitor overwrite them from their own bill.
+ * Fuel adjustment (FFCA) Rs 2.86/unit and QTA Rs 1.1948/unit for
+ * December 2026–February 2027 bills, verified 2026-12-19 from NEPRA's
+ * own documents: FFCA decision 8 Dec 2026 (S.R.O. 2353(I)/2026) and QTA
+ * notification S.R.O. 2356(I)/2026, 9 Dec 2026 (Q3 CY2026). QTA does not
+ * apply to lifeline,
+ * incremental-package or prepaid consumers; lifeline is exempt below,
+ * the other two are not modelled. Both rates change — the estimator UI
+ * lets the visitor overwrite them from their own bill.
  */
-export const CURRENT_FPA_RATE = 2.3673;
-export const CURRENT_QTA_RATE = 0.5194;
+export const CURRENT_FPA_RATE = 2.86;
+export const CURRENT_QTA_RATE = 1.1948;
 export const TARIFF_SOURCE =
   'NEPRA uniform tariff, S.R.O. 279(I)/2026 (12 Feb 2026)';
 
@@ -85,7 +89,8 @@ const UNPROTECTED_SLABS: Array<{
  *   FC/DSS surcharge 3.23/unit.
  * - GST 18% on energy + fixed + FPA + QTA + FC surcharge. (Cross-checked
  *   against published worked examples: 100 units protected, 1 kW → Rs 1,871;
- *   300 units unprotected, 2 kW → Rs 14,709.)
+ *   300 units unprotected, 2 kW → Rs 15,122 at Dec 2026–Feb 2027
+ *   adjustment defaults.)
  * - Electricity duty 1.5% of energy + fixed, only when the caller passes a
  *   rate — it was removed from most Punjab bills in July 2025.
  * - Income tax 7.5% of the pre-tax subtotal when it reaches Rs 25,000 and
