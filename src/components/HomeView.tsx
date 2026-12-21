@@ -580,7 +580,9 @@ function SavedRefsBar({
   );
 }
 
-/** The 5 bill hubs, as overview cards on the home page. */
+/** Bill hub overview cards on the home page. Telecom companies are
+ * deliberately absent here: they appear only after pressing the blue
+ * Telecommunications Companies tab above (user 2026-12-21). */
 const HUB_CARDS: Array<{ href: string; title: string; text: string }> = [
   {
     href: "/electricity-bills/",
@@ -596,11 +598,6 @@ const HUB_CARDS: Array<{ href: string; title: string; text: string }> = [
     href: "/water-bills/",
     title: "Water & Sanitation",
     text: "WASA by city and KWSC Karachi — helpline 1334 and the official portals.",
-  },
-  {
-    href: "/internet-bills/",
-    title: "Telecom / Internet",
-    text: "PTCL and Nayatel — helplines 1218 and 1441, and what to do when it is down.",
   },
   {
     href: "/suthra-punjab/",
@@ -1111,7 +1108,7 @@ export function HomeView({
       </section>
 
 
-      {/* Bill hubs — all five, including the new civic hub */}
+      {/* Bill hubs — telecom is behind its blue tab above, not a default card */}
       <section aria-label="Bill hubs">
         <SectionHead
           eyebrow="All Your Bills"
@@ -1120,7 +1117,7 @@ export function HomeView({
               Every Bill, <span className="text-teal-600 dark:text-teal-400">One Place</span>
             </>
           }
-          intro="Electricity, gas, water, internet and civic services — each hub explains who supplies it, what it costs and where to check it."
+          intro="Electricity, gas, water and civic services — each hub explains who supplies it, what it costs and where to check it."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
           {HUB_CARDS.map((hub) => (
