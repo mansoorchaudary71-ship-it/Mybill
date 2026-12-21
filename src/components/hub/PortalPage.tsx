@@ -73,9 +73,9 @@ const CATEGORY_STYLE: Record<
     icon: Zap,
   },
   welfare: {
-    bar: "bg-oneui-pink",
-    tile: "bg-oneui-pink-soft text-oneui-pink-text",
-    label: "text-oneui-pink-text",
+    bar: "bg-oneui-green",
+    tile: "bg-oneui-green-soft text-oneui-green-text",
+    label: "text-oneui-green-text",
     icon: HandHeart,
   },
   health: {
@@ -85,9 +85,9 @@ const CATEGORY_STYLE: Record<
     icon: HeartPulse,
   },
   boards: {
-    bar: "bg-oneui-violet",
-    tile: "bg-oneui-violet-soft text-oneui-violet-text",
-    label: "text-oneui-violet-text",
+    bar: "bg-oneui-navy",
+    tile: "bg-oneui-navy-soft text-oneui-navy-text",
+    label: "text-oneui-navy-text",
     icon: ClipboardList,
   },
   scholarships: {

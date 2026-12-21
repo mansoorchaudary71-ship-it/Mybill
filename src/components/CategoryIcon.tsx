@@ -21,8 +21,8 @@ const CATEGORY_STYLES: Record<ProviderCategory, { bg: string; text: string }> =
       text: "text-oneui-sky-text",
     },
     internet: {
-      bg: "bg-oneui-violet-soft",
-      text: "text-oneui-violet-text",
+      bg: "bg-oneui-navy-soft",
+      text: "text-oneui-navy-text",
     },
     cellular: {
       bg: "bg-oneui-green-soft",

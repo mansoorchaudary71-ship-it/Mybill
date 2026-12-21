@@ -23,7 +23,7 @@ const GuidesView = lazy(() =>
 );
 import { SiteHeader } from "./components/Header";
 import { SiteFooter } from "./components/Footer";
-import { CookieConsent } from "./components/CookieConsent";
+import { CookieConsent, COOKIE_CONSENT_KEY } from "./components/CookieConsent";
 import { PageShell } from "./components/PageShell";
 import { GenericRoutePage } from "./components/GenericRoutePage";
 import { ContentBlocks } from "./components/ContentBlocks";
@@ -53,6 +53,68 @@ const STORAGE_BILLS_KEY = "billcheck_pk_tracked_bills_v1";
 const STORAGE_THEME_KEY = "billcheck_pk_a11y_v1";
 
 type ThemeMode = "light" | "dark";
+
+/**
+ * Sticky mobile CTA — phones only, and only once the visitor has
+ * scrolled well past the checker/hero (720px), so it never competes
+ * with the clear above-the-fold CTA. Not shown on legal/contact/help
+ * pages where a bill-check prompt would be out of place, and held
+ * back while the cookie-consent card is still undecided so the two
+ * bottom bars never overlap.
+ */
+const STICKY_CTA_HIDDEN_PATHS = new Set([
+  "/about",
+  "/contact",
+  "/privacy-policy",
+  "/terms",
+  "/disclaimer",
+  "/cookie-policy",
+  "/methodology",
+  "/help-center",
+]);
+
+function MobileStickyCta({ path }: { path: string }) {
+  const [visible, setVisible] = useState(false);
+  const eligible = !STICKY_CTA_HIDDEN_PATHS.has(normalizePath(path));
+
+  useEffect(() => {
+    if (!eligible) {
+      setVisible(false);
+      return;
+    }
+    const update = () => {
+      let consentDecided = true;
+      try {
+        const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
+        consentDecided = saved === "accepted" || saved === "declined";
+      } catch {
+        consentDecided = false;
+      }
+      setVisible(consentDecided && window.scrollY > 720);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [eligible, path]);
+
+  if (!eligible || !visible) return null;
+
+  return (
+    <div className="no-print fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-2 md:hidden">
+      <a
+        href="/"
+        aria-label="Check your bill — go to the bill checker"
+        className="flex min-h-[52px] items-center justify-center rounded-full bg-[#166534] px-6 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(11,61,30,0.55)] transition-colors hover:bg-[#14532d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#166534]"
+      >
+        Check your bill — free
+      </a>
+    </div>
+  );
+}
 
 export default function App({ initialPath }: { initialPath?: string } = {}) {
   const [activeTab, setActiveTab] = useState<ActiveTab>("home");
@@ -404,6 +466,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         </main>
 
         <SiteFooter onNavigateTab={handleNavigateTab} />
+        {/* Spacer so the sticky mobile CTA never covers footer links. */}
+        <div aria-hidden="true" className="h-20 md:hidden" />
+        <MobileStickyCta path={location.path} />
         <CookieConsent />
       </div>
     </RouteContext.Provider>

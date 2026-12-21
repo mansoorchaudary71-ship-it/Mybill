@@ -69,17 +69,35 @@ function FounderCard(): ReactElement {
 function ContactForm(): ReactElement {
   const [name,setName]=useState(""); const [email,setEmail]=useState("");
   const [subject,setSubject]=useState("General Inquiry"); const [msg,setMsg]=useState("");
+  const [error,setError]=useState(""); const [opened,setOpened]=useState(false);
   const field="w-full rounded-2xl border border-line bg-white dark:bg-surface px-4 py-3 text-[15px] text-ink";
-  const href=`mailto:${ENTITY.email}?subject=${encodeURIComponent(subject+" — MyBillPak")}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`)}`;
+  const onSubmit=(e:any)=>{
+    e.preventDefault();
+    // Validate before handing off to the visitor's email app: an empty
+    // or malformed message would otherwise open a blank email with no
+    // explanation. Errors are announced (role="alert") and the fields
+    // are marked aria-invalid until the problem is fixed.
+    if(!name.trim()){setError("Please enter your name.");return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){setError("Please enter a valid email address so we can reply.");return;}
+    if(msg.trim().length<10){setError("Please write a message of at least 10 characters.");return;}
+    setError("");
+    const href=`mailto:${ENTITY.email}?subject=${encodeURIComponent(subject+" \u2014 MyBillPak")}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`)}`;
+    setOpened(true);
+    window.location.href=href;
+  };
+  const invalid=(bad:boolean)=>error&&bad?{"aria-invalid":true,"aria-describedby":"contact-form-error"}:{};
   return createElement("section",{className:"bbb-panel rounded-[28px] border border-line bg-white dark:bg-surface p-6 sm:p-8 space-y-4"},
     createElement("h2",{className:"text-xl font-semibold text-ink"},"Send a message"),
-    createElement("p",{className:"text-[15px] leading-[1.7] text-ink-2"},"This form opens your own email app with the message addressed to support@mybillpak.com — MyBillPak has no form server and stores nothing you type here."),
-    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Name",createElement("input",{className:field,value:name,onChange:(e:any)=>setName(e.target.value),autoComplete:"name"})),
-    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Email",createElement("input",{className:field,type:"email",value:email,onChange:(e:any)=>setEmail(e.target.value),autoComplete:"email"})),
-    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Subject",createElement("select",{className:field,value:subject,onChange:(e:any)=>setSubject(e.target.value)},
-      ["Bill Lookup Issue","Broken Portal Link","Tariff & Calculator Query","General Inquiry"].map(o=>createElement("option",{key:o,value:o},o)))),
-    createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Message",createElement("textarea",{className:field,rows:5,value:msg,onChange:(e:any)=>setMsg(e.target.value)})),
-    createElement("a",{href,className:"btn-soft inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-medium"},createElement(EmailIcon,{className:"h-5 w-5"}),"Open email app & send"));
+    createElement("p",{className:"text-[15px] leading-[1.7] text-ink-2"},"This form opens your own email app with the message addressed to support@mybillpak.com \u2014 MyBillPak has no form server and stores nothing you type here."),
+    opened?createElement("p",{role:"status",className:"rounded-2xl border border-[#166534]/30 bg-[#166534]/10 px-4 py-3 text-[15px] font-medium text-ink"},"Thank you \u2014 your email app should now be open with your message ready. Please press Send there to deliver it to support@mybillpak.com."):null,
+    error?createElement("p",{id:"contact-form-error",role:"alert",className:"rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-medium text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"},error):null,
+    createElement("form",{onSubmit,noValidate:true,className:"space-y-4"},
+      createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Name",createElement("input",{className:field,value:name,onChange:(e:any)=>setName(e.target.value),autoComplete:"name",required:true,...invalid(!name.trim())})),
+      createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Email",createElement("input",{className:field,type:"email",value:email,onChange:(e:any)=>setEmail(e.target.value),autoComplete:"email",required:true,...invalid(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))})),
+      createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Subject",createElement("select",{className:field,value:subject,onChange:(e:any)=>setSubject(e.target.value)},
+        ["Bill Lookup Issue","Broken Portal Link","Tariff & Calculator Query","General Inquiry"].map(o=>createElement("option",{key:o,value:o},o)))),
+      createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Message",createElement("textarea",{className:field,rows:5,value:msg,onChange:(e:any)=>setMsg(e.target.value),required:true,...invalid(msg.trim().length<10)})),
+      createElement("button",{type:"submit",className:"btn-soft inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-medium"},createElement(EmailIcon,{className:"h-5 w-5"}),"Open email app & send")));
 }
 
 function PageView(): ReactElement {

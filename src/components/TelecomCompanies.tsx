@@ -49,6 +49,7 @@ export function TelecomCompanies() {
                       <img
                         src={publicAsset(identity.logoImage)}
                         alt=""
+                        aria-hidden="true"
                         loading="lazy"
                         className="h-[78%] w-[78%] object-contain"
                       />

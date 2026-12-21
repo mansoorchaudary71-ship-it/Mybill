@@ -112,7 +112,7 @@ const GUIDE_CARDS: Array<{
   {
     path: "/guides/wapda-peak-hours-schedule/",
     pill: "Peak Hours",
-    pillClass: "bg-oneui-violet-soft text-oneui-violet-text",
+    pillClass: "bg-oneui-orange-soft text-oneui-orange-text",
     cover: "/guides/peak-hours.svg",
     title: "WAPDA Peak Hours Schedule 2026",
     excerpt:
