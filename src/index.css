@@ -1308,3 +1308,62 @@ hr { border-color: rgba(15, 23, 42, 0.07); }
   .telecom-glare, .telecom-pulse { display: none; }
   .telecom-arc { opacity: .5; transform: none; }
 }
+
+/* Premium Download PDF / Print report buttons (2026-12-22).
+   Large dark rounded-rectangle, white text, icon left, generous
+   padding, soft drop shadow — deep green with a tasteful gold
+   hairline to match the white/green/gold site identity. */
+.btn-premium-download {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  max-width: 100%;
+  padding: 12px 28px 12px 16px;
+  border-radius: 26px;
+  border: 1px solid rgba(201, 162, 39, 0.38);
+  background: linear-gradient(135deg, #14532d 0%, #064e3b 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 18px 36px -14px rgba(6, 78, 59, 0.55),
+    0 4px 12px -4px rgba(6, 78, 59, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.btn-premium-download:hover:not(:disabled) {
+  background: linear-gradient(135deg, #166534 0%, #065f46 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 44px -16px rgba(6, 78, 59, 0.6),
+    0 6px 16px -6px rgba(6, 78, 59, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.btn-premium-download:active:not(:disabled) { transform: translateY(0); }
+.btn-premium-download:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(201, 162, 39, 0.65),
+    0 18px 36px -14px rgba(6, 78, 59, 0.55);
+}
+.btn-premium-download:disabled { opacity: 0.65; cursor: wait; }
+.btn-premium-download__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-premium-download { transition: none; }
+  .btn-premium-download:hover:not(:disabled) { transform: none; }
+}

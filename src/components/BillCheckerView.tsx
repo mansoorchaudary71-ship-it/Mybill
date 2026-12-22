@@ -2,7 +2,6 @@ import { useState, useMemo, useEffect, useRef, useCallback, FormEvent } from "re
 import {
   ArrowRight,
   AlertTriangle,
-  Download,
   Copy,
   Check,
   RotateCcw,
@@ -12,7 +11,6 @@ import {
   RefreshCw,
   Search,
   FileText,
-  Printer,
   X,
 } from "lucide-react";
 import {
@@ -55,6 +53,34 @@ import {
 import { toHref } from "../router/router";
 import { daysUntilDue, dueDateLabel } from "../utils/dueDate";
 import { ProviderHeroBanner, ProviderLogo } from "./ProviderIdentity";
+
+
+/** Hand-drawn PDF document mark: white page, folded corner, red PDF band. */
+function PdfMark() {
+  return (
+    <svg width="28" height="32" viewBox="0 0 32 36" aria-hidden="true" focusable="false">
+      <path d="M7 1.5h13L26.5 8v25a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 33V3A1.5 1.5 0 0 1 7 1.5Z" fill="#ffffff" />
+      <path d="M20 1.5 26.5 8H21a1 1 0 0 1-1-1V1.5Z" fill="#fecaca" />
+      <path d="M9.5 12h9M9.5 15.5h6" stroke="#94a3b8" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="3.5" y="20" width="25" height="10" rx="2.5" fill="#dc2626" />
+      <text x="16" y="27.6" textAnchor="middle" fontSize="7.5" fontWeight="800" letterSpacing="0.8" fill="#ffffff">PDF</text>
+    </svg>
+  );
+}
+
+/** Hand-drawn printer mark in white with a gold paper line. */
+function PrinterMark() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect x="9" y="3" width="14" height="8" rx="1.5" fill="#ffffff" />
+      <path d="M11.5 6h9M11.5 8.8h6" stroke="#94a3b8" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M5 12.5A2.5 2.5 0 0 1 7.5 10h17A2.5 2.5 0 0 1 27 12.5V21a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 21v-8.5Z" fill="#ffffff" />
+      <rect x="9" y="18" width="14" height="10" rx="1.5" fill="#ecfdf5" stroke="#064e3b" strokeWidth="1.2" />
+      <path d="M11.5 21.5h9M11.5 24.8h6" stroke="#c9a227" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="23.4" cy="14.6" r="1.5" fill="#16a34a" />
+    </svg>
+  );
+}
 
 interface BillCheckerViewProps {
   trackedBills: TrackedBill[];
@@ -1272,13 +1298,15 @@ export function BillCheckerView({
                       onClick={handlePrint}
                       disabled={printing}
                       title="Print the full original bill"
-                      className="relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors disabled:opacity-60 no-print"
+                      className="btn-premium-download relative z-10 shrink-0 whitespace-nowrap no-print"
                     >
-                      {printing ? (
-                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                      ) : (
-                        <Printer className="w-4 h-4" aria-hidden="true" />
-                      )}
+                      <span className="btn-premium-download__icon">
+                        {printing ? (
+                          <Loader2 className="w-6 h-6 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <PrinterMark />
+                        )}
+                      </span>
                       <span>{printing ? "Preparing…" : "PRINT BILL"}</span>
                     </button>
                   )}
@@ -1486,13 +1514,15 @@ export function BillCheckerView({
                   onFocus={warmPdfLibs}
                   disabled={pdfBusy}
                   title={`Download the original bill as ${activeBill ? billPdfFileName(activeBill.referenceDigits) : "a PDF"}`}
-                  className="min-h-[40px] px-5 py-2 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+                  className="btn-premium-download whitespace-nowrap shrink-0 no-print"
                 >
-                  {pdfBusy ? (
-                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <Download className="w-4 h-4" />
-                  )}
+                  <span className="btn-premium-download__icon">
+                    {pdfBusy ? (
+                      <Loader2 className="w-6 h-6 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <PdfMark />
+                    )}
+                  </span>
                   <span>{pdfBusy ? "Preparing PDF…" : "Download PDF"}</span>
                 </button>
 
