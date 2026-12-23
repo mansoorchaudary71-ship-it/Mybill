@@ -13,9 +13,11 @@
  * another site's address here (e.g. support@easygradetool.com, which
  * belongs to a different site).
  *
- * Storage facts (verified from the repo, not assumed): MyBillPak sets no
- * cookies of its own — no tracking, advertising or analytics cookies,
- * and no analytics service runs on the site. Everything the site
+ * Storage facts (verified from the repo, not assumed): MyBillPak sets
+ * no advertising cookies. Google Analytics 4 (G-7RZLTTJG1W) loads
+ * only after the visitor accepts the consent banner
+ * (mybill_cookie_consent_v1 === "accepted"); declining or not
+ * answering loads no analytics at all. Everything else the site
  * remembers lives in the visitor's browser under the keys listed in
  * STORAGE_TABLE below (localStorage) plus one sessionStorage key. The
  * Cloudflare Worker that fetches a bill keeps nothing after the check:
@@ -238,7 +240,12 @@ const STORAGE_TABLE: ContentBlock = {
     [
       "mybill_cookie_consent_v1",
       "Whether you accepted or declined the cookie banner",
-      "So the banner is shown only once",
+      "So the banner is shown only once, and Google Analytics loads only if you accepted",
+    ],
+    [
+      "_ga and _ga_7RZLTTJG1W (cookies, only after Accept)",
+      "A random visitor ID and session details set by Google Analytics",
+      "To count visits and see which pages are used; never set if you decline",
     ],
     [
       "mbp-chunk-reload-at (session storage)",
@@ -444,7 +451,7 @@ export const routes: RouteRecord[] = [
     description:
       "About MyBillPak, Pakistan’s independent utility bill and e-services directory by Muhammad Mansoor Haidar — free duplicate bill checks, no sign-up.",
     pageType: "AboutPage",
-    lastmod: "2026-12-17",
+    lastmod: "2026-12-23",
     howTo: {
       name: "How a DISCO bill check works, step by step",
       steps: [
@@ -502,7 +509,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Free, and built to stay free" },
       {
         type: "paragraph",
-        text: "The whole service runs on free tiers — GitHub Pages for the site and Cloudflare Workers Free for the bill lookup. There is no paid service, no card on file, no advertising and no analytics. What is free today stays free.",
+        text: "The whole service runs on free tiers — GitHub Pages for the site and Cloudflare Workers Free for the bill lookup. There is no paid service, no card on file and no advertising. Google Analytics runs only if you accept the cookie banner, to count visits; decline and it never loads. What is free today stays free.",
       },
       {
         type: "image",
@@ -516,7 +523,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This page was last updated on 17 December 2026.",
+        text: "This page was last updated on 23 December 2026.",
       },
       {
         type: "links",
@@ -668,12 +675,12 @@ export const routes: RouteRecord[] = [
     description:
       "MyBillPak Privacy Policy: bill reference numbers and Saved Bills stay only in your browser. No server storage, no accounts, full cookie disclosure.",
     pageType: "WebPage",
-    lastmod: "2026-12-17",
+    lastmod: "2026-12-23",
     content: [
       { type: "heading", level: 2, text: "Privacy at a glance" },
       {
         type: "paragraph",
-        text: "MyBillPak has no accounts, no database, no advertising and no analytics. Nothing you type is kept on a server. What the site remembers — saved reference numbers, meter readings and tracked bills — lives only in your own browser, and you can erase it any time by clearing your browser data.",
+        text: "MyBillPak has no accounts, no database and no advertising. Nothing you type is kept on a server. What the site remembers — saved reference numbers, meter readings and tracked bills — lives only in your own browser, and you can erase it any time by clearing your browser data. The one exception is Google Analytics, which loads only if you accept the cookie banner and counts visits in aggregate; decline and it never loads.",
       },
       { type: "heading", level: 2, text: "What MyBillPak collects" },
       {
@@ -681,6 +688,7 @@ export const routes: RouteRecord[] = [
         items: [
           "The reference number or account ID you type, and the security code you read from the official portal — sent to the portal to fetch your bill, and not stored anywhere after the check.",
           "Your email address, only if you write to support@mybillpak.com — used only to reply to you.",
+          "Only if you accept the cookie banner: Google Analytics visit data — pages viewed on this site, device and browser type, and approximate location from your IP address — used to count visits and see which pages help people. Decline and none of this is collected.",
           "Nothing else. There is no sign-up form and no profile to fill in.",
         ],
       },
@@ -695,8 +703,8 @@ export const routes: RouteRecord[] = [
         type: "list",
         items: [
           "No name, address, phone number, CNIC number or bank details — the site never asks for them.",
-          "No location, no browsing history, no list of the pages you visited.",
-          "No analytics — the site runs no analytics service and sets no tracking or advertising cookies.",
+          "No precise location and no browsing history beyond this site. Pages you visit here are counted by Google Analytics only if you accepted the cookie banner.",
+          "No analytics without consent — Google Analytics never loads unless you accept the cookie banner, and no advertising cookies are set at all.",
           "No advertising — there are no ads on the site, and no advertiser receives anything about you.",
         ],
       },
@@ -708,7 +716,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Third parties" },
       {
         type: "paragraph",
-        text: "Three other services are involved, and nothing else: the official PITC portal at bill.pitc.com.pk, which supplies the bill; Cloudflare, which runs the Worker that fetches it; Fonts are self-hosted on mybillpak.com. No other third party receives your data.",
+        text: "Three other services are involved, and nothing else: the official PITC portal at bill.pitc.com.pk, which supplies the bill; Cloudflare, which runs the Worker that fetches it; and — only if you accept the cookie banner — Google Analytics, which receives the visit data described above. Fonts are self-hosted on mybillpak.com. No other third party receives your data.",
       },
       {
         type: "image",
@@ -722,7 +730,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Third-Party Advertising & Cookies (Google AdSense)" },
       {
         type: "paragraph",
-        text: "MyBillPak does not currently run advertising or an analytics service, and sets no advertising cookies today. If Google AdSense or a similar ad network is enabled in future, Google and its partners may use cookies (including the DoubleClick DART cookie) to serve ads based on your visits to this and other sites; you will be able to opt out of personalised advertising in Google Ads Settings, and this policy and the Cookie Policy will be updated before any such change takes effect. Standard hosting server logs (GitHub Pages / Cloudflare) and Google Search Console aggregate search data may be used to keep the site working and measure search performance.",
+        text: "MyBillPak does not currently run advertising and sets no advertising cookies today. It does run Google Analytics, but only after you accept the cookie banner; advertising personalisation signals are switched off, so analytics data is not used to personalise ads. If Google AdSense or a similar ad network is enabled in future, Google and its partners may use cookies (including the DoubleClick DART cookie) to serve ads based on your visits to this and other sites; you will be able to opt out of personalised advertising in Google Ads Settings, and this policy and the Cookie Policy will be updated before any such change takes effect. Standard hosting server logs (GitHub Pages / Cloudflare) and Google Search Console aggregate search data may be used to keep the site working and measure search performance.",
       },
       {
         type: "richParagraph",
@@ -747,17 +755,17 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Cookies" },
       {
         type: "paragraph",
-        text: "MyBillPak sets no cookies — no first-party cookies and no third-party tracking or advertising cookies. What the site stores is browser storage (the table above), not cookies. The full detail is on the Cookie Policy page.",
+        text: "Apart from Google Analytics — which sets its _ga cookies only after you accept the cookie banner — MyBillPak sets no cookies and no advertising cookies at all. Everything else the site stores is browser storage (the table above), not cookies. The full detail is on the Cookie Policy page.",
       },
       { type: "heading", level: 2, text: "Children's privacy" },
       {
         type: "paragraph",
-        text: "MyBillPak is a general tool for checking utility bills. It collects no personal data from anyone, including children, and nothing on the site is aimed at children. If you are under 18, please ask a parent or guardian before using the site to check a household bill.",
+        text: "MyBillPak is a general tool for checking utility bills. It asks for no personal data from anyone, including children, and nothing on the site is aimed at children. If you are under 18, please ask a parent or guardian before using the site to check a household bill.",
       },
       { type: "heading", level: 2, text: "Your rights — deleting everything" },
       {
         type: "paragraph",
-        text: "There is no account to delete and nothing stored on a server. Clearing your browser's site data for mybillpak.com erases everything in the table above. To remove one saved number, use the delete button next to it on the site; to remove one meter reading or tracked bill, use the delete button on that tool. Questions about this policy: support@mybillpak.com.",
+        text: "There is no account to delete and nothing stored on a server. Clearing your browser's site data for mybillpak.com erases everything in the table above, including the analytics cookies and your consent choice — the banner will ask again, and analytics stays off unless you accept again. To remove one saved number, use the delete button next to it on the site; to remove one meter reading or tracked bill, use the delete button on that tool. Questions about this policy: support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Changes to this policy" },
       {
@@ -767,7 +775,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This policy was last updated on 17 December 2026.",
+        text: "This policy was last updated on 23 December 2026.",
       },
       {
         type: "links",
@@ -977,12 +985,12 @@ export const routes: RouteRecord[] = [
     description:
       "MyBillPak Cookie Policy: essential local storage for Saved Bills and theme, analytics and advertising cookies explained, with clear/delete steps.",
     pageType: "WebPage",
-    lastmod: "2026-12-17",
+    lastmod: "2026-12-23",
     content: [
       { type: "heading", level: 2, text: "What Are Cookies & Local Storage" },
       {
         type: "paragraph",
-        text: "MyBillPak sets no cookies at all — no tracking cookies, no advertising cookies, no analytics cookies. What the site does use is your browser's local storage and session storage: small pieces of data kept on your own device, listed in full below. Nothing in that list is ever sent to MyBillPak's servers.",
+        text: "MyBillPak sets no advertising cookies, and its only analytics cookies — Google Analytics' _ga cookies — are set only if you accept the cookie banner. Decline, or do not answer, and no analytics loads at all. What the site always uses is your browser's local storage and session storage: small pieces of data kept on your own device, listed in full below. Nothing in that list is ever sent to MyBillPak's servers; analytics visit data, when you accept, goes to Google.",
       },
       { type: "heading", level: 2, text: "What is stored in your browser" },
       {
@@ -1000,14 +1008,14 @@ export const routes: RouteRecord[] = [
         src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Plate_of_chocolate_chip_cookies%2C_ready_to_munch.jpg/960px-Plate_of_chocolate_chip_cookies%2C_ready_to_munch.jpg",
         variant: "inset",
         alt: "A plate of chocolate chip cookies",
-        caption: "No cookies here \u2014 the site stores your saved numbers only in your browser. Photo: The-Wuje, CC BY-SA 4.0, via Wikimedia Commons.",
+        caption: "Saved numbers stay in your browser; analytics cookies exist only if you accepted the banner. Photo: The-Wuje, CC BY-SA 4.0, via Wikimedia Commons.",
         width: 900,
         height: 675,
       },
       { type: "heading", level: 2, text: "Third-party cookies" },
       {
         type: "paragraph",
-        text: "There are none through this site. MyBillPak sets no cookies, and no third party sets a tracking or advertising cookie through mybillpak.com. Bill images and styles load from bill.pitc.com.pk; fonts are self-hosted — those are plain file downloads, and MyBillPak does not use them to store anything about you.",
+        text: "Only one, and only with your consent: if you accept the cookie banner, Google Analytics sets _ga and _ga_7RZLTTJG1W cookies through mybillpak.com to count visits, with advertising personalisation switched off. No third party sets an advertising cookie through this site. Bill images and styles load from bill.pitc.com.pk; fonts are self-hosted — those are plain file downloads, and MyBillPak does not use them to store anything about you.",
       },
       { type: "heading", level: 2, text: "Advertising cookies and opting out" },
       {
@@ -1037,7 +1045,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "What happens if you clear them" },
       {
         type: "paragraph",
-        text: "Your saved reference numbers, tracked bills, meter readings and estimator choices disappear from this browser, and the site forgets your theme choice. The site itself still works exactly as before — you just type the number again next time. Nothing is lost anywhere else, because nothing was ever sent to a server.",
+        text: "Your saved reference numbers, tracked bills, meter readings and estimator choices disappear from this browser, the site forgets your theme choice, and the analytics cookies and your consent choice are erased too — the banner will ask again, and Google Analytics stays off unless you accept again. The site itself still works exactly as before — you just type the number again next time.",
       },
       { type: "heading", level: 2, text: "Changes to this policy" },
       {
@@ -1047,7 +1055,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This policy was last updated on 17 December 2026.",
+        text: "This policy was last updated on 23 December 2026.",
       },
       {
         type: "links",
