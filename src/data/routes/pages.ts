@@ -49,10 +49,10 @@ import { SITE_URL, useRouteLocation } from "../../router/router";
 const ENTITY = {
   founder: "Muhammad Mansoor Haidar",
   email: "support@mybillpak.com",
-  phoneDisplay: "03409290101",
-  phoneIntl: "+92 340 9290101",
-  tel: "tel:+923409290101",
-  wa: "https://wa.me/923409290101",
+  phoneDisplay: "03055728945",
+  phoneIntl: "+92 305 5728945",
+  tel: "tel:+923055728945",
+  wa: "https://wa.me/923055728945",
   address: "H3, Johar Town, Lahore, Pakistan",
 };
 function FounderCard(): ReactElement {
@@ -295,7 +295,7 @@ function pageRoute(spec: PageSpec): RouteRecord {
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/favicon.svg`,
         email: "support@mybillpak.com",
-        telephone: "+92-340-9290101",
+        telephone: "+92-305-5728945",
         founder: { "@type": "Person", name: "Muhammad Mansoor Haidar" },
         address: {
           "@type": "PostalAddress",
@@ -307,7 +307,7 @@ function pageRoute(spec: PageSpec): RouteRecord {
           "@type": "ContactPoint",
           contactType: "customer support",
           email: "support@mybillpak.com",
-          telephone: "+92-340-9290101",
+          telephone: "+92-305-5728945",
           areaServed: "PK",
           availableLanguage: ["en", "ur"],
         },
@@ -401,7 +401,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Verification Standards" },
       {
         type: "paragraph",
-        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com). Company pages, reference-number details and official portal links are verified against authoritative sources — PITC, DISCO and NEPRA publications — before they are published, and corrected when a source changes.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03055728945; support@mybillpak.com). Company pages, reference-number details and official portal links are verified against authoritative sources — PITC, DISCO and NEPRA publications — before they are published, and corrected when a source changes.",
       },
       { type: "heading", level: 2, text: "Independent — not affiliated" },
       {
@@ -463,7 +463,7 @@ export const routes: RouteRecord[] = [
     heading: "Contact MyBillPak – Support, Corrections & Bill Check Inquiries",
     title: "Contact MyBillPak — Support & Corrections",
     description:
-      "Contact MyBillPak: call or WhatsApp 03409290101, email support@mybillpak.com, H3 Johar Town Lahore. Mon–Sat 9am–6pm PKT for support and corrections.",
+      "Contact MyBillPak: call or WhatsApp 03055728945, email support@mybillpak.com, H3 Johar Town Lahore. Mon–Sat 9am–6pm PKT for support and corrections.",
     pageType: "ContactPage",
     lastmod: "2026-12-17",
     siblingHeading: "More from MyBillPak — Contact MyBillPak",
@@ -484,12 +484,12 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan. Call or WhatsApp 03409290101 (+92 340 9290101), email support@mybillpak.com. Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan. Call or WhatsApp 03055728945 (+92 305 5728945), email support@mybillpak.com. Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT.",
       },
       {
         type: "callout",
         tone: "warning",
-        text: "For site support, corrections and bill check inquiries: call/WhatsApp 03409290101 or email support@mybillpak.com. Electricity helpline 118 belongs to the distribution companies — MyBillPak cannot alter your electricity bill directly.",
+        text: "For site support, corrections and bill check inquiries: call/WhatsApp 03055728945 or email support@mybillpak.com. Electricity helpline 118 belongs to the distribution companies — MyBillPak cannot alter your electricity bill directly.",
       },
       {
         type: "heading",
@@ -655,7 +655,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Data Privacy Contact" },
       {
         type: "paragraph",
-        text: "Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call/WhatsApp 03409290101, email support@mybillpak.com.",
+        text: "Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call/WhatsApp 03055728945, email support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Cookies" },
       {
@@ -740,7 +740,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Governing law" },
       {
         type: "paragraph",
-        text: "Original text and UI belong to MyBillPak (Muhammad Mansoor Haidar). These terms are governed by the laws of Pakistan, with Lahore jurisdiction. Effective / last updated: December 2026. Contact: H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com.",
+        text: "Original text and UI belong to MyBillPak (Muhammad Mansoor Haidar). These terms are governed by the laws of Pakistan, with Lahore jurisdiction. Effective / last updated: December 2026. Contact: H3, Johar Town, Lahore, Pakistan; 03055728945; support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Changes to these terms" },
       {
@@ -794,7 +794,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Not an official portal" },
       {
         type: "paragraph",
-        text: "MyBillPak is an independent electricity bill checker operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com). It is not affiliated with, endorsed by, or an official agency of PITC, NEPRA, MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO, TESCO, K-Electric, or any Federal/Provincial Government department of Pakistan. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and K-Electric bills are checked on K-Electric’s own official portal — MyBillPak does not issue any bill itself.",
+        text: "MyBillPak is an independent electricity bill checker operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; 03055728945; support@mybillpak.com). It is not affiliated with, endorsed by, or an official agency of PITC, NEPRA, MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO, TESCO, K-Electric, or any Federal/Provincial Government department of Pakistan. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and K-Electric bills are checked on K-Electric’s own official portal — MyBillPak does not issue any bill itself.",
       },
       { type: "heading", level: 2, text: "Bill figures are not guaranteed" },
       {
@@ -987,7 +987,7 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains, in plain words, how a bill check on MyBillPak actually works, where the figures on this site come from, what the site cannot do, and how to report a mistake. MyBillPak is run by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call or WhatsApp +92 340 9290101, email support@mybillpak.com, Monday to Saturday, 9:00 AM to 6:00 PM PKT. It is independent: it is not run by, affiliated with, or endorsed by PITC, WAPDA, NEPRA, or any electricity distribution company, including K-Electric.",
+        text: "This page explains, in plain words, how a bill check on MyBillPak actually works, where the figures on this site come from, what the site cannot do, and how to report a mistake. MyBillPak is run by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call or WhatsApp +92 305 5728945, email support@mybillpak.com, Monday to Saturday, 9:00 AM to 6:00 PM PKT. It is independent: it is not run by, affiliated with, or endorsed by PITC, WAPDA, NEPRA, or any electricity distribution company, including K-Electric.",
       },
       { type: "heading", level: 2, text: "Electricity bills: checked directly through the PITC portal" },
       {
