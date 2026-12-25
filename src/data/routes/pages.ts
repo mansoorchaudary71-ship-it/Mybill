@@ -65,7 +65,7 @@ function FounderCard(): ReactElement {
       createElement("li",null,`Email: ${ENTITY.email}`),
       createElement("li",null,"Support hours: Monday – Saturday, 9:00 AM – 6:00 PM PKT")),
     createElement("div",{className:"pt-1"},
-      createElement(ContactIconButtons,{email:ENTITY.email,tel:ENTITY.tel,wa:ENTITY.wa,phoneDisplay:ENTITY.phoneDisplay})));
+      createElement(ContactIconButtons,{email:ENTITY.email,tel:"tel:+923055728945",wa:"https://wa.me/923055728945",phoneDisplay:"+92 305 5728945"})));
 }
 function ContactForm(): ReactElement {
   const [name,setName]=useState(""); const [email,setEmail]=useState("");

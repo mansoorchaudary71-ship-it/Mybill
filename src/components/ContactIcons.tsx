@@ -1,43 +1,49 @@
 /**
- * Contact icon buttons — Email / WhatsApp / Call.
- *
- * Bold filled circular icon buttons (48px, white glyph on a solid
- * brand disc + small caption) replacing written contact buttons
- * site-wide and in the footer, uniform across all three sites.
- * Solid discs keep the glyph visible in light and dark themes.
+ * Inline Email / WhatsApp / Call icons for contact buttons and links.
+ * Decorative only (aria-hidden) — the visible text label stays.
+ * Colour follows the surrounding text via currentColor.
+ * Same design as JustWordCount (src/components/ContactIcons.tsx).
  */
-export function WhatsAppIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+
+type IconProps = { className?: string };
+
+export function WhatsAppIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`${className} shrink-0`} aria-hidden="true" focusable="false">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-      <path fill="currentColor" stroke="none" d="M9.2 7.6c.1-.3.3-.4.5-.4h.7c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.7c0 .2-.1.4-.4.5-2.9.8-7.7-4-6.9-6.9z" />
-    </svg>
-  );
-}
-export function EmailIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`${className} shrink-0`} aria-hidden="true" focusable="false">
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  );
-}
-export function CallIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={`${className} shrink-0`} aria-hidden="true" focusable="false">
-      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className={className}>
+      {/* Speech bubble with tail */}
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.56L3 21l1.99-5.45A8.5 8.5 0 1 1 21 11.5Z" />
+      {/* Phone handset inside the bubble */}
+      <g transform="translate(7.1 7.1) scale(0.41)" fill="currentColor" stroke="none">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+      </g>
     </svg>
   );
 }
 
-const DISC =
-  "flex h-12 w-12 items-center justify-center rounded-full text-white shadow-md ring-1 ring-black/10 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/40";
+export function EmailIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className={className}>
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+      <path d="m3.5 7 8.5 6 8.5-6" />
+    </svg>
+  );
+}
+
+export function CallIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" />
+    </svg>
+  );
+}
+
+const BASE =
+  "inline-flex h-12 w-12 items-center justify-center rounded-full shadow-sm transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]";
 
 /** Single circular icon button for a contact href (mailto / wa.me / tel). */
 export function ContactIconButton({
   href,
   label,
-  caption = true,
   dark = false,
 }: {
   href: string;
@@ -50,13 +56,14 @@ export function ContactIconButton({
     : href.includes("wa.me")
       ? "whatsapp"
       : "call";
-  const bg =
+  const cls =
     kind === "whatsapp"
-      ? "bg-[#128c4a]"
+      ? "bg-[#25d366] text-white hover:bg-[#1eb85a]"
       : kind === "email"
-        ? "bg-[#0d0c22]"
-        : "bg-[#14532d]";
-  const name = kind === "whatsapp" ? "WhatsApp" : kind === "email" ? "Email" : "Call";
+        ? "bg-[#2563eb] text-white hover:bg-[#1d4ed8]"
+        : dark
+          ? "bg-white text-[#0d0c22] hover:bg-[#f3f3f4]"
+          : "bg-[#0d0c22] text-white hover:bg-[#2a2947]";
   return (
     <a
       href={href}
@@ -65,47 +72,44 @@ export function ContactIconButton({
         : {})}
       aria-label={label}
       title={label}
-      className="group inline-flex flex-col items-center gap-1.5"
+      className={`${BASE} ${cls}`}
     >
-      <span className={`${DISC} ${bg}`}>
-        {kind === "whatsapp" ? (
-          <WhatsAppIcon />
-        ) : kind === "email" ? (
-          <EmailIcon />
-        ) : (
-          <CallIcon />
-        )}
-      </span>
-      {caption ? (
-        <span
-          className={`text-xs font-semibold ${dark ? "text-slate-200" : "text-ink-2"}`}
-        >
-          {name}
-        </span>
-      ) : null}
+      {kind === "whatsapp" ? (
+        <WhatsAppIcon className="h-6 w-6 shrink-0" />
+      ) : kind === "email" ? (
+        <EmailIcon className="h-6 w-6 shrink-0" />
+      ) : (
+        <CallIcon className="h-6 w-6 shrink-0" />
+      )}
     </a>
   );
 }
 
-/** Uniform Email + WhatsApp + Call icon row (footer, founder/contact cards). */
+/**
+ * Uniform icon-only contact buttons: Email, WhatsApp, Call.
+ * Same size/shape/colours everywhere (cards, contact page, footer).
+ * Accessible names + tooltips carry the meaning the text used to.
+ */
 export function ContactIconButtons({
   email,
   tel,
   wa,
   phoneDisplay,
   dark = false,
+  className = "",
 }: {
   email: string;
   tel: string;
   wa: string;
   phoneDisplay: string;
   dark?: boolean;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-start gap-5" aria-label="Contact MyBillPak">
+    <span className={`inline-flex items-center gap-3 ${className}`}>
       <ContactIconButton href={`mailto:${email}`} label={`Email ${email}`} dark={dark} />
       <ContactIconButton href={wa} label={`WhatsApp ${phoneDisplay}`} dark={dark} />
       <ContactIconButton href={tel} label={`Call ${phoneDisplay}`} dark={dark} />
-    </div>
+    </span>
   );
 }
