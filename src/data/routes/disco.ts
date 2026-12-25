@@ -26,7 +26,7 @@ import { SITE_URL } from "../../router/router";
 import { DiscoPage } from "../../components/DiscoPage";
 import { DISCO_UNIQUE } from "./discoUnique";
 
-const ELECTRICITY_HUB = "/electricity-bills/";
+const ELECTRICITY_HUB = "/";
 
 /**
  * One verified Wikimedia Commons photo per DISCO — the company's home
@@ -170,7 +170,7 @@ function discoJsonLd(p: ProviderInfo, faqs: Array<{ q: string; a: string }>) {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Electricity Bills",
+          name: "DISCO Bills",
           item: `${SITE_URL}${ELECTRICITY_HUB}`,
         },
         {
@@ -298,7 +298,7 @@ function buildDiscoRecord(p: ProviderInfo): RouteRecord {
       createElement(DiscoPage, { providerId: p.id, ...props }),
     breadcrumbs: [
       { label: "Home", href: "/" },
-      { label: "Electricity Bills", href: ELECTRICITY_HUB },
+      { label: "DISCO Bills", href: ELECTRICITY_HUB },
       { label: `${p.name} Bill` },
     ],
     siblings: discoSiblings(p.id),

@@ -18,9 +18,6 @@ const TrackedBillsView = lazy(() =>
     default: m.TrackedBillsView,
   })),
 );
-const GuidesView = lazy(() =>
-  import("./components/GuidesView").then((m) => ({ default: m.GuidesView })),
-);
 import { SiteHeader } from "./components/Header";
 import { SiteFooter } from "./components/Footer";
 import { CookieConsent, COOKIE_CONSENT_KEY } from "./components/CookieConsent";
@@ -37,15 +34,10 @@ import {
   RouteContext,
   ROUTE_CHANGE_EVENT,
 } from "./router/router";
-import {
-  getRoute,
-  isHubPath,
-  ensureHubRoutes,
-  ensureRouteGroup,
-} from "./router/routes";
+import { getRoute, ensureRouteGroup } from "./router/routes";
 import { useSeo } from "./router/useSeo";
 
-type ActiveTab = "home" | "check" | "status" | "help";
+type ActiveTab = "home" | "check" | "status";
 
 const STORAGE_BILLS_KEY = "billcheck_pk_tracked_bills_v1";
 // Same storage key as the old display settings, so a visitor who already
@@ -70,7 +62,6 @@ const STICKY_CTA_HIDDEN_PATHS = new Set([
   "/disclaimer",
   "/cookie-policy",
   "/methodology",
-  "/help-center",
 ]);
 
 function MobileStickyCta({ path }: { path: string }) {
@@ -193,9 +184,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     const path = normalizePath(location.path);
     if (resolvedPaths.has(path)) return;
     let alive = true;
-    const load = isHubPath(path)
-      ? ensureHubRoutes(path)
-      : ensureRouteGroup(path);
+const load = ensureRouteGroup(path);
     load
       .then(() => {
         if (!alive) return;
@@ -408,17 +397,6 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                 </Suspense>
               )}
 
-              {activeTab === "help" && (
-                <Suspense
-                  fallback={
-                    <p className="text-sm text-ink-2 py-8 text-center">
-                      Loading help center…
-                    </p>
-                  }
-                >
-                  <GuidesView />
-                </Suspense>
-              )}
             </>
           ) : route && RouteComponent ? (
             <PageShell route={route}>
@@ -436,14 +414,6 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                   rendered again here. The content arrives with the
                   route's own lazy chunk, so route-splitting is
                   unchanged. */}
-              {(route.kind === "tool" ||
-                normalizePath(route.path) === "/help-center") &&
-                route.content &&
-                route.content.length > 0 && (
-                  <div className="mt-8">
-                    <ContentBlocks blocks={route.content} />
-                  </div>
-                )}
             </PageShell>
           ) : route ? (
             // Content-only record (no `component`): render from its own
@@ -456,9 +426,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             // still loading, or not yet checked — not a 404 until the
             // load attempt above resolves without a record.
             <p className="text-sm text-ink-2 py-8 text-center" role="status">
-              {isHubPath(location.path)
-                ? "Loading government portal…"
-                : "Loading page…"}
+              Loading page…
             </p>
           ) : (
             <NotFoundPage />

@@ -88,7 +88,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Check bills for homes across Pakistan" },
       {
         type: "paragraph",
-        text: "From Karachi to Khyber, the 11 electricity distribution companies are checked live on this site from the official PITC portal, and gas, water, internet, sanitation and vehicle checks open on each authority's own portal. One reference number, one security code typed by you, and the real bill — free, with no sign-up.",
+        text: "From Karachi to Khyber, the 11 electricity distribution companies are checked live on this site from the official PITC portal, and K-Electric bills open on KE's own official portal. One reference number, one security code typed by you, and the real bill — free, with no sign-up.",
       },
       {
         type: "image",
@@ -102,10 +102,9 @@ export const routes: RouteRecord[] = [
       {
         type: "links",
         items: [
-          { label: "Electricity bills in Pakistan", href: "/electricity-bills/" },
-          { label: "Water bills", href: "/water-bills/" },
-          { label: "Internet bills", href: "/internet-bills/" },
-          { label: "Vehicle & challan checks", href: "/vehicle-challan/" },
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "IESCO Bill", href: "/iesco-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
         ],
       },
     ],

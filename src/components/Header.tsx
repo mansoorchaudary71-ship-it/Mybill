@@ -23,7 +23,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 import {
-  FETCH_PROVIDERS,
   PROVIDERS,
   getProviderIdentity,
   type ProviderInfo,
@@ -33,21 +32,8 @@ import { LogoLockup } from "./Logo";
 import { toHref } from "../router/router";
 import { ProviderLogo } from "./ProviderIdentity";
 
-type ActiveTab = "home" | "check" | "status" | "help";
+type ActiveTab = "home" | "check" | "status";
 
-const PORTAL_TABS = [
-  { label: "Pakistan", href: "/pak-portal/", match: "/pak-portal" },
-  { label: "Punjab", href: "/punjab-portal/", match: "/punjab-portal" },
-  { label: "Sindh", href: "/sindh-portal/", match: "/sindh-portal" },
-  { label: "KPK", href: "/kpk-portal/", match: "/kpk-portal" },
-  { label: "Balochistan", href: "/balochistan-portal/", match: "/balochistan-portal" },
-];
-
-const WATER_PROVIDERS = PROVIDERS.filter((p) => p.category === "water");
-const CELLULAR_PROVIDERS = PROVIDERS.filter((p) => p.category === "cellular");
-const VEHICLE_CHALLAN_PROVIDERS = PROVIDERS.filter(
-  (p) => p.category === "vehicle" || p.category === "challan",
-);
 
 function DropdownItem({ provider }: { provider: ProviderInfo }) {
   const identity = getProviderIdentity(provider);
@@ -209,7 +195,7 @@ export function SiteHeader({
     <div className="max-h-[50vh] overflow-y-auto">
       {results.length === 0 ? (
         <p className="px-3 py-6 text-center text-sm text-ink-3">
-          No utility matches “{query}”.
+          No DISCO matches “{query}”.
         </p>
       ) : (
         results.map((p) => {
@@ -262,53 +248,13 @@ export function SiteHeader({
             aria-label="Primary navigation"
             className="hidden items-center gap-0.5 xl:flex"
           >
-            <NavDropdown label="Electricity">
-              {FETCH_PROVIDERS.map((p) => (
+            <NavDropdown label="DISCO Bills">
+              {PROVIDERS.map((p) => (
                 <DropdownItem key={p.id} provider={p} />
               ))}
             </NavDropdown>
-            <NavLink href="/gas-bills/" label="Gas" />
-            <NavDropdown label="Water & WASA">
-              {WATER_PROVIDERS.map((p) => (
-                <DropdownItem key={p.id} provider={p} />
-              ))}
-            </NavDropdown>
-            <NavDropdown label="Cellular">
-              {CELLULAR_PROVIDERS.map((p) => (
-                <DropdownItem key={p.id} provider={p} />
-              ))}
-            </NavDropdown>
-            <NavDropdown label="Vehicle & Challan">
-              {VEHICLE_CHALLAN_PROVIDERS.map((p) => (
-                <DropdownItem key={p.id} provider={p} />
-              ))}
-            </NavDropdown>
-            <NavDropdown label="Government Portals" wide>
-              <div className="flex flex-wrap gap-1.5 p-1.5" role="tablist" aria-label="Government portals">
-                {PORTAL_TABS.map((tab) => {
-                  const selected = currentPath.startsWith(tab.match);
-                  return (
-                    <a
-                      key={tab.href}
-                      href={toHref(tab.href)}
-                      role="tab"
-                      aria-selected={selected}
-                      aria-current={selected ? "page" : undefined}
-                      className={
-                        selected
-                          ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100 shadow-sm transition hover:bg-[#0b4d26] hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
-                          : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.34)] hover:text-[#062e17] focus-visible:bg-[rgba(20,83,45,0.34)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:bg-white/15 dark:text-emerald-200 dark:hover:bg-emerald-400/40 dark:hover:text-white"
-                      }
-                    >
-                      {tab.label}
-                    </a>
-                  );
-                })}
-              </div>
-              <p className="px-3 pb-2 pt-1 text-xs font-medium text-ink-2">
-                Federal and provincial government services, schemes and results.
-              </p>
-            </NavDropdown>
+            <NavLink href="/about/" label="About" />
+            <NavLink href="/contact/" label="Contact" />
           </nav>
 
           {/* Right: search, theme, hamburger */}
@@ -358,7 +304,7 @@ export function SiteHeader({
           className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]"
           role="dialog"
           aria-modal="true"
-          aria-label="Search utilities"
+          aria-label="Search DISCOs"
         >
           <button
             type="button"
@@ -450,7 +396,7 @@ export function SiteHeader({
                 <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
                   Electricity
                 </p>
-                {FETCH_PROVIDERS.map((p) => (
+                {PROVIDERS.map((p) => (
                   <a
                     key={p.id}
                     href={toHref(p.route)}
@@ -463,78 +409,13 @@ export function SiteHeader({
               </div>
               <div>
                 <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
-                  Water &amp; WASA
-                </p>
-                {WATER_PROVIDERS.map((p) => (
-                  <a
-                    key={p.id}
-                    href={toHref(p.route)}
-                    onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
-                  >
-                    {p.name} Bill
-                  </a>
-                ))}
-              </div>
-              <div>
-                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
-                  Cellular
-                </p>
-                {CELLULAR_PROVIDERS.map((p) => (
-                  <a
-                    key={p.id}
-                    href={toHref(p.route)}
-                    onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
-                  >
-                    {p.name} Bill
-                  </a>
-                ))}
-              </div>
-              <div>
-                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
-                  Vehicle &amp; Challan
-                </p>
-                {VEHICLE_CHALLAN_PROVIDERS.map((p) => (
-                  <a
-                    key={p.id}
-                    href={toHref(p.route)}
-                    onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
-                  >
-                    {p.name}
-                  </a>
-                ))}
-              </div>
-              <div>
-                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
-                  Government Portals
-                </p>
-                <div className="flex flex-wrap gap-1.5 px-1 pb-2">
-                  {PORTAL_TABS.map((tab) => {
-                    const selected = currentPath.startsWith(tab.match);
-                    return (
-                      <a key={tab.href} href={toHref(tab.href)} onClick={() => setDrawerOpen(false)} aria-current={selected ? "page" : undefined}
-                        className={selected ? "rounded-full bg-[#14532d] px-3.5 py-2 text-[13px] font-semibold text-white opacity-100" : "rounded-full bg-[rgba(20,83,45,0.12)] px-3.5 py-2 text-[13px] font-semibold text-[#0b4d26] opacity-100 transition hover:bg-[rgba(20,83,45,0.34)] hover:text-[#062e17] dark:bg-white/15 dark:text-emerald-200 dark:hover:bg-emerald-400/40 dark:hover:text-white"}>
-                        {tab.label}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-              <div>
-                <p className="px-1 pb-1.5 font-display text-xs font-bold uppercase tracking-wide text-ink-3">
-                  More
+                  Company
                 </p>
                 {[
-                  { label: "Gas Bills", href: "/gas-bills/" },
+                  { label: "About", href: "/about/" },
+                  { label: "Contact", href: "/contact/" },
                 ].map((link) => (
-                  <a
-                    key={link.href}
-                    href={toHref(link.href)}
-                    onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-[rgba(20,83,45,0.18)] focus-visible:bg-[rgba(20,83,45,0.18)] dark:hover:bg-emerald-400/25 dark:focus-visible:bg-emerald-400/25 hover:text-ink"
-                  >
+                  <a key={link.href} href={toHref(link.href)} onClick={() => setDrawerOpen(false)} className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2">
                     {link.label}
                   </a>
                 ))}

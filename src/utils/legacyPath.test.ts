@@ -36,12 +36,12 @@ test('resolveMovedSlug maps the four old id-derived slugs to their real pages', 
   // but these four ids differ from their slugs. Old bookmarks/links to
   // the wrong slugs must redirect instead of 404ing.
   assert.equal(resolveMovedSlug('/ke-bill/'), '/k-electric-bill/');
-  assert.equal(resolveMovedSlug('/wasa-fsd-bill/'), '/wasa-faisalabad-bill/');
-  assert.equal(resolveMovedSlug('/wasa-rwp-bill/'), '/wasa-rawalpindi-bill/');
-  assert.equal(resolveMovedSlug('/kwsc-bill/'), '/kwsc-karachi-bill/');
+  assert.equal(resolveMovedSlug('/wasa-fsd-bill/'), null);
+  assert.equal(resolveMovedSlug('/wasa-rwp-bill/'), null);
+  assert.equal(resolveMovedSlug('/kwsc-bill/'), null);
   // The trailing slash is optional.
   assert.equal(resolveMovedSlug('/ke-bill'), '/k-electric-bill/');
-  assert.equal(resolveMovedSlug('/kwsc-bill'), '/kwsc-karachi-bill/');
+  assert.equal(resolveMovedSlug('/kwsc-bill'), null);
 });
 
 test('resolveMovedSlug returns null for real pages and other paths', () => {

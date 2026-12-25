@@ -1228,7 +1228,7 @@ export function BillCheckerView({
                     Try Again
                   </button>
                   <a
-                    href={toHref("/guides/find-reference-number-consumer-id/")}
+                    href={toHref("/")}
                     className="min-h-[38px] px-4 py-1.5 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-sm font-medium inline-flex items-center gap-2 transition-colors"
                   >
                     How to find your reference number

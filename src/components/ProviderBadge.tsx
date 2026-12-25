@@ -27,38 +27,12 @@ const BADGE_PALETTE: Record<
   hesco: { from: "#D97706", to: "#92400E", code: "HESCO" },
   hazeco: { from: "#0D9488", to: "#115E59", code: "HAZECO" },
   sepco: { from: "#3730A3", to: "#1E1B4B", code: "SEPCO" },
-  ajk: { from: "#0284C7", to: "#065F46", code: "AJK" },
   qesco: { from: "#047857", to: "#064E3B", code: "QESCO" },
   tesco: { from: "#0F766E", to: "#334155", code: "TESCO" },
-  sngpl: { from: "#2563EB", to: "#1E40AF", code: "SNGPL" },
-  ssgc: { from: "#0284C7", to: "#0369A1", code: "SSGC" },
-  "wasa-lahore": { from: "#0891B2", to: "#155E75", code: "WASA" },
-  "wasa-rwp": { from: "#0284C7", to: "#075985", code: "WASA" },
-  "wasa-fsd": { from: "#0D9488", to: "#155E75", code: "WASA" },
-  kwsb: { from: "#0369A1", to: "#1E3A8A", code: "KW&SC" },
-  ptcl: { from: "#16A34A", to: "#14532D", code: "PTCL" },
-  nayatel: { from: "#4F46E5", to: "#312E81", code: "NTL" },
-  stormfiber: { from: "#7C3AED", to: "#4C1D95", code: "SF" },
-  jazz: { from: "#DC2626", to: "#7F1D1D", code: "JAZZ" },
-  zong: { from: "#16A34A", to: "#166534", code: "ZONG" },
-  telenor: { from: "#0284C7", to: "#075985", code: "TELENOR" },
-  ufone: { from: "#EA580C", to: "#9A3412", code: "UFONE" },
-  scom: { from: "#0F766E", to: "#134E4A", code: "SCOM" },
 };
 
-const CATEGORY_FALLBACK: Record<
-  ProviderCategory,
-  { from: string; to: string }
-> = {
+const CATEGORY_FALLBACK: Record<ProviderCategory, { from: string; to: string }> = {
   electricity: { from: "#1D4ED8", to: "#1E3A8A" },
-  gas: { from: "#0284C7", to: "#0369A1" },
-  water: { from: "#0891B2", to: "#155E75" },
-  internet: { from: "#4F46E5", to: "#312E81" },
-  cellular: { from: "#059669", to: "#065F46" },
-  sanitation: { from: "#65A30D", to: "#3F6212" },
-  vehicle: { from: "#166534", to: "#14532D" },
-  challan: { from: "#1D4ED8", to: "#1E3A8A" },
-  other: { from: "#65A30D", to: "#3F6212" },
 };
 
 export function ProviderBadge({
@@ -114,15 +88,6 @@ export function ProviderBadge({
       >
         {category === "electricity" && (
           <path d="M4 20V11l4-4 4 4v9h4V8l8-6 8 6v12h4v-8l4-3 4 3v8H4z" />
-        )}
-        {category === "gas" && (
-          <path d="M24 2c4 5 7 9 7 13a7 7 0 11-14 0c0-4 3-8 7-13z" />
-        )}
-        {category === "water" && (
-          <path d="M2 14c5-3 10-3 15 0s10 3 15 0 10-3 14 0v6H2v-6z" />
-        )}
-        {(category === "internet" || category === "cellular") && (
-          <path d="M8 18a16 16 0 0132 0h-4a12 12 0 00-24 0H8zm6 0a10 10 0 0120 0h-4a6 6 0 00-12 0h-4z" />
         )}
       </svg>
 

@@ -11,29 +11,21 @@ import { LogoLockup } from "./Logo";
 import { ContactIconButtons } from "./ContactIcons";
 import { toHref } from "../router/router";
 
-type ActiveTab = "home" | "check" | "status" | "help";
+type ActiveTab = "home" | "check" | "status";
 
-const TOOL_LINKS = [
-  { label: "Electricity Bill Calculator", href: "/tools/electricity-bill-calculator/" },
-  { label: "Meter Reading Tracker", href: "/tools/meter-reading-tracker/" },
-  { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
-  { label: "Peak Hours", href: "/tools/peak-hours/" },
-];
-
-const GUIDE_LINKS = [
-  { label: "All Guides", href: "/guides/" },
-  { label: "Find Your Reference Number", href: "/guides/find-reference-number-consumer-id/" },
-  { label: "Protected vs Unprotected Slabs", href: "/guides/protected-vs-unprotected-electricity-slabs/" },
-  { label: "Helplines & Complaints", href: "/guides/utility-helplines-complaint-numbers/" },
-  { label: "Help Center", href: "/help-center/" },
-];
-
-const PORTAL_LINKS = [
-  { label: "Pakistan Portal", href: "/pak-portal/" },
-  { label: "Punjab Portal", href: "/punjab-portal/" },
-  { label: "Sindh Portal", href: "/sindh-portal/" },
-  { label: "Khyber Pakhtunkhwa Portal", href: "/kpk-portal/" },
-  { label: "Balochistan Portal", href: "/balochistan-portal/" },
+const DISCO_LINKS = [
+  { label: "IESCO Bill", href: "/iesco-bill/" },
+  { label: "LESCO Bill", href: "/lesco-bill/" },
+  { label: "MEPCO Bill", href: "/mepco-bill/" },
+  { label: "FESCO Bill", href: "/fesco-bill/" },
+  { label: "GEPCO Bill", href: "/gepco-bill/" },
+  { label: "PESCO Bill", href: "/pesco-bill/" },
+  { label: "HESCO Bill", href: "/hesco-bill/" },
+  { label: "HAZECO Bill", href: "/hazeco-bill/" },
+  { label: "SEPCO Bill", href: "/sepco-bill/" },
+  { label: "QESCO Bill", href: "/qesco-bill/" },
+  { label: "TESCO Bill", href: "/tesco-bill/" },
+  { label: "K-Electric Bill", href: "/k-electric-bill/" },
 ];
 
 const LEGAL_LINKS = [
@@ -104,8 +96,7 @@ export function SiteFooter({
                 <LogoLockup iconClassName="h-10 w-10" />
               </span>
               <p className="leading-relaxed">
-                Check duplicate bills for every Pakistani utility — free, no
-                sign-up, from the official portal.
+                Check duplicate electricity bills for Pakistan's DISCOs — free, no sign-up, from the official portal.
               </p>
               <div className="pt-1">
                 <ContactIconButtons
@@ -125,20 +116,8 @@ export function SiteFooter({
             </div>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-6 md:flex md:flex-wrap md:gap-x-10 md:gap-y-6">
-              <FooterColumn title="Tools">
-                {TOOL_LINKS.map((link) => (
-                  <FooterLink key={link.href} href={link.href} label={link.label} />
-                ))}
-              </FooterColumn>
-
-              <FooterColumn title="Guides">
-                {GUIDE_LINKS.map((link) => (
-                  <FooterLink key={link.href} href={link.href} label={link.label} />
-                ))}
-              </FooterColumn>
-
-              <FooterColumn title="Government Portals">
-                {PORTAL_LINKS.map((link) => (
+              <FooterColumn title="DISCO Bills" twoColOnMobile>
+                {DISCO_LINKS.map((link) => (
                   <FooterLink key={link.href} href={link.href} label={link.label} />
                 ))}
               </FooterColumn>

@@ -48,13 +48,8 @@ export function InfoPage(): ReactElement {
     // handoff pages have no result card).
     const noun = provider?.checkNoun ?? "bill";
     const isBill = noun === "bill";
-    const checkLabel =
-      provider?.category === "challan"
-        ? "Check Challan"
-        : provider?.category === "vehicle"
-          ? "Check Record"
-          : "Check Bill";
-    const shareable = provider?.category === "vehicle" || provider?.category === "challan";
+    const checkLabel = "Check Bill";
+    const shareable = false;
     const shareHref = shareable
       ? `https://wa.me/?text=${encodeURIComponent(`${route?.title ?? providerName} ${route?.canonical ?? ""}`)}`
       : "";

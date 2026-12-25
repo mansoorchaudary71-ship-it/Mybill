@@ -16,7 +16,7 @@ import {
   normalizeReferenceInput,
 } from './providers';
 import { routes as discoRoutes } from '../data/routes/disco';
-import { routes as infoRoutes } from '../data/routes/info';
+import { routes as infoRoutes } from '../data/routes/ke';
 
 function repoFile(relPath: string): string {
   return fileURLToPath(new URL(`../../${relPath}`, import.meta.url));
@@ -52,57 +52,12 @@ test('fetch mode is exactly the 11 PITC DISCOs — the only live in-site lookup'
   }
 });
 
-test('the registry also carries the 24 handoff providers (verified portal, no fake lookup)', () => {
-  assert.equal(PROVIDERS.length, 35);
-  assert.equal(HANDOFF_PROVIDERS.length, 24);
-  const handoffIds = HANDOFF_PROVIDERS.map((p) => p.id).sort();
-  assert.deepEqual(handoffIds, [
-    'islamabad-echallan', 'jazz', 'ke', 'kwsc', 'nayatel', 'ptcl',
-    'punjab-echallan', 'punjab-vehicle', 'sindh-vehicle', 'sngpl', 'ssgc',
-    'stormfiber', 'suthra-punjab', 'telenor', 'transworld', 'ufone',
-    'wasa-fsd', 'wasa-gujranwala', 'wasa-lahore', 'wasa-multan',
-    'wasa-rwp', 'wi-tribe', 'worldcall', 'zong',
-  ]);
-  for (const provider of HANDOFF_PROVIDERS) {
-    assert.equal(provider.mode, 'handoff', `${provider.id}: must be handoff`);
-    // The route is the real page path — it is NOT always /<id>-bill/:
-    // ke → /k-electric-bill/, wasa-fsd → /wasa-faisalabad-bill/,
-    // wasa-rwp → /wasa-rawalpindi-bill/, kwsc → /kwsc-karachi-bill/.
-    // Vehicle/challan pages do not end in -bill/ at all
-    // (/punjab-e-challan/, /punjab-vehicle-verification/).
-    // The cross-check test below pins every route to a registered page.
-    assert.ok(
-      provider.route.startsWith('/') && provider.route.endsWith('/'),
-      `${provider.id}: route must be a /.../ page path`,
-    );
-    if (provider.category !== 'vehicle' && provider.category !== 'challan') {
-      assert.ok(
-        provider.route.endsWith('-bill/'),
-        `${provider.id}: route must be a /...-bill/ page path`,
-      );
-    }
-    // Every handoff provider has a verified portal URL — except Wi-Tribe,
-    // whose customer portal no longer resolves (licence revoked 2021):
-    // a missing link is honest, a guessed one is not.
-    if (provider.id === 'wi-tribe') {
-      assert.equal(provider.portalUrl, null, 'wi-tribe: no verified portal');
-    } else {
-      assert.ok(
-        provider.portalUrl?.startsWith('https://'),
-        `${provider.id}: must have a verified https portal URL`,
-      );
-    }
-    // No handoff provider may be mistaken for a DISCO.
-    assert.ok(!PITC_DISCO_IDS.includes(provider.id as never), `${provider.id}: not a DISCO`);
-  }
-  // Companies that genuinely are not on the site must not come back.
-  for (const id of ['ajk', 'kwsb', 'scom']) {
-    assert.equal(
-      PROVIDERS.find((p) => p.id === id),
-      undefined,
-      `${id}: must not be on the site`,
-    );
-  }
+test('registry is DISCO-only: 11 PITC DISCOs + K-Electric handoff', () => {
+  assert.equal(PROVIDERS.length, 12);
+  assert.equal(HANDOFF_PROVIDERS.length, 1);
+  assert.deepEqual(HANDOFF_PROVIDERS.map((p) => p.id), ['ke']);
+  assert.equal(HANDOFF_PROVIDERS[0].route, '/k-electric-bill/');
+  assert.ok(HANDOFF_PROVIDERS[0].portalUrl?.startsWith('https://'));
 });
 
 test('every provider route resolves to a registered page — no card may 404', () => {
@@ -120,84 +75,14 @@ test('every provider route resolves to a registered page — no card may 404', (
       `${provider.id}: route ${provider.route} is not a registered page`,
     );
   }
-  // The four mismatched ids, pinned explicitly.
-  const byId = (id: string) => PROVIDERS.find((p) => p.id === id)!;
-  assert.equal(byId('ke').route, '/k-electric-bill/');
-  assert.equal(byId('wasa-fsd').route, '/wasa-faisalabad-bill/');
-  assert.equal(byId('wasa-rwp').route, '/wasa-rawalpindi-bill/');
-  assert.equal(byId('kwsc').route, '/kwsc-karachi-bill/');
-  // And the old id-derived slugs must NOT be registered pages.
-  for (const slug of ['/ke-bill/', '/wasa-fsd-bill/', '/wasa-rwp-bill/', '/kwsc-bill/']) {
-    assert.ok(!registered.has(slug), `${slug} must not be a registered page`);
-  }
+  assert.equal(PROVIDERS.find((p) => p.id === 'ke')!.route, '/k-electric-bill/');
+  assert.ok(!registered.has('/ke-bill/'));
 });
 
-test('validateProviderId handles every verified ID format', () => {
-  const byId = (id: string) => PROVIDERS.find((p) => p.id === id)!;
-  // Fixed-length digits: KE 13, SNGPL 11, SSGC 10, WASA Lahore 8, Suthra 20.
-  assert.equal(validateProviderId(byId('ke'), '0400123456789').valid, true);
-  assert.equal(validateProviderId(byId('ke'), '040012345678').valid, false);
-  assert.equal(validateProviderId(byId('sngpl'), '12345678901').valid, true);
-  assert.equal(validateProviderId(byId('sngpl'), '1234567890').valid, false);
-  assert.equal(validateProviderId(byId('ssgc'), '1234567890').valid, true);
-  assert.equal(validateProviderId(byId('wasa-lahore'), '12345678').valid, true);
-  assert.equal(validateProviderId(byId('suthra-punjab'), '12345678901234567890').valid, true);
-  assert.equal(validateProviderId(byId('suthra-punjab'), '1234567890123456789').valid, false);
-  // WASA Rawalpindi C-Code: one letter + digits, up to 10 chars.
-  assert.equal(validateProviderId(byId('wasa-rwp'), 'A123456789').valid, true);
-  assert.equal(validateProviderId(byId('wasa-rwp'), 'a123456789').cleaned, 'A123456789');
-  assert.equal(validateProviderId(byId('wasa-rwp'), '1234567890').valid, false);
-  assert.equal(validateProviderId(byId('wasa-rwp'), 'AB12345678').valid, false);
-  // WASA Multan: 3 digits + slash + 6 digits (slash optional on input).
-  const multan = validateProviderId(byId('wasa-multan'), '001000006');
-  assert.equal(multan.valid, true);
-  assert.equal(multan.cleaned, '001/000006');
-  assert.equal(validateProviderId(byId('wasa-multan'), '001/000006').valid, true);
-  assert.equal(validateProviderId(byId('wasa-multan'), '001/00006').valid, false);
-  // KWSC: 12 chars starting with a letter.
-  assert.equal(validateProviderId(byId('kwsc'), 'H0020635000A').valid, true);
-  assert.equal(validateProviderId(byId('kwsc'), '10020635000A').valid, false);
-  assert.equal(validateProviderId(byId('kwsc'), 'H0020635000').valid, false);
-  // Cellular + StormFiber: 11-digit mobile starting with 03.
-  assert.equal(validateProviderId(byId('jazz'), '03001234567').valid, true);
-  assert.equal(validateProviderId(byId('jazz'), '0300123456').valid, false);
-  assert.equal(validateProviderId(byId('jazz'), '02001234567').valid, false);
-  assert.equal(validateProviderId(byId('stormfiber'), '03001234567').valid, true);
-  // PTCL: 10-digit Account ID + 7–8 digit phone.
-  const ptcl = validateProviderId(byId('ptcl'), '1234567890', '1234567');
-  assert.equal(ptcl.valid, true);
-  assert.equal(ptcl.cleanedSecondary, '1234567');
-  assert.equal(validateProviderId(byId('ptcl'), '1234567890').valid, false);
-  assert.equal(validateProviderId(byId('ptcl'), '123456789').valid, false);
-  // Nayatel: freetext User ID + NTL number.
-  assert.equal(validateProviderId(byId('nayatel'), 'NTL-12345', 'NTL-67890').valid, true);
-  assert.equal(validateProviderId(byId('nayatel'), '').valid, false);
-  // Freetext IDs: non-empty only, never a guessed format.
-  assert.equal(validateProviderId(byId('transworld'), 'CUST-001').valid, true);
-  assert.equal(validateProviderId(byId('worldcall'), '   ').valid, false);
-  // Vehicle/challan (Dec 2026): plates are 2–4 letters then 2–8 digits.
-  // Punjab e-challan: plate + CNIC or chassis (secondary required).
-  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-1234', '3520112345678').valid, true);
-  assert.equal(validateProviderId(byId('punjab-echallan'), 'abc1234', 'ABC12345678901234').valid, true);
-  assert.equal(validateProviderId(byId('punjab-echallan'), 'lea-1234', '3520112345678').cleaned, 'LEA1234');
-  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-1234').valid, false);
-  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-123456789').valid, false);
-  assert.equal(validateProviderId(byId('punjab-echallan'), 'LEA-1234', '123').valid, false);
-  // Islamabad e-challan: plate OR 13-digit CNIC, single field.
-  assert.equal(validateProviderId(byId('islamabad-echallan'), 'ABC-1234').valid, true);
-  assert.equal(validateProviderId(byId('islamabad-echallan'), '3520112345678').valid, true);
-  assert.equal(validateProviderId(byId('islamabad-echallan'), 'ABC').valid, false);
-  // MTMIS: plate + registration date (required, must be a real past date).
-  const mtmis = validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', '2020-05-14');
-  assert.equal(mtmis.valid, true);
-  assert.equal(mtmis.cleanedSecondary, '2020-05-14');
-  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111').valid, false);
-  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', '2099-01-01').valid, false);
-  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', 'not-a-date').valid, false);
-  assert.equal(validateProviderId(byId('punjab-vehicle'), 'LXZ-07-1111', '2020-02-30').valid, false);
-  // Sindh: plate only.
-  assert.equal(validateProviderId(byId('sindh-vehicle'), 'KHI-1234').valid, true);
-  assert.equal(validateProviderId(byId('sindh-vehicle'), '123').valid, false);
+test('validateProviderId handles KE account format', () => {
+  const ke = PROVIDERS.find((p) => p.id === 'ke')!;
+  assert.equal(validateProviderId(ke, '0400123456789').valid, true);
+  assert.equal(validateProviderId(ke, '040012345678').valid, false);
 });
 
 test('no demo-bill generation exists in providers (real bills only)', () => {

@@ -29,9 +29,6 @@ export function stripLegacyMybillPrefix(pathname: string): string | null {
  */
 const MOVED_SLUGS: Record<string, string> = {
   "/ke-bill/": "/k-electric-bill/",
-  "/wasa-fsd-bill/": "/wasa-faisalabad-bill/",
-  "/wasa-rwp-bill/": "/wasa-rawalpindi-bill/",
-  "/kwsc-bill/": "/kwsc-karachi-bill/",
 };
 
 /** Map a moved provider slug to its real page path, or null.

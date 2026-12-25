@@ -32,7 +32,6 @@
 
 import { createElement, useState, type ReactElement } from "react";
 import { ContentBlocks } from "../../components/ContentBlocks";
-import { HelpCenter } from "../../components/HelpCenter";
 import { EmailIcon, ContactIconButtons } from "../../components/ContactIcons";
 import {
   getRoute,
@@ -97,7 +96,7 @@ function ContactForm(): ReactElement {
       createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Name",createElement("input",{className:field,value:name,onChange:(e:any)=>setName(e.target.value),autoComplete:"name",required:true,...invalid(!name.trim())})),
       createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Email",createElement("input",{className:field,type:"email",value:email,onChange:(e:any)=>setEmail(e.target.value),autoComplete:"email",required:true,...invalid(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))})),
       createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Subject",createElement("select",{className:field,value:subject,onChange:(e:any)=>setSubject(e.target.value)},
-        ["Bill Lookup Issue","Broken Portal Link","Tariff & Calculator Query","General Inquiry"].map(o=>createElement("option",{key:o,value:o},o)))),
+        ["Bill Lookup Issue","Broken Link","Bill Check Query","General Inquiry"].map(o=>createElement("option",{key:o,value:o},o)))),
       createElement("label",{className:"block space-y-1 text-sm font-medium text-ink"},"Message",createElement("textarea",{className:field,rows:5,value:msg,onChange:(e:any)=>setMsg(e.target.value),required:true,...invalid(msg.trim().length<10)})),
       createElement("button",{type:"submit",className:"btn-soft inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-medium"},createElement(EmailIcon,{className:"h-5 w-5"}),"Open email app & send")));
 }
@@ -161,7 +160,7 @@ interface PageSpec {
   faq?: Array<{ q: string; a: string }>;
   /**
    * Optional HowTo schema: steps must match a visible ordered list on
-   * the page, transcribed verbatim — the same rule as GuideDef.howTo.
+   * the page, transcribed verbatim — the same rule as elsewhere on the site.
    */
   howTo?: { name: string; steps: string[] };
   /** Optional override for the sibling-pills section heading. */
@@ -181,7 +180,6 @@ const PAGE_SIBLINGS = [
   { label: "Terms of Use", href: "/terms/" },
   { label: "Disclaimer", href: "/disclaimer/" },
   { label: "Cookie Policy", href: "/cookie-policy/" },
-  { label: "Help Center", href: "/help-center/" },
   { label: "Methodology", href: "/methodology/" },
 ];
 
@@ -190,7 +188,6 @@ const PAGE_SIBLINGS = [
  * and why. One source of truth, shared by the Privacy Policy and the
  * Cookie Policy so the two pages can never drift apart. Verified against
  * src/utils/billStorage.ts, src/utils/meterReadings.ts, src/App.tsx,
- * src/components/tools/PaymentStatusTool.tsx and
  * src/utils/chunkReload.ts.
  */
 const STORAGE_TABLE: ContentBlock = {
@@ -215,22 +212,22 @@ const STORAGE_TABLE: ContentBlock = {
     [
       "mybill_meter_readings_v1",
       "Meter readings you entered: date and reading",
-      "The meter tracker and bill forecast",
+      "So meter readings you entered can be shown again in your browser",
     ],
     [
       "mybill_meter_tracker_tool_v1",
-      "An older pair of meter readings from the first version of the tracker",
-      "Read once, if present, to carry your old readings into the new log",
+      "An older pair of meter readings you entered earlier",
+      "Read once, if present, to carry your old readings forward",
     ],
     [
       "mybill_meter_tracker_v1",
-      "An older pair of meter readings with no dates, from the first home tracker",
+      "An older pair of meter readings with no dates, entered earlier",
       "No longer read by the site; it can only be removed by clearing your browser data",
     ],
     [
       "mybill_estimator_prefs_v1",
-      "The consumer type and sanctioned load you last used in the bill estimator",
-      "So the estimator opens with your last choices",
+      "The consumer type and sanctioned load you previously entered",
+      "So your last choices are remembered in your browser",
     ],
     [
       "billcheck_pk_a11y_v1",
@@ -358,100 +355,16 @@ function pageRoute(spec: PageSpec): RouteRecord {
   };
 }
 
-const HELP_CENTER_FAQS = [
-  {
-    q: "Which number do I call for any electricity complaint in Pakistan?",
-    a: "Dial 118 — the universal, toll-free electricity helpline for all 11 distribution companies, available 24 hours a day. You can also complain by SMS to 8118 or online at ccms.pitc.com.pk. Always note the complaint reference number you are given.",
-  },
-  {
-    q: "What is the SMS code for electricity complaints?",
-    a: "8118. Send your complaint by SMS to 8118 and keep the complaint reference number. K-Electric customers in Karachi use 8119 instead — send REG followed by your 13-digit account number once to register, then BILL for the current bill.",
-  },
-  {
-    q: "Who do I call for a gas leak?",
-    a: "Call 1199 at once from outside the house — the helpline for both SNGPL and SSGC. Do not touch electric switches or use a phone inside the room, and get everyone out first. For a gas fire, call Rescue 1122.",
-  },
-  {
-    q: "What is the Suthra Punjab helpline?",
-    a: "1139, toll-free. Call it for sanitation complaints such as missed rubbish collection, and for billing help on the sanitation fee — a PSID that is not accepted, a missing bill, or a wrong amount.",
-  },
-  {
-    q: "What do I do if my utility does not resolve my complaint?",
-    a: "Escalate to the regulator: NEPRA on 051-2013200 for electricity, OGRA at complaint.ogra.org.pk for gas, or PTA on 0800-55055 for telecom. For maladministration by a federal body — delay, neglect or unfair treatment — the Wafaqi Mohtasib on 1055 is free and takes complaints within 3 months of the problem.",
-  },
-  {
-    q: "What are the emergency numbers in Pakistan?",
-    a: "Rescue 1122 for an electric shock, a fire, fallen wires or a sparking pole, and Police 15 for a crime or an immediate danger to people. The utility helplines in the table above are for billing, faults and service problems — they are not emergency lines.",
-  },
-];
-
 export const routes: RouteRecord[] = [
-  {
-    path: "/help-center/",
-    title: "Help Center 2026 — Helplines & Complaints | MyBillPak",
-    description:
-      "Every Pakistani utility helpline in one searchable table: electricity 118, gas 1199, PTCL 1218, WASA 1334, Suthra Punjab 1139, plus SMS codes and more.",
-    canonical: `${SITE_URL}/help-center/`,
-    ogTitle: "Help Center 2026 — Helplines & Complaints | MyBillPak",
-    ogDescription:
-      "Every Pakistani utility helpline in one searchable table: electricity 118, gas 1199, PTCL 1218, WASA 1334, Suthra Punjab 1139, plus SMS codes and more.",
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Help Center",
-            item: `${SITE_URL}/help-center/`,
-          },
-        ],
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: HELP_CENTER_FAQS.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-    kind: "info",
-    component: HelpCenter,
-    breadcrumbs: [{ label: "Home", href: "/" }, { label: "Help Center" }],
-    siblings: PAGE_SIBLINGS.filter((s) => s.href !== "/help-center/"),
-    siblingHeading: "More bills in this category — Help Center",
-    heading: "Help Center",
-    faq: HELP_CENTER_FAQS,
-    content: [
-      {
-        type: "image",
-        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Aeroporti_di_Roma_spA_-_information_desk_at_Rome_Fiumicino_Int%27l.JPG/960px-Aeroporti_di_Roma_spA_-_information_desk_at_Rome_Fiumicino_Int%27l.JPG",
-        variant: "card",
-        alt: "An information desk where visitors ask for help",
-        caption: "Start with the helpline table above \u2014 the right number saves a trip to an office. Photo: Mattes, Public domain, via Wikimedia Commons.",
-        width: 900,
-        height: 675,
-      },
-      {
-        type: "paragraph",
-        text: "Every helpline in the table above belongs to the utility itself — electricity on 118, gas on 1199, WASA on 1334, Suthra Punjab on 1139. MyBillPak has no phone number of its own; for a problem with this site, email support@mybillpak.com.",
-      },
-    ],
-    lookup: "informational",
-  },
   pageRoute({
     path: "/about/",
     label: "About MyBillPak",
-    heading: "About MyBillPak: Pakistan’s Independent Utility Bill & Digital E-Services Directory",
-    title: "About MyBillPak — Independent Utility Directory",
+    heading: "About MyBillPak: Pakistan’s Independent Electricity Bill Checker",
+    title: "About MyBillPak — Independent Electricity Bill Checker",
     description:
-      "About MyBillPak, Pakistan’s independent utility bill and e-services directory by Muhammad Mansoor Haidar — free duplicate bill checks, no sign-up.",
+      "About MyBillPak, Pakistan’s independent electricity bill checker by Muhammad Mansoor Haidar — free duplicate bill checks for the 11 PITC DISCOs, no sign-up.",
     pageType: "AboutPage",
-    lastmod: "2026-12-23",
+    lastmod: "2026-12-25",
     howTo: {
       name: "How a DISCO bill check works, step by step",
       steps: [
@@ -466,12 +379,12 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Our Mission & What We Offer" },
       {
         type: "paragraph",
-        text: "MyBillPak is a free, independent checker for Pakistani utility bills. It covers 35 providers — electricity, gas, water, telecom, cellular, sanitation, vehicle record and traffic e-challan — and shows you the real bill or record from the official source, not a sample and not a guess. There is no sign-up, no account and no payment: open the site, enter the number from your bill, and check it.",
+        text: "MyBillPak is a free, independent checker for Pakistani electricity bills. The 11 electricity distribution companies served by the official PITC portal are checked directly on this site, and K-Electric customers are handed off to K-Electric’s own official portal. Company pages for each electricity company remain on the site. You see the real bill from the official source, not a sample and not a guess. There is no sign-up, no account and no payment: open the site, enter the number from your bill, and check it.",
       },
       { type: "heading", level: 2, text: "The two ways a bill is checked" },
       {
         type: "paragraph",
-        text: "The 11 electricity distribution companies (LESCO, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO and TESCO) are checked directly on this site: you enter the 14-digit reference number, read the 6-character security code from the official PITC portal yourself, and the live bill appears here — with a download-PDF and print option. The other 20 providers (K-Electric, SNGPL, SSGC, the five WASA companies, KWSC Karachi, Suthra Punjab, PTCL, Nayatel, StormFiber, Transworld, WorldCall, Wi-Tribe, Jazz, Zong, Telenor and Ufone) work by portal handoff: this site checks the ID you typed, saves it in your browser if you ask, copies it to your clipboard, and opens that provider's own official portal in a new tab — you check the bill there.",
+        text: "The 11 electricity distribution companies (LESCO, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO and TESCO) are checked directly on this site: you enter the 14-digit reference number, read the 6-character security code from the official PITC portal yourself, and the live bill appears here — with a download-PDF and print option. K-Electric works by handoff to its official portal: this site checks the account ID you typed, saves it in your browser if you ask, copies it to your clipboard, and opens K-Electric’s own official portal in a new tab — you check the bill there.",
       },
       { type: "heading", level: 2, text: "How a DISCO bill check works, step by step" },
       {
@@ -488,12 +401,12 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Verification Standards" },
       {
         type: "paragraph",
-        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com). Reference-number guides, tariff calculators and official portal links are verified against authoritative sources — PITC, DISCO, NEPRA, OGRA and provincial portal publications — before they are published, and corrected when a source changes.",
+        text: "MyBillPak is founded and operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; call/WhatsApp 03409290101; support@mybillpak.com). Company pages, reference-number details and official portal links are verified against authoritative sources — PITC, DISCO and NEPRA publications — before they are published, and corrected when a source changes.",
       },
       { type: "heading", level: 2, text: "Independent — not affiliated" },
       {
         type: "paragraph",
-        text: "MyBillPak is independent. It is not run by, affiliated with, or endorsed by PITC (whose portal serves the bills), WAPDA, NEPRA, or any electricity, gas, water or telecom company. The bill you see is fetched live from the official portal — MyBillPak issues no bill itself.",
+        text: "MyBillPak is independent. It is not run by, affiliated with, or endorsed by PITC (whose portal serves the bills), WAPDA, NEPRA, or any electricity distribution company, including K-Electric. The bill you see is fetched live from the official PITC portal — MyBillPak issues no bill itself.",
       },
       { type: "heading", level: 2, text: "What MyBillPak does NOT do" },
       {
@@ -503,7 +416,7 @@ export const routes: RouteRecord[] = [
           "Never solves or bypasses the security code — you always type the 6 characters yourself.",
           "Never takes a payment — bills are paid on the official portal, at a bank, or through JazzCash or Easypaisa, never here.",
           "Never changes a bill figure — the amount, due date and units are shown exactly as the official portal returns them.",
-          "Cannot fix a wrong reading, a high bill, or a missing bill — only your utility can do that, through helpline 118.",
+          "Cannot fix a wrong reading, a high bill, or a missing bill — only your electricity distribution company can do that, through helpline 118.",
         ],
       },
       { type: "heading", level: 2, text: "Free, and built to stay free" },
@@ -523,21 +436,15 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This page was last updated on 23 December 2026.",
+        text: "This page was last updated on 25 December 2026.",
       },
       {
         type: "links",
         items: [
-          { label: "Electricity Bills", href: "/electricity-bills/" },
-          { label: "Gas Bills", href: "/gas-bills/" },
-          { label: "Net Metering Calculator", href: "/tools/net-metering-calculator/" },
-          { label: "Peak Hours", href: "/tools/peak-hours/" },
-          { label: "Helplines & Complaints", href: "/help-center/" },
-          { label: "Pakistan Portal", href: "/pak-portal/" },
-          { label: "Punjab Portal", href: "/punjab-portal/" },
-          { label: "Sindh Portal", href: "/sindh-portal/" },
-          { label: "KPK Portal", href: "/kpk-portal/" },
-          { label: "Balochistan Portal", href: "/balochistan-portal/" },
+          { label: "Home", href: "/" },
+          { label: "Check a DISCO bill", href: "/" },
+          { label: "LESCO Bill", href: "/lesco-bill/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "Contact MyBillPak", href: "/contact/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },
           { label: "Terms of Use", href: "/terms/" },
@@ -553,21 +460,21 @@ export const routes: RouteRecord[] = [
   pageRoute({
     path: "/contact/",
     label: "Contact",
-    heading: "Contact MyBillPak – Support, Corrections & Portal Inquiries",
+    heading: "Contact MyBillPak – Support, Corrections & Bill Check Inquiries",
     title: "Contact MyBillPak — Support & Corrections",
     description:
       "Contact MyBillPak: call or WhatsApp 03409290101, email support@mybillpak.com, H3 Johar Town Lahore. Mon–Sat 9am–6pm PKT for support and corrections.",
     pageType: "ContactPage",
     lastmod: "2026-12-17",
-    siblingHeading: "More bills in this category — Contact MyBillPak",
+    siblingHeading: "More from MyBillPak — Contact MyBillPak",
     faq: [
       {
         q: "How do I find my 14-digit reference number?",
-        a: "It is printed on any previous electricity bill, usually near the top under Reference No. Type all 14 digits without spaces or dashes. For gas, water and internet bills, use the consumer/account ID printed on that bill instead.",
+        a: "It is printed on any previous electricity bill, usually near the top under Reference No. Type all 14 digits without spaces or dashes. K-Electric customers use the account number printed on their K-Electric bill instead, and check it on K-Electric’s official portal.",
       },
       {
         q: "Can MyBillPak change or correct my bill?",
-        a: "No. MyBillPak is an independent directory — it cannot alter utility bills, readings or payments. Only your utility can, via helpline 118 for electricity, 1199 for gas, or 1334 for WASA.",
+        a: "No. MyBillPak is an independent electricity bill checker — it cannot alter electricity bills, readings or payments. Only your electricity distribution company can, via helpline 118; K-Electric customers should contact K-Electric directly.",
       },
       {
         q: "When will you hear back?",
@@ -582,7 +489,7 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "warning",
-        text: "For site support, corrections and portal inquiries: call/WhatsApp 03409290101 or email support@mybillpak.com. Utility helplines (118, 1199, 1334) belong to the utilities — MyBillPak cannot alter your utility bill directly.",
+        text: "For site support, corrections and bill check inquiries: call/WhatsApp 03409290101 or email support@mybillpak.com. Electricity helpline 118 belongs to the distribution companies — MyBillPak cannot alter your electricity bill directly.",
       },
       {
         type: "heading",
@@ -592,7 +499,7 @@ export const routes: RouteRecord[] = [
       {
         type: "list",
         items: [
-          "Which bill or provider the problem is about — for example LESCO, SNGPL or PTCL.",
+          "Which electricity company the problem is about — for example LESCO or K-Electric.",
           "What you tried to do, and what happened instead.",
           "A screenshot, if it helps show the problem.",
           "If the problem is about a bill checker, the first few digits of the reference number are enough — never send the full number, and never send a photo of a whole bill by email.",
@@ -612,18 +519,18 @@ export const routes: RouteRecord[] = [
         type: "list",
         items: [
           "A page that does not load, or a checker that will not accept a valid number.",
-          "A wrong link, a mistake in a guide, or a figure on the site that looks out of date.",
-          "A suggestion for a new company, tool or guide.",
+          "A wrong link, a mistake on a company page, or a figure on the site that looks out of date.",
+          "A suggestion for improving a company page or the bill check.",
         ],
       },
       {
         type: "heading",
         level: 2,
-        text: "What must go to your utility",
+        text: "What must go to your electricity company",
       },
       {
         type: "paragraph",
-        text: "MyBillPak cannot change a bill amount, correct a meter reading, confirm a payment, or speed up a complaint — only your utility can do that. For a billing error, a wrong meter reading, a new connection, a bill that never arrived, or a disconnection, contact the utility directly: electricity helpline 118 (universal, toll-free, 24 hours a day), SMS complaints to 8118, gas (SNGPL and SSGC) on 1199, WASA on 1334, and the Wafaqi Mohtasib on 1055 if the utility does not resolve it. For electricity regulation, NEPRA is on 051-2013200. The full helpline table is in the helplines guide.",
+        text: "MyBillPak cannot change a bill amount, correct a meter reading, confirm a payment, or speed up a complaint — only your electricity distribution company can do that. For a billing error, a wrong meter reading, a new connection, a bill that never arrived, or a disconnection, contact your distribution company directly: electricity helpline 118 (universal, toll-free, 24 hours a day), SMS complaints to 8118, and the Wafaqi Mohtasib on 1055 if the company does not resolve it. K-Electric customers should contact K-Electric directly. For electricity regulation, NEPRA is on 051-2013200.",
       },
       {
         type: "heading",
@@ -637,7 +544,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Before you email — the fastest route to an answer" },
       {
         type: "paragraph",
-        text: "Most messages are one of two kinds. If this site is broken — a checker rejecting a valid number, a page that will not load, a wrong figure in a guide — email support@mybillpak.com with the provider name, what you tried and what happened. If the problem is the bill itself — amount, reading, unregistered payment, disconnection — only your utility can change it, on the helplines above. Emailing MyBillPak cannot fix a bill, and calling 118 cannot fix a web page; sending each problem to the right place is the quickest route to solving it.",
+        text: "Most messages are one of two kinds. If this site is broken — a checker rejecting a valid number, a page that will not load, a wrong figure on a company page — email support@mybillpak.com with the company name, what you tried and what happened. If the problem is the bill itself — amount, reading, unregistered payment, disconnection — only your electricity distribution company can change it, on helpline 118. Emailing MyBillPak cannot fix a bill, and calling 118 cannot fix a web page; sending each problem to the right place is the quickest route to solving it.",
       },
       {
         type: "image",
@@ -657,10 +564,8 @@ export const routes: RouteRecord[] = [
         type: "links",
         items: [
           { label: "Email MyBillPak", href: "mailto:support@mybillpak.com" },
-          {
-            label: "Utility helplines & complaint numbers",
-            href: "/guides/utility-helplines-complaint-numbers/",
-          },
+          { label: "Check a DISCO bill", href: "/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "About MyBillPak", href: "/about/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },
         ],
@@ -711,7 +616,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "The bill check: what the server sees" },
       {
         type: "paragraph",
-        text: "When you check a DISCO bill, a Cloudflare Worker (the free service that fetches the bill) sends your reference number and the security code you typed to the official PITC portal at bill.pitc.com.pk and returns the bill to your browser. It keeps nothing after the check — no log of reference numbers, no stored bills, no database. For the other 20 providers, nothing is sent anywhere at all: the ID stays in your browser and the provider's own portal opens in your tab.",
+        text: "When you check a DISCO bill, a Cloudflare Worker (the free service that fetches the bill) sends your reference number and the security code you typed to the official PITC portal at bill.pitc.com.pk and returns the bill to your browser. It keeps nothing after the check — no log of reference numbers, no stored bills, no database. For K-Electric, nothing is sent anywhere at all by this site: the account ID stays in your browser and K-Electric’s own official portal opens in your tab.",
       },
       { type: "heading", level: 2, text: "Third parties" },
       {
@@ -742,10 +647,10 @@ export const routes: RouteRecord[] = [
           { text: "." },
         ],
       },
-      { type: "heading", level: 2, text: "External Government & Utility Portals" },
+      { type: "heading", level: 2, text: "External Official Portals" },
       {
         type: "paragraph",
-        text: "Clicking an official lookup link (such as PITC or a provincial portal) takes you to an external official endpoint governed by that organisation's own privacy policy. MyBillPak does not control those sites.",
+        text: "Clicking an official lookup link (such as the PITC portal or K-Electric’s official portal) takes you to an external official site governed by that organisation's own privacy policy. MyBillPak does not control those sites.",
       },
       { type: "heading", level: 2, text: "Data Privacy Contact" },
       {
@@ -760,17 +665,17 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Children's privacy" },
       {
         type: "paragraph",
-        text: "MyBillPak is a general tool for checking utility bills. It asks for no personal data from anyone, including children, and nothing on the site is aimed at children. If you are under 18, please ask a parent or guardian before using the site to check a household bill.",
+        text: "MyBillPak is a checker for electricity bills. It asks for no personal data from anyone, including children, and nothing on the site is aimed at children. If you are under 18, please ask a parent or guardian before using the site to check a household bill.",
       },
       { type: "heading", level: 2, text: "Your rights — deleting everything" },
       {
         type: "paragraph",
-        text: "There is no account to delete and nothing stored on a server. Clearing your browser's site data for mybillpak.com erases everything in the table above, including the analytics cookies and your consent choice — the banner will ask again, and analytics stays off unless you accept again. To remove one saved number, use the delete button next to it on the site; to remove one meter reading or tracked bill, use the delete button on that tool. Questions about this policy: support@mybillpak.com.",
+        text: "There is no account to delete and nothing stored on a server. Clearing your browser's site data for mybillpak.com erases everything in the table above, including the analytics cookies and your consent choice — the banner will ask again, and analytics stays off unless you accept again. To remove one saved number, use the delete button next to it on the site; to remove one meter reading or tracked bill, use the delete button next to that entry. Questions about this policy: support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Changes to this policy" },
       {
         type: "paragraph",
-        text: "This policy may be updated when the site changes — for example, if a new tool stores something new in your browser. The date below shows the current version; if the storage table changes, it will be updated here first.",
+        text: "This policy may be updated when the site changes — for example, if a site change stores something new in your browser. The date below shows the current version; if the storage table changes, it will be updated here first.",
       },
       {
         type: "callout",
@@ -794,13 +699,13 @@ export const routes: RouteRecord[] = [
     heading: "Terms of Use – MyBillPak",
     title: "Terms of Use – MyBillPak",
     description:
-      "MyBillPak Terms of Use: free personal duplicate bill checks, no scraping, calculator estimates explained, Pakistan law and Lahore jurisdiction apply.",
+      "MyBillPak Terms of Use: free personal duplicate electricity bill checks, no scraping, Pakistan law and Lahore jurisdiction apply.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "The service" },
       {
         type: "paragraph",
-        text: "MyBillPak is a free, independent tool for checking duplicate utility bills in Pakistan. It covers 35 providers: the 11 PITC electricity distribution companies, checked directly on this site, and 24 other providers (K-Electric, gas, water, telecom, cellular, sanitation, vehicle record and traffic e-challan), checked by opening each provider's own official portal. The service is provided as-is, with no sign-up, no account and no payment.",
+        text: "MyBillPak is a free, independent checker for duplicate electricity bills in Pakistan. The 11 PITC electricity distribution companies are checked directly on this site, and K-Electric customers are handed off to K-Electric’s own official portal. Company pages for each electricity company remain on the site. The service is provided as-is, with no sign-up, no account and no payment.",
       },
       { type: "heading", level: 2, text: "Permitted Personal Use vs. Automated Scraping" },
       {
@@ -812,30 +717,30 @@ export const routes: RouteRecord[] = [
           "Do not use the site to mislead anyone about a bill, a payment, or a meter reading.",
         ],
       },
-      { type: "heading", level: 2, text: "Accuracy of Estimates & Calculators" },
+      { type: "heading", level: 2, text: "Accuracy of Bill Figures" },
       {
         type: "paragraph",
-        text: "Bills shown are fetched live from the official portals and displayed exactly as returned. MyBillPak does not create, alter, or guarantee any figure on a bill — the amount, due date, units or surcharges. Always verify on the official portal or with your utility before paying. The bill calculator, the estimator, the meter tracker and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own readings: an estimate is not your bill.",
+        text: "Bills shown are fetched live from the official PITC portal and displayed exactly as returned. MyBillPak does not create, alter, or guarantee any figure on a bill — the amount, due date, units or surcharges. Always verify on the official portal or with your electricity distribution company before paying.",
       },
       { type: "heading", level: 2, text: "Availability" },
       {
         type: "paragraph",
-        text: "The service is free and may change: pages, tools and providers can be added, changed or removed. The official portal can be down or slow, and this site cannot fix that. There is no guarantee of uninterrupted access.",
+        text: "The service is free and may change: pages and company coverage can be added, changed or removed. The official portal can be down or slow, and this site cannot fix that. There is no guarantee of uninterrupted access.",
       },
       { type: "heading", level: 2, text: "Intellectual property" },
       {
         type: "paragraph",
-        text: "The site's text, guides, tools and design are MyBillPak's. Utility names, logos and bill formats belong to their owners. You may share a link to any page on this site.",
+        text: "The site's text and design are MyBillPak's. Electricity company names, logos and bill formats belong to their owners. You may share a link to any page on this site.",
       },
       { type: "heading", level: 2, text: "Limitation of liability" },
       {
         type: "paragraph",
-        text: "MyBillPak is provided as-is. It is not liable for portal downtime, bill errors, late fees, surcharges, disconnection, or any loss from relying on an estimate or on a figure shown here. The bill issued by your utility is always the final word.",
+        text: "MyBillPak is provided as-is. It is not liable for portal downtime, bill errors, late fees, surcharges, disconnection, or any loss from relying on a figure shown here. The bill issued by your electricity company is always the final word.",
       },
       { type: "heading", level: 2, text: "Governing law" },
       {
         type: "paragraph",
-        text: "Original guides, UI and custom tools belong to MyBillPak (Muhammad Mansoor Haidar). These terms are governed by the laws of Pakistan, with Lahore jurisdiction. Effective / last updated: December 2026. Contact: H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com.",
+        text: "Original text and UI belong to MyBillPak (Muhammad Mansoor Haidar). These terms are governed by the laws of Pakistan, with Lahore jurisdiction. Effective / last updated: December 2026. Contact: H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com.",
       },
       { type: "heading", level: 2, text: "Changes to these terms" },
       {
@@ -850,14 +755,14 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "These terms in plain words" },
       {
         type: "paragraph",
-        text: "In short: a free helper showing bills from official portals and estimates from the published tariff. Use it for your own bills, type the security code yourself, and do not automate checks or bulk-check others' bills. Figures shown are the portal's — verify before paying; a calculator result is an estimate, not your bill. The service can change or be down with a portal, and your utility's bill is the final word. This summary adds nothing to the sections above.",
+        text: "In short: a free helper showing electricity bills from the official PITC portal, with K-Electric customers handed off to K-Electric’s official portal. Use it for your own bills, type the security code yourself, and do not automate checks or bulk-check others' bills. Figures shown are the portal's — verify before paying. The service can change or be down with a portal, and your electricity company's bill is the final word. This summary adds nothing to the sections above.",
       },
       {
         type: "image",
         src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Legal_Contract_%26_Signature_-_Warm_Tones.jpg/960px-Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
         variant: "inset",
         alt: "A contract being signed with a pen",
-        caption: "Plain-language terms: a free tool, provided as-is, and your bill is the final word. Photo: Blogtrepreneur, CC BY 2.0, via Wikimedia Commons.",
+        caption: "Plain-language terms: a free checker, provided as-is, and your bill is the final word. Photo: Blogtrepreneur, CC BY 2.0, via Wikimedia Commons.",
         width: 900,
         height: 675,
       },
@@ -883,23 +788,18 @@ export const routes: RouteRecord[] = [
     heading: "Official Disclaimer – MyBillPak",
     title: "Official Disclaimer – MyBillPak",
     description:
-      "MyBillPak Disclaimer: independent directory, not affiliated with PITC, NEPRA, DISCOs or government. Bills come from official utility portals only.",
+      "MyBillPak Disclaimer: independent electricity bill checker, not affiliated with PITC, NEPRA, DISCOs or government. Bills come from the official PITC portal; K-Electric is a handoff to its official portal.",
     pageType: "WebPage",
     content: [
       { type: "heading", level: 2, text: "Not an official portal" },
       {
         type: "paragraph",
-        text: "MyBillPak is an independent informational and utility facilitation directory operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com). It is not affiliated with, endorsed by, or an official agency of PITC, NEPRA, OGRA, MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, K-Electric, SNGPL, SSGC, WASA, PTCL, or any Federal/Provincial Government department of Pakistan. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and gas, water and telecom bills are checked on those utilities' own official portals — MyBillPak does not issue any bill itself.",
+        text: "MyBillPak is an independent electricity bill checker operated by Muhammad Mansoor Haidar (H3, Johar Town, Lahore, Pakistan; 03409290101; support@mybillpak.com). It is not affiliated with, endorsed by, or an official agency of PITC, NEPRA, MEPCO, LESCO, FESCO, IESCO, GEPCO, PESCO, HESCO, HAZECO, SEPCO, QESCO, TESCO, K-Electric, or any Federal/Provincial Government department of Pakistan. Bills shown on this site are fetched live from the official PITC portal at bill.pitc.com.pk, and K-Electric bills are checked on K-Electric’s own official portal — MyBillPak does not issue any bill itself.",
       },
       { type: "heading", level: 2, text: "Bill figures are not guaranteed" },
       {
         type: "paragraph",
-        text: "MyBillPak shows the bill exactly as the official portal returns it, and does not create, alter, or guarantee any figure on it — the amount, due date, units, or surcharge. If a figure on your bill looks wrong, confirm it with your distribution company or on the official portal before paying, and use the complaint numbers in the helplines guide.",
-      },
-      { type: "heading", level: 2, text: "Estimates are estimates only" },
-      {
-        type: "paragraph",
-        text: "The bill calculator, the estimator and the bill predictor give estimates from the published NEPRA uniform tariff (S.R.O. 279(I)/2026) and your own meter readings. An estimate is not your bill: fuel and quarterly adjustments, surcharges, taxes and your meter's actual reading can move the real total. Tariffs change by government notification, so a figure on this site can go out of date — your bill is always the final word.",
+        text: "MyBillPak shows the bill exactly as the official portal returns it, and does not create, alter, or guarantee any figure on it — the amount, due date, units, or surcharge. If a figure on your bill looks wrong, confirm it with your distribution company or on the official portal before paying, or call electricity helpline 118.",
       },
       { type: "heading", level: 2, text: "No Liability for Payment Delays or Disconnections" },
       {
@@ -909,7 +809,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "No professional advice" },
       {
         type: "paragraph",
-        text: "Nothing on this site is legal, financial, or engineering advice. The guides explain bills in plain words; for a dispute, a connection, or a safety problem, contact your utility or the regulator (NEPRA on 051-2013200 for electricity, OGRA for gas). For a gas leak or an electrical emergency, call 1199 or Rescue 1122 at once — do not rely on a website.",
+        text: "Nothing on this site is legal, financial, or engineering advice. The company pages explain electricity bills in plain words; for a dispute, a connection, or a safety problem, contact your electricity distribution company or the regulator (NEPRA on 051-2013200). For an electrical emergency, call Rescue 1122 at once — do not rely on a website.",
       },
       {
         type: "image",
@@ -923,7 +823,7 @@ export const routes: RouteRecord[] = [
       { type: "heading", level: 2, text: "Availability and accuracy" },
       {
         type: "paragraph",
-        text: "MyBillPak is provided as-is. The official portal can be down, slow, or slow to update, and this site cannot fix that. External links go to the utilities' own sites, whose content MyBillPak does not control. Saved bills and reference numbers live only in your own browser — MyBillPak keeps no copy.",
+        text: "MyBillPak is provided as-is. The official portal can be down, slow, or slow to update, and this site cannot fix that. External links go to official sites such as the PITC portal and K-Electric’s official portal, whose content MyBillPak does not control. Saved bills and reference numbers live only in your own browser — MyBillPak keeps no copy.",
       },
       {
         type: "callout",
@@ -935,15 +835,11 @@ export const routes: RouteRecord[] = [
         items: [
           {
             q: "Is MyBillPak an official government website?",
-            a: "No. MyBillPak is an independent tool run by Muhammad Mansoor Haidar. Bills are fetched live from the official PITC portal at bill.pitc.com.pk — MyBillPak itself issues no bill and is not affiliated with PITC, WAPDA, or any DISCO.",
+            a: "No. MyBillPak is an independent checker run by Muhammad Mansoor Haidar. Bills are fetched live from the official PITC portal at bill.pitc.com.pk — MyBillPak itself issues no bill and is not affiliated with PITC, WAPDA, or any DISCO.",
           },
           {
             q: "Can I rely on the bill amount shown here to pay?",
             a: "The amount shown is the bill exactly as the official portal returns it, but MyBillPak does not guarantee any figure. If a figure looks wrong, confirm it with your distribution company or on the official portal before paying.",
-          },
-          {
-            q: "Are the calculator and estimator results my real bill?",
-            a: "No — they are estimates from the published NEPRA tariff and your own readings. Fuel and quarterly adjustments, surcharges, taxes and the actual meter reading can move the real total. Your bill is always the final word.",
           },
         ],
       },
@@ -965,15 +861,11 @@ export const routes: RouteRecord[] = [
     faq: [
       {
         q: "Is MyBillPak an official government website?",
-        a: "No. MyBillPak is an independent tool run by Muhammad Mansoor Haidar. Bills are fetched live from the official PITC portal at bill.pitc.com.pk — MyBillPak itself issues no bill and is not affiliated with PITC, WAPDA, or any DISCO.",
+        a: "No. MyBillPak is an independent checker run by Muhammad Mansoor Haidar. Bills are fetched live from the official PITC portal at bill.pitc.com.pk — MyBillPak itself issues no bill and is not affiliated with PITC, WAPDA, or any DISCO.",
       },
       {
         q: "Can I rely on the bill amount shown here to pay?",
         a: "The amount shown is the bill exactly as the official portal returns it, but MyBillPak does not guarantee any figure. If a figure looks wrong, confirm it with your distribution company or on the official portal before paying.",
-      },
-      {
-        q: "Are the calculator and estimator results my real bill?",
-        a: "No — they are estimates from the published NEPRA tariff and your own readings. Fuel and quarterly adjustments, surcharges, taxes and the actual meter reading can move the real total. Your bill is always the final word.",
       },
     ],
   }),
@@ -1037,20 +929,20 @@ export const routes: RouteRecord[] = [
         type: "list",
         items: [
           "Chrome/Edge: Settings → Privacy → Clear browsing data → Cookies and other site data (or Site settings → mybillpak.com → Clear data). Safari: Settings → Safari → Clear History and Website Data. Mobile browsers: site settings for mybillpak.com → Clear & reset. This clears cookies and local storage together.",
-          "Remove one saved number: use the delete button next to it in the saved-numbers bar or on the provider page.",
-          "Remove one meter reading or tracked bill: use the delete button on the Meter Reading Tracker or in Saved Bills.",
+          "Remove one saved number: use the delete button next to it in the saved-numbers bar or on the company page.",
+          "Remove one meter reading or tracked bill: use the delete button next to that entry or in Saved Bills.",
           "Block them entirely: turn off local storage for this site in your browser settings. The bill checker still works — you just re-enter the number every time, and nothing is remembered.",
         ],
       },
       { type: "heading", level: 2, text: "What happens if you clear them" },
       {
         type: "paragraph",
-        text: "Your saved reference numbers, tracked bills, meter readings and estimator choices disappear from this browser, the site forgets your theme choice, and the analytics cookies and your consent choice are erased too — the banner will ask again, and Google Analytics stays off unless you accept again. The site itself still works exactly as before — you just type the number again next time.",
+        text: "Your saved reference numbers, tracked bills, meter readings and other saved choices disappear from this browser, the site forgets your theme choice, and the analytics cookies and your consent choice are erased too — the banner will ask again, and Google Analytics stays off unless you accept again. The site itself still works exactly as before — you just type the number again next time.",
       },
       { type: "heading", level: 2, text: "Changes to this policy" },
       {
         type: "paragraph",
-        text: "This policy may be updated when the site changes — for example, if a new tool stores something new in your browser. The date below shows the current version; if the storage table changes, it will be updated here first.",
+        text: "This policy may be updated when the site changes — for example, if a site change stores something new in your browser. The date below shows the current version; if the storage table changes, it will be updated here first.",
       },
       {
         type: "callout",
@@ -1074,10 +966,10 @@ export const routes: RouteRecord[] = [
     heading: "Methodology — How MyBillPak Checks Bills",
     title: "Methodology — How MyBillPak Checks Bills",
     description:
-      "How MyBillPak works: direct PITC bill checks for the 11 DISCOs with a security code you type yourself, official-portal handoffs for other utilities.",
+      "How MyBillPak works: direct PITC bill checks for the 11 DISCOs with a security code you type yourself, and a K-Electric handoff to its official portal.",
     pageType: "WebPage",
-    lastmod: "2026-12-17",
-    siblingHeading: "More bills in this category — Methodology",
+    lastmod: "2026-12-25",
+    siblingHeading: "More from MyBillPak — Methodology",
     faq: [
       {
         q: "Does MyBillPak solve the security code for me?",
@@ -1085,7 +977,7 @@ export const routes: RouteRecord[] = [
       },
       {
         q: "Why do some bills open on another website?",
-        a: "Only the 11 electricity distribution companies served by the PITC portal are checked directly on this site. Every other utility is checked on its own official portal — this site prepares your ID and opens that portal, and never presents a made-up lookup as a real one.",
+        a: "Only the 11 electricity distribution companies served by the PITC portal are checked directly on this site. K-Electric is checked on K-Electric’s own official portal — this site prepares your account ID and opens that portal, and never presents a made-up lookup as a real one.",
       },
       {
         q: "What should I do if a figure on this site looks wrong?",
@@ -1095,7 +987,7 @@ export const routes: RouteRecord[] = [
     content: [
       {
         type: "paragraph",
-        text: "This page explains, in plain words, how a bill check on MyBillPak actually works, where the figures on this site come from, what the site cannot do, and how to report a mistake. MyBillPak is run by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call or WhatsApp +92 340 9290101, email support@mybillpak.com, Monday to Saturday, 9:00 AM to 6:00 PM PKT. It is independent: it is not run by, affiliated with, or endorsed by PITC, WAPDA, NEPRA, or any electricity, gas, water or telecom company.",
+        text: "This page explains, in plain words, how a bill check on MyBillPak actually works, where the figures on this site come from, what the site cannot do, and how to report a mistake. MyBillPak is run by Muhammad Mansoor Haidar, H3, Johar Town, Lahore, Pakistan — call or WhatsApp +92 340 9290101, email support@mybillpak.com, Monday to Saturday, 9:00 AM to 6:00 PM PKT. It is independent: it is not run by, affiliated with, or endorsed by PITC, WAPDA, NEPRA, or any electricity distribution company, including K-Electric.",
       },
       { type: "heading", level: 2, text: "Electricity bills: checked directly through the PITC portal" },
       {
@@ -1115,38 +1007,33 @@ export const routes: RouteRecord[] = [
         type: "paragraph",
         text: "The security code is the portal's own lock, and it stays in place. MyBillPak never solves it, never bypasses it and never guesses it — if the code is typed wrong, the portal rejects the check and you type a fresh code, exactly as you would on the portal itself. The bill is shown exactly as the portal returns it: the amount, due date and units are the portal's figures, not figures worked out or adjusted by this site. If the portal cannot return a bill, this site shows nothing rather than inventing one.",
       },
-      { type: "heading", level: 2, text: "Other utilities: handed off to the official portal" },
+      { type: "heading", level: 2, text: "K-Electric: handed off to its official portal" },
       {
         type: "paragraph",
-        text: "Every other service on this site works by portal handoff. That covers K-Electric, SNGPL and SSGC gas, the five WASA companies and KWSC Karachi for water, Suthra Punjab, internet providers such as PTCL, Nayatel, StormFiber, Transworld, WorldCall and Wi-Tribe, cellular postpaid bills for Jazz, Zong, Telenor and Ufone, and the traffic e-challan and vehicle verification pages. These utilities do not offer a public lookup this site can call, so MyBillPak does not pretend to check them here.",
+        text: "K-Electric works by handoff to its official portal. K-Electric does not offer a public lookup this site can call, so MyBillPak does not pretend to check K-Electric bills here.",
       },
       {
         type: "list",
         items: [
-          "You type the consumer or account ID from your bill, and the site checks its format in your browser so a typing mistake is caught early.",
+          "You type the account ID from your K-Electric bill, and the site checks its format in your browser so a typing mistake is caught early.",
           "If you ask, the ID is saved in your own browser for next month and copied to your clipboard.",
-          "The provider's own official portal opens in a new tab, and you check and pay the bill there, under that provider's own rules.",
+          "K-Electric’s own official portal opens in a new tab, and you check and pay the bill there, under K-Electric’s own rules.",
         ],
       },
       { type: "heading", level: 2, text: "How pages are checked before they are published" },
       {
         type: "paragraph",
-        text: "Guides, reference-number formats, helpline numbers, tariff figures and portal links are checked against the official source before they are published — PITC and DISCO publications for electricity, NEPRA for tariff and consumer rules, OGRA for gas, and the provincial and federal portals for government services. A fact that cannot be confirmed from an official source is left out, or the page says plainly to check the official portal, instead of printing a guessed number. When an official source changes, the page is corrected and its date is updated.",
-      },
-      { type: "heading", level: 2, text: "Calculators and estimates" },
-      {
-        type: "paragraph",
-        text: "The bill calculator, estimator, meter tracker and net metering tools work from the published tariff and the readings you enter. Their results are estimates to help you plan, not your bill. Fuel and quarterly adjustments, surcharges, taxes and the meter's actual reading can move the real total, and tariffs change by government notification. The bill issued by your utility is always the final word.",
+        text: "Company pages, reference-number formats, helpline numbers and portal links are checked against the official source before they are published — PITC and DISCO publications for electricity bills, and NEPRA for consumer rules. A fact that cannot be confirmed from an official source is left out, or the page says plainly to check the official portal, instead of printing a guessed number. When an official source changes, the page is corrected and its date is updated.",
       },
       { type: "heading", level: 2, text: "Limitations" },
       {
         type: "list",
         items: [
-          "MyBillPak cannot change a bill amount, correct a meter reading, confirm a payment or speed up a complaint — only your utility can do that.",
+          "MyBillPak cannot change a bill amount, correct a meter reading, confirm a payment or speed up a complaint — only your electricity distribution company can do that.",
           "MyBillPak takes no payment. Bills are paid on the official portal, at a bank, or through JazzCash or Easypaisa.",
           "A direct electricity check needs the 14-digit reference number and the 6-character security code typed by you. Without them, no bill can be fetched.",
-          "The official portals can be down, slow or late to update. When that happens this site cannot fix it, and a bill that the portal has not issued yet will not appear here.",
-          "Figures in guides can go out of date when a tariff or fee changes by notification. The date on each page shows when it was last checked and updated.",
+          "The official PITC portal or K-Electric’s official portal can be down, slow or late to update. When that happens this site cannot fix it, and a bill that the portal has not issued yet will not appear here.",
+          "Figures on company pages can go out of date when a tariff or fee changes by notification. The date on each page shows when it was last checked and updated.",
         ],
       },
       { type: "heading", level: 2, text: "Corrections" },
@@ -1163,7 +1050,7 @@ export const routes: RouteRecord[] = [
           },
           {
             q: "Why do some bills open on another website?",
-            a: "Only the 11 electricity distribution companies served by the PITC portal are checked directly on this site. Every other utility is checked on its own official portal — this site prepares your ID and opens that portal, and never presents a made-up lookup as a real one.",
+            a: "Only the 11 electricity distribution companies served by the PITC portal are checked directly on this site. K-Electric is checked on K-Electric’s own official portal — this site prepares your account ID and opens that portal, and never presents a made-up lookup as a real one.",
           },
           {
             q: "What should I do if a figure on this site looks wrong?",
@@ -1174,11 +1061,14 @@ export const routes: RouteRecord[] = [
       {
         type: "callout",
         tone: "info",
-        text: "This page was last updated on 17 December 2026.",
+        text: "This page was last updated on 25 December 2026.",
       },
       {
         type: "links",
         items: [
+          { label: "Home", href: "/" },
+          { label: "Check a DISCO bill", href: "/" },
+          { label: "K-Electric Bill", href: "/k-electric-bill/" },
           { label: "About MyBillPak", href: "/about/" },
           { label: "Contact MyBillPak", href: "/contact/" },
           { label: "Privacy Policy", href: "/privacy-policy/" },

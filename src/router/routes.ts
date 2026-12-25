@@ -38,10 +38,6 @@ import type { ComponentType } from "react";
 import { FAQS } from "../data/homeFaqs";
 import type { TrackedBill } from "../utils/billStorage";
 import { SITE_URL, normalizePath } from "./router";
-/** Type-only: the hub data payload carried by hub route records. The
- * hub data files (and their components) are lazy chunks — this import
- * is erased at compile time, so it adds nothing to the client bundle. */
-import type { HubData } from "../data/hub/hubTypes";
 
 /**
  * Props App passes to every route component. Content pages (info/guide/
@@ -256,12 +252,6 @@ export interface RouteRecord {
    * emitted only for these routes, so other pages never download it.
    */
   usesUrdu?: boolean;
-  /**
-   * Hub pages only (kind 'hub'): the verified institution / portal data
-   * the hub components render from. Populated by the hub loader
-   * (ensureHubRoutes / hubSsr) — never hand-written in a record.
-   */
-  hubData?: HubData;
 }
 
 /* ------------------------------------------------------------------ */
@@ -412,21 +402,6 @@ export function getAllRoutes(): RouteRecord[] {
   return ROUTES;
 }
 
-/* ------------------------------------------------------------------ */
-/* Hub routes — lazy registry (bundle guard)                           */
-/* ------------------------------------------------------------------ */
-
-/**
- * Hub routes (the 5 portals + 149 institution pages) are NOT in the
- * eager `import.meta.glob` registry: their data would add ~hundreds of
- * KB to the client main chunk, which is already at 918,390 / 921,600
- * bytes. Instead each portal's data file is a separate chunk, loaded on
- * demand here (client) and up-front in the SSR bundle only
- * (src/data/hub/hubSsr.ts, imported by entry-server.tsx — never by the
- * client). `registerRoutes` upserts by path, so loading a portal twice
- * (e.g. preload + navigation) is a no-op.
- */
-
 /** Add (or replace, by path) records in the live registry. */
 export function registerRoutes(records: RouteRecord[]): void {
   for (const rec of records) {
@@ -435,70 +410,6 @@ export function registerRoutes(records: RouteRecord[]): void {
     if (i >= 0) ROUTES[i] = rec;
     else ROUTES.push(rec);
   }
-}
-
-const HUB_PORTAL_BY_PATH: Record<string, string> = {
-  "/pak-portal": "pak",
-  "/punjab-portal": "punjab",
-  "/sindh-portal": "sindh",
-  "/kpk-portal": "kpk",
-  "/balochistan-portal": "balochistan",
-};
-
-/** True for the 5 portal paths and every /institution/<slug>/ path. */
-export function isHubPath(rawPath: string): boolean {
-  const p = normalizePath(rawPath);
-  return p in HUB_PORTAL_BY_PATH || p.startsWith("/institution/");
-}
-
-type HubRecordsModule = {
-  buildHubRecords: () => RouteRecord[];
-};
-
-/**
- * Load the portal chunk that owns `rawPath`, register its records, and
- * return the record for `rawPath` (or undefined when the path is not a
- * hub route). Results are cached in the registry — a second call for
- * the same portal returns the already-registered record without a
- * second chunk fetch (the module itself is also cached by the loader).
- */
-export async function ensureHubRoutes(
-  rawPath: string,
-): Promise<RouteRecord | undefined> {
-  const path = normalizePath(rawPath);
-  const existing = getRoute(path);
-  if (existing) return existing;
-
-  let portalId: string | undefined = HUB_PORTAL_BY_PATH[path];
-  if (!portalId && path.startsWith("/institution/")) {
-    // Resolve slug -> portal from the light search index (its own
-    // small lazy chunk), not from a static map in the main chunk.
-    const { SEARCH_INDEX } = await import("../data/hub/search-index");
-    portalId = SEARCH_INDEX.find(
-      (e) => normalizePath(e.path) === path,
-    )?.portal;
-  }
-  if (!portalId) return undefined;
-
-  // Vite splits this into one chunk per portal data file.
-  const mod = (await import(
-    `../data/hub/hub-${portalId}.ts`,
-  )) as HubRecordsModule;
-  registerRoutes(mod.buildHubRecords());
-  return getRoute(path);
-}
-
-/**
- * Preload the hub chunk for the current path (no-op off hub paths).
- * main.tsx awaits this (with a timeout race) before hydration so a
- * directly-loaded hub page hydrates against its prerendered HTML
- * instead of flashing a loading state.
- */
-export function preloadHubForPath(
-  rawPath: string,
-): Promise<RouteRecord | undefined> {
-  if (!isHubPath(rawPath)) return Promise.resolve(undefined);
-  return ensureHubRoutes(rawPath);
 }
 
 /* ------------------------------------------------------------------ */
@@ -523,84 +434,20 @@ export function preloadHubForPath(
  * a 404, so a forgotten map line (or a path added by a concurrent
  * content edit) can never false-404 — it only fetches extra chunks.
  */
-type LazyRouteGroup =
-  | "guides"
-  | "info"
-  | "pillars"
-  | "pages"
-  | "tools"
-  | "guidesIndex";
+type LazyRouteGroup = "pages" | "ke";
 
 /** Explicit literal specifiers so Vite emits exactly one chunk per group. */
 const LAZY_GROUP_LOADERS: Record<
   LazyRouteGroup,
   () => Promise<{ routes?: RouteRecord[] }>
 > = {
-  guides: () => import("../data/routes/guides"),
-  info: () => import("../data/routes/info"),
-  pillars: () => import("../data/routes/pillars"),
   pages: () => import("../data/routes/pages"),
-  tools: () => import("../data/routes/tools"),
-  guidesIndex: () => import("../data/routes/guidesIndex"),
+  ke: () => import("../data/routes/ke"),
 };
 
 /** Normalized path (no trailing slash) -> owning lazy group. */
 const LAZY_ROUTE_GROUP_BY_PATH: Record<string, LazyRouteGroup> = {
-  "/guides/protected-vs-unprotected-electricity-slabs": "guides",
-  "/guides/electricity-bill-taxes-fca-qta-explained": "guides",
-  "/guides/find-reference-number-consumer-id": "guides",
-  "/guides/wapda-peak-hours-schedule": "guides",
-  "/guides/new-electricity-connection-enc-guide": "guides",
-  "/guides/utility-helplines-complaint-numbers": "guides",
-  "/guides/correct-wrong-meter-reading-overbilling": "guides",
-  "/guides/net-metering-solar-import-export-readings": "guides",
-  "/guides/check-electricity-bill-online-pakistan": "guides",
-  "/guides/duplicate-electricity-bill-download": "guides",
-  "/guides/sngpl-ssgc-duplicate-gas-bill": "guides",
-  "/guides/lesco-detection-bill": "guides",
-  "/guides/electricity-bill-installment-plan": "guides",
-  "/guides/check-electricity-bill-by-cnic": "guides",
-  "/guides/suthra-punjab-fee-rates": "guides",
-  "/guides/net-metering-apply-lesco": "guides",
-  "/guides/electricity-meter-name-change": "guides",
-  "/guides/sngpl-gas-tariff-rates": "guides",
-  "/guides/check-electricity-bill-from-abroad": "guides",
-  "/guides/how-to-reduce-electricity-bill": "guides",
-  "/guides/winter-electricity-bill-tips": "guides",
-  "/guides/bijli-ka-bill-check-karne-ka-tarika": "guides",
-  "/bijli-ka-bill-check-karne-ka-tariqa": "guides",
-  "/ajk-electricity-bill": "info",
-  "/k-electric-bill": "info",
-  "/sngpl-bill": "info",
-  "/ssgc-bill": "info",
-  "/wasa-lahore-bill": "info",
-  "/wasa-rawalpindi-bill": "info",
-  "/wasa-faisalabad-bill": "info",
-  "/wasa-multan-bill": "info",
-  "/wasa-gujranwala-bill": "info",
-  "/kwsc-karachi-bill": "info",
-  "/suthra-punjab-bill": "info",
-  "/ptcl-bill": "info",
-  "/nayatel-bill": "info",
-  "/stormfiber-bill": "info",
-  "/transworld-bill": "info",
-  "/worldcall-bill": "info",
-  "/wi-tribe-bill": "info",
-  "/jazz-bill": "info",
-  "/zong-bill": "info",
-  "/telenor-bill": "info",
-  "/ufone-bill": "info",
-  "/punjab-e-challan": "info",
-  "/islamabad-e-challan": "info",
-  "/punjab-vehicle-verification": "info",
-  "/sindh-vehicle-verification": "info",
-  "/electricity-bills": "pillars",
-  "/gas-bills": "pillars",
-  "/water-bills": "pillars",
-  "/internet-bills": "pillars",
-  "/suthra-punjab": "pillars",
-  "/vehicle-challan": "pillars",
-  "/help-center": "pages",
+  "/k-electric-bill": "ke",
   "/about": "pages",
   "/contact": "pages",
   "/privacy-policy": "pages",
@@ -608,11 +455,6 @@ const LAZY_ROUTE_GROUP_BY_PATH: Record<string, LazyRouteGroup> = {
   "/disclaimer": "pages",
   "/cookie-policy": "pages",
   "/methodology": "pages",
-  "/tools/meter-reading-tracker": "tools",
-  "/tools/electricity-bill-calculator": "tools",
-  "/tools/net-metering-calculator": "tools",
-  "/tools/peak-hours": "tools",
-  "/guides": "guidesIndex",
 };
 
 /** True when `rawPath` is a known lazy-group route (fast path). */

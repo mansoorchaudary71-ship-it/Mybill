@@ -2,7 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { installChunkReloadHandler } from "./utils/chunkReload";
-import { preloadHubForPath, preloadRouteForPath } from "./router/routes";
+import { preloadRouteForPath } from "./router/routes";
 
 // Stale-chunk recovery: after a deploy, a cached tab can reference a
 // hashed chunk that no longer exists. The inline boot script in
@@ -21,10 +21,7 @@ const container = document.getElementById("root")!;
 // recovers instead).
 async function boot() {
   await Promise.race([
-    Promise.all([
-      preloadHubForPath(window.location.pathname),
-      preloadRouteForPath(window.location.pathname),
-    ]),
+preloadRouteForPath(window.location.pathname),
     new Promise((resolve) => window.setTimeout(resolve, 4000)),
   ]).catch(() => undefined);
 
